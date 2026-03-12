@@ -31,11 +31,6 @@ public class Edaphosaurus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public double getFluidJumpThreshold() {
         return 0.3 * getBbHeight();
     }

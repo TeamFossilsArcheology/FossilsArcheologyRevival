@@ -151,11 +151,6 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
         entityData.set(SHEARED, sheared);
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

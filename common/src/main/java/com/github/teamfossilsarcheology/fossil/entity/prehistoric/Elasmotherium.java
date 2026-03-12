@@ -165,11 +165,6 @@ public class Elasmotherium extends Prehistoric implements PrehistoricShearable {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public double getFluidJumpThreshold() {
         return 0.35 * getBbHeight();
     }

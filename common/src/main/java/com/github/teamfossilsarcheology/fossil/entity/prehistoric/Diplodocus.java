@@ -41,11 +41,6 @@ public class Diplodocus extends Prehistoric {
         return PrehistoricEntityInfo.DIPLODOCUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

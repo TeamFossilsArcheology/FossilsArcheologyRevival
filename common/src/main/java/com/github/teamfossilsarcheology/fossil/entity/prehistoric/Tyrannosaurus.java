@@ -27,11 +27,6 @@ public class Tyrannosaurus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
-    }
-
-    @Override
     public float getTargetScale() {
         return 2;
     }

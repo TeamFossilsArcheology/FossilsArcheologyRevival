@@ -81,11 +81,6 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
         return MobType.ARTHROPOD;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {

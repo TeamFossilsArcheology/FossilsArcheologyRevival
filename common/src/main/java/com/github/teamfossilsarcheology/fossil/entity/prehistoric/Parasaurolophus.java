@@ -85,11 +85,6 @@ public class Parasaurolophus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public double getPassengersRidingOffset() {
         return super.getPassengersRidingOffset() + 0.4;
     }

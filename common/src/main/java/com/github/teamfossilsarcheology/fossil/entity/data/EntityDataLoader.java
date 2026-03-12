@@ -4,12 +4,15 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.food.Diet;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.*;
+import net.minecraft.core.Registry;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 import java.lang.reflect.Type;
 import java.util.Map;
@@ -36,7 +39,11 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
             if (!(fileEntry.getValue() instanceof JsonObject root) || !fileEntry.getKey().getNamespace().equals(FossilMod.MOD_ID)) {
                 continue;
             }
-            builder.put(fileEntry.getKey().getPath(), GSON.fromJson(root, Data.class));
+            Data data = GSON.fromJson(root, Data.class);
+            if (data.orderItem() == Items.AIR) {
+                FossilMod.LOGGER.error("Couldn't parse order item or item does not exist from {}", fileEntry.getKey());
+            }
+            builder.put(fileEntry.getKey().getPath(), data);
         }
         entities = builder.build();
         FossilMod.LOGGER.info("Loaded data for {} entities", entities.size());
@@ -57,10 +64,10 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
 
     public record Data(Attribute attributes, AI ai, Diet diet, float eggScale, float minScale, float maxScale,
                        int teenAgeDays, int adultAgeDays,
-                       int maxHunger, int maxPopulation, boolean canBeRidden, boolean breaksBlocks) {
+                       int maxHunger, int maxPopulation, boolean canBeRidden, boolean breaksBlocks, Item orderItem) {
 
         public static Data readBuf(FriendlyByteBuf buf) {
-            return new Data(Attribute.readBuf(buf), AI.readBuf(buf), Diet.readBuf(buf), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), buf.readBoolean());
+            return new Data(Attribute.readBuf(buf), AI.readBuf(buf), Diet.readBuf(buf), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), buf.readBoolean(), Item.byId(buf.readInt()));
         }
 
         public static void writeBuf(FriendlyByteBuf buf, Data data) {
@@ -68,7 +75,7 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
             AI.writeBuf(buf, data.ai);
             Diet.writeBuf(buf, data.diet);
             buf.writeFloat(data.eggScale).writeFloat(data.minScale).writeFloat(data.maxScale).writeInt(data.teenAgeDays).writeInt(data.adultAgeDays)
-                    .writeInt(data.maxHunger).writeInt(data.maxPopulation).writeBoolean(data.canBeRidden).writeBoolean(data.breaksBlocks);
+                    .writeInt(data.maxHunger).writeInt(data.maxPopulation).writeBoolean(data.canBeRidden).writeBoolean(data.breaksBlocks).writeInt(Item.getId(data.orderItem));
         }
 
         public static class Deserializer implements JsonDeserializer<Data> {
@@ -87,8 +94,20 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
                 int maxPopulation = GsonHelper.getAsInt(root, "maxPopulation", 15);
                 boolean canBeRidden = GsonHelper.getAsBoolean(root, "canBeRidden", false);
                 boolean breaksBlocks = GsonHelper.getAsBoolean(root, "breaksBlocks", false);
+                Item orderItem = Items.AIR;
+                if (root.has("orderItem")) {
+                    String key = root.get("orderItem").getAsString();
+                    if (!key.equals("none")) {
+                        orderItem = Registry.ITEM.get(new ResourceLocation(key));
+                        if (orderItem == Items.AIR) {
+                            FossilMod.LOGGER.error("Order item does not exist: {}", key);
+                        }
+                    }
+                } else {
+                    FossilMod.LOGGER.error("Missing entry for order item");
+                }
                 return new Data(attribute, ai, diet, eggScale, minScale, maxScale, teenAgeDays, adultAgeDays,
-                        maxHunger, maxPopulation, canBeRidden, breaksBlocks);
+                        maxHunger, maxPopulation, canBeRidden, breaksBlocks, orderItem);
             }
         }
 

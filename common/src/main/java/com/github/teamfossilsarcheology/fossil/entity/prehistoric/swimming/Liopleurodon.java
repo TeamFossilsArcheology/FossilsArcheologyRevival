@@ -35,11 +35,6 @@ public class Liopleurodon extends PrehistoricSwimming {
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
-    @Override
     public @NotNull AnimationInfo nextGrabbingAnimation() {
         return getAllAnimations().get(GRAB);
     }

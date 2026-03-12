@@ -159,11 +159,6 @@ public class Arthropleura extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public boolean causeFallDamage(float distance, float damageMultiplier, DamageSource source) {
         if (isBee()) {
             return false;

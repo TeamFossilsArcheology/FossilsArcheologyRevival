@@ -28,5 +28,6 @@
   "maxHunger": 45,
   "maxPopulation": 15,
   "scaleBase": 0.15,
-  "scaleMax": 0.17
+  "scaleMax": 0.17,
+  "orderItem": "minecraft:arrow"
 }

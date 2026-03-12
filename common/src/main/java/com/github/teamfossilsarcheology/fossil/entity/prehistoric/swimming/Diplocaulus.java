@@ -33,11 +33,6 @@ public class Diplocaulus extends PrehistoricSwimmingBucketable {
         return PrehistoricEntityInfo.DIPLOCAULUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

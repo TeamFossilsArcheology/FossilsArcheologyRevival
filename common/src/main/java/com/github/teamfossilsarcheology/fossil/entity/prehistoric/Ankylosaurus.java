@@ -47,11 +47,6 @@ public class Ankylosaurus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public AnimationInfo getAnimation(AnimationCategory category) {
         if (category == AnimationCategory.ATTACK) {
             if (getTarget() != null) {

@@ -37,11 +37,6 @@ public class Sarcosuchus extends PrehistoricSwimming {
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
-    }
-
-    @Override
     public float getTargetScale() {
         return 2;
     }

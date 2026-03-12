@@ -36,11 +36,6 @@ public class Dodo extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.25f : super.getGenderedScale();
     }

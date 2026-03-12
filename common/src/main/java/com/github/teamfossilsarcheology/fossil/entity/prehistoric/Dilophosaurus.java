@@ -54,11 +54,6 @@ public class Dilophosaurus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public double getPassengersRidingOffset() {
         return super.getPassengersRidingOffset() - 0.25;
     }

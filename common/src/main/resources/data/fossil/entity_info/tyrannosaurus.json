@@ -28,5 +28,6 @@
   "maxPopulation": 2,
   "eggScale": 1.25,
   "scaleBase": 0.2,
-  "scaleMax": 2.6
+  "scaleMax": 2.6,
+  "orderItem": "fossil:skull_stick"
 }

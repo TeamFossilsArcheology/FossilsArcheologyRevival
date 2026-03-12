@@ -36,11 +36,6 @@ public class Tiktaalik extends PrehistoricSwimmingBucketable {
         return PrehistoricEntityInfo.TIKTAALIK;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

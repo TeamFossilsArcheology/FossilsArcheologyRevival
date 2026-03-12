@@ -178,66 +178,73 @@ public class ClientInit {
     }
 
     private static void registerEntityRenderers() {
-        registerFish(ModEntities.ALLIGATOR_GAR, "alligator_gar");
-        registerDino(ModEntities.ALLOSAURUS, "allosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.ANKYLOSAURUS, "ankylosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.AQUILOLAMNA, "aquilolamna", RenderType::entityCutout);
-        registerDino(ModEntities.ARTHROPLEURA, "arthropleura");
-        registerDino(ModEntities.BRACHIOSAURUS, "brachiosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.CERATOSAURUS, "ceratosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.CITIPATI, "citipati");
-        registerFish(ModEntities.COELACANTH, "coelacanth");
-        registerDino(ModEntities.COMPSOGNATHUS, "compsognathus");
-        registerDino(ModEntities.CONFUCIUSORNIS, "confuciusornis");
-        registerDino(ModEntities.CRASSIGYRINUS, "crassigyrinus");
-        registerDino(ModEntities.DEINONYCHUS, "deinonychus", RenderType::entityCutout);
-        registerDino(ModEntities.DILOPHOSAURUS, "dilophosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.DIMETRODON, "dimetrodon", RenderType::entityCutout);
-        registerDino(ModEntities.DIMORPHODON, "dimorphodon");
-        registerDino(ModEntities.DIPLOCAULUS, "diplocaulus");
-        registerDino(ModEntities.DIPLODOCUS, "diplodocus", RenderType::entityCutout);
-        registerDino(ModEntities.DODO, "dodo");
-        registerDino(ModEntities.DRYOSAURUS, "dryosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.EDAPHOSAURUS, "edaphosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.ELASMOTHERIUM, "elasmotherium");
-        registerDino(ModEntities.GALLIMIMUS, "gallimimus");
-        registerDino(ModEntities.GASTORNIS, "gastornis");
-        registerDino(ModEntities.HENODUS, "henodus");
-        registerDino(ModEntities.ICHTHYOSAURUS, "ichthyosaurus");
-        registerDino(ModEntities.KELENKEN, "kelenken");
-        registerDino(ModEntities.LIOPLEURODON, "liopleurodon");
-        registerDino(ModEntities.MAMMOTH, "mammoth");
-        registerDino(ModEntities.MEGALANIA, "megalania");
-        registerDino(ModEntities.MEGALOCEROS, "megaloceros");
-        registerDino(ModEntities.MEGALODON, "megalodon");
-        registerDino(ModEntities.MEGALOGRAPTUS, "megalograptus");
+        registerDino(ModEntities.ACROCANTHOSAURUS);
+        registerFish(ModEntities.ALLIGATOR_GAR);
+        registerDino(ModEntities.ALLOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.ANKYLOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.AQUILOLAMNA, RenderType::entityCutout);
+        registerDino(ModEntities.ARTHROPLEURA);
+        registerDino(ModEntities.BRACHIOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.CERATOSAURUS);
+        registerDino(ModEntities.CITIPATI);
+        registerFish(ModEntities.COELACANTH);
+        registerDino(ModEntities.COMPSOGNATHUS);
+        registerDino(ModEntities.CONFUCIUSORNIS);
+        registerDino(ModEntities.CRASSIGYRINUS);
+        registerDino(ModEntities.DEINONYCHUS, RenderType::entityCutout);
+        registerDino(ModEntities.DESMATOSUCHUS);
+        registerDino(ModEntities.DILOPHOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.DIMETRODON, RenderType::entityCutout);
+        registerDino(ModEntities.DIMORPHODON);
+        registerDino(ModEntities.DIPLOCAULUS);
+        registerDino(ModEntities.DIPLODOCUS, RenderType::entityCutout);
+        registerDino(ModEntities.DODO);
+        registerDino(ModEntities.DRYOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.EDAPHOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.ELASMOTHERIUM);
+        registerDino(ModEntities.FALCARIUS);
+        registerDino(ModEntities.GALLIMIMUS);
+        registerDino(ModEntities.GASTONIA);
+        registerDino(ModEntities.GASTORNIS);
+        registerDino(ModEntities.HENODUS);
+        registerDino(ModEntities.HYBODUS);
+        registerDino(ModEntities.ICHTHYOSAURUS);
+        registerDino(ModEntities.KELENKEN);
+        registerDino(ModEntities.LIOPLEURODON);
+        registerDino(ModEntities.MAMMOTH);
+        registerDino(ModEntities.MEGALANIA);
+        registerDino(ModEntities.MEGALOCEROS);
+        registerDino(ModEntities.MEGALODON);
+        registerDino(ModEntities.MEGALOGRAPTUS);
         EntityRendererRegistry.register(ModEntities.MEGANEURA, MeganeuraRenderer::new);
-        registerDino(ModEntities.MOSASAURUS, "mosasaurus", RenderType::entityCutout);
-        registerFish(ModEntities.NAUTILUS, "nautilus");
-        registerDino(ModEntities.ORNITHOLESTES, "ornitholestes");
-        registerDino(ModEntities.PACHYCEPHALOSAURUS, "pachycephalosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.PACHYRHINOSAURUS, "pachyrhinosaurus");
-        registerDino(ModEntities.PARASAUROLOPHUS, "parasaurolophus", RenderType::entityCutout);
-        registerDino(ModEntities.PHORUSRHACOS, "phorusrhacos");
-        registerDino(ModEntities.PLATYBELODON, "platybelodon");
-        registerDino(ModEntities.PLESIOSAURUS, "plesiosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.POSTOSUCHUS, "postosuchus");
-        registerDino(ModEntities.PROTOCERATOPS, "protoceratops", RenderType::entityCutout);
-        registerDino(ModEntities.PSITTACOSAURUS, "psittacosaurus");
-        registerDino(ModEntities.PTERANODON, "pteranodon");
+        registerDino(ModEntities.MOSASAURUS, RenderType::entityCutout);
+        registerFish(ModEntities.NAUTILUS);
+        registerDino(ModEntities.ORNITHOLESTES);
+        registerDino(ModEntities.PACHYCEPHALOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.PACHYRHINOSAURUS);
+        registerDino(ModEntities.PARASAUROLOPHUS, RenderType::entityCutout);
+        registerDino(ModEntities.PHORUSRHACOS);
+        registerDino(ModEntities.PLATYBELODON);
+        registerDino(ModEntities.PLESIOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.PROTOCERATOPS, RenderType::entityCutout);
+        registerDino(ModEntities.PSITTACOSAURUS);
+        registerDino(ModEntities.PTERANODON);
         EntityRendererRegistry.register(ModEntities.QUAGGA, QuaggaRenderer::new);
-        registerDino(ModEntities.QUETZALCOATLUS, "quetzalcoatlus");
-        registerDino(ModEntities.SARCOSUCHUS, "sarcosuchus");
-        registerDino(ModEntities.SMILODON, "smilodon");
-        registerDino(ModEntities.SPINOSAURUS, "spinosaurus");
-        registerDino(ModEntities.STEGOSAURUS, "stegosaurus", RenderType::entityCutout);
-        registerFish(ModEntities.STURGEON, "sturgeon");
-        registerDino(ModEntities.THERIZINOSAURUS, "therizinosaurus");
-        registerDino(ModEntities.TIKTAALIK, "tiktaalik");
-        registerDino(ModEntities.TITANIS, "titanis");
-        registerDino(ModEntities.TRICERATOPS, "triceratops", RenderType::entityCutout);
-        registerDino(ModEntities.TYRANNOSAURUS, "tyrannosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.VELOCIRAPTOR, "velociraptor", RenderType::entityCutout);
+        registerDino(ModEntities.QUETZALCOATLUS);
+        registerDino(ModEntities.SARCOSUCHUS);
+        registerDino(ModEntities.SAUROPELTA);
+        registerDino(ModEntities.SMILODON);
+        registerDino(ModEntities.SPINOSAURUS);
+        registerDino(ModEntities.STEGOSAURUS, RenderType::entityCutout);
+        registerFish(ModEntities.STURGEON);
+        registerDino(ModEntities.TENONTOSAURUS);
+        registerDino(ModEntities.THERIZINOSAURUS);
+        registerDino(ModEntities.TIKTAALIK);
+        registerDino(ModEntities.TITANIS);
+        registerDino(ModEntities.TRICERATOPS, RenderType::entityCutout);
+        registerDino(ModEntities.TYRANNOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.UTAHRAPTOR);
+        registerDino(ModEntities.VELOCIRAPTOR, RenderType::entityCutout);
 
         registerTrilobite(ModEntities.DICRANURUS);
         registerTrilobite(ModEntities.LONCHODOMAS);
@@ -269,15 +276,17 @@ public class ClientInit {
         EntityRendererRegistry.register(type, context -> new PrehistoricGeoRenderer<>(context, "trilobite.geo.json", "trilobite.animation.json", RenderType::entityCutoutNoCull));
     }
 
-    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, String name, Function<ResourceLocation, RenderType> renderType) {
+    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, Function<ResourceLocation, RenderType> renderType) {
+        String name = type.getId().getPath();
         EntityRendererRegistry.register(type, context -> new PrehistoricGeoRenderer<>(context, name + ".geo.json", name + ".animation.json", renderType));
     }
 
-    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, String name) {
-        registerDino(type, name, RenderType::entityCutoutNoCull);
+    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type) {
+        registerDino(type, RenderType::entityCutoutNoCull);
     }
 
-    private static <T extends PrehistoricFish> void registerFish(RegistrySupplier<EntityType<T>> type, String name) {
+    private static <T extends PrehistoricFish> void registerFish(RegistrySupplier<EntityType<T>> type) {
+        String name = type.getId().getPath();
         EntityRendererRegistry.register(type, context -> new PrehistoricFishGeoRenderer<>(context, name + ".geo.json", name + ".animation.json", name));
     }
 

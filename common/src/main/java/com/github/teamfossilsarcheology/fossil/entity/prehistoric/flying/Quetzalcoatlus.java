@@ -47,11 +47,6 @@ public class Quetzalcoatlus extends PrehistoricFlying {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
-    }
-
-    @Override
     public void aiStep() {
         super.aiStep();
         if (isInWater() && !isFlying()) {

@@ -22,11 +22,6 @@ public class Protoceratops extends Prehistoric {
         return PrehistoricEntityInfo.PROTOCERATOPS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

@@ -33,11 +33,6 @@ public class Aquilolamna extends PrehistoricSwimmingBucketable {
         return PrehistoricEntityInfo.AQUILOLAMNA;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {

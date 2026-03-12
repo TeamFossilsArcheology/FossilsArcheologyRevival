@@ -49,11 +49,6 @@ public class Megalodon extends PrehistoricSwimming {
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
-    }
-
-    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 0.8f : super.getGenderedScale();
     }

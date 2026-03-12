@@ -32,11 +32,6 @@ public class Confuciusornis extends PrehistoricFlying {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 0.8f : super.getGenderedScale();
     }

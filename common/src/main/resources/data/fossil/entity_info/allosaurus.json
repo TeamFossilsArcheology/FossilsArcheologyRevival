@@ -27,5 +27,6 @@
   "maxHunger": 125,
   "maxPopulation": 5,
   "scaleBase": 0.25,
-  "scaleMax": 1.88
+  "scaleMax": 1.88,
+  "orderItem": "fossil:skull_stick"
 }

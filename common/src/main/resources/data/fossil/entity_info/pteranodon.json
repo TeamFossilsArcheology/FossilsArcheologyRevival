@@ -29,5 +29,6 @@
   "maxPopulation": 15,
   "eggScale": 0.7,
   "scaleBase": 0.3,
-  "scaleMax": 1.17
+  "scaleMax": 1.17,
+  "orderItem": "minecraft:arrow"
 }

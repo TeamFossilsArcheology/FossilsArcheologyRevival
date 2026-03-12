@@ -37,11 +37,6 @@ public class Dimorphodon extends PrehistoricFlying {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
-    }
-
-    @Override
     public @NotNull AnimationInfo nextTakeOffAnimation() {
         return getAllAnimations().get(TAKEOFF);
     }

@@ -132,11 +132,6 @@ public class Mammoth extends PrehistoricFlocking implements PrehistoricShearable
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public double getPassengersRidingOffset() {
         double d = 0.35;
         return super.getPassengersRidingOffset() + d;

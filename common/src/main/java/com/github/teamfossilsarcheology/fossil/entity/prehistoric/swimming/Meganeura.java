@@ -323,11 +323,6 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
-    }
-
-    @Override
     public PrehistoricEntityInfoAI.Moving aiMovingType() {
         return isBaby() ? PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC : PrehistoricEntityInfoAI.Moving.FLIGHT;
     }

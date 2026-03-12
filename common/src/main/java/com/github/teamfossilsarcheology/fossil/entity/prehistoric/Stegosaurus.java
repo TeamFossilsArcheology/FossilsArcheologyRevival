@@ -30,11 +30,6 @@ public class Stegosaurus extends Prehistoric {
         return PrehistoricEntityInfo.STEGOSAURUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

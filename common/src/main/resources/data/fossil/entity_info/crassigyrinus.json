@@ -27,5 +27,6 @@
   "maxHunger": 70,
   "maxPopulation": 15,
   "scaleBase": 0.35,
-  "scaleMax": 0.78
+  "scaleMax": 0.78,
+  "orderItem": "fossil:magic_conch"
 }

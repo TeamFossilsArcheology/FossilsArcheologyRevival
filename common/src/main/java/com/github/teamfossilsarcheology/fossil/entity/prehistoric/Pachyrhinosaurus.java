@@ -27,11 +27,6 @@ public class Pachyrhinosaurus extends Prehistoric {
         return PrehistoricEntityInfo.PACHYRHINOSAURUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

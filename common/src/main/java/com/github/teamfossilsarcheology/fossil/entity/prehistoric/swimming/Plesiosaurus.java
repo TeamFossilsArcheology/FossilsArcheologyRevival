@@ -29,11 +29,6 @@ public class Plesiosaurus extends PrehistoricSwimmingBucketable {
         return PrehistoricEntityInfo.PLESIOSAURUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

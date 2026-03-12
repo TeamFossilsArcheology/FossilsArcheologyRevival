@@ -33,11 +33,6 @@ public class Gastornis extends Prehistoric {
         return PrehistoricEntityInfo.GASTORNIS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

@@ -28,5 +28,6 @@
   "maxPopulation": 7,
   "eggScale": 0.75,
   "scaleBase": 0.18,
-  "scaleMax": 1.11
+  "scaleMax": 1.11,
+  "orderItem": "minecraft:bone"
 }

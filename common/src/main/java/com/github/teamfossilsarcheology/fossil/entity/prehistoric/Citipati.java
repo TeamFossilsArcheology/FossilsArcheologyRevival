@@ -27,11 +27,6 @@ public class Citipati extends Prehistoric {
         return PrehistoricEntityInfo.CITIPATI;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

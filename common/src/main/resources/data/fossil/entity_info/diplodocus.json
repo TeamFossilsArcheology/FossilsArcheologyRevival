@@ -29,5 +29,6 @@
   "maxPopulation": 8,
   "eggScale": 1.25,
   "scaleBase": 0.2,
-  "scaleMax": 2.45
+  "scaleMax": 2.45,
+  "orderItem": "minecraft:stick"
 }

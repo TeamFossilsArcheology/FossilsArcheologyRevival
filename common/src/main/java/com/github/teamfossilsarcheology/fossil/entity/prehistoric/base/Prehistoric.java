@@ -1502,7 +1502,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
     public abstract PrehistoricEntityInfo info();
 
-    public abstract Item getOrderItem();
+    public Item getOrderItem() {
+        return data().orderItem();
+    }
 
     public Map<String, Variant> variants() {
         return EntityVariantLoader.INSTANCE.getVariants(info().resourceName);

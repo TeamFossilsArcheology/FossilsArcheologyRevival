@@ -42,11 +42,6 @@ public class Deinonychus extends PrehistoricLeaping {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public float getTargetScale() {
         return 2;
     }

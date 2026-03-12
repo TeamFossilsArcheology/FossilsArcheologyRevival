@@ -40,11 +40,6 @@ public class Phorusrhacos extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.2f : super.getGenderedScale();
     }

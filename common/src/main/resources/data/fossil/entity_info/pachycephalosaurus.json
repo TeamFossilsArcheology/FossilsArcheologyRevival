@@ -27,5 +27,6 @@
   "maxHunger": 100,
   "maxPopulation": 4,
   "scaleBase": 0.3,
-  "scaleMax": 0.92
+  "scaleMax": 0.92,
+  "orderItem": "minecraft:stick"
 }

@@ -34,11 +34,6 @@ public class Gallimimus extends PrehistoricFlocking {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
-    @Override
     public void aiStep() {
         super.aiStep();
         if (getRidingPlayer() != null) {

@@ -33,11 +33,6 @@ public class Henodus extends PrehistoricSwimmingBucketable {
         return PrehistoricEntityInfo.HENODUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

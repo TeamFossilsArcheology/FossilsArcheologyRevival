@@ -27,11 +27,6 @@ public class Pachycephalosaurus extends Prehistoric {
         return PrehistoricEntityInfo.PACHYCEPHALOSAURUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

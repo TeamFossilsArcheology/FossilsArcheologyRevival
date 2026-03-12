@@ -39,11 +39,6 @@ public class Pteranodon extends PrehistoricFlying {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
-    }
-
-    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.3f : super.getGenderedScale();
     }

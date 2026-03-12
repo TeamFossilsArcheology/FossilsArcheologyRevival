@@ -41,11 +41,6 @@ public class Triceratops extends Prehistoric {
         return PrehistoricEntityInfo.TRICERATOPS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

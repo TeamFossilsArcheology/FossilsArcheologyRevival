@@ -36,11 +36,6 @@ public class Compsognathus extends PrehistoricLeaping {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public AnimationInfo getAnimation(AnimationCategory category) {
         if (category == AnimationCategory.WALK) {
             return getAnimation(AnimationCategory.SPRINT);//Walk to slow

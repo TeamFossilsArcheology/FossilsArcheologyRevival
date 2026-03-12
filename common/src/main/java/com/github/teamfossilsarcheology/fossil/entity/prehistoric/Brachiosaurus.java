@@ -41,11 +41,6 @@ public class Brachiosaurus extends Prehistoric {
         return PrehistoricEntityInfo.BRACHIOSAURUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

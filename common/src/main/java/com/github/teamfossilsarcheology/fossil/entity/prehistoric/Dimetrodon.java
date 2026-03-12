@@ -30,11 +30,6 @@ public class Dimetrodon extends Prehistoric {
         return PrehistoricEntityInfo.DIMETRODON;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

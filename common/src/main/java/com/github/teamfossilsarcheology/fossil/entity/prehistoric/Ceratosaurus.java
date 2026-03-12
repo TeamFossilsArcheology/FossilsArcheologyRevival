@@ -39,11 +39,6 @@ public class Ceratosaurus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public float getTargetScale() {
         return 1.25f;
     }

@@ -30,11 +30,6 @@ public class Postosuchus extends Prehistoric {
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
-    }
-
-    @Override
     public float getTargetScale() {
         return 2;
     }

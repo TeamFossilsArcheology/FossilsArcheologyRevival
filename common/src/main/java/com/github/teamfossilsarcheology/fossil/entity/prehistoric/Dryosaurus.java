@@ -30,11 +30,6 @@ public class Dryosaurus extends Prehistoric {
         return PrehistoricEntityInfo.DRYOSAURUS;
     }
 
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
-    }
-
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
