@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fossil:acrocanthosaurus_dna",
     "fossil:allosaurus_dna",
     "fossil:ankylosaurus_dna",
     "fossil:brachiosaurus_dna",
@@ -10,6 +11,7 @@
     "fossil:confuciusornis_dna",
     "fossil:crassigyrinus_dna",
     "fossil:deinonychus_dna",
+    "fossil:desmatosuchus_dna",
     "fossil:dilophosaurus_dna",
     "fossil:dimetrodon_dna",
     "fossil:dimorphodon_dna",
@@ -19,9 +21,12 @@
     "fossil:dryosaurus_dna",
     "fossil:edaphosaurus_dna",
     "fossil:elasmotherium_dna",
+    "fossil:falcarius_dna",
     "fossil:gallimimus_dna",
+    "fossil:gastonia_dna",
     "fossil:gastornis_dna",
     "fossil:henodus_dna",
+    "fossil:hybodus_dna",
     "fossil:ichthyosaurus_dna",
     "fossil:kelenken_dna",
     "fossil:liopleurodon_dna",
@@ -43,14 +48,17 @@
     "fossil:quagga_dna",
     "fossil:quetzalcoatlus_dna",
     "fossil:sarcosuchus_dna",
+    "fossil:sauropelta_dna",
     "fossil:smilodon_dna",
     "fossil:spinosaurus_dna",
     "fossil:stegosaurus_dna",
+    "fossil:tenontosaurus_dna",
     "fossil:therizinosaurus_dna",
     "fossil:tiktaalik_dna",
     "fossil:titanis_dna",
     "fossil:triceratops_dna",
     "fossil:tyrannosaurus_dna",
+    "fossil:utahraptor_dna",
     "fossil:velociraptor_dna"
   ]
 }

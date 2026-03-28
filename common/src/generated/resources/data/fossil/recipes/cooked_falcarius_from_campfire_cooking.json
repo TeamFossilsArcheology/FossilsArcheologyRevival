@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "fossil:meat_falcarius"
+  },
+  "result": "fossil:cooked_falcarius",
+  "experience": 1.5,
+  "cookingtime": 600
+}

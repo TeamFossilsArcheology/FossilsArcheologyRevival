@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:cooked_beluga_sturgeon"
+    ]
+  },
+  "criteria": {
+    "has_meat_beluga_sturgeon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:meat_beluga_sturgeon"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:cooked_beluga_sturgeon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_meat_beluga_sturgeon",
+      "has_the_recipe"
+    ]
+  ]
+}

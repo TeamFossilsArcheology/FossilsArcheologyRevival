@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fossil:meat_acrocanthosaurus"
+  },
+  "result": "fossil:cooked_acrocanthosaurus",
+  "experience": 1.5,
+  "cookingtime": 200
+}

@@ -13,103 +13,124 @@
 			"bones": [
 				{
 					"name": "root",
-					"pivot": [0, -4, 0]
+					"pivot": [0, 0, 0]
 				},
 				{
-					"name": "body",
+					"name": "Body",
 					"parent": "root",
-					"pivot": [0, 3.5, 0],
+					"pivot": [0, 3.5, -10],
 					"cubes": [
-						{"origin": [-3.5, 0, -11.5], "size": [7, 7, 12], "uv": [66, 36]}
+						{"origin": [-3.5, 0, -10], "size": [7, 7, 12], "uv": [89, 30]}
 					]
 				},
 				{
-					"name": "head",
-					"parent": "body",
-					"pivot": [0, 3.7, -11.4],
-					"rotation": [2.5, 0, 0],
+					"name": "Neck",
+					"parent": "Body",
+					"pivot": [0, 3.4, -9.1],
 					"cubes": [
-						{"origin": [-2.5, 1.2, -16.4], "size": [5, 5, 5], "uv": [40, 47]},
-						{"origin": [-1.5, 1.2, -25.2], "size": [3, 4, 9], "pivot": [0, 4.2, -16.1], "rotation": [-2.61, 0, 0], "uv": [19, 34]}
+						{"origin": [-3, 0.4, -15.1], "size": [6, 6, 6], "uv": [103, 16]}
 					]
 				},
 				{
-					"name": "leftPectoralFin",
-					"parent": "body",
-					"pivot": [3.5, 1.9, -8.5],
-					"rotation": [22.97, 10.43, -30],
+					"name": "Head",
+					"parent": "Neck",
+					"pivot": [0, 2.9, -14.6],
 					"cubes": [
-						{"origin": [3.5, -5.1, -10.5], "size": [0, 7, 5], "uv": [20, 22]}
+						{"origin": [-2.5, 0.9, -18.6], "size": [5, 4, 4], "uv": [107, 3]}
 					]
 				},
 				{
-					"name": "rightPectoralFin",
-					"parent": "body",
-					"pivot": [-3.5, 1.9, -8.5],
-					"rotation": [22.97, -10.43, 30],
+					"name": "UpperJaw",
+					"parent": "Head",
+					"pivot": [0, 2.9, -17.8],
 					"cubes": [
-						{"origin": [-3.5, -5.1, -10.5], "size": [0, 7, 5], "uv": [20, 22]}
+						{"origin": [-1.5, 1.9, -24.8], "size": [3, 2, 7], "uv": [90, 5]}
 					]
 				},
 				{
-					"name": "tail1",
-					"parent": "body",
-					"pivot": [0, 3.5, 0],
+					"name": "LowerJaw",
+					"parent": "Head",
+					"pivot": [0, 2.1, -18.1],
 					"cubes": [
-						{"origin": [-2.9, 0.7, 0], "size": [6, 6, 11], "uv": [62, 15]}
+						{"origin": [-1, 1.1, -24.1], "size": [2, 1, 6], "uv": [85, 16]}
 					]
 				},
 				{
-					"name": "dorsalFin",
-					"parent": "tail1",
-					"pivot": [0, 6, 10],
-					"rotation": [-20.87, 0, 0],
+					"name": "LeftPectoralFin",
+					"parent": "Neck",
+					"pivot": [2.2, 2.5, -12.8],
+					"rotation": [23, 0, -30],
 					"cubes": [
-						{"origin": [0, 6, 8.5], "size": [0, 5, 4], "uv": [7, 11]}
+						{"origin": [2.2, -5.5, -14.3], "size": [0, 7, 4], "uv": [60, 32], "mirror": true}
 					]
 				},
 				{
-					"name": "leftPelvicFin",
-					"parent": "tail1",
-					"pivot": [1.8, 1.8, 1.5],
-					"rotation": [18.26, 0, -15.65],
+					"name": "RightPectoralFin",
+					"parent": "Neck",
+					"pivot": [-2.2, 2.5, -12.8],
+					"rotation": [23, 0, 30],
 					"cubes": [
-						{"origin": [1.8, -3.2, -0.5], "size": [0, 5, 4], "uv": [40, 3]}
+						{"origin": [-2.2, -5.5, -14.3], "size": [0, 7, 4], "uv": [60, 32]}
 					]
 				},
 				{
-					"name": "rightPelvicFin",
-					"parent": "tail1",
-					"pivot": [-1.8, 1.8, 1],
-					"rotation": [18.26, 0, 15.65],
+					"name": "Tail1",
+					"parent": "Body",
+					"pivot": [0, 3.5, 1.2],
 					"cubes": [
-						{"origin": [-1.8, -3.2, -0.5], "size": [0, 5, 4], "uv": [40, 3]}
+						{"origin": [-3, 0.5, 1.2], "size": [6, 6, 10], "uv": [64, 47]}
 					]
 				},
 				{
-					"name": "ventralFin",
-					"parent": "tail1",
-					"pivot": [0, 1.6, 9.8],
-					"rotation": [20.87, 0, 0],
+					"name": "Tail2",
+					"parent": "Tail1",
+					"pivot": [0, 3.5, 10.4],
 					"cubes": [
-						{"origin": [0, -3.4, 8.3], "size": [0, 5, 4], "uv": [7, 17]}
+						{"origin": [-1.5, 1, 10.4], "size": [3, 5, 6], "uv": [37, 47]}
 					]
 				},
 				{
-					"name": "tail2",
-					"parent": "tail1",
-					"pivot": [0, 3.7, 11],
+					"name": "DorsalFin",
+					"parent": "Tail2",
+					"pivot": [0, 6, 11.1],
+					"rotation": [-43, 0, 0],
 					"cubes": [
-						{"origin": [-1.5, 1.3, 11], "size": [3, 5, 4], "uv": [39, 23]}
+						{"origin": [0, 6, 10.6], "size": [0, 6, 4], "uv": [7, 27]}
 					]
 				},
 				{
-					"name": "caudalFin",
-					"parent": "tail2",
-					"pivot": [0, 4.2, 15],
-					"rotation": [0, -2.61, 0],
+					"name": "VentralFin",
+					"parent": "Tail2",
+					"pivot": [0, 1, 10.4],
+					"rotation": [36, 0, 0],
 					"cubes": [
-						{"origin": [0, -0.3, 15], "size": [0, 9, 7], "uv": [38, 6]}
+						{"origin": [0, -5, 9.9], "size": [0, 6, 4], "uv": [7, 36]}
+					]
+				},
+				{
+					"name": "CaudalFin",
+					"parent": "Tail2",
+					"pivot": [0, 3.5, 16.4],
+					"cubes": [
+						{"origin": [0, -0.5, 16.4], "size": [0, 8, 7], "uv": [7, 41]}
+					]
+				},
+				{
+					"name": "LeftPelvicFin",
+					"parent": "Body",
+					"pivot": [3, 0, -3.7],
+					"rotation": [36, 0, -15],
+					"cubes": [
+						{"origin": [3, -5, -3.7], "size": [0, 5, 3], "uv": [40, 34], "mirror": true}
+					]
+				},
+				{
+					"name": "RightPelvicFin",
+					"parent": "Body",
+					"pivot": [-3, 0, -3.7],
+					"rotation": [36, 0, 15],
+					"cubes": [
+						{"origin": [-3, -5, -3.7], "size": [0, 5, 3], "uv": [40, 34]}
 					]
 				}
 			]

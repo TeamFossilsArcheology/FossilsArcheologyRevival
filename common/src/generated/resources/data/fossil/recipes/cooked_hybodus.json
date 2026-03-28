@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fossil:meat_hybodus"
+  },
+  "result": "fossil:cooked_hybodus",
+  "experience": 1.5,
+  "cookingtime": 200
+}

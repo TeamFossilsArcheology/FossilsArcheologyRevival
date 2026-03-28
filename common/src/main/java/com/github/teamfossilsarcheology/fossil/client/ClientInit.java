@@ -178,13 +178,14 @@ public class ClientInit {
     }
 
     private static void registerEntityRenderers() {
-        registerDino(ModEntities.ACROCANTHOSAURUS);
+        registerDino(ModEntities.ACROCANTHOSAURUS, RenderType::entityCutout);
         registerFish(ModEntities.ALLIGATOR_GAR);
         registerDino(ModEntities.ALLOSAURUS, RenderType::entityCutout);
         registerDino(ModEntities.ANKYLOSAURUS, RenderType::entityCutout);
         registerDino(ModEntities.AQUILOLAMNA, RenderType::entityCutout);
         registerDino(ModEntities.ARTHROPLEURA);
         registerDino(ModEntities.BRACHIOSAURUS, RenderType::entityCutout);
+        registerFish(ModEntities.BELUGA_STURGEON);
         registerDino(ModEntities.CERATOSAURUS);
         registerDino(ModEntities.CITIPATI);
         registerFish(ModEntities.COELACANTH);
@@ -192,7 +193,7 @@ public class ClientInit {
         registerDino(ModEntities.CONFUCIUSORNIS);
         registerDino(ModEntities.CRASSIGYRINUS);
         registerDino(ModEntities.DEINONYCHUS, RenderType::entityCutout);
-        registerDino(ModEntities.DESMATOSUCHUS);
+        registerDino(ModEntities.DESMATOSUCHUS, RenderType::entityCutout);
         registerDino(ModEntities.DILOPHOSAURUS, RenderType::entityCutout);
         registerDino(ModEntities.DIMETRODON, RenderType::entityCutout);
         registerDino(ModEntities.DIMORPHODON);
@@ -204,13 +205,14 @@ public class ClientInit {
         registerDino(ModEntities.ELASMOTHERIUM);
         registerDino(ModEntities.FALCARIUS);
         registerDino(ModEntities.GALLIMIMUS);
-        registerDino(ModEntities.GASTONIA);
+        registerDino(ModEntities.GASTONIA, RenderType::entityCutout);
         registerDino(ModEntities.GASTORNIS);
         registerDino(ModEntities.HENODUS);
         registerDino(ModEntities.HYBODUS);
         registerDino(ModEntities.ICHTHYOSAURUS);
         registerDino(ModEntities.KELENKEN);
         registerDino(ModEntities.LIOPLEURODON);
+        registerFish(ModEntities.LONGNOSE_GAR);
         registerDino(ModEntities.MAMMOTH);
         registerDino(ModEntities.MEGALANIA);
         registerDino(ModEntities.MEGALOCEROS);
@@ -226,24 +228,26 @@ public class ClientInit {
         registerDino(ModEntities.PHORUSRHACOS);
         registerDino(ModEntities.PLATYBELODON);
         registerDino(ModEntities.PLESIOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.POSTOSUCHUS, RenderType::entityCutout);
         registerDino(ModEntities.PROTOCERATOPS, RenderType::entityCutout);
         registerDino(ModEntities.PSITTACOSAURUS);
         registerDino(ModEntities.PTERANODON);
         EntityRendererRegistry.register(ModEntities.QUAGGA, QuaggaRenderer::new);
         registerDino(ModEntities.QUETZALCOATLUS);
         registerDino(ModEntities.SARCOSUCHUS);
-        registerDino(ModEntities.SAUROPELTA);
+        registerDino(ModEntities.SAUROPELTA, RenderType::entityCutout);
+        registerFish(ModEntities.SHOVELNOSE_STURGEON);
         registerDino(ModEntities.SMILODON);
         registerDino(ModEntities.SPINOSAURUS);
         registerDino(ModEntities.STEGOSAURUS, RenderType::entityCutout);
         registerFish(ModEntities.STURGEON);
-        registerDino(ModEntities.TENONTOSAURUS);
+        registerDino(ModEntities.TENONTOSAURUS, RenderType::entityCutout);
         registerDino(ModEntities.THERIZINOSAURUS);
         registerDino(ModEntities.TIKTAALIK);
         registerDino(ModEntities.TITANIS);
         registerDino(ModEntities.TRICERATOPS, RenderType::entityCutout);
         registerDino(ModEntities.TYRANNOSAURUS, RenderType::entityCutout);
-        registerDino(ModEntities.UTAHRAPTOR);
+        registerDino(ModEntities.UTAHRAPTOR, RenderType::entityCutout);
         registerDino(ModEntities.VELOCIRAPTOR, RenderType::entityCutout);
 
         registerTrilobite(ModEntities.DICRANURUS);

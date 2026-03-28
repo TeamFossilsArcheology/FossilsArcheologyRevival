@@ -139,7 +139,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         }
         addTag(ModItemTags.FOSSIL_SAPLINGS, CALAMITES_FOSSIL_SAPLING, CORDAITES_FOSSIL_SAPLING, PALM_FOSSIL_SAPLING, SIGILLARIA_FOSSIL_SAPLING, TEMPSKYA_FOSSIL_SAPLING);
         addTag(ModItemTags.DNA_INSECTS, ARTHROPLEURA.dnaItem, MEGANEURA.dnaItem, NAUTILUS.dnaItem);
-        addTag(ModItemTags.DNA_LIMBLESS, ALLIGATOR_GAR.dnaItem, COELACANTH.dnaItem, STURGEON.dnaItem);
+        addTag(ModItemTags.DNA_LIMBLESS, ALLIGATOR_GAR.dnaItem, LONGNOSE_GAR.dnaItem, COELACANTH.dnaItem, BELUGA_STURGEON.dnaItem, SHOVELNOSE_STURGEON.dnaItem, STURGEON.dnaItem);
         addTag(ModItemTags.DNA_PLANTS, ModItemTags.FOSSIL_SEEDS, ModItemTags.FOSSIL_SAPLINGS);
         var allDNA = tag(ModItemTags.DNA);
         var bonesDNA = tag(ModItemTags.BONES_DNA);

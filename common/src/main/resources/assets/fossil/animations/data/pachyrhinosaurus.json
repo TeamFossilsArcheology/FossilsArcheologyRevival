@@ -1,7 +1,7 @@
 {
   "animations": {
     "animation.pachyrhinosaurus.walk": {
-      "blocks_per_second": 1
+      "blocks_per_second": 1.0
     },
     "animation.pachyrhinosaurus.run": {
       "blocks_per_second": 2.5

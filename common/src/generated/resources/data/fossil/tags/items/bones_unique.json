@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fossil:bone_unique_acrocanthosaurus",
     "fossil:bone_unique_allosaurus",
     "fossil:bone_unique_ankylosaurus",
     "fossil:bone_unique_brachiosaurus",
@@ -10,6 +11,7 @@
     "fossil:bone_unique_confuciusornis",
     "fossil:bone_unique_crassigyrinus",
     "fossil:bone_unique_deinonychus",
+    "fossil:bone_unique_desmatosuchus",
     "fossil:bone_unique_dilophosaurus",
     "fossil:bone_unique_dimetrodon",
     "fossil:bone_unique_dimorphodon",
@@ -19,9 +21,12 @@
     "fossil:bone_unique_dryosaurus",
     "fossil:bone_unique_edaphosaurus",
     "fossil:bone_unique_elasmotherium",
+    "fossil:bone_unique_falcarius",
     "fossil:bone_unique_gallimimus",
+    "fossil:bone_unique_gastonia",
     "fossil:bone_unique_gastornis",
     "fossil:bone_unique_henodus",
+    "fossil:bone_unique_hybodus",
     "fossil:bone_unique_ichthyosaurus",
     "fossil:bone_unique_kelenken",
     "fossil:bone_unique_liopleurodon",
@@ -44,14 +49,17 @@
     "fossil:bone_unique_quagga",
     "fossil:bone_unique_quetzalcoatlus",
     "fossil:bone_unique_sarcosuchus",
+    "fossil:bone_unique_sauropelta",
     "fossil:bone_unique_smilodon",
     "fossil:bone_unique_spinosaurus",
     "fossil:bone_unique_stegosaurus",
+    "fossil:bone_unique_tenontosaurus",
     "fossil:bone_unique_therizinosaurus",
     "fossil:bone_unique_tiktaalik",
     "fossil:bone_unique_titanis",
     "fossil:bone_unique_triceratops",
     "fossil:bone_unique_tyrannosaurus",
+    "fossil:bone_unique_utahraptor",
     "fossil:bone_unique_velociraptor"
   ]
 }

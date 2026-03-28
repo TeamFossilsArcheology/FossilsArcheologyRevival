@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fossil:bone_skull_acrocanthosaurus",
     "fossil:bone_skull_allosaurus",
     "fossil:bone_skull_ankylosaurus",
     "fossil:bone_skull_brachiosaurus",
@@ -10,6 +11,7 @@
     "fossil:bone_skull_confuciusornis",
     "fossil:bone_skull_crassigyrinus",
     "fossil:bone_skull_deinonychus",
+    "fossil:bone_skull_desmatosuchus",
     "fossil:bone_skull_dilophosaurus",
     "fossil:bone_skull_dimetrodon",
     "fossil:bone_skull_dimorphodon",
@@ -19,9 +21,12 @@
     "fossil:bone_skull_dryosaurus",
     "fossil:bone_skull_edaphosaurus",
     "fossil:bone_skull_elasmotherium",
+    "fossil:bone_skull_falcarius",
     "fossil:bone_skull_gallimimus",
+    "fossil:bone_skull_gastonia",
     "fossil:bone_skull_gastornis",
     "fossil:bone_skull_henodus",
+    "fossil:bone_skull_hybodus",
     "fossil:bone_skull_ichthyosaurus",
     "fossil:bone_skull_kelenken",
     "fossil:bone_skull_liopleurodon",
@@ -43,14 +48,17 @@
     "fossil:bone_skull_quagga",
     "fossil:bone_skull_quetzalcoatlus",
     "fossil:bone_skull_sarcosuchus",
+    "fossil:bone_skull_sauropelta",
     "fossil:bone_skull_smilodon",
     "fossil:bone_skull_spinosaurus",
     "fossil:bone_skull_stegosaurus",
+    "fossil:bone_skull_tenontosaurus",
     "fossil:bone_skull_therizinosaurus",
     "fossil:bone_skull_tiktaalik",
     "fossil:bone_skull_titanis",
     "fossil:bone_skull_triceratops",
     "fossil:bone_skull_tyrannosaurus",
+    "fossil:bone_skull_utahraptor",
     "fossil:bone_skull_velociraptor"
   ]
 }

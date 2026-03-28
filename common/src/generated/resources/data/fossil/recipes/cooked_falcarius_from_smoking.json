@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "fossil:meat_falcarius"
+  },
+  "result": "fossil:cooked_falcarius",
+  "experience": 1.5,
+  "cookingtime": 100
+}

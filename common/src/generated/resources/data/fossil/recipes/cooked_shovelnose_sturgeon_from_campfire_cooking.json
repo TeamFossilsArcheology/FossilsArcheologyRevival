@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": {
+    "item": "fossil:meat_shovelnose_sturgeon"
+  },
+  "result": "fossil:cooked_shovelnose_sturgeon",
+  "experience": 1.5,
+  "cookingtime": 600
+}

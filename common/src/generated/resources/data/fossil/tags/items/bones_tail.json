@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fossil:bone_tail_acrocanthosaurus",
     "fossil:bone_tail_allosaurus",
     "fossil:bone_tail_ankylosaurus",
     "fossil:bone_tail_brachiosaurus",
@@ -10,6 +11,7 @@
     "fossil:bone_tail_confuciusornis",
     "fossil:bone_tail_crassigyrinus",
     "fossil:bone_tail_deinonychus",
+    "fossil:bone_tail_desmatosuchus",
     "fossil:bone_tail_dilophosaurus",
     "fossil:bone_tail_dimetrodon",
     "fossil:bone_tail_dimorphodon",
@@ -19,9 +21,12 @@
     "fossil:bone_tail_dryosaurus",
     "fossil:bone_tail_edaphosaurus",
     "fossil:bone_tail_elasmotherium",
+    "fossil:bone_tail_falcarius",
     "fossil:bone_tail_gallimimus",
+    "fossil:bone_tail_gastonia",
     "fossil:bone_tail_gastornis",
     "fossil:bone_tail_henodus",
+    "fossil:bone_tail_hybodus",
     "fossil:bone_tail_ichthyosaurus",
     "fossil:bone_tail_kelenken",
     "fossil:bone_tail_liopleurodon",
@@ -43,14 +48,17 @@
     "fossil:bone_tail_quagga",
     "fossil:bone_tail_quetzalcoatlus",
     "fossil:bone_tail_sarcosuchus",
+    "fossil:bone_tail_sauropelta",
     "fossil:bone_tail_smilodon",
     "fossil:bone_tail_spinosaurus",
     "fossil:bone_tail_stegosaurus",
+    "fossil:bone_tail_tenontosaurus",
     "fossil:bone_tail_therizinosaurus",
     "fossil:bone_tail_tiktaalik",
     "fossil:bone_tail_titanis",
     "fossil:bone_tail_triceratops",
     "fossil:bone_tail_tyrannosaurus",
+    "fossil:bone_tail_utahraptor",
     "fossil:bone_tail_velociraptor"
   ]
 }

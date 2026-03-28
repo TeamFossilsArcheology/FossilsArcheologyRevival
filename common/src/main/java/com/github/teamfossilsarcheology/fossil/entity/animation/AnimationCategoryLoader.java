@@ -48,7 +48,11 @@ public class AnimationCategoryLoader {
     }
 
     public Map<AnimationCategory, AnimationHolder> getAnimations(ResourceLocation path) {
-        return animations.get(path);
+        if (animations.containsKey(path)) {
+            return animations.get(path);
+        }
+        FossilMod.LOGGER.error("Mob at path {} has no animations", path);
+        return Map.of();
     }
 
     public AnimationHolder getAnimations(ResourceLocation path, AnimationCategory animationCategory) {

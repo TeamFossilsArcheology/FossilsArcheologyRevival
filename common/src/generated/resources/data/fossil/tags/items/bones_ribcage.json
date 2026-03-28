@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fossil:bone_ribcage_acrocanthosaurus",
     "fossil:bone_ribcage_allosaurus",
     "fossil:bone_ribcage_ankylosaurus",
     "fossil:bone_ribcage_brachiosaurus",
@@ -10,6 +11,7 @@
     "fossil:bone_ribcage_confuciusornis",
     "fossil:bone_ribcage_crassigyrinus",
     "fossil:bone_ribcage_deinonychus",
+    "fossil:bone_ribcage_desmatosuchus",
     "fossil:bone_ribcage_dilophosaurus",
     "fossil:bone_ribcage_dimetrodon",
     "fossil:bone_ribcage_dimorphodon",
@@ -19,9 +21,12 @@
     "fossil:bone_ribcage_dryosaurus",
     "fossil:bone_ribcage_edaphosaurus",
     "fossil:bone_ribcage_elasmotherium",
+    "fossil:bone_ribcage_falcarius",
     "fossil:bone_ribcage_gallimimus",
+    "fossil:bone_ribcage_gastonia",
     "fossil:bone_ribcage_gastornis",
     "fossil:bone_ribcage_henodus",
+    "fossil:bone_ribcage_hybodus",
     "fossil:bone_ribcage_ichthyosaurus",
     "fossil:bone_ribcage_kelenken",
     "fossil:bone_ribcage_liopleurodon",
@@ -43,14 +48,17 @@
     "fossil:bone_ribcage_quagga",
     "fossil:bone_ribcage_quetzalcoatlus",
     "fossil:bone_ribcage_sarcosuchus",
+    "fossil:bone_ribcage_sauropelta",
     "fossil:bone_ribcage_smilodon",
     "fossil:bone_ribcage_spinosaurus",
     "fossil:bone_ribcage_stegosaurus",
+    "fossil:bone_ribcage_tenontosaurus",
     "fossil:bone_ribcage_therizinosaurus",
     "fossil:bone_ribcage_tiktaalik",
     "fossil:bone_ribcage_titanis",
     "fossil:bone_ribcage_triceratops",
     "fossil:bone_ribcage_tyrannosaurus",
+    "fossil:bone_ribcage_utahraptor",
     "fossil:bone_ribcage_velociraptor"
   ]
 }

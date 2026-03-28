@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fossil:meat_utahraptor"
+  },
+  "result": "fossil:cooked_utahraptor",
+  "experience": 1.5,
+  "cookingtime": 200
+}

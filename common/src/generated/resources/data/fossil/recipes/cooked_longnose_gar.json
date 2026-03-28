@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fossil:meat_longnose_gar"
+  },
+  "result": "fossil:cooked_longnose_gar",
+  "experience": 1.5,
+  "cookingtime": 200
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "fossil:bone_leg_acrocanthosaurus",
     "fossil:bone_leg_allosaurus",
     "fossil:bone_leg_ankylosaurus",
     "fossil:bone_leg_brachiosaurus",
@@ -10,6 +11,7 @@
     "fossil:bone_leg_confuciusornis",
     "fossil:bone_leg_crassigyrinus",
     "fossil:bone_leg_deinonychus",
+    "fossil:bone_leg_desmatosuchus",
     "fossil:bone_leg_dilophosaurus",
     "fossil:bone_leg_dimetrodon",
     "fossil:bone_leg_dimorphodon",
@@ -19,9 +21,12 @@
     "fossil:bone_leg_dryosaurus",
     "fossil:bone_leg_edaphosaurus",
     "fossil:bone_leg_elasmotherium",
+    "fossil:bone_leg_falcarius",
     "fossil:bone_leg_gallimimus",
+    "fossil:bone_leg_gastonia",
     "fossil:bone_leg_gastornis",
     "fossil:bone_leg_henodus",
+    "fossil:bone_leg_hybodus",
     "fossil:bone_leg_ichthyosaurus",
     "fossil:bone_leg_kelenken",
     "fossil:bone_leg_liopleurodon",
@@ -43,14 +48,17 @@
     "fossil:bone_leg_quagga",
     "fossil:bone_leg_quetzalcoatlus",
     "fossil:bone_leg_sarcosuchus",
+    "fossil:bone_leg_sauropelta",
     "fossil:bone_leg_smilodon",
     "fossil:bone_leg_spinosaurus",
     "fossil:bone_leg_stegosaurus",
+    "fossil:bone_leg_tenontosaurus",
     "fossil:bone_leg_therizinosaurus",
     "fossil:bone_leg_tiktaalik",
     "fossil:bone_leg_titanis",
     "fossil:bone_leg_triceratops",
     "fossil:bone_leg_tyrannosaurus",
+    "fossil:bone_leg_utahraptor",
     "fossil:bone_leg_velociraptor"
   ]
 }

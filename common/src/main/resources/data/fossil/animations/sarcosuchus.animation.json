@@ -1,6 +1,18 @@
 {
   "format_version": "1.8.0",
   "animations": {
+    "animation.sarcosuchus.new": {
+      "loop": true
+    },
+    "animation.sarcosuchus.new2": {
+      "loop": true
+    },
+    "animation.sarcosuchus.new3": {
+      "animation_length": 1.875
+    },
+    "animation.sarcosuchus.new4": {
+      "animation_length": 4.5417
+    },
     "animation.sarcosuchus.attack": {
       "animation_length": 0.7813,
       "action_delay": [

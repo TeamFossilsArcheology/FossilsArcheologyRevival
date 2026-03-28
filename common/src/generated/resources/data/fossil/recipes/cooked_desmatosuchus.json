@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "fossil:meat_desmatosuchus"
+  },
+  "result": "fossil:cooked_desmatosuchus",
+  "experience": 1.5,
+  "cookingtime": 200
+}

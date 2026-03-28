@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "fossil:customize_to_dinosaur",
+              "entity": "this"
+            }
+          ],
+          "name": "fossil:meat_shovelnose_sturgeon"
+        }
+      ]
+    }
+  ]
+}

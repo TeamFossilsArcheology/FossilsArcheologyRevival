@@ -1,0 +1,22 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.beluga_sturgeon.beached": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.beluga_sturgeon.idle": {
+      "loop": true,
+      "animation_length": 6
+    },
+    "animation.beluga_sturgeon.swim": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.beluga_sturgeon.swim_fast": {
+      "loop": true,
+      "animation_length": 4
+    }
+  },
+  "geckolib_format_version": 2
+}

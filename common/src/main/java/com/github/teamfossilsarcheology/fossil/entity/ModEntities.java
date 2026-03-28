@@ -7,10 +7,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.DinosaurE
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.AlligatorGar;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.Coelacanth;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.Nautilus;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.Sturgeon;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.*;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.flying.Confuciusornis;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.flying.Dimorphodon;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.flying.Pteranodon;
@@ -44,6 +41,7 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Ankylosaurus>> ANKYLOSAURUS = registerDino("ankylosaurus", Ankylosaurus::new, 1.6f, 1.4f);
     public static final RegistrySupplier<EntityType<Aquilolamna>> AQUILOLAMNA = registerAquatic("aquilolamna", Aquilolamna::new, 1.3f, 1);
     public static final RegistrySupplier<EntityType<Arthropleura>> ARTHROPLEURA = registerDino("arthropleura", Arthropleura::new, 1, 0.3f);
+    public static final RegistrySupplier<EntityType<BelugaSturgeon>> BELUGA_STURGEON = registerFish("beluga_sturgeon", BelugaSturgeon::new, 1.9f, 0.5f);
     public static final RegistrySupplier<EntityType<Brachiosaurus>> BRACHIOSAURUS = registerDino("brachiosaurus", Brachiosaurus::new, 0.95f, 1.3f);
     public static final RegistrySupplier<EntityType<Ceratosaurus>> CERATOSAURUS = registerDino("ceratosaurus", Ceratosaurus::new, 0.65f, 1.2f);
     public static final RegistrySupplier<EntityType<Citipati>> CITIPATI = registerDino("citipati", Citipati::new, 1.15f, 1.5f);
@@ -71,6 +69,7 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Ichthyosaurus>> ICHTHYOSAURUS = registerAquatic("ichthyosaurus", Ichthyosaurus::new, 1.2f, 1);
     public static final RegistrySupplier<EntityType<Kelenken>> KELENKEN = registerDino("kelenken", Kelenken::new, 1.4f, 2f);
     public static final RegistrySupplier<EntityType<Liopleurodon>> LIOPLEURODON = registerAquatic("liopleurodon", Liopleurodon::new, 2.25f, 0.7f);
+    public static final RegistrySupplier<EntityType<LongnoseGar>> LONGNOSE_GAR = registerFish("longnose_gar", LongnoseGar::new, 1.7f, 0.5f);
     public static final RegistrySupplier<EntityType<Mammoth>> MAMMOTH = registerDino("mammoth", Mammoth::new, 1.2f, 2f);
     public static final RegistrySupplier<EntityType<Megalania>> MEGALANIA = registerDino("megalania", Megalania::new, 1.6f, 0.8f);
     public static final RegistrySupplier<EntityType<Megaloceros>> MEGALOCEROS = registerDino("megaloceros", Megaloceros::new, 1f, 1.7f);
@@ -94,10 +93,11 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Quetzalcoatlus>> QUETZALCOATLUS = registerDino("quetzalcoatlus", Quetzalcoatlus::new, 1f, 2f, MobCategory.CREATURE, PrehistoricFlying::createAttributes);
     public static final RegistrySupplier<EntityType<Sarcosuchus>> SARCOSUCHUS = registerDino("sarcosuchus", Sarcosuchus::new, 2, 1);
     public static final RegistrySupplier<EntityType<Sauropelta>> SAUROPELTA = registerDino("sauropelta", Sauropelta::new, 1f, 1f);
+    public static final RegistrySupplier<EntityType<ShovelnoseSturgeon>> SHOVELNOSE_STURGEON = registerFish("shovelnose_sturgeon", ShovelnoseSturgeon::new, 1.4f, 0.5f);
     public static final RegistrySupplier<EntityType<Smilodon>> SMILODON = registerDino("smilodon", Smilodon::new, 1.2f, 1.4f);
     public static final RegistrySupplier<EntityType<Spinosaurus>> SPINOSAURUS = registerDino("spinosaurus", Spinosaurus::new, 1.1f, 1.3f);
     public static final RegistrySupplier<EntityType<Stegosaurus>> STEGOSAURUS = registerDino("stegosaurus", Stegosaurus::new, 1.4f, 1.8f);
-    public static final RegistrySupplier<EntityType<Sturgeon>> STURGEON = registerFish("sturgeon", Sturgeon::new, 1.9f, 0.5f);
+    public static final RegistrySupplier<EntityType<Sturgeon>> STURGEON = registerFish("sturgeon", Sturgeon::new, 2.1f, 0.5f);
     public static final RegistrySupplier<EntityType<Tenontosaurus>> TENONTOSAURUS = registerDino("tenontosaurus", Tenontosaurus::new, 1f, 1f);
     public static final RegistrySupplier<EntityType<Therizinosaurus>> THERIZINOSAURUS = registerDino("therizinosaurus", Therizinosaurus::new, 1.1f, 1.5f);
     public static final RegistrySupplier<EntityType<Tiktaalik>> TIKTAALIK = registerAquatic("tiktaalik", Tiktaalik::new, 1.7f, 0.4f);

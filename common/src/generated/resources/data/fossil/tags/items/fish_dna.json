@@ -2,10 +2,13 @@
   "replace": false,
   "values": [
     "fossil:alligator_gar_dna",
+    "fossil:beluga_sturgeon_dna",
     "fossil:coelacanth_dna",
     "fossil:crassigyrinus_dna",
     "fossil:diplocaulus_dna",
+    "fossil:longnose_gar_dna",
     "fossil:nautilus_dna",
+    "fossil:shovelnose_sturgeon_dna",
     "fossil:sturgeon_dna",
     "fossil:tiktaalik_dna",
     "fossil:axolotl_dna",
