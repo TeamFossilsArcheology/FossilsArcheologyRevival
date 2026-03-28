@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.sauropelta.attack": {
+      "animation_length": 0.7917,
+      "action_delay": [
+        0.67
+      ]
+    },
+    "animation.sauropelta.attack_strong": {
+      "animation_length": 1.84,
+      "action_delay": [
+        0.9
+      ],
+      "uses_attack_box": true
+    },
+    "animation.sauropelta.call": {
+      "animation_length": 0.7917
+    },
+    "animation.sauropelta.eat": {
+      "animation_length": 3
+    },
+    "animation.sauropelta.idle": {
+      "loop": true,
+      "animation_length": 4.5
+    },
+    "animation.sauropelta.run": {
+      "loop": true,
+      "animation_length": 1.25
+    },
+    "animation.sauropelta.sit": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.sauropelta.sleep": {
+      "loop": true,
+      "animation_length": 4.2083
+    },
+    "animation.sauropelta.swim": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.sauropelta.walk": {
+      "loop": true,
+      "animation_length": 1.67
+    }
+  },
+  "geckolib_format_version": 2
+}

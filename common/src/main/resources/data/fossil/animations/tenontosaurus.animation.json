@@ -1,0 +1,42 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.tenontosaurus.attack": {
+      "animation_length": 1.25,
+      "action_delay": [
+        0.79
+      ]
+    },
+    "animation.tenontosaurus.call": {
+      "animation_length": 3.09
+    },
+    "animation.tenontosaurus.eat": {
+      "animation_length": 2.7083
+    },
+    "animation.tenontosaurus.idle": {
+      "loop": true,
+      "animation_length": 4.6667
+    },
+    "animation.tenontosaurus.run": {
+      "loop": true,
+      "animation_length": 1
+    },
+    "animation.tenontosaurus.sit": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.tenontosaurus.sleep": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.tenontosaurus.swim": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.tenontosaurus.walk": {
+      "loop": true,
+      "animation_length": 1.5
+    }
+  },
+  "geckolib_format_version": 2
+}

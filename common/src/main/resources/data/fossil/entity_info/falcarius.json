@@ -1,5 +1,10 @@
 {
   "ai": {
-    "attacking": "BASIC"
+    "activity": "DIURNAL",
+    "attacking": "BASIC",
+    "climbing": "NONE",
+    "moving": "WALK",
+    "response": "TERRITORIAL",
+    "taming": "FEEDING"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.falcarius.walk": {
+      "blocks_per_second": 1.25
+    },
+    "animation.falcarius.run": {
+      "blocks_per_second": 6.0
+    }
+  }
+}

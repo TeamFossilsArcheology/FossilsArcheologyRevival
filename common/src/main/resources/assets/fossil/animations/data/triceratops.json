@@ -1,10 +1,10 @@
 {
   "animations": {
     "animation.triceratops.walk": {
-      "blocks_per_second": 0.4
+      "blocks_per_second": 0.8
     },
     "animation.triceratops.run": {
-      "blocks_per_second": 1.2
+      "blocks_per_second": 2.3
     }
   }
 }

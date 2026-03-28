@@ -1,95 +1,45 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.tyrannosaurus.!attack_heavy": {
+    "animation.tyrannosaurus.walk": {
       "loop": true,
-      "animation_length": 2.5,
-      "action_delay": [
-        0.58
-      ]
+      "animation_length": 2.08
     },
-    "animation.tyrannosaurus.!attack_log": {
+    "animation.tyrannosaurus.run": {
       "loop": true,
-      "animation_length": 2.5,
-      "action_delay": [
-        0.58
-      ]
+      "animation_length": 1.25
     },
-    "animation.tyrannosaurus.attack_normal_1": {
+    "animation.tyrannosaurus.sleep": {
       "loop": true,
-      "animation_length": 1.5,
-      "action_delay": [
-        1
-      ]
+      "animation_length": 0.7917
     },
-    "animation.tyrannosaurus.attack_normal_2": {
-      "loop": true,
-      "animation_length": 1.5,
-      "action_delay": [
-        1
-      ]
+    "animation.tyrannosaurus.sit": {
+      "loop": true
     },
     "animation.tyrannosaurus.call": {
-      "animation_length": 3
-    },
-    "animation.tyrannosaurus.drink": {
-      "animation_length": 3
+      "animation_length": 3.26
     },
     "animation.tyrannosaurus.eat": {
-      "animation_length": 3
+      "animation_length": 2.47
     },
-    "animation.tyrannosaurus.emote_1": {
-      "animation_length": 3
+    "animation.tyrannosaurus.attack_1": {
+      "animation_length": 0.88,
+      "action_delay": [
+        0.42
+      ]
     },
-    "animation.tyrannosaurus.emote_2": {
-      "animation_length": 3
-    },
-    "animation.tyrannosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 4
+    "animation.tyrannosaurus.attack_2": {
+      "animation_length": 0.88,
+      "action_delay": [
+        0.42
+      ]
     },
     "animation.tyrannosaurus.idle": {
       "loop": true,
       "animation_length": 12
     },
-    "animation.tyrannosaurus.knockout": {
-      "loop": true,
-      "animation_length": 4
-    },
-    "animation.tyrannosaurus.run": {
-      "loop": true,
-      "animation_length": 1.5
-    },
-    "animation.tyrannosaurus.!run_baby": {
-      "loop": true,
-      "animation_length": 0.75
-    },
-    "animation.tyrannosaurus.sit_1": {
-      "loop": true,
-      "animation_length": 12
-    },
-    "animation.tyrannosaurus.sit_2": {
-      "loop": true,
-      "animation_length": 12
-    },
-    "animation.tyrannosaurus.sleep_1": {
-      "loop": true,
-      "animation_length": 12
-    },
-    "animation.tyrannosaurus.sleep_2": {
-      "loop": true,
-      "animation_length": 12
-    },
-    "animation.tyrannosaurus.speak": {
-      "animation_length": 2
-    },
     "animation.tyrannosaurus.swim": {
-      "loop": true,
-      "animation_length": 6
-    },
-    "animation.tyrannosaurus.walk": {
-      "loop": true,
-      "animation_length": 3
+      "loop": true
     }
   },
   "geckolib_format_version": 2

@@ -1,5 +1,10 @@
 {
   "ai": {
-    "attacking": "BASIC"
+    "activity": "DIURNAL",
+    "attacking": "TAIL_SWING",
+    "climbing": "NONE",
+    "moving": "WALK",
+    "response": "TERRITORIAL",
+    "taming": "IMPRINTING"
   }
 }

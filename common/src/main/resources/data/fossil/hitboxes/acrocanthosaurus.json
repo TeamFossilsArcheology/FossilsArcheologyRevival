@@ -1,0 +1,42 @@
+{
+	"elements": [
+		{
+			"name": "body",
+			"pos": [0, 0, -4],
+			"width": 17.6,
+			"height": 26.8
+		},
+		{
+			"name": "body2",
+			"pos": [0, 9, 12],
+			"width": 13.6,
+			"height": 17.8
+		},
+		{
+			"name": "head",
+			"pos": [0, 17.4, 24.8],
+			"width": 11.2,
+			"height": 10,
+			"ref": "head_hitbox"
+		},
+		{
+			"name": "tail",
+			"pos": [0, 12.4, -18.6],
+			"width": 11.2,
+			"height": 13,
+			"ref": "tail_hitbox"
+		},
+		{
+			"name": "tail2",
+			"pos": [0, 13.4, -29.9],
+			"width": 11.2,
+			"height": 10
+		},
+		{
+			"name": "rider_pos",
+			"pos": [0, 26.2, 0],
+			"ref": "rider_pos",
+			"is_anchor": true
+		}
+	]
+}
