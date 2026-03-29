@@ -2,18 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "B B",
-    " V ",
-    "BRB"
+    " S ",
+    "BUB"
   ],
   "key": {
     "B": {
       "item": "minecraft:bone"
     },
-    "V": {
-      "tag": "fossil:bones_vertebrae"
+    "U": {
+      "tag": "fossil:bones_unique"
     },
-    "R": {
-      "tag": "fossil:bones_ribcage"
+    "S": {
+      "tag": "fossil:bones_skull"
     }
   },
   "result": {

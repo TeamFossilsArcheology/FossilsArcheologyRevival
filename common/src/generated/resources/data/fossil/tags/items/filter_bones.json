@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#fossil:bones_all"
+    "#fossil:bones_skull",
+    "#fossil:bones_unique"
   ]
 }

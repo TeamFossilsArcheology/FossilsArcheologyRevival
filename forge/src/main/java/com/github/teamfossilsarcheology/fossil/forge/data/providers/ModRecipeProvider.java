@@ -41,9 +41,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 
@@ -138,17 +136,15 @@ public class ModRecipeProvider extends RecipeProvider {
             smithing(Items.DIAMOND_SHOVEL, SCARAB_GEM.get(), SCARAB_SHOVEL.get(), consumer);
             smithing(Items.DIAMOND_SWORD, SCARAB_GEM.get(), SCARAB_SWORD.get(), consumer);
 
-            var bonesLeg = ModItemTags.LEG_BONES;
-            var bonesFoot = ModItemTags.FOOT_BONES;
-            var bonesVertebrae = ModItemTags.VERTEBRAE_BONES;
-            var bonesRibcage = ModItemTags.RIBCAGE_BONES;
             var bonesSkull = ModItemTags.SKULL_BONES;
-            ShapedRecipeBuilder.shaped(BONE_BOOTS.get()).define('L', bonesLeg).define('F', bonesFoot).pattern("L L").pattern("F F").unlockedBy("has_bones", RecipeProvider.has(bonesFoot)).save(consumer);
-            ShapedRecipeBuilder.shaped(BONE_CHESTPLATE.get()).define('B', Items.BONE).define('V', bonesVertebrae).define('R', bonesRibcage).pattern("B B").pattern(" V ").pattern("BRB").unlockedBy("has_bones", RecipeProvider.has(bonesRibcage)).save(consumer);
+            var bonesUnique = ModItemTags.UNIQUE_BONES;
+            ShapedRecipeBuilder.shaped(BONE_BOOTS.get()).define('B', Items.BONE).define('U', bonesUnique).pattern("U U").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesUnique)).save(consumer);
+            ShapedRecipeBuilder.shaped(BONE_CHESTPLATE.get()).define('B', Items.BONE).define('U', bonesUnique).define('S', bonesSkull).pattern("B B").pattern(" S ").pattern("BUB").unlockedBy("has_bones", RecipeProvider.has(bonesUnique)).save(consumer);
             ShapedRecipeBuilder.shaped(BONE_HELMET.get()).define('B', Items.BONE).define('S', bonesSkull).pattern("BSB").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesSkull)).save(consumer);
-            ShapedRecipeBuilder.shaped(BONE_LEGGINGS.get()).define('B', Items.BONE).define('L', bonesLeg).pattern("BBB").pattern("L L").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesLeg)).save(consumer);
+            ShapedRecipeBuilder.shaped(BONE_LEGGINGS.get()).define('B', Items.BONE).define('U', bonesUnique).pattern("BUB").pattern("B B").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesUnique)).save(consumer);
             ShapelessRecipeBuilder.shapeless(Items.BONE_MEAL).requires(VOLCANIC_ASH.get(), 4).unlockedBy("has_volcanic_ash", RecipeProvider.has(VOLCANIC_ASH.get())).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_ash");
-            ShapelessRecipeBuilder.shapeless(Items.BONE_MEAL).requires(ModItemTags.ALL_BONES).unlockedBy("has_bone", RecipeProvider.has(ModItemTags.ALL_BONES)).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_bone");
+            ShapelessRecipeBuilder.shapeless(Items.BONE_MEAL).requires(ModItemTags.SKULL_BONES).unlockedBy("has_skull_bone", RecipeProvider.has(ModItemTags.SKULL_BONES)).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_skull_bone");
+            ShapelessRecipeBuilder.shapeless(Items.BONE_MEAL).requires(ModItemTags.UNIQUE_BONES).unlockedBy("has_unique_bone", RecipeProvider.has(ModItemTags.UNIQUE_BONES)).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_unique_bone");
             ShapedRecipeBuilder.shaped(CHICKEN_ESSENCE.get(), 8).define('G', Items.GLASS_BOTTLE).define('C', COOKED_CHICKEN_SOUP.get()).pattern("GGG").pattern("GCG").pattern("GGG").unlockedBy("has_cooked_chicken_soup", RecipeProvider.has(COOKED_CHICKEN_SOUP.get())).save(consumer);
             ShapedRecipeBuilder.shaped(STUNTED_ESSENCE.get()).define('P', Items.POISONOUS_POTATO).define('C', CHICKEN_ESSENCE.get()).pattern(" P ").pattern("PCP").pattern(" P ").unlockedBy("has_chicken_essence", RecipeProvider.has(CHICKEN_ESSENCE.get())).save(consumer);
 

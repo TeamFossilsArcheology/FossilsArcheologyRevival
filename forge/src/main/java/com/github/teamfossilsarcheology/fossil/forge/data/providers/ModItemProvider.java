@@ -78,29 +78,11 @@ public class ModItemProvider extends ItemModelProvider {
                 if (info.spawnEggItem != null) {
                     spawnEggItem(info.spawnEggItem);
                 }
-                if (info.armBoneItem != null) {
-                    boneItem(Objects.requireNonNull(info.armBoneItem.getRegistryName()), info, "arm_bone");
-                }
-                if (info.footBoneItem != null) {
-                    boneItem(Objects.requireNonNull(info.footBoneItem.getRegistryName()), info, "foot");
-                }
-                if (info.legBoneItem != null) {
-                    boneItem(Objects.requireNonNull(info.legBoneItem.getRegistryName()), info, "leg_bone");
-                }
-                if (info.ribcageBoneItem != null) {
-                    boneItem(Objects.requireNonNull(info.ribcageBoneItem.getRegistryName()), info, "ribcage");
-                }
                 if (info.skullBoneItem != null) {
                     boneItem(Objects.requireNonNull(info.skullBoneItem.getRegistryName()), info, "skull");
                 }
-                if (info.tailBoneItem != null) {
-                    boneItem(Objects.requireNonNull(info.tailBoneItem.getRegistryName()), info, "tail");
-                }
                 if (info.uniqueBoneItem != null) {
                     boneItem(Objects.requireNonNull(info.uniqueBoneItem.getRegistryName()), info, "unique");
-                }
-                if (info.vertebraeBoneItem != null) {
-                    boneItem(Objects.requireNonNull(info.vertebraeBoneItem.getRegistryName()), info, "vertebrae");
                 }
                 if (info.bucketItem != null) {
                     basicItem(info.bucketItem.getRegistryName());

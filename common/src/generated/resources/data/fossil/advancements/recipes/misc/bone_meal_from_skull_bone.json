@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:bone_meal_from_skull_bone"
+    ]
+  },
+  "criteria": {
+    "has_skull_bone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "fossil:bones_skull"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:bone_meal_from_skull_bone"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_skull_bone",
+      "has_the_recipe"
+    ]
+  ]
+}

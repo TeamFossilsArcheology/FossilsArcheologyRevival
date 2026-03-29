@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:bone_meal_from_unique_bone"
+    ]
+  },
+  "criteria": {
+    "has_unique_bone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "fossil:bones_unique"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:bone_meal_from_unique_bone"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_unique_bone",
+      "has_the_recipe"
+    ]
+  ]
+}

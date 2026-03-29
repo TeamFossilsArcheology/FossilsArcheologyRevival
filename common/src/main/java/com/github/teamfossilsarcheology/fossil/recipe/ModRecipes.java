@@ -50,42 +50,14 @@ public class ModRecipes {
 
     public static void initRecipes() {
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.entitiesWithBones()) {
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.armBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.footBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.legBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.legBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.ribcageBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
             registerAnalyzer(new AnalyzerRecipe.Builder(info.skullBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.tailBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
+                    .addOutput(Items.BONE_MEAL, 25)
+                    .addOutput(Items.BONE, 30)
+                    .addOutput(info.dnaItem, 45));
             registerAnalyzer(new AnalyzerRecipe.Builder(info.uniqueBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.vertebraeBoneItem)
-                    .addOutput(Items.BONE_MEAL, 30)
-                    .addOutput(Items.BONE, 35)
-                    .addOutput(info.dnaItem, 35));
+                    .addOutput(Items.BONE_MEAL, 25)
+                    .addOutput(Items.BONE, 30)
+                    .addOutput(info.dnaItem, 45));
         }
         registerAnalyzer(new AnalyzerRecipe.Builder(PrehistoricEntityInfo.MEGALODON.uniqueBoneItem)
                 .addOutput(Items.BONE_MEAL, 30)

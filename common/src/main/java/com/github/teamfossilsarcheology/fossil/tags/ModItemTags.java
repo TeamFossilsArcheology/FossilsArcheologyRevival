@@ -32,15 +32,8 @@ public class ModItemTags {
     public static final TagKey<Item> DNA_INSECTS = TagKey.create(key, FossilMod.location("dna_insects"));
     public static final TagKey<Item> DNA_LIMBLESS = TagKey.create(key, FossilMod.location("dna_limbless"));
     public static final TagKey<Item> DNA_PLANTS = TagKey.create(key, FossilMod.location("dna_plants"));
-    public static final TagKey<Item> ARM_BONES = TagKey.create(key, FossilMod.location("bones_arm"));
-    public static final TagKey<Item> FOOT_BONES = TagKey.create(key, FossilMod.location("bones_foot"));
-    public static final TagKey<Item> LEG_BONES = TagKey.create(key, FossilMod.location("bones_leg"));
-    public static final TagKey<Item> RIBCAGE_BONES = TagKey.create(key, FossilMod.location("bones_ribcage"));
     public static final TagKey<Item> SKULL_BONES = TagKey.create(key, FossilMod.location("bones_skull"));
-    public static final TagKey<Item> TAIL_BONES = TagKey.create(key, FossilMod.location("bones_tail"));
     public static final TagKey<Item> UNIQUE_BONES = TagKey.create(key, FossilMod.location("bones_unique"));
-    public static final TagKey<Item> VERTEBRAE_BONES = TagKey.create(key, FossilMod.location("bones_vertebrae"));
-    public static final TagKey<Item> ALL_BONES = TagKey.create(key, FossilMod.location("bones_all"));
     public static final TagKey<Item> UNCOOKED_MEAT = TagKey.create(key, FossilMod.location("meat_uncooked"));
 
     public static final TagKey<Item> FILTER_BONES = TagKey.create(key, FossilMod.location("filter_bones"));

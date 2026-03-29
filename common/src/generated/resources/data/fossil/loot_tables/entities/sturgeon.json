@@ -11,6 +11,14 @@
             {
               "function": "fossil:customize_to_dinosaur",
               "entity": "this"
+            },
+            {
+              "function": "minecraft:looting_enchant",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 0.0,
+                "max": 1.0
+              }
             }
           ],
           "name": "fossil:meat_sturgeon"

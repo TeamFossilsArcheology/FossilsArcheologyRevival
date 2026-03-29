@@ -48,8 +48,8 @@ public class FossilREIClientPlugin implements REIClientPlugin {
         zones.register(CreativeModeInventoryScreen.class, screen -> {
             if (screen.getSelectedTab() == ModTabs.FA_MOB_ITEM_TAB.getId() || screen.getSelectedTab() == ModTabs.FA_BLOCK_TAB.getId()) {
                 int leftPos = (screen.width - 195) / 2;
-                int topPos = (screen.height - 125) / 2;
-                return List.of(new Rectangle(leftPos - 26, topPos, 26, 118), new Rectangle(leftPos + 195, topPos, 28, 118));
+                int topPos = (screen.height - 136) / 2;
+                return List.of(new Rectangle(leftPos - 30, topPos, 30, 120), new Rectangle(leftPos + 200, topPos, 15, 120));
             }
             return new ArrayList<>();
         });
@@ -63,10 +63,14 @@ public class FossilREIClientPlugin implements REIClientPlugin {
         registry.registerRecipeFiller(SifterRecipe.class, ModRecipes.SIFTER_TYPE.get(), SifterDisplay::new);
         registry.registerFiller(AnalyzerTagRecipe.class, AnalyzerDisplay::new);
 
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.ALL_BONES)
-                .addOutput(Items.BONE_MEAL, 30)
-                .addOutput(Items.BONE, 35)
-                .addOutput(ModItemTags.BONES_DNA, 35).build());
+        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.SKULL_BONES)
+                .addOutput(Items.BONE_MEAL, 25)
+                .addOutput(Items.BONE, 30)
+                .addOutput(ModItemTags.BONES_DNA, 45).build());
+        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.UNIQUE_BONES)
+                .addOutput(Items.BONE_MEAL, 25)
+                .addOutput(Items.BONE, 30)
+                .addOutput(ModItemTags.BONES_DNA, 45).build());
         registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.UNCOOKED_MEAT)
                 .addOutput(ModItemTags.MEAT_DNA, 100).build());
         registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.DINO_EGGS)

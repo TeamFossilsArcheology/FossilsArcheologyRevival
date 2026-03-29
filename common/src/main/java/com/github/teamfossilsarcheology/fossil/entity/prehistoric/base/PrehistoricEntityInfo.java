@@ -126,14 +126,8 @@ public enum PrehistoricEntityInfo implements EntityInfo {
     public Item embryoItem;
     public Item birdEggItem;
     public Item cultivatedBirdEggItem;
-    public Item armBoneItem;
-    public Item footBoneItem;
-    public Item legBoneItem;
-    public Item ribcageBoneItem;
     public Item skullBoneItem;
-    public Item tailBoneItem;
     public Item uniqueBoneItem;
-    public Item vertebraeBoneItem;
     public Item foodItem;
     public Item cookedFoodItem;
     public Item spawnEggItem;
@@ -158,14 +152,8 @@ public enum PrehistoricEntityInfo implements EntityInfo {
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             ModItems.ITEMS.register(info.resourceName + "_dna", () -> new DNAItem(info)).listen(item -> info.dnaItem = item);
             if (info.hasBones()) {
-                DinoBoneItem.registerItem("bone_arm", info, item -> info.armBoneItem = item);
-                DinoBoneItem.registerItem("bone_foot", info, item -> info.footBoneItem = item);
-                DinoBoneItem.registerItem("bone_leg", info, item -> info.legBoneItem = item);
-                DinoBoneItem.registerItem("bone_ribcage", info, item -> info.ribcageBoneItem = item);
                 DinoBoneItem.registerItem("bone_skull", info, item -> info.skullBoneItem = item);
-                DinoBoneItem.registerItem("bone_tail", info, item -> info.tailBoneItem = item);
                 DinoBoneItem.registerItem("bone_unique", info, item -> info.uniqueBoneItem = item);
-                DinoBoneItem.registerItem("bone_vertebrae", info, item -> info.vertebraeBoneItem = item);
             } else if (info == MEGALODON) {
                 DinoBoneItem.registerItem("bone_unique", info, item -> info.uniqueBoneItem = item);
             }

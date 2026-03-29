@@ -8,6 +8,7 @@ import com.google.gson.JsonSerializationContext;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
@@ -35,8 +36,10 @@ public class CustomizeToDinoFunction extends LootItemConditionalFunction {
             Entity entity = context.getParamOrNull(entityTarget.getParam());
             if (entity instanceof Prehistoric prehistoric) {
                 if (stack.is(ModItemTags.UNCOOKED_MEAT)) {
-                    stack.setCount(Math.min(prehistoric.getAgeInDays(), prehistoric.data().adultAgeDays()));
+                    stack.setCount((int) Math.min(1, entity.getBbWidth() * 3));
                     return prehistoric.isOnFire() ? new ItemStack(prehistoric.info().cookedFoodItem, stack.getCount()) : stack;
+                } else if (stack.is(Items.BONE)) {
+                    stack.setCount((int) Math.min(1, entity.getBbWidth() * 3));
                 }
             }
         }
