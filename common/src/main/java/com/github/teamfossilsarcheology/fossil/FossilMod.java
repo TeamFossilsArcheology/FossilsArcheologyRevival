@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.client.particle.ModParticles;
+import com.github.teamfossilsarcheology.fossil.datafixers.ModDataFixers;
 import com.github.teamfossilsarcheology.fossil.enchantment.ModEnchantments;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ServerAnimationInfoLoader;
@@ -38,6 +39,7 @@ import org.apache.logging.log4j.Logger;
 public class FossilMod {
     public static final String MOD_ID = "fossil";
     public static final Logger LOGGER = LogManager.getLogger("Fossils Archeology");
+    public static final int DATA_FIXER_VERSION = 1;
 
     public static ResourceLocation location(String path) {
         return new ResourceLocation(MOD_ID, path);
@@ -69,6 +71,7 @@ public class FossilMod {
         ModEvents.init();
         FossilFoodMappings.register();
         MessageHandler.register();
+        ModDataFixers.register();
     }
 
     public static void syncData(ServerPlayer player) {

@@ -879,7 +879,7 @@
   "fossil.midnightconfig.permafrostRarity": "Permafrost Rarity",
   "fossil.midnightconfig.permafrostRarity.tooltip": "Rarity of Permafrost. Higher number = more tries per chunk",
   "fossil.midnightconfig.hellShipSpacing": "Hell Ship Spacing",
-  "fossil.midnightconfig.hellShipSpacing.tooltip": "Maximum number of chunks between Ship Structures",
+  "fossil.midnightconfig.hellShipSpacing.tooltip": "Average number of chunks between Ship Structures",
   "fossil.midnightconfig.hellShipSeparation": "Hell Ship Separation",
   "fossil.midnightconfig.hellShipSeparation.tooltip": "Minimum number of chunks between Ship Structures",
   "fossil.midnightconfig.moaiRarity": "Moai Statue Rarity",

@@ -5,12 +5,12 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "AnimationControllerMixin", "AnimationProcessorMixin", "CameraMixin", "DebugLevelRendererMixin", "DebugMinecraftMixin", "DebugMouseHandlerMixin", "GeoEntityRendererMixin",
-    "ParticleAccessor", "PlayerInfoMixin", "TerrainParticleMixin", "TitleScreenMixin"
+    "HotbarManagerMixin", "ParticleAccessor", "PlayerInfoMixin", "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "JigsawPlacementMixin", "LivingEntityMixin",
-    "MachineContainerBlockEntityMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PathNodeDefaultsMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin",
-    "WalkNodeEvaluatorMixinOpt"
+    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "JigsawPlacementMixin",
+    "LivingEntityMixin", "MachineContainerBlockEntityMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PathNodeDefaultsMixin", "PlayerMixin",
+    "PrimaryLevelDataMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin", "WalkNodeEvaluatorMixinOpt"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.forge.ForgeFossilMixinPlugin",
   "injectors": {
