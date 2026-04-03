@@ -52,6 +52,7 @@ public class ModItems {
 
     public static final RegistrySupplier<Item> RELIC_SCRAP = ITEMS.register("relic_scrap",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> POSTER = ITEMS.register("poster", () -> new PosterItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> STONE_TABLET = ITEMS.register("stone_tablet",
             () -> new StoneTabletItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> SKULL_STICK = ITEMS.register("skull_stick",

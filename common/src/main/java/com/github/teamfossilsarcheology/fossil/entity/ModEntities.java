@@ -111,45 +111,48 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Scotoharpes>> SCOTOHARPES = registerDino("scotoharpes", Scotoharpes::new, 0.8f, 0.3f);
     public static final RegistrySupplier<EntityType<Walliserops>> WALLISEROPS = registerDino("walliserops", Walliserops::new, 0.8f, 0.3f);
 
-    public static final RegistrySupplier<EntityType<DinosaurEgg>> DINOSAUR_EGG = ENTITIES.register(
-            "dinosaur_egg", () -> EntityType.Builder.of(DinosaurEgg::new, MobCategory.CREATURE).sized(0.5F, 0.6F).build("dinosaur_egg"));
+    public static final RegistrySupplier<EntityType<DinosaurEgg>> DINOSAUR_EGG = register("dinosaur_egg",
+            () -> EntityType.Builder.of(DinosaurEgg::new, MobCategory.CREATURE).sized(0.5F, 0.6F));
     public static final RegistrySupplier<EntityType<ThrownBirdEgg>> THROWN_BIRD_EGG = registerMisc("thrown_bird_egg", ThrownBirdEgg::new, 0.25f, 0.25f, 4, 10);
 
-    public static final RegistrySupplier<EntityType<Failuresaurus>> FAILURESAURUS = ENTITIES.register("failuresaurus",
-            () -> EntityType.Builder.of(Failuresaurus::new, MobCategory.MONSTER).sized(0.9f, 1).build("failuresaurus"));
-    public static final RegistrySupplier<EntityType<TarSlime>> TAR_SLIME = ENTITIES.register("tar_slime",
-            () -> EntityType.Builder.of(TarSlime::new, MobCategory.MONSTER).sized(2.04f, 2.04f).build("tar_slime"));
-    public static final RegistrySupplier<EntityType<Anubite>> ANUBITE = ENTITIES.register("anubite",
-            () -> EntityType.Builder.of(Anubite::new, MobCategory.MONSTER).sized(1, 2.3f).fireImmune().build("anubite"));
-    public static final RegistrySupplier<EntityType<AnuBoss>> ANU_BOSS = ENTITIES.register("anu_boss",
-            () -> EntityType.Builder.of(AnuBoss::new, MobCategory.MONSTER).sized(1, 1.8f).fireImmune()
-                    .clientTrackingRange(64).build("anu_boss"));
-    public static final RegistrySupplier<EntityType<AnuDead>> ANU_DEAD = ENTITIES.register("anu_dead",
-            () -> EntityType.Builder.of(AnuDead::new, MobCategory.MONSTER).sized(1.8f, 0.8f).fireImmune().build("anu_dead"));
+    public static final RegistrySupplier<EntityType<Failuresaurus>> FAILURESAURUS = register("failuresaurus",
+            () -> EntityType.Builder.of(Failuresaurus::new, MobCategory.MONSTER).sized(0.9f, 1));
+    public static final RegistrySupplier<EntityType<TarSlime>> TAR_SLIME = register("tar_slime",
+            () -> EntityType.Builder.of(TarSlime::new, MobCategory.MONSTER).sized(2.04f, 2.04f));
+    public static final RegistrySupplier<EntityType<Anubite>> ANUBITE = register("anubite",
+            () -> EntityType.Builder.of(Anubite::new, MobCategory.MONSTER).sized(1, 2.3f).fireImmune());
+    public static final RegistrySupplier<EntityType<AnuBoss>> ANU_BOSS = register("anu_boss",
+            () -> EntityType.Builder.of(AnuBoss::new, MobCategory.MONSTER).sized(1, 1.8f).fireImmune().clientTrackingRange(64));
+    public static final RegistrySupplier<EntityType<AnuDead>> ANU_DEAD = register("anu_dead",
+            () -> EntityType.Builder.of(AnuDead::new, MobCategory.MONSTER).sized(1.8f, 0.8f).fireImmune());
     public static final RegistrySupplier<EntityType<AnuTotem>> ANU_TOTEM = registerMisc("anu_totem", AnuTotem::new, 0.9f, 1.8f, 5, 20);
-    public static final RegistrySupplier<EntityType<SentryPiglin>> SENTRY_PIGLIN = ENTITIES.register("sentry_piglin",
-            () -> EntityType.Builder.of(SentryPiglin::new, MobCategory.MONSTER).sized(0.8f, 2).fireImmune().build("sentry_piglin"));
+    public static final RegistrySupplier<EntityType<SentryPiglin>> SENTRY_PIGLIN = register("sentry_piglin",
+            () -> EntityType.Builder.of(SentryPiglin::new, MobCategory.MONSTER).sized(0.8f, 2).fireImmune());
+
+    public static final RegistrySupplier<EntityType<Poster>> POSTER = registerMisc("poster", Poster::new, 0.5f, 0.5f, 10, Integer.MAX_VALUE);
 
     public static final RegistrySupplier<EntityType<StoneTablet>> STONE_TABLET = registerMisc("stone_tablet", StoneTablet::new, 0.5f, 0.5f, 10, Integer.MAX_VALUE);
 
     public static final RegistrySupplier<EntityType<LaserPointEntity>> LASER_POINT = registerMisc("laser_point", LaserPointEntity::new, 0.2f, 0.2f, 10, 3);
 
     public static final RegistrySupplier<EntityType<Javelin>> JAVELIN = registerMisc("javelin", Javelin::new, 0.5f, 0.5f, 4, 20);
-    public static final RegistrySupplier<EntityType<AncientLightningBolt>> ANCIENT_LIGHTNING_BOLT = ENTITIES.register("ancient_lightning_bolt",
-            () -> EntityType.Builder.of(AncientLightningBolt::new, MobCategory.MISC).sized(0, 0)
-                    .clientTrackingRange(16).updateInterval(Integer.MAX_VALUE).build("ancient_lightning_bolt"));
-    public static final RegistrySupplier<EntityType<FriendlyPiglin>> FRIENDLY_PIGLIN = ENTITIES.register("friendly_piglin",
-            () -> EntityType.Builder.of(FriendlyPiglin::new, MobCategory.MONSTER).sized(0.6f, 1.95f).fireImmune().clientTrackingRange(8)
-                    .build("friendly_piglin"));
+    public static final RegistrySupplier<EntityType<AncientLightningBolt>> ANCIENT_LIGHTNING_BOLT = register("ancient_lightning_bolt",
+            () -> EntityType.Builder.of(AncientLightningBolt::new, MobCategory.MISC).noSave().sized(0, 0).clientTrackingRange(16).updateInterval(Integer.MAX_VALUE));
+
+    public static final RegistrySupplier<EntityType<FriendlyPiglin>> FRIENDLY_PIGLIN = register("friendly_piglin",
+            () -> EntityType.Builder.of(FriendlyPiglin::new, MobCategory.MONSTER).sized(0.6f, 1.95f).fireImmune().clientTrackingRange(8));
     public static final RegistrySupplier<EntityType<PrehistoricSkeleton>> SKELETON = registerMisc("skeleton", PrehistoricSkeleton::new, 1, 1, 10, 3);
 
+    private static <T extends Entity> RegistrySupplier<EntityType<T>> register(String key, Supplier<EntityType.Builder<T>> builder) {
+        return ENTITIES.register(key, () -> builder.get().build(key));
+    }
 
     private static <T extends Entity> RegistrySupplier<EntityType<T>> registerMisc(String name, EntityType.EntityFactory<T> factory, float width, float height, int trackRange, int updateInterval) {
-        return ENTITIES.register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(trackRange).updateInterval(updateInterval).build(name));
+        return register(name, () -> EntityType.Builder.of(factory, MobCategory.MISC).sized(width, height).clientTrackingRange(trackRange).updateInterval(updateInterval));
     }
 
     private static <T extends Entity> RegistrySupplier<EntityType<T>> registerDino(String name, EntityType.EntityFactory<T> factory, float width, float height, MobCategory category, Supplier<AttributeSupplier.Builder> attributes) {
-        var entity = ENTITIES.register(name, () -> EntityType.Builder.of(factory, category).sized(width, height).clientTrackingRange(8).build(name));
+        var entity = register(name, () -> EntityType.Builder.of(factory, category).sized(width, height).clientTrackingRange(8));
         ATTRIBUTES.put(entity, attributes);
         return entity;
     }

@@ -44,12 +44,6 @@ public class StoneTablet extends HangingEntity implements EntitySpawnExtension {
         setDirection(direction);
     }
 
-    public StoneTablet(Level level, BlockPos blockPos, Direction direction, Variant variant) {
-        this(level, blockPos, direction);
-        this.variant = variant;
-        this.setDirection(direction);
-    }
-
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
