@@ -1,5 +1,5 @@
 {
   "textures": {
-    "particle": "minecraft:block/ancient_debris"
+    "particle": "minecraft:block/ancient_debris_side"
   }
 }

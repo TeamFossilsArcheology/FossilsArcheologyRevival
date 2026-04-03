@@ -252,7 +252,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .addOutput(SIGILLARIA_FOSSIL_SAPLING.get(), 2)
                     .addOutput(TEMPSKYA_FOSSIL_SAPLING.get(), 2);
 
-            double seedWeight = (100F - plantFossil.total) / (double) PrehistoricPlantInfo.plantsWithSeeds().size();
+            double seedWeight = (100F - plantFossil.getTotal()) / (double) PrehistoricPlantInfo.plantsWithSeeds().size();
             for (PrehistoricPlantInfo info : PrehistoricPlantInfo.plantsWithSeeds()) {
                 plantFossil.addOutput(info.getFossilizedPlantSeedItem(), seedWeight);
             }
@@ -322,6 +322,7 @@ public class ModRecipeProvider extends RecipeProvider {
             tarFossilEntityList.add(OCELOT);
             tarFossilEntityList.add(PANDA);
             tarFossilEntityList.add(WOLF);
+            tarFossilEntityList.add(TURTLE);
             double tarFossilDNAChance = 25 / (double) tarFossilEntityList.size();
             for (EntityInfo info : tarFossilEntityList) {
                 tarFossil.addOutput(info.dnaItem(), tarFossilDNAChance);
@@ -369,13 +370,12 @@ public class ModRecipeProvider extends RecipeProvider {
                     .addOutput(CALAMITES_FOSSIL_SAPLING.get(), 1).addOutput(CORDAITES_FOSSIL_SAPLING.get(), 1).addOutput(PALM_FOSSIL_SAPLING.get(), 1).addOutput(SIGILLARIA_FOSSIL_SAPLING.get(), 1).addOutput(TEMPSKYA_FOSSIL_SAPLING.get(), 1).save(consumer);
             analyzed(Items.HONEYCOMB).addOutput(BEE.dnaItem, 100).save(consumer);
             analyzed(Items.CHICKEN).addOutput(CHICKEN.dnaItem, 100).save(consumer);
-            analyzed(Items.EGG).addOutput(CHICKEN.dnaItem, 100).save(consumer);
+            analyzed(Items.EGG).addOutput(CHICKEN.dnaItem, 25).nothing(75).save(consumer);
             analyzed(Items.FEATHER).addOutput(CHICKEN.dnaItem, 95).addOutput(PARROT.dnaItem, 5).save(consumer);
             analyzed(Items.COD).addOutput(COD.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
             analyzed(Items.BEEF).addOutput(COW.dnaItem, 99).addOutput(MOOSHROOM.dnaItem, 1).save(consumer);
             analyzed(Items.LEATHER).addOutput(COW.dnaItem, 57).addOutput(DONKEY.dnaItem, 10).addOutput(HORSE.dnaItem, 27).addOutput(HOGLIN.dnaItem, 5).addOutput(MOOSHROOM.dnaItem, 1).save(consumer);
-            analyzed(Items.GLOW_INK_SAC).addOutput(GLOW_SQUID.dnaItem, 100).save(consumer);
-            //TODO: 1.19 adds goat horns analyzed(Items.GOAT_HORN).addOutput(GOAT.dnaItem, 100).save(consumer);
+            analyzed(Items.GLOW_INK_SAC).addOutput(GLOW_SQUID.dnaItem, 40).nothing(60).save(consumer);
             analyzed(Items.PORKCHOP).addOutput(PIG.dnaItem, 95).addOutput(HOGLIN.dnaItem, 5).save(consumer);
             analyzed(Items.PUFFERFISH).addOutput(PUFFERFISH.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
             analyzed(Items.RABBIT).addOutput(RABBIT.dnaItem, 100).save(consumer);
@@ -384,8 +384,8 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.SALMON).addOutput(SALMON.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
             analyzed(Items.MUTTON).addOutput(SHEEP.dnaItem, 100).save(consumer);
             analyzed(ItemTags.WOOL).addOutput(Items.STRING, 3, 50).addOutput(SHEEP.dnaItem, 27).addOutput(LLAMA.dnaItem, 13).addOutput(GOAT.dnaItem, 10).save(consumer);
-            analyzed(Items.INK_SAC).addOutput(SQUID.dnaItem, 100).save(consumer);
-            analyzed(Items.STRING).addOutput(STRIDER.dnaItem, 100).save(consumer);
+            analyzed(Items.INK_SAC).addOutput(SQUID.dnaItem, 20).nothing(80).save(consumer);
+            analyzed(Items.STRING).addOutput(STRIDER.dnaItem, 5).nothing(95).save(consumer);
             analyzed(Items.TROPICAL_FISH).addOutput(TROPICAL_FISH.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
             analyzed(Items.SCUTE).addOutput(TURTLE.dnaItem, 100).save(consumer);
             analyzed(Blocks.TURTLE_EGG).addOutput(TURTLE.dnaItem, 100).save(consumer);
@@ -424,7 +424,7 @@ public class ModRecipeProvider extends RecipeProvider {
             worktable(ModItems.DIAMOND_JAVELIN, ModItems.DIAMOND_JAVELIN, ModItems.RELIC_SCRAP, consumer);
             worktable(ModItems.ANCIENT_JAVELIN, ModItems.ANCIENT_JAVELIN, ModItems.RELIC_SCRAP, consumer);
 
-            sifter(ModItemTags.SIFTER_INPUTS).addOutput(Blocks.SAND, 5d).addOutput(Items.POTATO, 15d).
+            sifter(ModItemTags.SIFTER_INPUTS).nothing(5d).addOutput(Items.POTATO, 15d).
                     addOutput(Items.CARROT, 15d).addOutput(Items.BEETROOT_SEEDS, 5d).addOutput(Items.PUMPKIN_SEEDS, 4d).
                     addOutput(Items.MELON_SEEDS, 4d).addOutput(Items.BONE_MEAL, 20d).
                     addOutput(Items.IRON_NUGGET, 3d).addOutput(Items.GOLD_NUGGET, 3d).
@@ -433,7 +433,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     addOutput(ModItems.PlANT_FOSSIL.get(), 2d).addOutput(ModItems.BIO_FOSSIL.get(), 2d).
                     addOutput(ModItems.POTTERY_SHARD.get(), 5d).addOutput(Items.CLAY_BALL, 10d).save(consumer);
 
-            sifter(Blocks.GRAVEL).addOutput(Blocks.SAND, 5d).addOutput(Items.POTATO, 15d).
+            sifter(Blocks.GRAVEL).nothing(5d).addOutput(Items.POTATO, 15d).
                     addOutput(Items.CARROT, 10d).addOutput(Items.BEETROOT_SEEDS, 3d).addOutput(Items.PUMPKIN_SEEDS, 2d).
                     addOutput(Items.MELON_SEEDS, 2d).addOutput(Items.FLINT, 5d).addOutput(Items.BONE_MEAL, 20d).
                     addOutput(Items.IRON_NUGGET, 4d).addOutput(Items.GOLD_NUGGET, 4d).

@@ -6,27 +6,19 @@
   "outputs": [
     {
       "item": "fossil:acrocanthosaurus_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:alligator_gar_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:allosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:ankylosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:aquilolamna_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:beluga_sturgeon_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "minecraft:bone_meal",
@@ -34,131 +26,119 @@
     },
     {
       "item": "fossil:brachiosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:ceratosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:citipati_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:coelacanth_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:compsognathus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:confuciusornis_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:deinonychus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:desmatosuchus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:dilophosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:dimorphodon_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:diplodocus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:dryosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:falcarius_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:gallimimus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:gastonia_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:henodus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:hybodus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:ichthyosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:liopleurodon_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:longnose_gar_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:mosasaurus_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:nautilus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:ornitholestes_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:pachycephalosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:pachyrhinosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:parasaurolophus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:plesiosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:postosuchus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:protoceratops_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:psittacosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:pteranodon_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:quetzalcoatlus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "minecraft:sand",
@@ -166,51 +146,43 @@
     },
     {
       "item": "fossil:sarcosuchus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:sauropelta_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:shovelnose_sturgeon_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:spinosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:stegosaurus_dna",
-      "weight": 0.3
-    },
-    {
-      "item": "fossil:sturgeon_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:tenontosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:therizinosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:triceratops_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:tyrannosaurus_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:utahraptor_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     },
     {
       "item": "fossil:velociraptor_dna",
-      "weight": 0.3
+      "weight": 0.3488372093023256
     }
   ]
 }

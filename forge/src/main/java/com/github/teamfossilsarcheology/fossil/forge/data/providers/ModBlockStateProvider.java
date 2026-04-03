@@ -244,7 +244,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(TUFF_FOSSIL.get());
 
         simpleBlock(HOME_PORTAL.get());
-        simpleBlock(ANU_PORTAL.get(), models().getExistingFile(blockTexture(Blocks.NETHER_PORTAL)));
         horizontalBlockWithBack(SKULL_BLOCK.get(), "side", "front_off", "side", "back");
         horizontalBlockWithBack(SKULL_LANTERN.get(), "skull", "side", "front_on", "side", "back");
         horizontalBlock(SHELL.get(), models().getExistingFile(blockTexture(SHELL.get())));
