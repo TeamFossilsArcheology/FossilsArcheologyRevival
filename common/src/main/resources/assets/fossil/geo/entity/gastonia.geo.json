@@ -107,6 +107,11 @@
 					]
 				},
 				{
+					"name": "rider_pos",
+					"parent": "lowerBody_cube",
+					"pivot": [0, 18.2, 0]
+				},
+				{
 					"name": "upperBody",
 					"parent": "lowerBody",
 					"pivot": [0, 12.6, -7.8],
@@ -151,12 +156,23 @@
 					]
 				},
 				{
+					"name": "eat_pos",
+					"parent": "lowerJaw",
+					"pivot": [0, 12.43555, -24.99841]
+				},
+				{
 					"name": "neckSpikes",
 					"parent": "neck",
 					"pivot": [0, 14.42146, -14.31747],
 					"cubes": [
 						{"origin": [-4, 13.48071, -20.26817], "size": [8, 0, 7], "uv": [178, 74]}
 					]
+				},
+				{
+					"name": "neck_hitbox",
+					"parent": "neck",
+					"pivot": [0, 9.33464, -19.89995],
+					"cubes": []
 				},
 				{
 					"name": "leftSpike2",
@@ -338,6 +354,12 @@
 					]
 				},
 				{
+					"name": "tail1_hitbox",
+					"parent": "tail1",
+					"pivot": [0, 9.70854, 22.17256],
+					"cubes": []
+				},
+				{
 					"name": "leftSpike3",
 					"parent": "lowerBody",
 					"pivot": [9, 15.4, -5.5],
@@ -429,6 +451,12 @@
 						{"origin": [-6, 17.9, -5], "size": [2, 4, 3], "uv": [175, 23]},
 						{"origin": [-6, 21.70356, 3.15677], "size": [2, 3, 3], "uv": [175, 52]}
 					]
+				},
+				{
+					"name": "lowerBody_hitbox",
+					"parent": "lowerBody",
+					"pivot": [0, 0, 0],
+					"cubes": []
 				},
 				{
 					"name": "rightUpperArm",

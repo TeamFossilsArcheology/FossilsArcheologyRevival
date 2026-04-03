@@ -1,0 +1,38 @@
+{
+	"elements": [
+		{
+			"name": "upperBody",
+			"pos": [0, 12, 15],
+			"width": 12,
+			"height": 14,
+			"ref": "upperBody_hitbox"
+		},
+		{
+			"name": "lowerBody",
+			"pos": [0, 0, 1],
+			"width": 16,
+			"height": 21,
+			"ref": "lowerBody_hitbox"
+		},
+		{
+			"name": "neck2",
+			"pos": [0, 26, 25],
+			"width": 10,
+			"height": 8,
+			"ref": "neck2_hitbox"
+		},
+		{
+			"name": "tail1",
+			"pos": [0, 8, -13],
+			"width": 12,
+			"height": 8,
+			"ref": "tail1_hitbox"
+		},
+		{
+			"name": "rider_pos",
+			"pos": [0, 18.7, 0],
+			"ref": "rider_pos",
+			"is_anchor": true
+		}
+	]
+}

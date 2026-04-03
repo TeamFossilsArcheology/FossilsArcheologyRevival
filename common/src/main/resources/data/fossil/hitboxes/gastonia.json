@@ -1,0 +1,31 @@
+{
+	"elements": [
+		{
+			"name": "lowerBody",
+			"pos": [0, 0, 0],
+			"width": 26,
+			"height": 19,
+			"ref": "lowerBody_hitbox"
+		},
+		{
+			"name": "neck",
+			"pos": [0, 9, 20],
+			"width": 12,
+			"height": 8,
+			"ref": "neck_hitbox"
+		},
+		{
+			"name": "tail1",
+			"pos": [0, 7, -21],
+			"width": 16,
+			"height": 11,
+			"ref": "tail1_hitbox"
+		},
+		{
+			"name": "rider_pos",
+			"pos": [0, 18.2, 0],
+			"ref": "rider_pos",
+			"is_anchor": true
+		}
+	]
+}
