@@ -266,6 +266,7 @@ public class ClientInit {
         EntityRendererRegistry.register(ModEntities.FAILURESAURUS, FailuresaurusRenderer::new);
         EntityRendererRegistry.register(ModEntities.SENTRY_PIGLIN, SentryPiglinRenderer::new);
         EntityRendererRegistry.register(ModEntities.STONE_TABLET, StoneTabletRenderer::new);
+        EntityRendererRegistry.register(ModEntities.POSTER, PosterRenderer::new);
         EntityRendererRegistry.register(ModEntities.TAR_SLIME, TarSlimeRenderer::new);
         EntityRendererRegistry.register(ModEntities.TOY_BALL, ToyBallRenderer::new);
         EntityRendererRegistry.register(ModEntities.TOY_TETHERED_LOG, ToyTetheredLogRenderer::new);
