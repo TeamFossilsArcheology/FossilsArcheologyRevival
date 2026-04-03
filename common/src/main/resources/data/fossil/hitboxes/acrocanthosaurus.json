@@ -1,16 +1,18 @@
 {
 	"elements": [
 		{
-			"name": "body",
+			"name": "lowerBody",
 			"pos": [0, 0, -4],
 			"width": 17.6,
-			"height": 26.8
+			"height": 26.8,
+			"ref": "lowerBody_hitbox"
 		},
 		{
-			"name": "body2",
+			"name": "upperBody",
 			"pos": [0, 9, 12],
 			"width": 13.6,
-			"height": 17.8
+			"height": 17.8,
+			"ref": "upperBody_hitbox"
 		},
 		{
 			"name": "head",
@@ -30,7 +32,8 @@
 			"name": "tail2",
 			"pos": [0, 13.4, -29.9],
 			"width": 11.2,
-			"height": 10
+			"height": 10,
+			"ref": "tail2_hitbox"
 		},
 		{
 			"name": "rider_pos",

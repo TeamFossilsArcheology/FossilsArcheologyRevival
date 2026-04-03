@@ -14,8 +14,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 public class Tyrannosaurus extends Prehistoric {
-    public static final String ATTACK_NORMAL1 = "animation.tyrannosaurus.attack_normal_1";
-    public static final String ATTACK_NORMAL2 = "animation.tyrannosaurus.attack_normal_2";
 
     public Tyrannosaurus(EntityType<Tyrannosaurus> entityType, Level level) {
         super(entityType, level);
@@ -29,14 +27,6 @@ public class Tyrannosaurus extends Prehistoric {
     @Override
     public float getTargetScale() {
         return 2;
-    }
-
-    @Override
-    public AnimationInfo getAnimation(AnimationCategory category) {
-        if (category == AnimationCategory.ATTACK) {
-            return getAllAnimations().get(random.nextInt(2) == 0 ? ATTACK_NORMAL1 : ATTACK_NORMAL2);
-        }
-        return super.getAnimation(category);
     }
 
     @Nullable
