@@ -947,6 +947,40 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"1.0": {
+					"effect": "eat"
+				},
+				"1.375": {
+					"effect": "eat"
+				},
+				"1.75": {
+					"effect": "eat"
+				},
+				"2.125": {
+					"effect": "eat"
+				},
+				"2.5": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"1.0": {
+					"effect": "eat"
+				},
+				"1.375": {
+					"effect": "eat"
+				},
+				"1.75": {
+					"effect": "eat"
+				},
+				"2.125": {
+					"effect": "eat"
+				},
+				"2.5": {
+					"effect": "eat"
+				}
 			}
 		},
 		"animation.falcarius.idle": {
@@ -2173,6 +2207,7 @@
 			}
 		},
 		"animation.falcarius.walkspeeddemo": {
+			"loop": true,
 			"animation_length": 18,
 			"bones": {
 				"falcarius": {

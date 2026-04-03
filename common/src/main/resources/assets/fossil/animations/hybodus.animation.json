@@ -3807,6 +3807,34 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.1": {
+					"effect": "eat"
+				},
+				"0.5": {
+					"effect": "eat"
+				},
+				"0.9": {
+					"effect": "eat"
+				},
+				"1.3": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"0.1": {
+					"effect": "eat"
+				},
+				"0.5": {
+					"effect": "eat"
+				},
+				"0.9": {
+					"effect": "eat"
+				},
+				"1.3": {
+					"effect": "eat"
+				}
 			}
 		},
 		"animation.hybodus.idle": {

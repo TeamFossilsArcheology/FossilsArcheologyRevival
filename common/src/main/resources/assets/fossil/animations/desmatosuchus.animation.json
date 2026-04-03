@@ -14770,6 +14770,58 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"1.0": {
+					"effect": "eat"
+				},
+				"1.4": {
+					"effect": "eat"
+				},
+				"1.8": {
+					"effect": "eat"
+				},
+				"2.2": {
+					"effect": "eat"
+				},
+				"2.6": {
+					"effect": "eat"
+				},
+				"3.0": {
+					"effect": "eat"
+				},
+				"3.4": {
+					"effect": "eat"
+				},
+				"3.8": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"1.0": {
+					"effect": "eat"
+				},
+				"1.4": {
+					"effect": "eat"
+				},
+				"1.8": {
+					"effect": "eat"
+				},
+				"2.2": {
+					"effect": "eat"
+				},
+				"2.6": {
+					"effect": "eat"
+				},
+				"3.0": {
+					"effect": "eat"
+				},
+				"3.4": {
+					"effect": "eat"
+				},
+				"3.8": {
+					"effect": "eat"
+				}
 			}
 		},
 		"animation.desmatosuchus.idle": {

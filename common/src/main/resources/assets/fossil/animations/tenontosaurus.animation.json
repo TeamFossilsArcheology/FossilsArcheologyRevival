@@ -5223,7 +5223,7 @@
 			}
 		},
 		"animation.tenontosaurus.eat": {
-			"animation_length": 2.7083,
+			"animation_length": 2.75,
 			"bones": {
 				"rightLeg": {
 					"position": {
@@ -6101,6 +6101,40 @@
 							"lerp_mode": "catmullrom"
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.9167": {
+					"effect": "eat"
+				},
+				"1.2917": {
+					"effect": "eat"
+				},
+				"1.6667": {
+					"effect": "eat"
+				},
+				"2.0417": {
+					"effect": "eat"
+				},
+				"2.4167": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"0.9167": {
+					"effect": "eat"
+				},
+				"1.2917": {
+					"effect": "eat"
+				},
+				"1.6667": {
+					"effect": "eat"
+				},
+				"2.0417": {
+					"effect": "eat"
+				},
+				"2.4167": {
+					"effect": "eat"
 				}
 			}
 		},

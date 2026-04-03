@@ -12691,6 +12691,34 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.55": {
+					"effect": "eat"
+				},
+				"0.95": {
+					"effect": "eat"
+				},
+				"1.35": {
+					"effect": "eat"
+				},
+				"1.75": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"0.55": {
+					"effect": "eat"
+				},
+				"0.95": {
+					"effect": "eat"
+				},
+				"1.35": {
+					"effect": "eat"
+				},
+				"1.75": {
+					"effect": "eat"
+				}
 			}
 		},
 		"animation.acrocanthosaurus.idle": {

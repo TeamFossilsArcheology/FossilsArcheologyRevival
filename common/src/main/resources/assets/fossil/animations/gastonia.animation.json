@@ -2315,6 +2315,58 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"1.625": {
+					"effect": "eat"
+				},
+				"2.0": {
+					"effect": "eat"
+				},
+				"2.375": {
+					"effect": "eat"
+				},
+				"2.75": {
+					"effect": "eat"
+				},
+				"3.125": {
+					"effect": "eat"
+				},
+				"3.5": {
+					"effect": "eat"
+				},
+				"3.875": {
+					"effect": "eat"
+				},
+				"4.25": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"1.625": {
+					"effect": "eat"
+				},
+				"2.0": {
+					"effect": "eat"
+				},
+				"2.375": {
+					"effect": "eat"
+				},
+				"2.75": {
+					"effect": "eat"
+				},
+				"3.125": {
+					"effect": "eat"
+				},
+				"3.5": {
+					"effect": "eat"
+				},
+				"3.875": {
+					"effect": "eat"
+				},
+				"4.25": {
+					"effect": "eat"
+				}
 			}
 		},
 		"animation.gastonia.idle": {
