@@ -106,12 +106,11 @@ public class SleepSystem extends AISystem {
 
     public void setSleeping(boolean sleeping) {
         mob.getEntityData().set(Prehistoric.SLEEPING, sleeping);
+        mob.updatePose();
         if (!sleeping) {
             cathermalSleepCooldown = 10000 + mob.getRandom().nextInt(6000);
-            mob.updatePose();
         } else {
             ticksSlept = 0;
-            mob.updatePose();
             mob.getNavigation().stop();
             mob.setDeltaMovement(0, mob.getDeltaMovement().y, 0);
             mob.hasImpulse = true;

@@ -60,6 +60,7 @@ public class SitSystem extends AISystem {
 
     public void setSitting(boolean sitting) {
         mob.getEntityData().set(Prehistoric.SITTING, sitting);
+        mob.updatePose();
         if (sitting) {
             ticksSat = 0;
             mob.getNavigation().stop();

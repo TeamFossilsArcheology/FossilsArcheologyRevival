@@ -5393,6 +5393,62 @@
 					"scale": {
 						"vector": ["1+math.sin(query.anim_time*60-50)*0.01", "1+math.sin(query.anim_time*60-50)*0.01", "1+math.sin(query.anim_time*60-50)*0.01"]
 					}
+				},
+				"neck_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [5, 0, 0]
+					},
+					"position": {
+						"vector": [-3.4, 3, 0]
+					},
+					"scale": {
+						"vector": [1, 1.15, 1]
+					}
+				},
+				"lowerBody_cube_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [-4, 0, 0]
+					},
+					"position": {
+						"vector": [-6, 5.9, 0]
+					},
+					"scale": {
+						"vector": [1, 0.9, 1]
+					}
+				},
+				"upperBody_cube_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [3, 0, 0]
+					},
+					"position": {
+						"vector": [-5.9, 6.6, 0]
+					},
+					"scale": {
+						"vector": [1, 0.8, 1]
+					}
+				},
+				"tail1_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [-3, 0, 0]
+					},
+					"position": {
+						"vector": [-5.3, 6, 0]
+					},
+					"scale": {
+						"vector": [1, 0.9, 1]
+					}
 				}
 			}
 		},
@@ -8459,6 +8515,21 @@
 				"lowerJaw1": {
 					"rotation": {
 						"vector": ["2.5-math.sin(query.anim_time*60-100)*-2", 0, 0]
+					}
+				},
+				"lowerBody_cube_hitbox": {
+					"position": {
+						"vector": [-2, 0.3, 0]
+					}
+				},
+				"upperBody_cube_hitbox": {
+					"position": {
+						"vector": [-2, 0, 0]
+					}
+				},
+				"tail1_hitbox": {
+					"position": {
+						"vector": [-2, 0.9, 0]
 					}
 				}
 			}

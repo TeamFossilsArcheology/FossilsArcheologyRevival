@@ -50,7 +50,7 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Confuciusornis>> CONFUCIUSORNIS = registerDino("confuciusornis", Confuciusornis::new, 2, 1f, MobCategory.CREATURE, PrehistoricFlying::createAttributes);
     public static final RegistrySupplier<EntityType<Crassigyrinus>> CRASSIGYRINUS = registerAquatic("crassigyrinus", Crassigyrinus::new, 1.5f, 0.9f);
     public static final RegistrySupplier<EntityType<Deinonychus>> DEINONYCHUS = registerDino("deinonychus", Deinonychus::new, 1.2f, 1.3f);
-    public static final RegistrySupplier<EntityType<Desmatosuchus>> DESMATOSUCHUS = registerDino("desmatosuchus", Desmatosuchus::new, 1f, 1f);
+    public static final RegistrySupplier<EntityType<Desmatosuchus>> DESMATOSUCHUS = registerDino("desmatosuchus", Desmatosuchus::new, 1f, 1.1f);
     public static final RegistrySupplier<EntityType<Dilophosaurus>> DILOPHOSAURUS = registerDino("dilophosaurus", Dilophosaurus::new, 1.25f, 1.5f);
     public static final RegistrySupplier<EntityType<Dimetrodon>> DIMETRODON = registerDino("dimetrodon", Dimetrodon::new, 1.3f, 1.3f);
     public static final RegistrySupplier<EntityType<Dimorphodon>> DIMORPHODON = registerDino("dimorphodon", Dimorphodon::new, 1.2f, 0.8f, MobCategory.CREATURE, PrehistoricFlying::createAttributes);
@@ -65,7 +65,7 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Gastonia>> GASTONIA = registerDino("gastonia", Gastonia::new, 1.35f, 1.25f);
     public static final RegistrySupplier<EntityType<Gastornis>> GASTORNIS = registerDino("gastornis", Gastornis::new, 1.4f, 2);
     public static final RegistrySupplier<EntityType<Henodus>> HENODUS = registerAquatic("henodus", Henodus::new, 1.1f, 0.8f);
-    public static final RegistrySupplier<EntityType<Hybodus>> HYBODUS = registerAquatic("hybodus", Hybodus::new, 0.5f, 1f);
+    public static final RegistrySupplier<EntityType<Hybodus>> HYBODUS = registerAquatic("hybodus", Hybodus::new, 1f, 0.5f);
     public static final RegistrySupplier<EntityType<Ichthyosaurus>> ICHTHYOSAURUS = registerAquatic("ichthyosaurus", Ichthyosaurus::new, 1.2f, 1);
     public static final RegistrySupplier<EntityType<Kelenken>> KELENKEN = registerDino("kelenken", Kelenken::new, 1.4f, 2f);
     public static final RegistrySupplier<EntityType<Liopleurodon>> LIOPLEURODON = registerAquatic("liopleurodon", Liopleurodon::new, 2.25f, 0.7f);
