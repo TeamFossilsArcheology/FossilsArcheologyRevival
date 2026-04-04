@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Poster extends HangingEntity implements EntitySpawnExtension {
-    public Variant variant;
+    private Variant variant;
 
     public Poster(EntityType<? extends HangingEntity> entityType, Level level) {
         super(entityType, level);
@@ -61,6 +61,10 @@ public class Poster extends HangingEntity implements EntitySpawnExtension {
         setDirection(direction);
     }
 
+    public Variant getVariant() {
+        return variant;
+    }
+
     @Override
     public int getWidth() {
         if (variant == null) {
@@ -83,10 +87,8 @@ public class Poster extends HangingEntity implements EntitySpawnExtension {
             return;
         }
         playSound(SoundEvents.STONE_BREAK, 1.0f, 1.0f);
-        if (brokenEntity instanceof Player player) {
-            if (player.getAbilities().instabuild) {
-                return;
-            }
+        if (brokenEntity instanceof Player player && player.getAbilities().instabuild) {
+            return;
         }
         spawnAtLocation(ModItems.POSTER.get());
     }

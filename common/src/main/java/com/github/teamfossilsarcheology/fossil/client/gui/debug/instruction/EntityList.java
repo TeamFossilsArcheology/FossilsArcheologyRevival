@@ -50,9 +50,7 @@ public class EntityList extends ContainerObjectSelectionList<EntityList.EntityEn
         EntityEntry(Entity entity) {
             this.entity = entity;
             String display = String.format(Locale.ROOT, "%s[%d]", entity.getClass().getSimpleName(), entity.getId());
-            changeButton = new Button(0, 0, 200, 20, new TextComponent(display), button -> {
-                consumer.accept(entity);
-            });
+            changeButton = new Button(0, 0, 200, 20, new TextComponent(display), button -> consumer.accept(entity));
         }
 
         @Override

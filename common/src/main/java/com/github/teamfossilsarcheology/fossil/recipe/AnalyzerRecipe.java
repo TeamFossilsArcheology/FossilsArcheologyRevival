@@ -47,7 +47,7 @@ public class AnalyzerRecipe extends MultiOutputAndSlotsRecipe {
 
         public final ItemLike item;
         private final NavigableMap<Double, ItemStack> map = new TreeMap<>();
-        public double total;
+        private double total;
 
         public Builder(ItemLike item) {
             this.item = item;

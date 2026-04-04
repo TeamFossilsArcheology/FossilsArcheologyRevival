@@ -3,7 +3,6 @@ package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.client.renderer.RendererFabricFix;
 import com.github.teamfossilsarcheology.fossil.entity.Poster;
-import com.github.teamfossilsarcheology.fossil.entity.StoneTablet;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.EntityInfo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -58,7 +57,7 @@ public class PosterRenderer extends EntityRenderer<Poster> implements RendererFa
     public void render(Poster entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0f - entityYaw));
-        Poster.Variant variant = entity.variant;
+        Poster.Variant variant = entity.getVariant();
         poseStack.scale(0.0625f, 0.0625f, 0.0625f);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(getTextureLocation(entity)));
         renderPoster(poseStack, vertexConsumer,  entity, variant.sizeX, variant.sizeY, true);
@@ -112,7 +111,7 @@ public class PosterRenderer extends EntityRenderer<Poster> implements RendererFa
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(Poster entity) {
-        return TEXTURES.computeIfAbsent(entity.variant.info, info -> FossilMod.location("textures/entity/poster_" + info.name().toLowerCase() + ".png"));
+        return TEXTURES.computeIfAbsent(entity.getVariant().info, info -> FossilMod.location("textures/entity/poster_" + info.name().toLowerCase() + ".png"));
     }
 
     @Override

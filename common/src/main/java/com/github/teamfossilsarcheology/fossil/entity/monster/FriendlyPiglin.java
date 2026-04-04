@@ -34,8 +34,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class FriendlyPiglin extends TamableAnimal {
-    public static final Component KILLED = new TranslatableComponent("entity.fossil.friendly_piglin.kill");
-    public static final Component SUMMONED = new TranslatableComponent("entity.fossil.friendly_piglin.summon");
+    public static final Component HAS_KILLED = new TranslatableComponent("entity.fossil.friendly_piglin.kill");
+    public static final Component WAS_SUMMONED = new TranslatableComponent("entity.fossil.friendly_piglin.summon");
 
     public FriendlyPiglin(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
@@ -86,7 +86,7 @@ public class FriendlyPiglin extends TamableAnimal {
     @Override
     public void killed(ServerLevel level, LivingEntity killedEntity) {
         super.killed(level, killedEntity);
-        sendMessageToOwner(KILLED);
+        sendMessageToOwner(HAS_KILLED);
     }
 
     public void sendMessageToOwner(Component component) {

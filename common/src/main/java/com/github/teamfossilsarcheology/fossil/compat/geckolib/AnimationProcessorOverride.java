@@ -40,7 +40,6 @@ public class AnimationProcessorOverride {
             // Process animations and add new values to the point queues
             controller.process(seekTime, event, modelRendererList, boneSnapshots, parser, crashWhenCantFindBone);
         }
-        //TODO: Do some bug testing to make sure this doesnt cause issues
 
         //FA: Moved bone iteration to outer loop to have an easier time adding the animations
         for (IBone bone : modelRendererList) {

@@ -28,12 +28,12 @@ public class SarcophagusModel {
         head.addOrReplaceChild("ear_left", CubeListBuilder.create().texOffs(129, 44).addBox(-3.5f, -7, 2, 2, 4, 1), PartPose.ZERO);
         PartDefinition scarab = lid.addOrReplaceChild("scarab", CubeListBuilder.create().texOffs(78, 27).addBox(-1.5f, -1, -2, 3, 2, 2), PartPose.offsetAndRotation(9, 8, -5, -1.5708f, -3.1416f, 0));
         PartDefinition abdomen = scarab.addOrReplaceChild("abdomen", CubeListBuilder.create().texOffs(71, 21).addBox(-1.5f, -2, 0, 3, 2, 3), PartPose.offset(0, 1, 0));
-        PartDefinition elythra_right = abdomen.addOrReplaceChild("elythra_right", CubeListBuilder.create().texOffs(87, 21).mirror().addBox(-2, -1, 0, 2, 3, 4).mirror(false), PartPose.offsetAndRotation(0, -2, 0, 0, 0.0002f, 0.0002f));
-        PartDefinition wing1_right = elythra_right.addOrReplaceChild("wing1_right", CubeListBuilder.create().texOffs(61, 23).addBox(-2, 0, 0, 3, 0, 4), PartPose.ZERO);
-        wing1_right.addOrReplaceChild("wing2_right", CubeListBuilder.create().texOffs(63, 19).addBox(-1, 0, -3, 3, 0, 3), PartPose.offset(0, 0, 3.5f));
-        PartDefinition elythra_left = abdomen.addOrReplaceChild("elythra_left", CubeListBuilder.create().texOffs(87, 21).addBox(0, -1, 0, 2, 3, 4), PartPose.offset(0, -2, 0));
-        PartDefinition wing1_left = elythra_left.addOrReplaceChild("wing1_left", CubeListBuilder.create().texOffs(61, 23).mirror().addBox(-1, 0, 0, 3, 0, 4).mirror(false), PartPose.ZERO);
-        wing1_left.addOrReplaceChild("wing2_left", CubeListBuilder.create().texOffs(63, 19).mirror().addBox(-2, 0, -3, 3, 0, 3).mirror(false), PartPose.offset(0, 0, 3.5f));
+        PartDefinition elythraRight = abdomen.addOrReplaceChild("elythra_right", CubeListBuilder.create().texOffs(87, 21).mirror().addBox(-2, -1, 0, 2, 3, 4).mirror(false), PartPose.offsetAndRotation(0, -2, 0, 0, 0.0002f, 0.0002f));
+        PartDefinition wing1Right = elythraRight.addOrReplaceChild("wing1_right", CubeListBuilder.create().texOffs(61, 23).addBox(-2, 0, 0, 3, 0, 4), PartPose.ZERO);
+        wing1Right.addOrReplaceChild("wing2_right", CubeListBuilder.create().texOffs(63, 19).addBox(-1, 0, -3, 3, 0, 3), PartPose.offset(0, 0, 3.5f));
+        PartDefinition elythraLeft = abdomen.addOrReplaceChild("elythra_left", CubeListBuilder.create().texOffs(87, 21).addBox(0, -1, 0, 2, 3, 4), PartPose.offset(0, -2, 0));
+        PartDefinition wing1Left = elythraLeft.addOrReplaceChild("wing1_left", CubeListBuilder.create().texOffs(61, 23).mirror().addBox(-1, 0, 0, 3, 0, 4).mirror(false), PartPose.ZERO);
+        wing1Left.addOrReplaceChild("wing2_left", CubeListBuilder.create().texOffs(63, 19).mirror().addBox(-2, 0, -3, 3, 0, 3).mirror(false), PartPose.offset(0, 0, 3.5f));
         abdomen.addOrReplaceChild("leg2_right", CubeListBuilder.create().texOffs(82, 19).addBox(-2, -0.5f, -0.5f, 3, 1, 1), PartPose.offsetAndRotation(-1.7f, -0.5f, 0.5f, 0, -0.0391f, 0));
         abdomen.addOrReplaceChild("leg3_right", CubeListBuilder.create().texOffs(82, 19).addBox(-2, -0.5f, -0.5f, 3, 1, 1), PartPose.offsetAndRotation(-1.4f, -0.5f, 1.5f, 0, 0.4691f, 0));
         abdomen.addOrReplaceChild("leg2_left", CubeListBuilder.create().texOffs(82, 19).mirror().addBox(-1, -0.5f, -0.5f, 3, 1, 1).mirror(false), PartPose.offsetAndRotation(1.7f, -0.5f, 0.5f, 0, 0.0391f, 0));

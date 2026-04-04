@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 public abstract class EnergyContainerBlockEntity extends MachineContainerBlockEntity {
+    private static final String ENERGY_KEY = "Energy";
     protected final CommonEnergyStorage energyStorage = ModCapabilities.createEnergyStorage(this::setChanged);
 
     protected EnergyContainerBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
@@ -16,15 +17,15 @@ public abstract class EnergyContainerBlockEntity extends MachineContainerBlockEn
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        if (tag.contains("Energy")) {
-            energyStorage.load(tag.get("Energy"));
+        if (tag.contains(ENERGY_KEY)) {
+            energyStorage.load(tag.get(ENERGY_KEY));
         }
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("Energy", energyStorage.save());
+        tag.put(ENERGY_KEY, energyStorage.save());
     }
 
     public CommonEnergyStorage getEnergyStorage() {

@@ -38,6 +38,6 @@ public class SifterScreen extends AbstractContainerScreen<SifterMenu> {
 
     @Override
     protected void renderLabels(PoseStack poseStack, int mouseX, int mouseY) {
-        font.draw(poseStack, title, (float) titleLabelX, (float) titleLabelY, 0x404040);
+        font.draw(poseStack, title, titleLabelX, titleLabelY, 0x404040);
     }
 }

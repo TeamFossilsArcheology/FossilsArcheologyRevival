@@ -264,9 +264,7 @@ public class RecipeTests {
                     worktableEntity.setItem(WorktableMenu.INPUT_SLOT_ID, new ItemStack(inputItem));
                 });
                 int smeltTime = worktableEntity.timeToSmelt(new ItemStack(inputItem), new ItemStack(fuelItem));
-                helper.runAtTickTime(startTick + 1, () -> {
-                    dataAccess.set(2, smeltTime - 1);
-                });
+                helper.runAtTickTime(startTick + 1, () -> dataAccess.set(2, smeltTime - 1));
                 helper.runAtTickTime(startTick + 2, () -> {
                     if (!worktableEntity.getItem(WorktableMenu.OUTPUT_SLOT_ID).sameItem(recipe.getResultItem())) {
                         throw new GameTestAssertException("Output does not contain " + recipe.getResultItem().getItem() + " but instead " + worktableEntity.getItem(WorktableMenu.OUTPUT_SLOT_ID));

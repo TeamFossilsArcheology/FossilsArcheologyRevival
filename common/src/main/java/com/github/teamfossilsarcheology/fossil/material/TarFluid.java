@@ -24,7 +24,7 @@ import java.util.Random;
 
 public class TarFluid {
 
-    private static void animateParticle(Level level, BlockPos pos, FluidState state, Random random) {
+    private static void animateParticle(Level level, BlockPos pos, Random random) {
         if (random.nextInt(5) == 0 && level.isEmptyBlock(pos.above())) {
             double posX = pos.getX() + random.nextDouble();
             double posY = pos.getY() + 1.0;
@@ -65,7 +65,7 @@ public class TarFluid {
 
         @Override
         protected void animateTick(Level level, BlockPos pos, FluidState state, Random random) {
-            animateParticle(level, pos, state, random);
+            animateParticle(level, pos, random);
         }
     }
 
@@ -93,7 +93,7 @@ public class TarFluid {
                         ModSounds.TAR.get(), SoundSource.BLOCKS, 0.3f, random.nextFloat() * 0.4f + 0.8f, false);
             }
 
-            animateParticle(level, pos, state, random);
+            animateParticle(level, pos, random);
         }
 
 

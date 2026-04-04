@@ -37,7 +37,7 @@ public class PlantModelProvider implements ModelResourceProvider {
     public @Nullable UnbakedModel loadModelResource(ResourceLocation location, ModelProviderContext context) {
         if (location.getNamespace().equals(FossilMod.MOD_ID)) {
             try {
-                try (Resource resource = resourceManager.getResource(FossilMod.location("models/"+location.getPath()+".json"))) {
+                try (Resource resource = resourceManager.getResource(FossilMod.location("models/" + location.getPath() + ".json"))) {
                     try (InputStream inputStream = resource.getInputStream(); BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));) {
                         JsonObject jsonObject = GsonHelper.fromJson(GSON, reader, JsonElement.class).getAsJsonObject();
                         if (jsonObject.has("loader") && jsonObject.get("loader").getAsString().equals(PlantBlockModel.LOADER.toString())) {
@@ -48,7 +48,7 @@ public class PlantModelProvider implements ModelResourceProvider {
                     }
                 }
             } catch (IOException exception) {
-                //Fossil.LOGGER.error("Couldn't get Resource {}: {}", location, exception);
+                FossilMod.LOGGER.error("Couldn't get Resource {}: {}", location, exception);
             }
         }
         return null;

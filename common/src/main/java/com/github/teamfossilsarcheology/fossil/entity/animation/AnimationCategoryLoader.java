@@ -37,7 +37,7 @@ public class AnimationCategoryLoader {
             //Add backup animations to prevent crashes
             for (AnimationCategory category : AnimationCategory.CATEGORIES) {
                 if (!map.containsKey(category)) {
-                    //LOGGER.info("Animation missing: {} in {}. Replaced with {} or {}", category.name(), path, category.backup(), backup);
+                    LOGGER.info("Animation missing: {} in {}. Replaced with {} or {}", category.name(), fileEntry.getKey(), category.backup(), backup);
                     map.put(category, map.containsKey(category.backup()) ? map.get(category.backup()) : map.get(backup));
                 }
             }

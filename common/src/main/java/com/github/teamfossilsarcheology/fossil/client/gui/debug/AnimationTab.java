@@ -36,7 +36,6 @@ public class AnimationTab<T extends Mob & PrehistoricAnimatable<?>> extends Debu
     protected void init(int width, int height) {
         super.init(width, height);
         int yLeft = 0;
-        int yRight = 0;
         DebugSlider sliderY = addWidget(
                 new DebugSlider(20, 30 + (yLeft++) * 30, width / 4, 20, new TextComponent("Rotation Y: "), new TextComponent(""), 0, 360, 0, 5, 3,
                         true) {

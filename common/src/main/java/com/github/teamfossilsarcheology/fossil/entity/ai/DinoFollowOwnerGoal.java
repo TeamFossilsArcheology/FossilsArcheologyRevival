@@ -51,11 +51,7 @@ public class DinoFollowOwnerGoal extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity currentOwner = dino.getOwner();
-        if (currentOwner == null || currentOwner.isSpectator()) {
-            return false;
-        } else if (dino.getCurrentOrder() != OrderType.FOLLOW) {
-            return false;
-        } else if (dino.distanceToSqr(currentOwner) < startDistanceSqr) {
+        if (currentOwner == null || currentOwner.isSpectator() || dino.getCurrentOrder() != OrderType.FOLLOW || dino.distanceToSqr(currentOwner) < startDistanceSqr) {
             return false;
         }
         this.owner = currentOwner;

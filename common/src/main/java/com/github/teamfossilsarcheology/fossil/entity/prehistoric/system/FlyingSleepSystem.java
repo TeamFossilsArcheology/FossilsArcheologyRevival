@@ -113,7 +113,7 @@ public class FlyingSleepSystem extends SleepSystem {
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos mutable2 = new BlockPos.MutableBlockPos();
         //Check each block in a spiral movement
-        for (int i = 0, x = 0, z = 0; i < Math.pow(radius * 2, 2); i++) {
+        for (int i = 0, x = 0, z = 0; i < Math.pow(radius * 2d, 2); i++) {
             if (-radius < x && x <= radius && -radius < z && z <= radius) {
                 int bX = x + mob.blockPosition().getX();
                 int bZ = z + mob.blockPosition().getZ();

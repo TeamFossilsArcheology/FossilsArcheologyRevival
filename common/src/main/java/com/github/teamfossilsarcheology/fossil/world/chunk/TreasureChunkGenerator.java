@@ -35,9 +35,9 @@ import java.util.concurrent.Executor;
 
 public class TreasureChunkGenerator extends ChunkGenerator {
     public static final Codec<TreasureChunkGenerator> CODEC =
-            RecordCodecBuilder.create(instance -> TreasureChunkGenerator.commonCodec(instance)
+            RecordCodecBuilder.create(instance -> ChunkGenerator.commonCodec(instance)
                     .and(RegistryOps.retrieveRegistry(Registry.BIOME_REGISTRY)
-                            .forGetter((source) -> source.biomes))
+                            .forGetter(source -> source.biomes))
                     .apply(instance, instance.stable(TreasureChunkGenerator::new)));
 
     private final Registry<Biome> biomes;
@@ -47,7 +47,7 @@ public class TreasureChunkGenerator extends ChunkGenerator {
         biomes = registry2;
     }
 
-    private void generatePositions() {
+    private void generateCustomPositions() {
         StructureSet structureSet = structureSets.get(ModStructures.TREASURE_ROOM.location());
         if (structureSet != null) {
             for (StructureSet.StructureSelectionEntry structure : structureSet.structures()) {
@@ -62,7 +62,7 @@ public class TreasureChunkGenerator extends ChunkGenerator {
     @Override
     public void ensureStructuresGenerated() {
         if (!hasGeneratedPositions) {
-            generatePositions();
+            generateCustomPositions();
             hasGeneratedPositions = true;
         }
     }

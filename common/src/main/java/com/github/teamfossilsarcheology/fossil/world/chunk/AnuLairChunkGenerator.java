@@ -35,9 +35,9 @@ import java.util.concurrent.Executor;
 
 public class AnuLairChunkGenerator extends ChunkGenerator {
     public static final Codec<AnuLairChunkGenerator> CODEC =
-            RecordCodecBuilder.create(instance -> AnuLairChunkGenerator.commonCodec(instance)
+            RecordCodecBuilder.create(instance -> ChunkGenerator.commonCodec(instance)
                     .and(RegistryOps.retrieveRegistry(Registry.BIOME_REGISTRY)
-                            .forGetter((source) -> source.biomes))
+                            .forGetter(source -> source.biomes))
                     .apply(instance, instance.stable(AnuLairChunkGenerator::new)));
 
     private final Registry<Biome> biomes;
@@ -47,7 +47,7 @@ public class AnuLairChunkGenerator extends ChunkGenerator {
         biomes = registry2;
     }
 
-    private void generatePositions() {
+    private void generateCustomPositions() {
         //Bit of a hack but this way we can ensure a fixed position for the castle without having to place it ourselves
         StructureSet structureSet = structureSets.get(ModStructures.ANU_CASTLE.location());
         if (structureSet != null) {
@@ -63,7 +63,7 @@ public class AnuLairChunkGenerator extends ChunkGenerator {
     @Override
     public void ensureStructuresGenerated() {
         if (!hasGeneratedPositions) {
-            generatePositions();
+            generateCustomPositions();
             hasGeneratedPositions = true;
         }
     }

@@ -82,11 +82,9 @@ public abstract class PrehistoricLeaping extends Prehistoric {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
-        if (hurt && leapSystem.isAttackRiding() && getLastHurtByMob() != null && getLastHurtByMob() == getVehicle()) {
-            if (random.nextInt(2) == 0) {
-                getLeapSystem().stopAttackRiding();
-                stopRiding();
-            }
+        if (hurt && leapSystem.isAttackRiding() && getLastHurtByMob() != null && getLastHurtByMob() == getVehicle() && random.nextInt(2) == 0) {
+            getLeapSystem().stopAttackRiding();
+            stopRiding();
         }
         return hurt;
     }

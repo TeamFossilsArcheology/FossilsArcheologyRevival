@@ -39,7 +39,6 @@ import java.util.*;
 public class CastleFeature extends StructureFeature<JigsawConfiguration> {
     public CastleFeature() {
         super(JigsawConfiguration.CODEC, pContext -> {
-            //BlockPos blockPos = new BlockPos(0, 63, 0);
             BlockPos blockPos = new BlockPos(pContext.chunkPos().getMinBlockX(), 63, pContext.chunkPos().getMinBlockZ());
             return addPieces(pContext, (structureManager, structurePoolElement, pos, groundLevelDelta, rotation, boundingBox) -> new PoolElementStructurePiece(structureManager, structurePoolElement, pos, groundLevelDelta, Rotation.NONE, boundingBox), blockPos);
         });

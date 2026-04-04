@@ -35,7 +35,7 @@ public class AncientSwordItem extends SwordItem {
                     } else {
                         piglin.setAge(target.isBaby() ? -level.random.nextInt(6000, 24000) : 0);
                     }
-                    piglin.sendMessageToOwner(FriendlyPiglin.SUMMONED);
+                    piglin.sendMessageToOwner(FriendlyPiglin.WAS_SUMMONED);
                     target.discard();
                     level.addFreshEntity(piglin);
                     LightningBolt lightningBolt = ModEntities.ANCIENT_LIGHTNING_BOLT.get().create(level);

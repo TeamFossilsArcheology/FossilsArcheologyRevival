@@ -148,7 +148,7 @@ public class ForgeConfig {
     }
 
     private static class Builder {
-        public ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        private final ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
         public ForgeConfigSpec.BooleanValue boolEntry(String comment, String path, boolean defaultValue) {
             ForgeConfigSpec.BooleanValue entry = builder.comment(comment).translation(FossilMod.MOD_ID + ".midnightconfig." + path).define(path, defaultValue);

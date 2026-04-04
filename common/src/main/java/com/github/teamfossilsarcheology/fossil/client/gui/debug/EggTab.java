@@ -52,8 +52,6 @@ public class EggTab extends DebugTab<DinosaurEgg> {
         addWidget(new Button(20, yPos += 30, 150, 20, new TextComponent("Set Info"), button -> {
             entity.setScaleOverride(-1);
             MessageHandler.DEBUG_CHANNEL.sendToServer(new SyncDebugInfoMessage(entity.getId(), "", hatchingTime, 0, 0, 0, 0, 0));
-        }, (button, poseStack, i, j) -> {
-            debugScreen.renderTooltip(poseStack, new TextComponent("Set the info above on the server"), i, j);
-        }));
+        }, (button, poseStack, i, j) -> debugScreen.renderTooltip(poseStack, new TextComponent("Set the info above on the server"), i, j)));
     }
 }

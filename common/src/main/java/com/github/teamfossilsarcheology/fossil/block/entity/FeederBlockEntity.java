@@ -63,6 +63,7 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
             foodStored.put(type, 0);
         }
     }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, FeederBlockEntity blockEntity) {
         blockEntity.ticksExisted++;
         boolean dirty = false;
@@ -71,14 +72,12 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
             int current = blockEntity.foodStored.get(type);
             blockEntity.foodStored.put(type, Math.max(current, 0));
             ItemStack foodStack = blockEntity.getItem(i);
-            if (!foodStack.isEmpty()) {
-                if (blockEntity.ticksExisted % 5 == 0 && current < 10000) {
-                    int foodPoints = FoodMappings.getFoodAmount(foodStack.getItem(), type);
-                    if (foodPoints > 0) {
-                        dirty = true;
-                        blockEntity.foodStored.put(type, current + foodPoints);
-                        foodStack.shrink(1);
-                    }
+            if (!foodStack.isEmpty() && blockEntity.ticksExisted % 5 == 0 && current < 10000) {
+                int foodPoints = FoodMappings.getFoodAmount(foodStack.getItem(), type);
+                if (foodPoints > 0) {
+                    dirty = true;
+                    blockEntity.foodStored.put(type, current + foodPoints);
+                    foodStack.shrink(1);
                 }
             }
         }

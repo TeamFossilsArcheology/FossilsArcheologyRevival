@@ -1,17 +1,13 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
 import org.apache.commons.lang3.tuple.Pair;
-import software.bernie.geckolib3.core.ConstantValue;
 import software.bernie.geckolib3.core.builder.Animation;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.keyframe.AnimationPoint;
 import software.bernie.geckolib3.core.keyframe.BoneAnimationQueue;
-import software.bernie.geckolib3.core.keyframe.KeyFrame;
-import software.bernie.geckolib3.core.keyframe.KeyFrameLocation;
 import software.bernie.geckolib3.core.molang.MolangParser;
 import software.bernie.geckolib3.core.processor.IBone;
 import software.bernie.geckolib3.core.snapshot.BoneSnapshot;
-import software.bernie.shadowed.eliotlash.mclib.math.IValue;
 
 import java.util.*;
 import java.util.stream.Collectors;

@@ -125,14 +125,14 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
         }
         if (getHatchingTime() >= getTotalHatchingTime() && !level.isClientSide) {
             Player player = level.getNearestPlayer(this, 16);
-            hatchEgg(level, getX(), getY(), getZ(), (ServerPlayer) player, prehistoricEntityInfo, true);
+            hatchEgg(level, getX(), getY(), getZ(), (ServerPlayer) player, getPrehistoricEntityInfo(), true);
             for (int i = 0; i < 4; i++) {
                 double x = getX() + (random.nextFloat() - 0.5) * getBbWidth();
                 double y = getBoundingBox().minY + 0.1;
                 double z = getZ() + (random.nextFloat() - 0.5) * getBbWidth();
                 double motionX = random.nextFloat() - 0.5;
                 double motionZ = random.nextFloat() - 0.5;
-                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(prehistoricEntityInfo.eggItem)), x, y, z, motionX, 0.5, motionZ);
+                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(getPrehistoricEntityInfo().eggItem)), x, y, z, motionX, 0.5, motionZ);
             }
             discard();
         }
@@ -169,13 +169,11 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
 
     @Override
     public @NotNull InteractionResult interact(Player player, InteractionHand hand) {
-        if (player.getInventory().getSelected().isEmpty()) {
-            if (!player.getAbilities().instabuild && player.getInventory().add(new ItemStack(getPrehistoricEntityInfo().eggItem))) {
-                level.playSound(null, blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.NEUTRAL, 0.2f,
-                        ((random.nextFloat() - random.nextFloat()) * 0.7f + 1) * 2);
-                kill();
-                return InteractionResult.SUCCESS;
-            }
+        if (player.getInventory().getSelected().isEmpty() && !player.getAbilities().instabuild && player.getInventory().add(new ItemStack(getPrehistoricEntityInfo().eggItem))) {
+            level.playSound(null, blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.NEUTRAL, 0.2f,
+                    ((random.nextFloat() - random.nextFloat()) * 0.7f + 1) * 2);
+            kill();
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
@@ -183,7 +181,7 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
     @Nullable
     @Override
     public ItemStack getPickResult() {
-        return new ItemStack(prehistoricEntityInfo.eggItem);
+        return new ItemStack(getPrehistoricEntityInfo().eggItem);
     }
 
     @Override

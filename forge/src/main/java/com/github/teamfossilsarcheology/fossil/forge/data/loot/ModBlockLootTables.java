@@ -78,7 +78,7 @@ public class ModBlockLootTables extends BlockLoot {
                 var condition = LootItem.lootTableItem(flower);
                 if (flower instanceof TallFlowerBlock) {
                     condition.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(flower).setProperties(
-                            StatePropertiesPredicate.Builder.properties().hasProperty(TallFlowerBlock.HALF, DoubleBlockHalf.LOWER)));
+                            StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER)));
                 } else if (flower instanceof FourTallFlowerBlock) {
                     condition.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(flower).setProperties(
                             StatePropertiesPredicate.Builder.properties().hasProperty(FourTallFlowerBlock.LAYER, 0)));
