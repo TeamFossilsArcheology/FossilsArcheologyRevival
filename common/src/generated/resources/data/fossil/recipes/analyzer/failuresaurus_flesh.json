@@ -377,10 +377,6 @@
       "weight": 0.6380952596664429
     },
     {
-      "item": "fossil:sturgeon_dna",
-      "weight": 0.6380952596664429
-    },
-    {
       "item": "fossil:tenontosaurus_dna",
       "weight": 0.6380952596664429
     },
@@ -422,6 +418,10 @@
     },
     {
       "item": "fossil:walliserops_dna",
+      "weight": 0.6380952596664429
+    },
+    {
+      "item": "fossil:white_sturgeon_dna",
       "weight": 0.6380952596664429
     },
     {

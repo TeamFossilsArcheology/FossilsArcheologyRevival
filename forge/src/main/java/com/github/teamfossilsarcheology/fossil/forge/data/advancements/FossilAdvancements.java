@@ -77,7 +77,7 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
                 .parent(dinoEgg).rewards(AdvancementRewards.Builder.experience(1000));
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             if (info.eggItem != null || info.cultivatedBirdEggItem != null) {
-                builder.addCriterion(info.entityType().getRegistryName().getPath(), IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()));
+                builder.addCriterion(info.entityType().getRegistryName().toString(), IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()));
             }
         }
         builder.save(consumer, FossilMod.MOD_ID + ":fossil/all_eggs");
@@ -87,11 +87,12 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
                 .parent(embryo).rewards(AdvancementRewards.Builder.experience(500));
         for (PrehistoricEntityInfo info : values()) {
             if (info.embryoItem != null) {
-                builder.addCriterion(info.embryoItem.getRegistryName().getPath(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
+                builder.addCriterion(info.embryoItem.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
             }
-        }for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
+        }
+        for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             if (info.embryoItem != null) {
-                builder.addCriterion(info.embryoItem.getRegistryName().getPath(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
+                builder.addCriterion(info.embryoItem.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
             }
         }
         builder.save(consumer, FossilMod.MOD_ID + ":fossil/all_embryos");

@@ -8,7 +8,8 @@
   ],
   "mixins": [
     "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "ExplosionMixin", "JigsawPlacementMixin", "LivingEntityMixin", "MidnightConfigMixin",
-    "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin", "ServerPlayerMixin", "WalkNodeEvaluatorMixin"
+    "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin", "ServerPlayerMixin",
+    "WalkNodeEvaluatorMixin"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.fabric.FabricFossilMixinPlugin",
   "injectors": {

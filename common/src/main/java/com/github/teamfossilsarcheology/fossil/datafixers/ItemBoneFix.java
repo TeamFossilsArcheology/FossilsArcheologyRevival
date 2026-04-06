@@ -22,17 +22,17 @@ public class ItemBoneFix extends DataFix {
 
     @Override
     public TypeRewriteRule makeRule() {
-        Type<?> type = this.getInputSchema().getType(References.ITEM_STACK);
+        Type<?> type = getInputSchema().getType(References.ITEM_STACK);
         Type<Pair<String, String>> type2 = DSL.named(References.ITEM_NAME.typeName(), NamespacedSchema.namespacedString());
         OpticFinder<Pair<String, String>> opticFinder = DSL.fieldFinder("id", type2);
-        return this.fixTypeEverywhereTyped(
+        return fixTypeEverywhereTyped(
                 "ItemBoneFix",
                 type,
                 typed -> {
                     Optional<Pair<String, String>> optional = typed.getOptional(opticFinder);
                     if (optional.isPresent()) {
                         String string = optional.get().getSecond();
-                        if (string != null && Arrays.stream(OLD_BONES).anyMatch(string::contains)) {
+                        if (string != null && Arrays.asList(OLD_BONES).contains(string)) {
                             return typed.update(opticFinder, type2, pair -> Pair.of(References.ITEM_NAME.typeName(), "minecraft:bone"));
                         }
                     }

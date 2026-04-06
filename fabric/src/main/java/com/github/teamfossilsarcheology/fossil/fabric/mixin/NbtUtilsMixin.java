@@ -15,7 +15,7 @@ public class NbtUtilsMixin {
 
     @Inject(method = "update(Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/util/datafix/DataFixTypes;Lnet/minecraft/nbt/CompoundTag;II)Lnet/minecraft/nbt/CompoundTag;",
             at = @At(value = "RETURN"), cancellable = true)
-    private static void updateDataFixers(DataFixer dataFixer, DataFixTypes type, CompoundTag compoundTag, int version, int newVersion, CallbackInfoReturnable<CompoundTag> cir) {
+    private static void injectDataFixers(DataFixer dataFixer, DataFixTypes type, CompoundTag compoundTag, int version, int newVersion, CallbackInfoReturnable<CompoundTag> cir) {
         cir.setReturnValue(ModDataFixers.injectDataFixers(type, cir.getReturnValue()));
     }
 }

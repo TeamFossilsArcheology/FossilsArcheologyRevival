@@ -103,7 +103,7 @@ public class ModPlacedFeatures {
                 mutable.getSpawnProperties().addSpawn(ModEntities.NAUTILUS.get().getCategory(), new MobSpawnSettings.SpawnerData(ModEntities.NAUTILUS.get(), FossilConfig.getInt(FossilConfig.NAUTILUS_SPAWN_WEIGHT), 1, 4));
             }
             if (FossilConfig.isEnabled(FossilConfig.SPAWN_STURGEON) && mutable.getCategory() == Biome.BiomeCategory.RIVER) {
-                mutable.getSpawnProperties().addSpawn(ModEntities.STURGEON.get().getCategory(), new MobSpawnSettings.SpawnerData(ModEntities.STURGEON.get(), FossilConfig.getInt(FossilConfig.STURGEON_SPAWN_WEIGHT), 1, 4));
+                mutable.getSpawnProperties().addSpawn(ModEntities.WHITE_STURGEON.get().getCategory(), new MobSpawnSettings.SpawnerData(ModEntities.WHITE_STURGEON.get(), FossilConfig.getInt(FossilConfig.STURGEON_SPAWN_WEIGHT), 1, 4));
             }
         });
     }

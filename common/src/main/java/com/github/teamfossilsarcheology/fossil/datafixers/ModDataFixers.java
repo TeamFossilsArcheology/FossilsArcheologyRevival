@@ -2,6 +2,9 @@ package com.github.teamfossilsarcheology.fossil.datafixers;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.mojang.datafixers.DSL;
 import com.mojang.datafixers.DataFixUtils;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.datafixers.DataFixerBuilder;
@@ -12,14 +15,20 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.util.datafix.DataFixers;
-import net.minecraft.util.datafix.fixes.AddNewChoices;
-import net.minecraft.util.datafix.fixes.References;
+import net.minecraft.util.datafix.fixes.*;
+import net.minecraft.util.datafix.schemas.NamespacedSchema;
 import net.minecraft.util.datafix.schemas.V102;
 
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.BiFunction;
+import java.util.function.UnaryOperator;
 
 public class ModDataFixers {
+    private static final BiFunction<Integer, Schema, Schema> SAME = Schema::new;
+    private static final BiFunction<Integer, Schema, Schema> SAME_NAMESPACED = NamespacedSchema::new;
+    private static final String DATA_KEY = FossilMod.MOD_ID + "_DataVersion";
     private static DataFixer dataFixer;
 
     public static void register() {
@@ -35,24 +44,50 @@ public class ModDataFixers {
         }
     }
 
+    public static <T extends JsonElement> Dynamic<T> injectDataFixers(DSL.TypeReference typeReference, Dynamic<T> dynamic) {
+        if (dataFixer != null) {
+            int modDataVersion = dynamic.get(DATA_KEY).asInt(0);
+            return dataFixer.update(typeReference, dynamic, modDataVersion, FossilMod.DATA_FIXER_VERSION).remove(DATA_KEY);
+        }
+        return dynamic;
+    }
+
     public static CompoundTag injectDataFixers(DataFixTypes type, CompoundTag compoundTag) {
         if (dataFixer != null) {
-            int modDataVersion = compoundTag.getInt(FossilMod.MOD_ID + "_DataVersion");
+            int modDataVersion = compoundTag.getInt(DATA_KEY);
             return (CompoundTag) dataFixer.update(type.getType(), new Dynamic<>(NbtOps.INSTANCE, compoundTag), modDataVersion, FossilMod.DATA_FIXER_VERSION).getValue();
         }
         return compoundTag;
     }
 
+    public static void writeModDataVersion(JsonObject jsonObject) {
+        jsonObject.addProperty(DATA_KEY, FossilMod.DATA_FIXER_VERSION);
+    }
+
     public static void writeModDataVersion(CompoundTag compoundTag) {
-        compoundTag.putInt(FossilMod.MOD_ID + "_DataVersion", FossilMod.DATA_FIXER_VERSION);
+        compoundTag.putInt(DATA_KEY, FossilMod.DATA_FIXER_VERSION);
     }
 
     private static void addFixers(DataFixerBuilder builder, Schema baseScheme) {
         Schema schemaV0 = builder.addSchema(0, (integer, schema) -> new V0(0, baseScheme));
         builder.addFixer(new AddNewChoices(schemaV0, "Add Analyzer", References.BLOCK_ENTITY));
+        Schema schemaV1 = builder.addSchema(1, SAME);
+        builder.addFixer(new AddNewChoices(schemaV1, "Add Mobs", References.ENTITY));
+        // Add namespace to some advancement criteria
+        builder.addFixer(new AdvancementsCriteriaFix(schemaV1, false));
 
+        Schema schemaV2 = builder.addSchema(2, V102::new);
         // Maps old bones to minecraft:bone
-        Schema schemaV1 = builder.addSchema(1, V102::new);
-        builder.addFixer(new ItemBoneFix(schemaV1, true));
+        builder.addFixer(new ItemBoneFix(schemaV2, true));
+        // Maps old sturgeon to white_sturgeon
+        builder.addFixer(ItemRenameFix.create(schemaV2, "sturgeon item renamer", createRenamer(SturgeonRenameFix.RENAMED_ITEMS)));
+        builder.addFixer(new RecipesRenameFix(schemaV2, false, "sturgeon recipe renamer", createRenamer(SturgeonRenameFix.RENAMED_RECIPES)));
+        builder.addFixer(new AdvancementsRenameFix(schemaV2, false, "sturgeon recipe advancement renamer", createRenamer(SturgeonRenameFix.RENAMED_ADVANCEMENTS)));
+        builder.addFixer(new SturgeonRenameFix(schemaV2, true));
+        builder.addFixer(new SturgeonAdvancementFix(schemaV2, false));
+    }
+
+    private static UnaryOperator<String> createRenamer(Map<String, String> renameMap) {
+        return string -> (String)renameMap.getOrDefault(string, string);
     }
 }

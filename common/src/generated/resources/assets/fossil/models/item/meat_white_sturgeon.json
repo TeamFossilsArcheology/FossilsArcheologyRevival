@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/dna/sturgeon_dna"
+    "layer0": "fossil:item/meat/white_sturgeon_meat"
   }
 }

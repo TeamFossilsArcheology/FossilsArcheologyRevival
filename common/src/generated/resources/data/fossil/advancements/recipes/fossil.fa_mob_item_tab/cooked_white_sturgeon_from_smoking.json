@@ -2,17 +2,17 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "fossil:cooked_sturgeon"
+      "fossil:cooked_white_sturgeon_from_smoking"
     ]
   },
   "criteria": {
-    "has_meat_sturgeon": {
+    "has_meat_white_sturgeon": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": [
-              "fossil:meat_sturgeon"
+              "fossil:meat_white_sturgeon"
             ]
           }
         ]
@@ -21,13 +21,13 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "fossil:cooked_sturgeon"
+        "recipe": "fossil:cooked_white_sturgeon_from_smoking"
       }
     }
   },
   "requirements": [
     [
-      "has_meat_sturgeon",
+      "has_meat_white_sturgeon",
       "has_the_recipe"
     ]
   ]

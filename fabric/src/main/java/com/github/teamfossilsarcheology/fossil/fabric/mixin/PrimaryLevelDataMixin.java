@@ -18,7 +18,7 @@ public class PrimaryLevelDataMixin {
     @Shadow @Nullable private CompoundTag loadedPlayerTag;
 
     @Inject(method = "updatePlayerTag", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/storage/PrimaryLevelData;upgradedPlayerTag:Z", opcode = Opcodes.PUTFIELD))
-    public void updateDataFixers(CallbackInfo ci) {
+    public void injectDataFixers(CallbackInfo ci) {
         if (loadedPlayerTag != null) {
             loadedPlayerTag = ModDataFixers.injectDataFixers(DataFixTypes.PLAYER, loadedPlayerTag);
         }

@@ -19,7 +19,7 @@
     "experience": 1000
   },
   "criteria": {
-    "acrocanthosaurus": {
+    "fossil:acrocanthosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -33,7 +33,7 @@
         ]
       }
     },
-    "alligator_gar": {
+    "fossil:alligator_gar": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -47,7 +47,7 @@
         ]
       }
     },
-    "allosaurus": {
+    "fossil:allosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -61,7 +61,7 @@
         ]
       }
     },
-    "ankylosaurus": {
+    "fossil:ankylosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -75,7 +75,7 @@
         ]
       }
     },
-    "aquilolamna": {
+    "fossil:aquilolamna": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -89,7 +89,7 @@
         ]
       }
     },
-    "arthropleura": {
+    "fossil:arthropleura": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -103,7 +103,7 @@
         ]
       }
     },
-    "brachiosaurus": {
+    "fossil:brachiosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -117,7 +117,7 @@
         ]
       }
     },
-    "beluga_sturgeon": {
+    "fossil:beluga_sturgeon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -131,7 +131,7 @@
         ]
       }
     },
-    "ceratosaurus": {
+    "fossil:ceratosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -145,7 +145,7 @@
         ]
       }
     },
-    "citipati": {
+    "fossil:citipati": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -159,7 +159,7 @@
         ]
       }
     },
-    "coelacanth": {
+    "fossil:coelacanth": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -173,7 +173,7 @@
         ]
       }
     },
-    "compsognathus": {
+    "fossil:compsognathus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -187,7 +187,7 @@
         ]
       }
     },
-    "confuciusornis": {
+    "fossil:confuciusornis": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -201,7 +201,7 @@
         ]
       }
     },
-    "crassigyrinus": {
+    "fossil:crassigyrinus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -215,7 +215,7 @@
         ]
       }
     },
-    "deinonychus": {
+    "fossil:deinonychus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -229,7 +229,7 @@
         ]
       }
     },
-    "desmatosuchus": {
+    "fossil:desmatosuchus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -243,7 +243,7 @@
         ]
       }
     },
-    "dicranurus": {
+    "fossil:dicranurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -257,7 +257,7 @@
         ]
       }
     },
-    "dilophosaurus": {
+    "fossil:dilophosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -271,7 +271,7 @@
         ]
       }
     },
-    "dimetrodon": {
+    "fossil:dimetrodon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -285,7 +285,7 @@
         ]
       }
     },
-    "dimorphodon": {
+    "fossil:dimorphodon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -299,7 +299,7 @@
         ]
       }
     },
-    "diplocaulus": {
+    "fossil:diplocaulus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -313,7 +313,7 @@
         ]
       }
     },
-    "diplodocus": {
+    "fossil:diplodocus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -327,7 +327,7 @@
         ]
       }
     },
-    "dodo": {
+    "fossil:dodo": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -341,7 +341,7 @@
         ]
       }
     },
-    "dryosaurus": {
+    "fossil:dryosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -355,7 +355,7 @@
         ]
       }
     },
-    "edaphosaurus": {
+    "fossil:edaphosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -369,7 +369,7 @@
         ]
       }
     },
-    "falcarius": {
+    "fossil:falcarius": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -383,7 +383,7 @@
         ]
       }
     },
-    "gallimimus": {
+    "fossil:gallimimus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -397,7 +397,7 @@
         ]
       }
     },
-    "gastonia": {
+    "fossil:gastonia": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -411,7 +411,7 @@
         ]
       }
     },
-    "gastornis": {
+    "fossil:gastornis": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -425,7 +425,7 @@
         ]
       }
     },
-    "henodus": {
+    "fossil:henodus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -439,7 +439,7 @@
         ]
       }
     },
-    "hybodus": {
+    "fossil:hybodus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -453,7 +453,7 @@
         ]
       }
     },
-    "ichthyosaurus": {
+    "fossil:ichthyosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -467,7 +467,7 @@
         ]
       }
     },
-    "kelenken": {
+    "fossil:kelenken": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -481,7 +481,7 @@
         ]
       }
     },
-    "liopleurodon": {
+    "fossil:liopleurodon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -495,7 +495,7 @@
         ]
       }
     },
-    "lonchodomas": {
+    "fossil:lonchodomas": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -509,7 +509,7 @@
         ]
       }
     },
-    "longnose_gar": {
+    "fossil:longnose_gar": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -523,7 +523,7 @@
         ]
       }
     },
-    "megalania": {
+    "fossil:megalania": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -537,7 +537,7 @@
         ]
       }
     },
-    "megalodon": {
+    "fossil:megalodon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -551,7 +551,7 @@
         ]
       }
     },
-    "megalograptus": {
+    "fossil:megalograptus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -565,7 +565,7 @@
         ]
       }
     },
-    "meganeura": {
+    "fossil:meganeura": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -579,7 +579,7 @@
         ]
       }
     },
-    "mosasaurus": {
+    "fossil:mosasaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -593,7 +593,7 @@
         ]
       }
     },
-    "nautilus": {
+    "fossil:nautilus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -607,7 +607,7 @@
         ]
       }
     },
-    "ornitholestes": {
+    "fossil:ornitholestes": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -621,7 +621,7 @@
         ]
       }
     },
-    "pachycephalosaurus": {
+    "fossil:pachycephalosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -635,7 +635,7 @@
         ]
       }
     },
-    "pachyrhinosaurus": {
+    "fossil:pachyrhinosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -649,7 +649,7 @@
         ]
       }
     },
-    "parasaurolophus": {
+    "fossil:parasaurolophus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -663,7 +663,7 @@
         ]
       }
     },
-    "phorusrhacos": {
+    "fossil:phorusrhacos": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -677,7 +677,7 @@
         ]
       }
     },
-    "plesiosaurus": {
+    "fossil:plesiosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -691,7 +691,7 @@
         ]
       }
     },
-    "postosuchus": {
+    "fossil:postosuchus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -705,7 +705,7 @@
         ]
       }
     },
-    "protoceratops": {
+    "fossil:protoceratops": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -719,7 +719,7 @@
         ]
       }
     },
-    "psittacosaurus": {
+    "fossil:psittacosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -733,7 +733,7 @@
         ]
       }
     },
-    "pteranodon": {
+    "fossil:pteranodon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -747,7 +747,7 @@
         ]
       }
     },
-    "quetzalcoatlus": {
+    "fossil:quetzalcoatlus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -761,7 +761,7 @@
         ]
       }
     },
-    "sarcosuchus": {
+    "fossil:sarcosuchus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -775,7 +775,7 @@
         ]
       }
     },
-    "sauropelta": {
+    "fossil:sauropelta": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -789,7 +789,7 @@
         ]
       }
     },
-    "scotoharpes": {
+    "fossil:scotoharpes": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -803,7 +803,7 @@
         ]
       }
     },
-    "shovelnose_sturgeon": {
+    "fossil:shovelnose_sturgeon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -817,7 +817,7 @@
         ]
       }
     },
-    "spinosaurus": {
+    "fossil:spinosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -831,7 +831,7 @@
         ]
       }
     },
-    "stegosaurus": {
+    "fossil:stegosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -845,21 +845,21 @@
         ]
       }
     },
-    "sturgeon": {
+    "fossil:white_sturgeon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
           {
             "condition": "minecraft:entity_properties",
             "predicate": {
-              "type": "fossil:sturgeon"
+              "type": "fossil:white_sturgeon"
             },
             "entity": "this"
           }
         ]
       }
     },
-    "tenontosaurus": {
+    "fossil:tenontosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -873,7 +873,7 @@
         ]
       }
     },
-    "therizinosaurus": {
+    "fossil:therizinosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -887,7 +887,7 @@
         ]
       }
     },
-    "tiktaalik": {
+    "fossil:tiktaalik": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -901,7 +901,7 @@
         ]
       }
     },
-    "titanis": {
+    "fossil:titanis": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -915,7 +915,7 @@
         ]
       }
     },
-    "triceratops": {
+    "fossil:triceratops": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -929,7 +929,7 @@
         ]
       }
     },
-    "tyrannosaurus": {
+    "fossil:tyrannosaurus": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -943,7 +943,7 @@
         ]
       }
     },
-    "utahraptor": {
+    "fossil:utahraptor": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -957,7 +957,7 @@
         ]
       }
     },
-    "velociraptor": {
+    "fossil:velociraptor": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -971,7 +971,7 @@
         ]
       }
     },
-    "walliserops": {
+    "fossil:walliserops": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
         "entity": [
@@ -988,211 +988,211 @@
   },
   "requirements": [
     [
-      "acrocanthosaurus"
+      "fossil:acrocanthosaurus"
     ],
     [
-      "alligator_gar"
+      "fossil:alligator_gar"
     ],
     [
-      "allosaurus"
+      "fossil:allosaurus"
     ],
     [
-      "ankylosaurus"
+      "fossil:ankylosaurus"
     ],
     [
-      "aquilolamna"
+      "fossil:aquilolamna"
     ],
     [
-      "arthropleura"
+      "fossil:arthropleura"
     ],
     [
-      "brachiosaurus"
+      "fossil:brachiosaurus"
     ],
     [
-      "beluga_sturgeon"
+      "fossil:beluga_sturgeon"
     ],
     [
-      "ceratosaurus"
+      "fossil:ceratosaurus"
     ],
     [
-      "citipati"
+      "fossil:citipati"
     ],
     [
-      "coelacanth"
+      "fossil:coelacanth"
     ],
     [
-      "compsognathus"
+      "fossil:compsognathus"
     ],
     [
-      "confuciusornis"
+      "fossil:confuciusornis"
     ],
     [
-      "crassigyrinus"
+      "fossil:crassigyrinus"
     ],
     [
-      "deinonychus"
+      "fossil:deinonychus"
     ],
     [
-      "desmatosuchus"
+      "fossil:desmatosuchus"
     ],
     [
-      "dicranurus"
+      "fossil:dicranurus"
     ],
     [
-      "dilophosaurus"
+      "fossil:dilophosaurus"
     ],
     [
-      "dimetrodon"
+      "fossil:dimetrodon"
     ],
     [
-      "dimorphodon"
+      "fossil:dimorphodon"
     ],
     [
-      "diplocaulus"
+      "fossil:diplocaulus"
     ],
     [
-      "diplodocus"
+      "fossil:diplodocus"
     ],
     [
-      "dodo"
+      "fossil:dodo"
     ],
     [
-      "dryosaurus"
+      "fossil:dryosaurus"
     ],
     [
-      "edaphosaurus"
+      "fossil:edaphosaurus"
     ],
     [
-      "falcarius"
+      "fossil:falcarius"
     ],
     [
-      "gallimimus"
+      "fossil:gallimimus"
     ],
     [
-      "gastonia"
+      "fossil:gastonia"
     ],
     [
-      "gastornis"
+      "fossil:gastornis"
     ],
     [
-      "henodus"
+      "fossil:henodus"
     ],
     [
-      "hybodus"
+      "fossil:hybodus"
     ],
     [
-      "ichthyosaurus"
+      "fossil:ichthyosaurus"
     ],
     [
-      "kelenken"
+      "fossil:kelenken"
     ],
     [
-      "liopleurodon"
+      "fossil:liopleurodon"
     ],
     [
-      "lonchodomas"
+      "fossil:lonchodomas"
     ],
     [
-      "longnose_gar"
+      "fossil:longnose_gar"
     ],
     [
-      "megalania"
+      "fossil:megalania"
     ],
     [
-      "megalodon"
+      "fossil:megalodon"
     ],
     [
-      "megalograptus"
+      "fossil:megalograptus"
     ],
     [
-      "meganeura"
+      "fossil:meganeura"
     ],
     [
-      "mosasaurus"
+      "fossil:mosasaurus"
     ],
     [
-      "nautilus"
+      "fossil:nautilus"
     ],
     [
-      "ornitholestes"
+      "fossil:ornitholestes"
     ],
     [
-      "pachycephalosaurus"
+      "fossil:pachycephalosaurus"
     ],
     [
-      "pachyrhinosaurus"
+      "fossil:pachyrhinosaurus"
     ],
     [
-      "parasaurolophus"
+      "fossil:parasaurolophus"
     ],
     [
-      "phorusrhacos"
+      "fossil:phorusrhacos"
     ],
     [
-      "plesiosaurus"
+      "fossil:plesiosaurus"
     ],
     [
-      "postosuchus"
+      "fossil:postosuchus"
     ],
     [
-      "protoceratops"
+      "fossil:protoceratops"
     ],
     [
-      "psittacosaurus"
+      "fossil:psittacosaurus"
     ],
     [
-      "pteranodon"
+      "fossil:pteranodon"
     ],
     [
-      "quetzalcoatlus"
+      "fossil:quetzalcoatlus"
     ],
     [
-      "sarcosuchus"
+      "fossil:sarcosuchus"
     ],
     [
-      "sauropelta"
+      "fossil:sauropelta"
     ],
     [
-      "scotoharpes"
+      "fossil:scotoharpes"
     ],
     [
-      "shovelnose_sturgeon"
+      "fossil:shovelnose_sturgeon"
     ],
     [
-      "spinosaurus"
+      "fossil:spinosaurus"
     ],
     [
-      "stegosaurus"
+      "fossil:stegosaurus"
     ],
     [
-      "sturgeon"
+      "fossil:white_sturgeon"
     ],
     [
-      "tenontosaurus"
+      "fossil:tenontosaurus"
     ],
     [
-      "therizinosaurus"
+      "fossil:therizinosaurus"
     ],
     [
-      "tiktaalik"
+      "fossil:tiktaalik"
     ],
     [
-      "titanis"
+      "fossil:titanis"
     ],
     [
-      "triceratops"
+      "fossil:triceratops"
     ],
     [
-      "tyrannosaurus"
+      "fossil:tyrannosaurus"
     ],
     [
-      "utahraptor"
+      "fossil:utahraptor"
     ],
     [
-      "velociraptor"
+      "fossil:velociraptor"
     ],
     [
-      "walliserops"
+      "fossil:walliserops"
     ]
   ]
 }

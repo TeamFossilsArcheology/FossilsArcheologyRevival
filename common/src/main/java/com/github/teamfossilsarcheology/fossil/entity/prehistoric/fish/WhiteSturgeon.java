@@ -6,14 +6,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public class Sturgeon extends PrehistoricFish {
+public class WhiteSturgeon extends PrehistoricFish {
 
-    public Sturgeon(EntityType<Sturgeon> entityType, Level level) {
+    public WhiteSturgeon(EntityType<WhiteSturgeon> entityType, Level level) {
         super(entityType, level);
     }
 
     @Override
     public @NotNull PrehistoricEntityInfo info() {
-        return PrehistoricEntityInfo.STURGEON;
+        return PrehistoricEntityInfo.WHITE_STURGEON;
     }
 }

@@ -240,7 +240,6 @@ public class ClientInit {
         registerDino(ModEntities.SMILODON);
         registerDino(ModEntities.SPINOSAURUS);
         registerDino(ModEntities.STEGOSAURUS, RenderType::entityCutout);
-        registerFish(ModEntities.STURGEON);
         registerDino(ModEntities.TENONTOSAURUS, RenderType::entityCutout);
         registerDino(ModEntities.THERIZINOSAURUS);
         registerDino(ModEntities.TIKTAALIK);
@@ -249,6 +248,7 @@ public class ClientInit {
         registerDino(ModEntities.TYRANNOSAURUS, RenderType::entityCutout);
         registerDino(ModEntities.UTAHRAPTOR, RenderType::entityCutout);
         registerDino(ModEntities.VELOCIRAPTOR, RenderType::entityCutout);
+        registerFish(ModEntities.WHITE_STURGEON);
 
         registerTrilobite(ModEntities.DICRANURUS);
         registerTrilobite(ModEntities.LONCHODOMAS);
