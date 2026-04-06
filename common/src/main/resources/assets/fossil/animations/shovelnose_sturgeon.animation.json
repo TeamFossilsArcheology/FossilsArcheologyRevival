@@ -182,16 +182,16 @@
 				"DorsalFin": {
 					"rotation": {
 						"0.0": {
-							"vector": ["-40+math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
+							"vector": ["-math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
 						},
 						"1.5": {
-							"vector": ["-40+math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
+							"vector": ["-math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
 						},
 						"2.0": {
-							"vector": ["-40+math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
+							"vector": ["-math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
 						},
 						"4.0": {
-							"vector": ["-40+math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
+							"vector": ["-math.cos(query.anim_time*720+30)*-5", "math.cos(query.anim_time*360+30)*-10", "math.cos(query.anim_time*360-180)*-20"]
 						}
 					}
 				},
@@ -593,19 +593,19 @@
 				"DorsalFin": {
 					"rotation": {
 						"0.0": {
-							"vector": [-30, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
+							"vector": [-10, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
 						},
 						"1.5": {
-							"vector": [-30, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
+							"vector": [-10, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
 						},
 						"2.5": {
-							"vector": [-30, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
+							"vector": [-10, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
 						},
 						"3.5": {
-							"vector": [-30, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
+							"vector": [-10, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
 						},
 						"4.0": {
-							"vector": [-30, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
+							"vector": [-10, "math.cos(query.anim_time*720+120)*-7.5", "math.cos(query.anim_time*720+60)*15"]
 						}
 					}
 				},
