@@ -259,7 +259,7 @@ public enum PrehistoricEntityInfo implements EntityInfo {
     }
 
     public boolean hasBones() {
-        return timePeriod != CURRENT && mobType != FISH && mobType != ARTHROPOD && this != MEGALODON && this != AQUILOLAMNA;
+        return timePeriod != CURRENT && mobType != FISH && mobType != ARTHROPOD && this != MEGALODON && this != AQUILOLAMNA && this != HYBODUS;
     }
 
     public boolean isViviparousAquatic() {
