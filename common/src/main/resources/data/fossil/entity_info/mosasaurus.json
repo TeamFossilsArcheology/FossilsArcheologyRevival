@@ -26,7 +26,8 @@
   "diet": "PISCI_CARNIVORE",
   "maxHunger": 125,
   "maxPopulation": 15,
-  "scaleBase": 0.6,
-  "scaleMax": 2.05,
+  "eggScale": 1.5,
+  "scaleBase": 0.3,
+  "scaleMax": 2,
   "orderItem": "fossil:skull_stick"
 }

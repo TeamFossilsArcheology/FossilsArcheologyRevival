@@ -27,8 +27,8 @@
   "diet": "HERBIVORE",
   "maxHunger": 250,
   "maxPopulation": 10,
-  "eggScale": 1.25,
-  "scaleBase": 0.25,
+  "eggScale": 1.5,
+  "scaleBase": 0.35,
   "scaleMax": 5.1,
   "orderItem": "minecraft:stick"
 }

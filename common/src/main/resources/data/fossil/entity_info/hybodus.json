@@ -29,7 +29,8 @@
   "diet": "HERBIVORE",
   "maxHunger": 50,
   "maxPopulation": 15,
-  "scaleBase": 0.25,
-  "scaleMax": 0.75,
+  "eggScale": 0.7,
+  "scaleBase": 0.3,
+  "scaleMax": 0.86,
   "orderItem": "fossil:magic_conch"
 }

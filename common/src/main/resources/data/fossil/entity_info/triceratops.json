@@ -9,7 +9,7 @@
   },
   "attributes": {
     "damageBase": 1.0,
-    "damageMax": 16.0,
+    "damageMax": 12.0,
     "healthBase": 12.0,
     "healthMax": 64.0,
     "speedBase": 0.2,
@@ -26,7 +26,7 @@
   "diet": "HERBIVORE",
   "maxHunger": 175,
   "maxPopulation": 7,
-  "scaleBase": 0.4,
-  "scaleMax": 4.1,
+  "scaleBase": 0.2,
+  "scaleMax": 1.95,
   "orderItem": "minecraft:stick"
 }

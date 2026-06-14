@@ -12,8 +12,8 @@
     "damageMax": 14.0,
     "healthBase": 25.0,
     "healthMax": 70.0,
-    "speedBase": 0.2,
-    "speedMax": 0.25,
+    "speedBase": 0.15,
+    "speedMax": 0.20,
     "armorBase": 10.0,
     "armorMax": 30.0,
     "knockBackResistanceBase": 0.0,
@@ -26,7 +26,7 @@
   "diet": "HERBIVORE",
   "maxHunger": 175,
   "maxPopulation": 6,
-  "scaleBase": 0.25,
+  "scaleBase": 0.3,
   "scaleMax": 1.45,
   "orderItem": "minecraft:bone"
 }

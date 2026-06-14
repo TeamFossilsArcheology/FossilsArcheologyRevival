@@ -27,7 +27,7 @@
   "diet": "CARNIVORE_EGG",
   "maxHunger": 75,
   "maxPopulation": 9,
-  "eggScale": 0.5,
+  "eggScale": 0.6,
   "scaleBase": 0.2,
   "scaleMax": 0.6,
   "orderItem": "minecraft:bone"
