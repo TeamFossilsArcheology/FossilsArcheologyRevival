@@ -7,7 +7,7 @@ import java.util.function.Consumer;
 public class DinoBoneItem extends PrehistoricEntityItem {
 
     public DinoBoneItem(PrehistoricEntityInfo info, String boneType) {
-        super(info, boneType + info.resourceName);
+        super(info, boneType + "_" + info.resourceName);
     }
 
     public static void registerItem(String boneType, PrehistoricEntityInfo info, Consumer<DinoBoneItem> listener) {
