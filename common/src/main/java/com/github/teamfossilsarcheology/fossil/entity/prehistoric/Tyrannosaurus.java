@@ -3,6 +3,8 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
@@ -16,6 +18,14 @@ public class Tyrannosaurus extends Prehistoric {
 
     public Tyrannosaurus(EntityType<Tyrannosaurus> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Override
+    public @NotNull Component getName() {
+        if (getVariantId().equals("april_fools")) {
+            return new TextComponent("Nanotyrannus");
+        }
+        return super.getName();
     }
 
     @Override

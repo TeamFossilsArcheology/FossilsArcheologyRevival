@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.InstructionTab;
 import com.github.teamfossilsarcheology.fossil.client.model.PrehistoricGeoModel;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Arthropleura;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Tyrannosaurus;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.util.Version;
@@ -46,6 +47,14 @@ public class PrehistoricGeoRenderer<T extends Prehistoric> extends FixedGeoEntit
         }
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
         poseStack.popPose();
+    }
+
+    @Override
+    public boolean shouldShowName(T animatable) {
+        if (animatable instanceof Tyrannosaurus rex && rex.getVariantId().equals("april_fools")) {
+            return true;
+        }
+        return super.shouldShowName(animatable);
     }
 
     @Override
