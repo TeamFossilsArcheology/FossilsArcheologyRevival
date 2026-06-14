@@ -1,27 +1,6 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.tyrannosaurus.walk": {
-      "loop": true,
-      "animation_length": 2.08
-    },
-    "animation.tyrannosaurus.run": {
-      "loop": true,
-      "animation_length": 1.25
-    },
-    "animation.tyrannosaurus.sleep": {
-      "loop": true,
-      "animation_length": 0.7917
-    },
-    "animation.tyrannosaurus.sit": {
-      "loop": true
-    },
-    "animation.tyrannosaurus.call": {
-      "animation_length": 3.26
-    },
-    "animation.tyrannosaurus.eat": {
-      "animation_length": 2.47
-    },
     "animation.tyrannosaurus.attack_1": {
       "animation_length": 0.88,
       "action_delay": [
@@ -34,13 +13,41 @@
         0.42
       ]
     },
+    "animation.tyrannosaurus.call": {
+      "animation_length": 3.26
+    },
+    "animation.tyrannosaurus.eat": {
+      "animation_length": 2.47
+    },
     "animation.tyrannosaurus.idle": {
       "loop": true,
       "animation_length": 12
     },
+    "animation.tyrannosaurus.knockout": {
+      "loop": true,
+      "animation_length": 8
+    },
+    "animation.tyrannosaurus.run": {
+      "loop": true,
+      "animation_length": 1.25
+    },
+    "animation.tyrannosaurus.sit": {
+      "loop": true
+    },
+    "animation.tyrannosaurus.sleep": {
+      "loop": true,
+      "animation_length": 6
+    },
     "animation.tyrannosaurus.swim": {
       "loop": true
+    },
+    "animation.tyrannosaurus.walk": {
+      "loop": true,
+      "animation_length": 2.08
+    },
+    "animation.tyrannosaurus.!walk_with_shake": {
+      "loop": true,
+      "animation_length": 2.08
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

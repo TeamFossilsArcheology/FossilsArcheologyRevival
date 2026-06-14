@@ -8911,15 +8911,6 @@
 					"scale": {
 						"vector": [1, 0.7, 1]
 					}
-				},
-				"tail_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
-					"rotation": [0, 0, 0.01],
-					"position": {
-						"vector": [-1, 0, 0]
-					}
 				}
 			}
 		},
@@ -12883,6 +12874,5 @@
 				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

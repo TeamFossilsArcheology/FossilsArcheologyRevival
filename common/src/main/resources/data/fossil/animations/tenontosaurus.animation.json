@@ -11,7 +11,7 @@
       "animation_length": 3.09
     },
     "animation.tenontosaurus.eat": {
-      "animation_length": 2.7083
+      "animation_length": 2.75
     },
     "animation.tenontosaurus.idle": {
       "loop": true,
@@ -37,6 +37,5 @@
       "loop": true,
       "animation_length": 1.5
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

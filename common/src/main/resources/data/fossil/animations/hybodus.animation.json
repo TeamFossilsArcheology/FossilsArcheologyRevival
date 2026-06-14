@@ -19,6 +19,7 @@
       "animation_length": 4
     },
     "animation.hybodus.sleep": {
+      "loop": true,
       "animation_length": 4
     },
     "animation.hybodus.swim": {
@@ -29,6 +30,5 @@
       "loop": true,
       "animation_length": 0.6
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

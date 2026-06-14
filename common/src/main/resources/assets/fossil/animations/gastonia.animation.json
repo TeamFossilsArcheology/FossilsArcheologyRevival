@@ -4919,7 +4919,7 @@
 				},
 				"neck": {
 					"rotation": {
-						"vector": ["math.cos(query.anim_time*360/1.5+120)*+0", "math.cos(query.anim_time*180)*-10", "0+math.cos(query.anim_time*180+60)*3"]
+						"vector": ["math.cos(query.anim_time*360/1.5+120)", "math.cos(query.anim_time*180)*-10", "0+math.cos(query.anim_time*180+60)*3"]
 					}
 				},
 				"head": {
@@ -11144,6 +11144,5 @@
 				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

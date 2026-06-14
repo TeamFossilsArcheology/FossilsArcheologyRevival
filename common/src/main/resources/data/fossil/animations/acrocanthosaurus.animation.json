@@ -1,10 +1,6 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.acrocanthosaurus.idle": {
-      "loop": true,
-      "animation_length": 12
-    },
     "animation.acrocanthosaurus.attack_1": {
       "animation_length": 0.88,
       "action_delay": [
@@ -17,27 +13,38 @@
         0.4
       ]
     },
-    "animation.acrocanthosaurus.sit": {
-      "loop": true
+    "animation.acrocanthosaurus.call": {
+      "animation_length": 2.25
     },
     "animation.acrocanthosaurus.eat": {
       "animation_length": 2.47
+    },
+    "animation.acrocanthosaurus.idle": {
+      "loop": true,
+      "animation_length": 12
+    },
+    "animation.acrocanthosaurus.knockout": {
+      "loop": true,
+      "animation_length": 8
+    },
+    "animation.acrocanthosaurus.run": {
+      "loop": true,
+      "animation_length": 1.25
+    },
+    "animation.acrocanthosaurus.sit": {
+      "loop": true
     },
     "animation.acrocanthosaurus.sleep": {
       "loop": true,
       "animation_length": 4
     },
-    "animation.acrocanthosaurus.call": {
-      "animation_length": 2.25
-    },
     "animation.acrocanthosaurus.walk": {
       "loop": true,
       "animation_length": 2.5
     },
-    "animation.acrocanthosaurus.run": {
+    "animation.acrocanthosaurus.!walk_with_shake": {
       "loop": true,
-      "animation_length": 1.25
+      "animation_length": 2.5
     }
-  },
-  "geckolib_format_version": 2
+  }
 }
