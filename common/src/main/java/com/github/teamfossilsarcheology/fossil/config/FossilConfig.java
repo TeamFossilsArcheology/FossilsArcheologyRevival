@@ -70,7 +70,8 @@ public class FossilConfig {
     public static final String MACHINE_ENERGY_USAGE = "machineEnergyUsage";
     public static final String FERN_TICK_RATE = "fernTickRate";
     public static final String VERSION = "version";
-    public static final int VERSION_VALUE = 1;
+    //Update when adding a new field, removing a field or changing the default value
+    public static final int VERSION_VALUE = 2;
 
     /**
      * Maps hardcoded structure locations to a config option
