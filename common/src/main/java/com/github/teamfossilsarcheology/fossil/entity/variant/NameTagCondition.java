@@ -24,6 +24,11 @@ public class NameTagCondition extends VariantCondition {
         this.nameTagName = nameTagName;
     }
 
+    @Override
+    public boolean shouldSave() {
+        return true;
+    }
+
     public boolean test(Component component) {
         return nameTagName.equals(ChatFormatting.stripFormatting(component.getString()));
     }

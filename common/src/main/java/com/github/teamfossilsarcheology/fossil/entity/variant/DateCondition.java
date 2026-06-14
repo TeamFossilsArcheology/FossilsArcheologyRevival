@@ -14,8 +14,10 @@ import java.util.Random;
 
 /**
  * With this condition a variant may be applied on a certain date.
+ * <p>
  * Required json entries: <b>type: "date"</b>, <b>month and/or day</b>
- * Optional json entries: <b>chance</b>(Default: 1)
+ * <p>
+ * Optional json entries: <b>chance</b>(Default: 1), <b>permanent</b>(Default: true)
  */
 public class DateCondition extends VariantCondition {
     private static final int MONTH_ONLY = 0;
@@ -25,21 +27,29 @@ public class DateCondition extends VariantCondition {
     private static final String DAY_KEY = "day";
     private final int mode;
     private final LocalDate date;
+    private final boolean permanent;
 
-    private DateCondition(double chance, int mode, LocalDate date) {
+    private DateCondition(double chance, int mode, LocalDate date, boolean permanent) {
         super(chance);
         this.mode = mode;
         this.date = date;
+        this.permanent = permanent;
+    }
+
+    @Override
+    public boolean shouldSave() {
+        return permanent;
     }
 
     /**
      * Depending on the mode this method may only compare the day or month
      *
      * @param now the date that will be compared to. Only month and day will be checked
+     * @param permanent whether the condition should be permanent or temporary
      * @return {@code true} if the date matches and the random check succeeds
      */
-    public boolean test(Random random, ZonedDateTime now) {
-        if (random.nextDouble() > chance) {
+    public boolean test(Random random, ZonedDateTime now, boolean permanent) {
+        if (this.permanent != permanent || random.nextDouble() > chance) {
             return false;
         }
         return switch (mode) {
@@ -68,18 +78,19 @@ public class DateCondition extends VariantCondition {
         public DateCondition deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
             JsonObject root = json.getAsJsonObject();
             double chance = GsonHelper.getAsDouble(root, "chance", 1);
+            boolean permanent = GsonHelper.getAsBoolean(root, "permanent", true);
             if (root.has(DAY_KEY)) {
                 int day = root.get(DAY_KEY).getAsInt();
                 if (root.has(MONTH_KEY)) {
                     LocalDate date = LocalDate.of(2025, root.get(MONTH_KEY).getAsInt(), day);
-                    return new DateCondition(chance, MONTH_AND_DAY, date);
+                    return new DateCondition(chance, MONTH_AND_DAY, date, permanent);
                 } else {
                     LocalDate date = LocalDate.of(2025, Month.JANUARY, day);
-                    return new DateCondition(chance, DAY_ONLY, date);
+                    return new DateCondition(chance, DAY_ONLY, date, permanent);
                 }
             } else if (root.has(MONTH_KEY)) {
                 LocalDate date = LocalDate.of(2025, root.get(MONTH_KEY).getAsInt(), 1);
-                return new DateCondition(chance, MONTH_ONLY, date);
+                return new DateCondition(chance, MONTH_ONLY, date, permanent);
             } else {
                 throw new JsonSyntaxException("Missing " + MONTH_KEY + " or " + DAY_KEY + " entry");
             }
@@ -91,12 +102,13 @@ public class DateCondition extends VariantCondition {
             tag.putInt("Mode", condition.mode);
             tag.putInt("Month", condition.date.getMonthValue());
             tag.putInt("Day", condition.date.getDayOfMonth());
+            tag.putBoolean("Permanent", condition.permanent);
         }
 
         @Override
         public DateCondition load(CompoundTag tag) {
             LocalDate date = LocalDate.of(LocalDate.now().getYear(), tag.getInt("Month"), tag.getInt("Day"));
-            return new DateCondition(tag.getDouble("Chance"), tag.getInt("Mode"), date);
+            return new DateCondition(tag.getDouble("Chance"), tag.getInt("Mode"), date, tag.getBoolean("Permanent"));
         }
 
         @Override
@@ -105,11 +117,12 @@ public class DateCondition extends VariantCondition {
             buf.writeInt(condition.mode);
             buf.writeInt(condition.date.getMonthValue());
             buf.writeInt(condition.date.getDayOfMonth());
+            buf.writeBoolean(condition.permanent);
         }
 
         @Override
         public DateCondition fromNetwork(FriendlyByteBuf buf) {
-            return new DateCondition(buf.readDouble(), buf.readInt(), LocalDate.of(LocalDate.now().getYear(), buf.readInt(), buf.readInt()));
+            return new DateCondition(buf.readDouble(), buf.readInt(), LocalDate.of(LocalDate.now().getYear(), buf.readInt(), buf.readInt()), buf.readBoolean());
         }
     }
 }
