@@ -17,6 +17,12 @@
     "animation.mosasaurus.eat": {
       "animation_length": 3.1667
     },
+    "animation.mosasaurus.grab": {
+      "animation_length": 3.4583
+    },
+    "animation.mosasaurus.!grab_old": {
+      "animation_length": 4.25
+    },
     "animation.mosasaurus.idle": {
       "loop": true,
       "animation_length": 12
