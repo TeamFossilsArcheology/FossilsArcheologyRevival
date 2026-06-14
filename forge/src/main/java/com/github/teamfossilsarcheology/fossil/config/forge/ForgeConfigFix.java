@@ -31,10 +31,18 @@ public class ForgeConfigFix {
     public static void fixConfig(ModConfigEvent.Loading event) {
         if (event.getConfig().getModId().equals(FossilMod.MOD_ID) && event.getConfig().getType() == ModConfig.Type.COMMON) {
             var config = event.getConfig().getConfigData();
-            var version = config.get(ForgeConfig.VERSION.getPath());
-            if (version instanceof Integer v && v < FossilConfig.VERSION_VALUE) {
-                FossilMod.LOGGER.info("Config version is outdated: {} -> {}", v, FossilConfig.VERSION_VALUE);
-                for (Update<?> update : FIXES.get(FossilConfig.VERSION_VALUE)) {
+            Object versionField = config.get(ForgeConfig.VERSION.getPath());
+            int version;
+            if (versionField instanceof Integer) {
+                version = (int) versionField;
+            } else {
+                version = 0;
+            }
+            if (version < FossilConfig.VERSION_VALUE) {
+                FossilMod.LOGGER.info("Config version is outdated: {} -> {}", version, FossilConfig.VERSION_VALUE);
+                //Run all updates from the last version to the new version
+                var updates = FIXES.keySet().stream().filter(integer -> integer > version).sorted().flatMap(integer -> FIXES.get(integer).stream()).toList();
+                for (Update<?> update : updates) {
                     Object object = config.get(update.path);
                     if (object != null && update.canReplace(object)) {
                         FossilMod.LOGGER.info("Updating {}: {} -> {}", update.path, object, update.newValue);

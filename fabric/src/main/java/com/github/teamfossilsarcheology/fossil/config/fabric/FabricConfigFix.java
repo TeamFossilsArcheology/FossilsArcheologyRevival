@@ -31,11 +31,19 @@ public class FabricConfigFix {
     }
 
     public static void fixConfig(Map<String, Field> fields) {
-        Field version = fields.get(FossilConfig.VERSION);
+        Field versionField = fields.get(FossilConfig.VERSION);
         try {
-            if (version != null && (Integer) version.get(null) < FossilConfig.VERSION_VALUE) {
-                FossilMod.LOGGER.info("Config version is outdated: {} -> {}", version.get(null), FossilConfig.VERSION_VALUE);
-                for (Update<?> update : FIXES.get(FossilConfig.VERSION_VALUE)) {
+            int version;
+            if (versionField != null) {
+                version = (int) versionField.get(null);
+            } else {
+                version = 0;
+            }
+            if (version < FossilConfig.VERSION_VALUE) {
+                FossilMod.LOGGER.info("Config version is outdated: {} -> {}", version, FossilConfig.VERSION_VALUE);
+                //Run all updates from the last version to the new version
+                var updates = FIXES.keySet().stream().filter(integer -> integer > version).sorted().flatMap(integer -> FIXES.get(integer).stream()).toList();
+                for (Update<?> update : updates) {
                     Field field = fields.get(update.name);
                     if (field == null) continue;
                     Object oldValue = field.get(null);
@@ -43,7 +51,7 @@ public class FabricConfigFix {
                     FossilMod.LOGGER.info("Updating {}: {} -> {}", update.name, oldValue, update.newValue);
                     field.set(null, update.newValue);
                 }
-                version.set(null, FossilConfig.VERSION_VALUE);
+                versionField.set(null, FossilConfig.VERSION_VALUE);
                 MidnightConfig.write(FossilMod.MOD_ID);
             }
         } catch (IllegalAccessException e) {
