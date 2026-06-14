@@ -1018,7 +1018,7 @@
 				},
 				"upperBody": {
 					"rotation": {
-						"vector": ["math.cos(query.anim_time*720/0.5-60)*2", "math.cos(query.anim_time*360/0.5+)*-2", "math.cos(query.anim_time*360/0.5-60)*-2"]
+						"vector": ["math.cos(query.anim_time*720/0.5-60)*2", "math.cos(query.anim_time*360/0.5)*-2", "math.cos(query.anim_time*360/0.5-60)*-2"]
 					}
 				},
 				"neck": {
@@ -1989,7 +1989,27 @@
 					}
 				}
 			}
+		},
+		"animation.postosuchus.walkspeeddemo": {
+			"loop": true,
+			"animation_length": 18,
+			"bones": {
+				"postosuchus": {
+					"position": {
+						"vector": [0, 0, "50-query.anim_time*16*0.8"]
+					}
+				}
+			}
+		},
+		"animation.postosuchus.runspeeddemo": {
+			"loop": true,
+			"bones": {
+				"postosuchus": {
+					"position": {
+						"vector": [0, 0, "100-query.anim_time*16*3.5"]
+					}
+				}
+			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

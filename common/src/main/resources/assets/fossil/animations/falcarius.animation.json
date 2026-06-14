@@ -2146,7 +2146,7 @@
 				},
 				"upperBody": {
 					"rotation": {
-						"vector": ["math.cos(query.anim_time*720/1.5-60)*2", "math.cos(query.anim_time*360/1.5+)*-1", "math.cos(query.anim_time*360/1.5-60)*-1"]
+						"vector": ["math.cos(query.anim_time*720/1.5-60)*2", "math.cos(query.anim_time*360/1.5)*-1", "math.cos(query.anim_time*360/1.5-60)*-1"]
 					}
 				},
 				"leftUpperArm": {
@@ -2227,6 +2227,5 @@
 				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }
