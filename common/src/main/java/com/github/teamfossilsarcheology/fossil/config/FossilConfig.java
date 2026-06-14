@@ -26,10 +26,16 @@ public class FossilConfig {
     public static final String FISH_ARE_PERSISTENT = "fishArePersistent";
     public static final String SPAWN_ALLIGATOR_GAR = "spawnAlligatorGar";
     public static final String ALLIGATOR_GAR_SPAWN_WEIGHT = "alligatorGarSpawnWeight";
+    public static final String SPAWN_BELUGA_STURGEON = "spawnBelugaSturgeon";
+    public static final String BELUGA_STURGEON_SPAWN_WEIGHT = "belugaSturgeonSpawnWeight";
     public static final String SPAWN_COELACANTH = "spawnCoelacanth";
     public static final String COELACANTH_SPAWN_WEIGHT = "coelacanthSpawnWeight";
+    public static final String SPAWN_LONGNOSE_GAR = "spawnLongnoseGar";
+    public static final String LONGNOSE_GAR_SPAWN_WEIGHT = "longnoseGarSpawnWeight";
     public static final String SPAWN_NAUTILUS = "spawnNautilus";
     public static final String NAUTILUS_SPAWN_WEIGHT = "nautilusSpawnWeight";
+    public static final String SPAWN_SHOVELNOSE_STURGEON = "spawnShovelnoseSturgeon";
+    public static final String SHOVELNOSE_STURGEON_SPAWN_WEIGHT = "shovelnoseSturgeonSpawnWeight";
     public static final String SPAWN_STURGEON = "spawnSturgeon";
     public static final String STURGEON_SPAWN_WEIGHT = "sturgeonSpawnWeight";
     public static final String SPAWN_TAR_SLIMES = "spawnTarSlimes";

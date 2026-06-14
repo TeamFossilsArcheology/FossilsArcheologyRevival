@@ -57,13 +57,25 @@ public class FossilConfigImpl extends MidnightConfig {
     @MidnightConfig.Entry(min = 0, max = 1000000)
     public static int alligatorGarSpawnWeight = 4;
     @MidnightConfig.Entry
+    public static boolean spawnBelugaSturgeon = true;
+    @MidnightConfig.Entry(min = 0, max = 1000000)
+    public static int belugaSturgeonSpawnWeight = 4;
+    @MidnightConfig.Entry
     public static boolean spawnCoelacanth = true;
     @MidnightConfig.Entry(min = 0, max = 1000000)
     public static int coelacanthSpawnWeight = 3;
     @MidnightConfig.Entry
+    public static boolean spawnLongnoseGar = true;
+    @MidnightConfig.Entry(min = 0, max = 1000000)
+    public static int longnoseGarSpawnWeight = 4;
+    @MidnightConfig.Entry
     public static boolean spawnNautilus = true;
     @MidnightConfig.Entry(min = 0, max = 1000000)
     public static int nautilusSpawnWeight = 2;
+    @MidnightConfig.Entry
+    public static boolean spawnShovelnoseSturgeon = true;
+    @MidnightConfig.Entry(min = 0, max = 1000000)
+    public static int shovelnoseSturgeonSpawnWeight = 4;
     @MidnightConfig.Entry
     public static boolean spawnSturgeon = true;
     @MidnightConfig.Entry(min = 0, max = 1000000)
