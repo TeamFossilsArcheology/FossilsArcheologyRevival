@@ -6,7 +6,9 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.data.EntityDataLoader;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import com.github.teamfossilsarcheology.fossil.item.DinoBoneItem;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import dev.architectury.extensions.network.EntitySpawnExtension;
 import dev.architectury.networking.NetworkManager;
@@ -129,6 +131,12 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
                 playSound(SoundEvents.SKELETON_AMBIENT, 0.8f, 1);
                 setAge(getAge() + 1);
                 stack.shrink(1);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        } else if (stack.is(ModItemTags.UNIQUE_BONES) && stack.getItem() instanceof DinoBoneItem boneItem && boneItem.getInfo() instanceof PrehistoricEntityInfo info) {
+            if (!level.isClientSide) {
+                setInfoType(info);
+                playSound(SoundEvents.SKELETON_AMBIENT, 0.8f, 1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
