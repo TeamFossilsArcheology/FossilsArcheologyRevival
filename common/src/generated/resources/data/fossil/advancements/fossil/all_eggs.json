@@ -103,20 +103,6 @@
         ]
       }
     },
-    "fossil:brachiosaurus": {
-      "trigger": "fossil:incubate_egg",
-      "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "predicate": {
-              "type": "fossil:brachiosaurus"
-            },
-            "entity": "this"
-          }
-        ]
-      }
-    },
     "fossil:beluga_sturgeon": {
       "trigger": "fossil:incubate_egg",
       "conditions": {
@@ -125,6 +111,20 @@
             "condition": "minecraft:entity_properties",
             "predicate": {
               "type": "fossil:beluga_sturgeon"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "fossil:brachiosaurus": {
+      "trigger": "fossil:incubate_egg",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:brachiosaurus"
             },
             "entity": "this"
           }
@@ -1006,10 +1006,10 @@
       "fossil:arthropleura"
     ],
     [
-      "fossil:brachiosaurus"
+      "fossil:beluga_sturgeon"
     ],
     [
-      "fossil:beluga_sturgeon"
+      "fossil:brachiosaurus"
     ],
     [
       "fossil:ceratosaurus"

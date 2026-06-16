@@ -136,6 +136,10 @@ public class ModItemProvider extends ItemModelProvider {
         basicItem(ModItems.ANCIENT_KEY.get());
         handheld(ModItems.ANCIENT_SWORD.get());
         basicItem(ModItems.BIO_GOO.get());
+        basicItem(ModItems.SCARAB_BOOTS.get());
+        basicItem(ModItems.SCARAB_CHESTPLATE.get());
+        basicItem(ModItems.SCARAB_HELMET.get());
+        basicItem(ModItems.SCARAB_LEGGINGS.get());
         basicItem(ModItems.BONE_BOOTS.get());
         basicItem(ModItems.BONE_CHESTPLATE.get());
         basicItem(ModItems.BONE_HELMET.get());

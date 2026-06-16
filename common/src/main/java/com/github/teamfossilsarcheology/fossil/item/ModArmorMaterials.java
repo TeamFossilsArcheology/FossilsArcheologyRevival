@@ -14,7 +14,8 @@ import java.util.function.Supplier;
 public enum ModArmorMaterials implements ArmorMaterial {
     ANCIENT("ancient", 15, new int[]{2, 5, 6, 2}, 9, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0f, 0.0f,
             () -> Ingredient.of(ModItems.SCARAB_GEM.get())),
-    BONE("bone", 25, new int[]{2, 5, 6, 2}, 15, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0f, 0.0f, () -> Ingredient.of(Items.BONE));
+    BONE("bone", 25, new int[]{2, 5, 6, 2}, 15, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0f, 0.0f, () -> Ingredient.of(Items.BONE)),
+    SCARAB("scarab", 25, new int[]{2, 5, 6, 2}, 15, SoundEvents.ARMOR_EQUIP_DIAMOND, 0.0f, 0.0f, () -> Ingredient.of(ModItems.SCARAB_GEM.get()));
 
     private static final int[] HEALTH_PER_SLOT;
 
