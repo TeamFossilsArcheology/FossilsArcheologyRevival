@@ -175,6 +175,16 @@ public class ClientInit {
     private static void registerItemProperties() {
         ItemPropertiesRegistry.register(ModItems.LASER_POINTER.get(),
                 new ResourceLocation("using"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0);
+        ItemPropertiesRegistry.register(ModItems.SCARAB_BOW.get(),
+                new ResourceLocation("pull"), (stack, level, entity, seed) -> {
+                    if (entity == null || entity.getUseItem() != stack) {
+                        return 0;
+                    } else {
+                        return (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 20;
+                    }
+                });
+        ItemPropertiesRegistry.register(ModItems.SCARAB_BOW.get(),
+                new ResourceLocation("pulling"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0);
     }
 
     private static void registerEntityRenderers() {
