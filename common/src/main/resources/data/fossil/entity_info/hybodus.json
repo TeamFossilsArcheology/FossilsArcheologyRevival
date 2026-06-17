@@ -4,12 +4,12 @@
     "attacking": "BASIC",
     "climbing": "NONE",
     "moving": "AQUATIC",
-    "response": "WATER_CALM",
+    "response": "SCARED",
     "taming": "IMPRINTING"
   },
   "attributes": {
     "damageBase": 1.0,
-    "damageMax": 4.0,
+    "damageMax": 2.0,
     "healthBase": 5.0,
     "healthMax": 15.0,
     "speedBase": 0.1,

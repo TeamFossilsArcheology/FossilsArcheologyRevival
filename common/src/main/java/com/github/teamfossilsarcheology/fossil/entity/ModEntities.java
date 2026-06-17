@@ -65,7 +65,7 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Gastonia>> GASTONIA = registerDino("gastonia", Gastonia::new, 1.35f, 1.25f);
     public static final RegistrySupplier<EntityType<Gastornis>> GASTORNIS = registerDino("gastornis", Gastornis::new, 1.4f, 2);
     public static final RegistrySupplier<EntityType<Henodus>> HENODUS = registerAquatic("henodus", Henodus::new, 1.1f, 0.8f);
-    public static final RegistrySupplier<EntityType<Hybodus>> HYBODUS = registerAquatic("hybodus", Hybodus::new, 1f, 0.5f);
+    public static final RegistrySupplier<EntityType<Hybodus>> HYBODUS = registerAquatic("hybodus", Hybodus::new, 1.3f, 0.6f);
     public static final RegistrySupplier<EntityType<Ichthyosaurus>> ICHTHYOSAURUS = registerAquatic("ichthyosaurus", Ichthyosaurus::new, 1.2f, 1);
     public static final RegistrySupplier<EntityType<Kelenken>> KELENKEN = registerDino("kelenken", Kelenken::new, 1.4f, 2f);
     public static final RegistrySupplier<EntityType<Liopleurodon>> LIOPLEURODON = registerAquatic("liopleurodon", Liopleurodon::new, 2.25f, 0.7f);
