@@ -781,6 +781,7 @@ c7a541388f9c36f3cb750a24c6f8eedbd67b7e75 assets/fossil/models/item/bucket_item_c
 9d70b8b937ce540c47b3e9ba6c7563b1e0b226dc assets/fossil/models/item/bucket_item_dicranurus.json
 ff30d1ba19f92eebc625da1e1c2e7c40d0b83029 assets/fossil/models/item/bucket_item_diplocaulus.json
 34be4ccaabdbd4c3e3990545bc89e711fcc49969 assets/fossil/models/item/bucket_item_henodus.json
+239460436302db45221c113f5ac699fb4be3c409 assets/fossil/models/item/bucket_item_hybodus.json
 64e2405fb4f0c3b9b9747514c13af86ed487ea4c assets/fossil/models/item/bucket_item_ichthyosaurus.json
 5c6278659c0ccc041e1310bf2b26322109abcf7a assets/fossil/models/item/bucket_item_lonchodomas.json
 626a622b2708d0fad348f90d1d7a9f9ddb458e09 assets/fossil/models/item/bucket_item_longnose_gar.json
@@ -1257,7 +1258,6 @@ f7ec6f16e367195b1b20a33f23129b729c28e80f assets/fossil/models/item/sauropelta_dn
 a0801feaaf762f20cb12edbf92ddccc97f3afcd6 assets/fossil/models/item/scarab_pickaxe.json
 a2cc21f1e7cc4f94cdd63867f6f73b5602dbcac1 assets/fossil/models/item/scarab_shovel.json
 9494672c5c585d4f172bc13846fa49ffc7329e85 assets/fossil/models/item/scarab_sword.json
-6cff958bf041e6da713cc16c722cc1ec15ad8099 assets/fossil/models/item/scarab_trident.json
 44fc2b7ec68102a04d9b8c02fcc3b8a18c2bf2c8 assets/fossil/models/item/scotoharpes_dna.json
 a0d72fb6ce22d5233fa7f10d0e6109120995143b assets/fossil/models/item/seed_bennettitales.json
 281240805045732c90f3df9bf0ef982f3bfe9f70 assets/fossil/models/item/seed_cephalotaxus.json
@@ -3068,7 +3068,7 @@ bed6aafef5aba9f6881ec059d2826f89d7def5cb data/fossil/tags/items/embryo_dna.json
 ff3aff475eddfa7e3638138dd0596774215c1521 data/fossil/tags/items/embryos.json
 10460075539ccb49e59b8e8db23a8234a217c4ba data/fossil/tags/items/figurines.json
 e20cfb1bef816ca1869ed4a6fc010588768ba237 data/fossil/tags/items/filter_bones.json
-4665e144acdf5761005d3560fe41194111a8dc1b data/fossil/tags/items/filter_buckets.json
+1ce317daf25f0044990191304880fed6eb7097a9 data/fossil/tags/items/filter_buckets.json
 73c28626ac9474dea0afd7e7ff5f5f8964d3dcb8 data/fossil/tags/items/filter_building_blocks.json
 dce2b8515233f9bac90c7a0f6748c983be5ba55e data/fossil/tags/items/filter_dna.json
 253c5bb4c1f545e07f60b70e2b5453ad48b39574 data/fossil/tags/items/filter_eggs.json
@@ -3077,7 +3077,7 @@ af67688d6113b3c2aad5fa005c2da2d5ad92faa7 data/fossil/tags/items/filter_machines.
 7b6446e1b3803a3b081cb78a7c6f420574ba0812 data/fossil/tags/items/filter_other.json
 3ad2bb97ae39a2f71bb37180903c58039396c350 data/fossil/tags/items/filter_park.json
 afa2acc934d60e35c41ca37616d20a0fa8a6877f data/fossil/tags/items/filter_plants.json
-21f5b9a22aeaf85ad0bab8d74c429925db860eeb data/fossil/tags/items/filter_tools.json
+086c72f1271a43767fe37d3b1201f1b1e4b9d830 data/fossil/tags/items/filter_tools.json
 2c7b1b5e5a448658e2705260d0fe9601624a0586 data/fossil/tags/items/filter_trees.json
 947d131a060112ec3d5c15e53c7b01ceba384e0e data/fossil/tags/items/filter_unbreakable.json
 bc9d1dc2dade26dc7c035031c27e5ed15af10c3c data/fossil/tags/items/filter_vases.json
