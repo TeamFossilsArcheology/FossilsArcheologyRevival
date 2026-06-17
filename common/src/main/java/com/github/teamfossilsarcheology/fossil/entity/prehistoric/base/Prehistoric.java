@@ -448,7 +448,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     protected Pose getTargetPose() {
-        return isSleeping() || sitSystem.isSitting() ? Pose.SLEEPING : Pose.STANDING;
+        return isSleeping() || sitSystem.isSitting() || isWeak() ? Pose.SLEEPING : Pose.STANDING;
     }
 
     public void updatePose() {
@@ -727,6 +727,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         } else {
             maxUpStep = 0.6f;
         }
+        updatePose();
 
         if (!level.isClientSide) {
             setSprinting(getDeltaMovement().horizontalDistance() > 0.06 && getMoveControl().getSpeedModifier() >= attributes().sprintMod());
