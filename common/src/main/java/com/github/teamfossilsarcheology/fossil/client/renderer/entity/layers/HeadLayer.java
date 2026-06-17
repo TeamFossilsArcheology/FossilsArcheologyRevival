@@ -41,7 +41,12 @@ public class HeadLayer<T extends Prehistoric> extends GeoLayerRenderer<T> {
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (entity.isSleeping() || entity.isWeak()) {
+        long gameTime = entity.level.getGameTime();
+        if (gameTime > entity.blinkEnd) {
+            entity.blinkStart = gameTime + entity.getRandom().nextInt(100) + 30;
+            entity.blinkEnd = entity.blinkStart + entity.getRandom().nextInt(6) + 4;
+        }
+        if (entity.isSleeping() || entity.isWeak() || (entity.blinkStart <= gameTime && gameTime <= entity.blinkEnd)) {
             poseStack.pushPose();
             if (getRenderer() instanceof SleepingGeoRenderer<T> renderer) {
                 RenderType cameo = RenderType.entityCutout(getSleepingTexture(entity));

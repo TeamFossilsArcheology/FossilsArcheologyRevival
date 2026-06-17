@@ -137,6 +137,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     private final InstructionSystem instructionSystem = registerSystem(new InstructionSystem(this));
     public final ResourceLocation animationLocation;
     public ResourceLocation textureLocation;
+    public long blinkStart;
+    public long blinkEnd;
     public int climbTick;
     public int prevClimbTick;
     public Direction prevClimbDirection = Direction.UP;
