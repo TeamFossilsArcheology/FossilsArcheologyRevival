@@ -4,7 +4,7 @@
     "attacking": "NONE",
     "climbing": "NONE",
     "moving": "AQUATIC",
-    "response": "WATER_CALM",
+    "response": "SCARED",
     "taming": "IMPRINTING"
   },
   "attributes": {
@@ -23,7 +23,7 @@
   "teenAgeDays": 3,
   "breaksBlocks": false,
   "canBeRidden": false,
-  "diet": "PISCIVORE",
+  "diet": "PASSIVE",
   "maxHunger": 115,
   "maxPopulation": 10,
   "scaleBase": 0.3,

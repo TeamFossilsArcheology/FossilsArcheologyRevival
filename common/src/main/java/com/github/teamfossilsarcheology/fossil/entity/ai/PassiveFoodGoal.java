@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategor
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
 import com.github.teamfossilsarcheology.fossil.food.Diet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -20,11 +21,14 @@ public class PassiveFoodGoal extends MoveToFoodGoal {
 
     @Override
     public boolean canUse() {
-        if (entity.isOnGround() && entity.data().diet() == Diet.PASSIVE && entity.getHunger() < entity.getMaxHunger()) {
+        if (entity.data().diet() != Diet.PASSIVE || entity.getHunger() >= entity.getMaxHunger()) {
+            return false;
+        }
+        if (entity.isOnGround()) {
             BlockState state = entity.level.getBlockState(entity.blockPosition().below());
             return state.is(BlockTags.SAND) || state.is(BlockTags.DIRT);
         }
-        return false;
+        return entity.isInWater() && entity.data().ai().moving() == PrehistoricEntityInfoAI.Moving.AQUATIC;
     }
 
     @Override
