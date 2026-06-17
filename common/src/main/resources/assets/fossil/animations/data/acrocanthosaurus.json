@@ -1,7 +1,7 @@
 {
   "animations": {
     "animation.acrocanthosaurus.walk": {
-      "blocks_per_second": 0.8
+      "blocks_per_second": 0.9
     },
     "animation.acrocanthosaurus.run": {
       "blocks_per_second": 3.0

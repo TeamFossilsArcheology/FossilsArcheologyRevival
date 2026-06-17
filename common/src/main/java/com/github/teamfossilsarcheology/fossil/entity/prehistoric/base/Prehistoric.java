@@ -729,7 +729,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
 
         if (!level.isClientSide) {
-            setSprinting(getDeltaMovement().horizontalDistance() > 0.1 && getMoveControl().getSpeedModifier() >= attributes().sprintMod());
+            setSprinting(getDeltaMovement().horizontalDistance() > 0.06 && getMoveControl().getSpeedModifier() >= attributes().sprintMod());
             if (getHunger() > getMaxHunger()) {
                 setHunger(getMaxHunger());
             }

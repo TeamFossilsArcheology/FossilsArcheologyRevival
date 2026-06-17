@@ -9,24 +9,25 @@
   },
   "attributes": {
     "damageBase": 2.0,
-    "damageMax": 12.0,
-    "healthBase": 10.0,
-    "healthMax": 40.0,
-    "speedBase": 0.2,
-    "speedMax": 0.25,
+    "damageMax": 6.0,
+    "healthBase": 5.0,
+    "healthMax": 30.0,
+    "speedBase": 0.14,
+    "speedMax": 0.18,
+    "sprintMod": 1.6,
     "armorBase": 0.0,
     "armorMax": 4.0,
     "knockBackResistanceBase": 0.0,
-    "knockBackResistanceMax": 1.0
+    "knockBackResistanceMax": 0.7
   },
   "adultAgeDays": 10,
   "teenAgeDays": 5,
-  "breaksBlocks": true,
+  "breaksBlocks": false,
   "canBeRidden": true,
-  "diet": "CARNIVORE",
+  "diet": "HERBIVORE",
   "maxHunger": 125,
-  "maxPopulation": 5,
+  "maxPopulation": 6,
   "scaleBase": 0.25,
   "scaleMax": 1.08,
-  "orderItem": "fossil:skull_stick"
+  "orderItem": "minecraft:bone"
 }

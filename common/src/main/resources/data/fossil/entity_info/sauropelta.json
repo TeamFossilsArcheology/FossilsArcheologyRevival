@@ -12,10 +12,11 @@
     "damageMax": 12.0,
     "healthBase": 10.0,
     "healthMax": 40.0,
-    "speedBase": 0.2,
-    "speedMax": 0.25,
-    "armorBase": 0.0,
-    "armorMax": 4.0,
+    "speedBase": 0.1,
+    "speedMax": 0.18,
+    "sprintMod": 1.5,
+    "armorBase": 4.0,
+    "armorMax": 15.0,
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
@@ -23,11 +24,11 @@
   "teenAgeDays": 5,
   "breaksBlocks": true,
   "canBeRidden": true,
-  "diet": "CARNIVORE",
+  "diet": "HERBIVORE",
   "maxHunger": 125,
   "maxPopulation": 5,
   "eggScale": 1.25,
   "scaleBase": 0.3,
   "scaleMax": 1,
-  "orderItem": "fossil:skull_stick"
+  "orderItem": "minecraft:bone"
 }

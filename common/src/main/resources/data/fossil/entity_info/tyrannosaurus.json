@@ -12,6 +12,7 @@
     "damageMax": 16.0,
     "healthBase": 15.0,
     "healthMax": 60.0,
+    "speedMin": 0.1,
     "speedBase": 0.15,
     "speedMax": 0.25,
     "armorBase": 0.0,
