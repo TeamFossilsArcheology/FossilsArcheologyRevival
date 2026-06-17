@@ -34,7 +34,7 @@
 					"pivot": [0, 9.1, -23.7]
 				},
 				{
-					"name": "cranium",
+					"name": "cranium_eyes",
 					"parent": "head",
 					"pivot": [0, 12.1532, -26.0455],
 					"cubes": [
@@ -43,7 +43,7 @@
 				},
 				{
 					"name": "upperTeeth",
-					"parent": "cranium",
+					"parent": "cranium_eyes",
 					"pivot": [0, 9.5032, -38.3205],
 					"cubes": [
 						{"origin": [-5, 7.31721, -42.31768], "size": [10, 2, 8], "pivot": [0, 9.5032, -38.3205], "rotation": [5, 0, 0], "uv": [46, 50]}

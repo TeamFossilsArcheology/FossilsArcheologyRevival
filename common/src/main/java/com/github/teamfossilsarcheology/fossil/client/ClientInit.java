@@ -293,7 +293,7 @@ public class ClientInit {
 
     private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, Function<ResourceLocation, RenderType> renderType) {
         String name = type.getId().getPath();
-        EntityRendererRegistry.register(type, context -> new PrehistoricGeoRenderer<>(context, name + ".geo.json", name + ".animation.json", renderType));
+        EntityRendererRegistry.register(type, context -> new SleepingGeoRenderer<>(context, name + ".geo.json", name + ".animation.json", renderType));
     }
 
     private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type) {

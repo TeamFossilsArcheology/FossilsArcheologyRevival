@@ -62,7 +62,6 @@ public class Elasmotherium extends Prehistoric implements PrehistoricShearable {
                 builder.append("_female");
             }
         }
-        if (isSleeping()) builder.append("_sleeping");
         if (isSheared()) builder.append("_shaved");
         builder.append(".png");
         textureLocation = FossilMod.location(builder.toString());

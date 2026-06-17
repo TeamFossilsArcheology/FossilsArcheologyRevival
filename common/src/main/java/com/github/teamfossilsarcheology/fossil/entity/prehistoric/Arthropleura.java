@@ -1,12 +1,10 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FleeBattleGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
-import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -125,25 +123,6 @@ public class Arthropleura extends Prehistoric {
             return 0.0f;
         }
         return super.getWalkTargetValue(pos, level);
-    }
-
-    @Override
-    public void refreshTexturePath() {
-        if (!level.isClientSide) {
-            return;
-        }
-        StringBuilder builder = new StringBuilder();
-        builder.append("textures/entity/arthropleura/arthropleura");
-        if (isBaby()) builder.append("_baby");
-        if (!hasTeenTexture() && isTeen() || isAdult()) {
-            if (getGender() == Gender.MALE) {
-                builder.append("_male");
-            } else {
-                builder.append("_female");
-            }
-        }
-        builder.append(".png");
-        textureLocation = FossilMod.location(builder.toString());
     }
 
     @Override

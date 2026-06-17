@@ -272,7 +272,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         if (level.isClientSide) {
-            if (DATA_VARIANT.equals(key) || SLEEPING.equals(key) || AGE_TICK.equals(key) || GENDER.equals(key)) {
+            if (DATA_VARIANT.equals(key) || AGE_TICK.equals(key) || GENDER.equals(key)) {
                 refreshTexturePath();
             } else if (CLIMBING_DIR.equals(key)) {
                 if (entityData.get(CLIMBING_DIR) != Direction.UP) {
@@ -1342,7 +1342,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 }
             }
         }
-        if (isSleeping() || isWeak()) builder.append("_sleeping");
         builder.append(".png");
         textureLocation = FossilMod.location(builder.toString());
     }
