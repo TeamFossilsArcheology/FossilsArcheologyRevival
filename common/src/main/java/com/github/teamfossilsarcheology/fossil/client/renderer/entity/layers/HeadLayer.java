@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer.entity.layers;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.client.OptionalTextureLoader;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.SleepingGeoRenderer;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -26,38 +27,62 @@ public class HeadLayer<T extends Prehistoric> extends GeoLayerRenderer<T> {
     private static final Map<ResourceLocation, ResourceLocation> TEXTURES_CACHE = new Object2ObjectOpenHashMap<>();
     private final ResourceLocation modelLocation;
 
+    static {
+        OptionalTextureLoader.INSTANCE.listen(optionalTextureLoader -> {
+            TEXTURE_DIMENSIONS_CACHE.clear();
+            TEXTURES_CACHE.clear();
+        });
+    }
+
     public HeadLayer(IGeoRenderer<T> entityRendererIn, String modelName) {
         super(entityRendererIn);
         this.modelLocation = FossilMod.location("geo/entity/" + modelName);
     }
 
-    private static IntIntPair computeTextureSize(ResourceLocation texture) {
+    private static IntIntPair getTextureSize(ResourceLocation texture) {
         return TEXTURE_DIMENSIONS_CACHE.computeIfAbsent(texture, RenderUtils::getTextureDimensions);
     }
 
     private ResourceLocation getSleepingTexture(T entity) {
+        if (entity.textureLocation.getPath().contains("sleeping")) {
+            return entity.textureLocation;
+        }
         return TEXTURES_CACHE.computeIfAbsent(entity.textureLocation, location -> new ResourceLocation(location.getNamespace(),  location.getPath().split(".png")[0] + "_sleeping.png"));
     }
 
     @Override
     public void render(PoseStack poseStack, MultiBufferSource bufferIn, int packedLightIn, T entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
+        if (!(getRenderer() instanceof SleepingGeoRenderer<T> renderer)) {
+            return;
+        }
+        IntIntPair current = getTextureSize(entity.textureLocation);
+        ResourceLocation sleepTexture = getSleepingTexture(entity);
+        IntIntPair sleep = getTextureSize(sleepTexture);
+        if (current == null || sleep == null) {
+            return;
+        }
+
         long gameTime = entity.level.getGameTime();
         if (gameTime > entity.blinkEnd) {
             entity.blinkStart = gameTime + entity.getRandom().nextInt(100) + 30;
             entity.blinkEnd = entity.blinkStart + entity.getRandom().nextInt(6) + 4;
         }
+
+        float diffW = (float) current.firstInt() / sleep.firstInt();
+        float diffH = (float) current.secondInt() / sleep.secondInt();
+        boolean hasSmallSleepTexture = diffW != 1 || diffH != 1;
         if (entity.isSleeping() || entity.isWeak() || (entity.blinkStart <= gameTime && gameTime <= entity.blinkEnd)) {
-            poseStack.pushPose();
-            if (getRenderer() instanceof SleepingGeoRenderer<T> renderer) {
-                RenderType cameo = RenderType.entityCutout(getSleepingTexture(entity));
-                IntIntPair original = computeTextureSize(entity.textureLocation);
-                IntIntPair sleep = computeTextureSize(getSleepingTexture(entity));
-                if (original != null && sleep != null) {
-                    renderer.renderHead(getEntityModel().getModel(modelLocation), poseStack, bufferIn.getBuffer(cameo), packedLightIn,
-                            (float) original.firstInt() / sleep.firstInt(), (float) original.secondInt() / sleep.secondInt());
-                }
+            if (hasSmallSleepTexture) {
+                poseStack.pushPose();
+                RenderType cameo = RenderType.entityCutout(sleepTexture);
+                renderer.renderHead(getEntityModel().getModel(modelLocation), poseStack, bufferIn.getBuffer(cameo), packedLightIn, diffW, diffH);
+                poseStack.popPose();
+            } else {
+                //Sleep texture is full size. Probably because the model has more than 1 cube with an eye texture
+                entity.textureLocation = sleepTexture;
             }
-            poseStack.popPose();
+        } else if (!hasSmallSleepTexture && sleepTexture.equals(entity.textureLocation)) {
+            entity.refreshTexturePath();
         }
     }
 }

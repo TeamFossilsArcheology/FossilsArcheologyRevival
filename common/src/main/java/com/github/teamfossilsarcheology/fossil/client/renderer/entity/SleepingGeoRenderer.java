@@ -44,7 +44,7 @@ public class SleepingGeoRenderer<T extends Prehistoric> extends PrehistoricGeoRe
     }
 
     private static boolean isHeadBone(String name) {
-        return name.equals("head") || name.contains("eyes");
+        return name.equalsIgnoreCase("head") || name.toLowerCase().contains("eyes");
     }
 
     private static boolean findHead(GeoBone bone, MutableTriple<List<GeoBone>, Float, Float> triple) {

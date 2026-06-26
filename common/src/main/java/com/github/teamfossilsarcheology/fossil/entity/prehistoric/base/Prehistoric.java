@@ -1316,6 +1316,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
     }
 
+    protected boolean hasBabyTexture() {
+        return OptionalTextureLoader.INSTANCE.hasBabyTexture(info().resourceName);
+    }
+
     protected boolean hasTeenTexture() {
         return OptionalTextureLoader.INSTANCE.hasTeenTexture(info().resourceName);
     }
@@ -1334,9 +1338,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (!variantId.isBlank() && variants().containsKey(variantId)) {
             variants().get(variantId).appendTextureString(builder, this);
         } else {
-            if (isBaby()) builder.append("_baby");
-            if (hasTeenTexture() && isTeen()) builder.append("_teen");
-            if (!hasTeenTexture() && isTeen() || isAdult()) {
+            if (hasBabyTexture() && isBaby()) {
+                builder.append("_baby");
+            } else if (hasTeenTexture() && isTeen()) {
+                builder.append("_teen");
+            } else {
                 if (getGender() == Gender.MALE) {
                     builder.append("_male");
                 } else {

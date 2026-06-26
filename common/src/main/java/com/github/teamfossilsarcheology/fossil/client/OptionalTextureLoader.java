@@ -9,13 +9,17 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 
 public class OptionalTextureLoader extends ResourceLoader<Pair<Set<String>, Set<String>>> {
     public static final OptionalTextureLoader INSTANCE = new OptionalTextureLoader();
     private final Set<String> babyTextures = new HashSet<>();
     private final Set<String> teenTextures = new HashSet<>();
+    private final List<Consumer<OptionalTextureLoader>> listeners = new ArrayList<>();
 
     public OptionalTextureLoader() {
         super(PackType.CLIENT_RESOURCES, FossilMod.MOD_ID, "textures/entity", ".png");
@@ -46,6 +50,11 @@ public class OptionalTextureLoader extends ResourceLoader<Pair<Set<String>, Set<
         teenTextures.clear();
         teenTextures.addAll(object.getSecond());
         FossilMod.LOGGER.info("Loaded {} optional teen textures", teenTextures.size());
+        listeners.forEach(listener -> listener.accept(this));
+    }
+
+    public void listen(Consumer<OptionalTextureLoader> listener) {
+        listeners.add(listener);
     }
 
     public boolean hasBabyTexture(String entityName) {
