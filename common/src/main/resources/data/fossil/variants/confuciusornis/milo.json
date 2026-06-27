@@ -1,0 +1,9 @@
+{
+  "textureName": "milo",
+  "conditions": [
+    {
+      "type": "nametag",
+      "name": "Milo"
+    }
+  ]
+}
