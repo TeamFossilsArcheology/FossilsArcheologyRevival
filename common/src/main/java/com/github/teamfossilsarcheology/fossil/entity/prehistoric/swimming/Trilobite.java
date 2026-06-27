@@ -135,7 +135,7 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
                     return;
                 }
 
-                float n = (float) (Mth.atan2(e, d) * 180.0F / (float) Math.PI) - 90.0F;
+                float n = (float) (Mth.atan2(e, d) * Mth.RAD_TO_DEG) - 90.0F;
                 this.mob.setYRot(rotlerp(mob.getYRot(), n, 90.0F));
                 this.mob.setSpeed((float) (speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED)) * 0.4f);
             } else {
