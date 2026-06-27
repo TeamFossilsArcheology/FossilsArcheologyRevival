@@ -1,8 +1,11 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
 import org.apache.commons.lang3.tuple.Pair;
+import software.bernie.geckolib3.core.AnimationState;
 import software.bernie.geckolib3.core.IAnimatable;
 import software.bernie.geckolib3.core.controller.AnimationController;
+import software.bernie.geckolib3.core.easing.EasingManager;
+import software.bernie.geckolib3.core.easing.EasingType;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.keyframe.AnimationPoint;
 import software.bernie.geckolib3.core.keyframe.BoneAnimationQueue;
@@ -15,6 +18,7 @@ import software.bernie.geckolib3.core.util.MathUtil;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.DoubleUnaryOperator;
 
 public class AnimationProcessorOverride {
 
@@ -71,12 +75,12 @@ public class AnimationProcessorOverride {
 
                 // If there's any rotation points for this bone
                 if (rXPoint != null && rYPoint != null && rZPoint != null) {
-                    bone.setRotationX(MathUtil.lerpValues(rXPoint, controller.easingType, controller.customEasingMethod)
-                            + (firstRot ? initialSnapshot.rotationValueX : bone.getRotationX()));
-                    bone.setRotationY(MathUtil.lerpValues(rYPoint, controller.easingType, controller.customEasingMethod)
-                            + (firstRot ? initialSnapshot.rotationValueY : bone.getRotationY()));
-                    bone.setRotationZ(MathUtil.lerpValues(rZPoint, controller.easingType, controller.customEasingMethod)
-                            + (firstRot ? initialSnapshot.rotationValueZ : bone.getRotationZ()));
+                    //FA: If this is the first rotation we add the initial snapshot (model values). Otherwise, we add the result of the previous animations
+                    //FA: Uses a custom lerp function for animations that are currently transitioning because in that case the animation points have the
+                    // bone.getRotation() value as start value which we need to ignore
+                    bone.setRotationX(lerpValues(rXPoint, controller, firstRot) + (firstRot ? initialSnapshot.rotationValueX : bone.getRotationX()));
+                    bone.setRotationY(lerpValues(rYPoint, controller, firstRot) + (firstRot ? initialSnapshot.rotationValueY : bone.getRotationY()));
+                    bone.setRotationZ(lerpValues(rZPoint, controller, firstRot) + (firstRot ? initialSnapshot.rotationValueZ : bone.getRotationZ()));
                     snapshot.rotationValueX = bone.getRotationX();
                     snapshot.rotationValueY = bone.getRotationY();
                     snapshot.rotationValueZ = bone.getRotationZ();
@@ -87,12 +91,9 @@ public class AnimationProcessorOverride {
 
                 // If there's any position points for this bone
                 if (pXPoint != null && pYPoint != null && pZPoint != null) {
-                    bone.setPositionX(
-                            MathUtil.lerpValues(pXPoint, controller.easingType, controller.customEasingMethod) + (firstPos ? 0 : bone.getPositionX()));
-                    bone.setPositionY(
-                            MathUtil.lerpValues(pYPoint, controller.easingType, controller.customEasingMethod) + (firstPos ? 0 : bone.getPositionY()));
-                    bone.setPositionZ(
-                            MathUtil.lerpValues(pZPoint, controller.easingType, controller.customEasingMethod) + (firstPos ? 0 : bone.getPositionZ()));
+                    bone.setPositionX(lerpValues(pXPoint, controller, firstPos) + (firstPos ? 0 : bone.getPositionX()));
+                    bone.setPositionY(lerpValues(pYPoint, controller, firstPos) + (firstPos ? 0 : bone.getPositionY()));
+                    bone.setPositionZ(lerpValues(pZPoint, controller, firstPos) + (firstPos ? 0 : bone.getPositionZ()));
                     snapshot.positionOffsetX = bone.getPositionX();
                     snapshot.positionOffsetY = bone.getPositionY();
                     snapshot.positionOffsetZ = bone.getPositionZ();
@@ -103,9 +104,9 @@ public class AnimationProcessorOverride {
 
                 // If there's any scale points for this bone
                 if (sXPoint != null && sYPoint != null && sZPoint != null) {
-                    bone.setScaleX(MathUtil.lerpValues(sXPoint, controller.easingType, controller.customEasingMethod) * (firstScale ? 1 : bone.getScaleX()));
-                    bone.setScaleY(MathUtil.lerpValues(sYPoint, controller.easingType, controller.customEasingMethod) * (firstScale ? 1 : bone.getScaleY()));
-                    bone.setScaleZ(MathUtil.lerpValues(sZPoint, controller.easingType, controller.customEasingMethod) * (firstScale ? 1 : bone.getScaleZ()));
+                    bone.setScaleX(lerpValues(sXPoint, controller, firstScale) * (firstScale ? 1 : bone.getScaleX()));
+                    bone.setScaleY(lerpValues(sYPoint, controller, firstScale) * (firstScale ? 1 : bone.getScaleY()));
+                    bone.setScaleZ(lerpValues(sZPoint, controller, firstScale) * (firstScale ? 1 : bone.getScaleZ()));
                     snapshot.scaleValueX = bone.getScaleX();
                     snapshot.scaleValueY = bone.getScaleY();
                     snapshot.scaleValueZ = bone.getScaleZ();
@@ -115,5 +116,24 @@ public class AnimationProcessorOverride {
                 }
             }
         }
+    }
+
+    private static float lerpValues(AnimationPoint animationPoint, AnimationController<?> controller, boolean first) {
+        if (animationPoint.currentTick >= animationPoint.animationEndTick) {
+            return (float) animationPoint.animationEndValue;
+        }
+
+        EasingType easingType = controller.easingType;
+        DoubleUnaryOperator customEasingMethod = controller.customEasingMethod;
+        double startValue = !first && controller.getAnimationState() == AnimationState.Transitioning ? 0 : animationPoint.animationStartValue;
+        if (easingType == EasingType.CUSTOM && customEasingMethod != null) {
+            return MathUtil.lerpValues(customEasingMethod.applyAsDouble(animationPoint.currentTick / animationPoint.animationEndTick),
+                    startValue, animationPoint.animationEndValue);
+        } else if (easingType == EasingType.NONE && animationPoint.keyframe != null) {
+            easingType = animationPoint.keyframe.easingType;
+        }
+        double ease = EasingManager.ease(animationPoint.currentTick / animationPoint.animationEndTick, easingType,
+                animationPoint.keyframe == null ? null : animationPoint.keyframe.easingArgs);
+        return MathUtil.lerpValues(ease, startValue, animationPoint.animationEndValue);
     }
 }
