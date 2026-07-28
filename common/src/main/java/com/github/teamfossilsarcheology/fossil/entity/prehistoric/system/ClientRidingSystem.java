@@ -1,0 +1,331 @@
+package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system;
+
+import com.github.teamfossilsarcheology.fossil.client.gui.debug.DebugScreen;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.LinkedList;
+
+public class ClientRidingSystem {
+    private static final int TAIL_ROTATION_DELAY = 4;
+    private final Prehistoric dino;
+    private final LinkedList<Float> tailRotations = new LinkedList<>();
+    private Vec3 prevVelocity = Vec3.ZERO;
+    private int sprintTriggerTime;
+    private boolean sprinting;
+    private float playerJumpPendingScale;
+
+
+    public ClientRidingSystem(Prehistoric dino) {
+        this.dino = dino;
+    }
+
+    public void tick(LivingEntity rider) {
+        //TODO: Double W
+        if (this.sprintTriggerTime > 0) {
+            this.sprintTriggerTime--;
+        }
+        if (!isSprinting()) {
+            /*if (this.sprintTriggerTime <= 0 && !Minecraft.getInstance().options.keySprint.isDown()) {
+                this.sprintTriggerTime = 7;
+            } else {
+                setSprinting(true);
+            }*/
+        }
+        if (!isSprinting() && Minecraft.getInstance().options.keySprint.isDown() && !(dino instanceof PrehistoricFlying)) {
+            setSprinting(true);
+            dino.setSprinting(true);
+        }
+        if (isSprinting() && rider.zza <= 0) {
+            setSprinting(false);
+            dino.setSprinting(false);
+        }
+    }
+
+    public void tickLand(LivingEntity rider) {
+        double direction = Mth.sign(rider.zza);
+        float riderYRot = Mth.wrapDegrees(rider.getYRot());
+        float targetYRot = riderYRot + (DebugScreen.rotate ? 90 : 0);
+        float maxTurn = dino.getMaxTurnDistancePerTick();
+        if (direction < 0) {
+            //Slow down turn while walking backwards
+            maxTurn /= 2;
+        }
+        if (tailRotations.isEmpty()) {
+            tailRotations.add(dino.getYRot());
+        }
+        //is moving?
+        if (direction != 0) {
+            dino.setYRot(rotlerp(dino.getYRot(), targetYRot, maxTurn));
+            //Tail rotations are delayed by some ticks
+
+            float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), riderYRot), -45, 45);
+            headTarget = direction < 0 ? -headTarget : headTarget;
+            dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
+
+            float tail = dino.yHeadRot;
+            if (direction < 0) {
+                //flip tail but turn it only half as wide
+                tail += 1.5f * (Mth.degreesDifference(dino.yHeadRot, dino.getYRot()));
+            }
+            tailRotations.add(tail);
+        } else {
+            dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
+            tailRotations.add(Mth.approachDegrees(tailRotations.getLast(), dino.getYRot(), 5));
+        }
+
+        dino.yBodyRot = dino.getYRot();
+        if (tailRotations.size() > TAIL_ROTATION_DELAY) {//TODO: Maybe move this to a separate class. Could initialize first entry
+            tailRotations.pop();
+        }
+
+        //Faster acceleration while sprinting (but also higher max speed)
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() ? dino.attributes().sprintMod() * 2.5 : 1);
+        float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
+        //Slower while walking backwards
+        accelerationTicks = direction < 0 ? accelerationTicks * 2 : accelerationTicks;
+        Vec3 targetVelocitay = new Vec3(0, 0, direction * speed / accelerationTicks);
+        //Slow down mob while turning. Similar to SmoothTurningMoveControl
+        //Turn of 180 becomes 180-maxTurn to speed up smaller mobs
+        float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
+        float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
+        boolean slowDownTargetVelocity = true;//TODO: Probably stick with this option
+        if (slowDownTargetVelocity) {
+            targetVelocitay = targetVelocitay.multiply(turnMod, 1, turnMod);
+        }
+        Vec3 newVelocity = prevVelocity.add(targetVelocitay);
+        if (!slowDownTargetVelocity) {
+            //TODO: Use turnmod end = 0.9 for walking and 0.95 for sprinting. Or maybe subtract constant value instead. Or scale slowdown based on speed
+            newVelocity = newVelocity.multiply(turnMod, 1, turnMod);
+        }
+        //Slow down mob when no movement key is pressed or when switching from sprinting to walking
+        if (rider.zza == 0 || newVelocity.z > speed || newVelocity.z < -speed / 2) { //TODO: Or horizontalDistance since newVelocity laready has a x component?
+            float friction = dino.level.getBlockState(getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction();
+            friction = Mth.lerp(friction, 0.86f, 0.95f);
+            newVelocity = newVelocity.multiply(friction, 1, friction);
+        }
+
+        newVelocity = calcGravity(newVelocity);
+        newVelocity = tickJump(newVelocity);
+
+        //Remember velocity without rotation
+        prevVelocity = newVelocity;
+        //Rotate velocity vector
+        Vec3 targetMoveDelta = getInputVector(newVelocity, dino.getYRot());
+        dino.setDeltaMovement(targetMoveDelta.multiply(1, 1 / 0.98f, 1));
+        dino.move(MoverType.SELF, dino.getDeltaMovement());
+        dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+        //TODO: Collision detection
+
+    }
+
+    public void waterTravel(LivingEntity rider) {
+        boolean fastInWater = dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC;
+        float targetYRot = rider.getYRot() + (DebugScreen.rotate ? 90 : 0);
+        float maxTurn = dino.getMaxTurnDistancePerTick() * 0.75f;
+        dino.setYRot(rotlerp(dino.getYRot(), targetYRot, maxTurn));
+        dino.yBodyRot = dino.getYRot();
+        dino.yHeadRot = rider.getYRot();
+        //Tail rotations are delayed by some ticks
+        tailRotations.add(rider.getYRot());
+        if (tailRotations.size() > TAIL_ROTATION_DELAY) {
+            tailRotations.pop();
+        }
+        //Limit x rotation to ensure the players view isn't blocked
+        dino.setXRot(Mth.clamp(rider.getXRot(), -75f, 75f));
+
+        final float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
+        Vec3 look = calculateViewVector(rider.getXRot(), dino.getYRot());
+        //Vertical speed is proportional to look angle
+        double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
+        if (isSprinting()) {
+            speed *= dino.attributes().sprintMod();
+            yVelocity *= dino.attributes().sprintMod();
+        }
+        if (!dino.level.getFluidState(dino.blockPosition().above(2)).is(FluidTags.WATER)) {
+            //Prevent the mob from rising above the water
+            //TODO: Different mobs might need different distance
+            yVelocity = Math.min(0, yVelocity);
+        }
+        double targetSpeed = Mth.sign(rider.zza) * speed / accelerationTicks;
+        double zVelocity = prevVelocity.z + targetSpeed;
+        float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
+        float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.9f);
+        zVelocity *= turnMod;
+        if (rider.zza == 0 || zVelocity > speed) {
+            //Slow down mob when no movement key is pressed or when switching from sprinting to walking
+            final float friction = 0.915f;//Water friction
+            zVelocity *= friction;
+        }
+        prevVelocity = new Vec3(0, 0, zVelocity);
+        Vec3 targetMoveDelta = new Vec3(zVelocity * look.x, yVelocity, zVelocity * look.z);
+        dino.setDeltaMovement(targetMoveDelta);
+        dino.move(MoverType.SELF, dino.getDeltaMovement());
+        dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+    }
+
+    public void airTravel(LivingEntity rider) {
+
+    }
+
+    private Vec3 calcGravity(Vec3 vec3) {
+        if (dino.isOnGround()) {
+            vec3 = new Vec3(vec3.x, 0, vec3.z);
+        }
+        double d = 0.08;
+        if (dino.getDeltaMovement().y <= 0.0 && dino.hasEffect(MobEffects.SLOW_FALLING)) {
+            d = 0.01;
+            dino.resetFallDistance();
+        }
+        double q = vec3.y;
+        if (dino.hasEffect(MobEffects.LEVITATION)) {
+            q += (0.05 * (double) (dino.getEffect(MobEffects.LEVITATION).getAmplifier() + 1) - vec3.y) * 0.2;
+            dino.resetFallDistance();
+        } else if (dino.level.isClientSide && !dino.level.hasChunkAt(getBlockPosBelowThatAffectsMyMovement())) {
+            if (dino.getY() > dino.level.getMinBuildHeight()) {
+                q = -0.1;
+            } else {
+                q = 0.0;
+            }
+        } else if (!dino.isNoGravity()) {
+            q -= d;
+        }
+        return new Vec3(vec3.x, q * 0.98, vec3.z);
+    }
+
+    private Vec3 tickJump(Vec3 vec3) {
+        if (playerJumpPendingScale > 0) {
+            double newYMovement = playerJumpPendingScale * dino.getFullJumpStrength() + dino.getJumpBoostPower();
+            if (dino.isOnGround()) {
+                vec3 = new Vec3(vec3.x, newYMovement, vec3.z);
+            }
+            playerJumpPendingScale = 0;
+            //TODO: Fall damage reset
+        }
+        return vec3;
+    }
+
+    private void doJump(double upwardMovement, double forwardMovement) {
+        dino.hasImpulse = true;
+        if (forwardMovement > 0) {
+            float h = Mth.sin(dino.getYRot() * Mth.DEG_TO_RAD);
+            float i = Mth.cos(dino.getYRot() * Mth.DEG_TO_RAD);
+            dino.setDeltaMovement(dino.getDeltaMovement().add(-0.4f * h * playerJumpPendingScale, upwardMovement, 0.4f * i * playerJumpPendingScale));
+        } else {
+            dino.setDeltaMovement(dino.getDeltaMovement().x, upwardMovement, dino.getDeltaMovement().z);
+        }
+    }
+
+    public void onPlayerJump(int jumpPower) {
+        playerJumpPendingScale = jumpPower >= 90 ? 1.0f : 0.4f + 0.4f * jumpPower / 90.0f;
+    }
+
+    public float getDelayedTailRotation(float partialTick) {
+        if (tailRotations.size() < TAIL_ROTATION_DELAY) {
+            return dino.getYRot();
+        }
+        float prev = tailRotations.get(1);
+        float current = tailRotations.get(0);
+        //Can't use Mth.lerp since current can be -180 and prev can be +180
+        return Mth.wrapDegrees(current + partialTick * Mth.degreesDifference(current, prev));
+    }
+
+    public float getTailRotationDelta(float partialTick) {
+        return Mth.wrapDegrees(getDelayedTailRotation(partialTick) - Mth.lerp(partialTick, dino.yBodyRotO, dino.yBodyRot));
+    }
+
+    public float getHeadRotationDelta(float partialTick) {
+        return Mth.wrapDegrees(Mth.lerp(partialTick, dino.yHeadRotO, dino.yHeadRot) - Mth.lerp(partialTick, dino.yBodyRotO, dino.yBodyRot));
+    }
+
+    public boolean isSprinting() {
+        return sprinting;
+    }
+
+    public void setSprinting(boolean sprinting) {
+        this.sprinting = sprinting;
+    }
+
+    private BlockPos getBlockPosBelowThatAffectsMyMovement() {
+        return new BlockPos(dino.position().x, dino.getBoundingBox().minY - 0.5000001, dino.position().z);
+    }
+
+    protected final Vec3 calculateViewVector(float xRot, float yRot) {
+        float f = xRot * (float) (Math.PI / 180.0);
+        float g = -yRot * (float) (Math.PI / 180.0);
+        float h = Mth.cos(g);
+        float i = Mth.sin(g);
+        float j = Mth.cos(f);
+        float k = Mth.sin(f);
+        return new Vec3((i * j), (-k), (h * j));
+    }
+
+    private static Vec3 getInputVector(Vec3 relative, float facing) {
+        double d = relative.lengthSqr();
+        if (d < 1.0E-7) {
+            return Vec3.ZERO;
+        } else {
+            float sin = Mth.sin(facing * Mth.DEG_TO_RAD);
+            float cos = Mth.cos(facing * Mth.DEG_TO_RAD);
+            return new Vec3(relative.x * cos - relative.z * sin, relative.y, relative.z * cos + relative.x * sin);
+        }
+    }
+
+    /**
+     * Attempt to rotate the first angle to become the second angle, but only allow overall direction change to at max be third parameter
+     */
+    private static float rotlerp(float sourceAngle, float targetAngle, float maximumChange) {
+        float f = Mth.wrapDegrees(targetAngle - sourceAngle);
+        if (f > maximumChange) {
+            f = maximumChange;
+        }
+
+        if (f < -maximumChange) {
+            f = -maximumChange;
+        }
+
+        float g = sourceAngle + f;
+        if (g < 0.0F) {
+            g += 360.0F;
+        } else if (g > 360.0F) {
+            g -= 360.0F;
+        }
+
+        return g;
+    }
+
+    /**
+     * Attempt to rotate the first angle to become the second angle, but only allow overall direction change to at max be third parameter
+     */
+    private static float rotlerp2(float sourceAngle, float targetAngle, float maximumChange) {
+        float f = Mth.wrapDegrees(targetAngle - sourceAngle);
+        if (f > maximumChange) {
+            f = maximumChange;
+        }
+
+        if (f < -maximumChange) {
+            f = -maximumChange;
+        }
+
+        float g = sourceAngle + f;
+        if (g < -360.0F) {
+            g += 360.0F;
+        } else if (g > 360.0F) {
+            g -= 360.0F;
+        }
+
+        return g;
+    }
+}
