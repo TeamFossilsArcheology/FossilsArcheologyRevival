@@ -91,10 +91,8 @@ public class ClientRidingSystem {
         }
 
         //Faster acceleration while sprinting (but also higher max speed)
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() ? dino.attributes().sprintMod() * 2.5 : 1);
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() && !dino.horizontalCollision ? dino.attributes().sprintMod() * 2.5 : 1);
         float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
-        //Slower while walking backwards
-        accelerationTicks = direction < 0 ? accelerationTicks * 2 : accelerationTicks;
         Vec3 targetVelocitay = new Vec3(0, 0, direction * speed / accelerationTicks);
         //Slow down mob while turning. Similar to SmoothTurningMoveControl
         //Turn of 180 becomes 180-maxTurn to speed up smaller mobs
@@ -102,18 +100,22 @@ public class ClientRidingSystem {
         float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
         boolean slowDownTargetVelocity = true;//TODO: Probably stick with this option
         if (slowDownTargetVelocity) {
-            targetVelocitay = targetVelocitay.multiply(turnMod, 1, turnMod);
+            targetVelocitay = targetVelocitay.multiply(0, 0, turnMod);
         }
         Vec3 newVelocity = prevVelocity.add(targetVelocitay);
         if (!slowDownTargetVelocity) {
             //TODO: Use turnmod end = 0.9 for walking and 0.95 for sprinting. Or maybe subtract constant value instead. Or scale slowdown based on speed
-            newVelocity = newVelocity.multiply(turnMod, 1, turnMod);
+            newVelocity = newVelocity.multiply(0, 1, turnMod);
         }
-        //Slow down mob when no movement key is pressed or when switching from sprinting to walking
-        if (rider.zza == 0 || newVelocity.z > speed || newVelocity.z < -speed / 2) { //TODO: Or horizontalDistance since newVelocity laready has a x component?
+        //Slow down mob when no movement key is pressed or when reversing. Subtract a constant value to stop walking faster than sprinting
+        if (direction == 0 || direction != Mth.sign(newVelocity.z)) {
+            newVelocity = new Vec3(0, newVelocity.y, Math.max(0, newVelocity.z - Mth.sign(newVelocity.z) * 0.01));
+        }
+        //Slow down mob when no movement key is pressed or when switching from sprinting to walking. Also enforce a lower max speed when walking backwards
+        if (direction == 0 || newVelocity.z > speed || newVelocity.z < -speed / 2) {
             float friction = dino.level.getBlockState(getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction();
             friction = Mth.lerp(friction, 0.86f, 0.95f);
-            newVelocity = newVelocity.multiply(friction, 1, friction);
+            newVelocity = newVelocity.multiply(0, 1, friction);
         }
 
         newVelocity = calcGravity(newVelocity);
@@ -126,7 +128,7 @@ public class ClientRidingSystem {
         dino.setDeltaMovement(targetMoveDelta.multiply(1, 1 / 0.98f, 1));
         dino.move(MoverType.SELF, dino.getDeltaMovement());
         dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
-        //TODO: Collision detection
+        //TODO: Extract methods
 
     }
 
