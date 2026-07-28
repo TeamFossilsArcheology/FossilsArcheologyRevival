@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import net.minecraft.world.entity.Mob;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
@@ -48,7 +49,7 @@ public class AnimationHolder {
         return lookup.contains(animationName);
     }
 
-    public AnimationInfo getRandomAnimation(Mob entity) {
+    public @Nullable AnimationInfo getRandomAnimation(Mob entity) {
         if (!babyAnimations.isEmpty() && entity.isBaby()) {
             return getRandomAnimation(babyAnimations, entity.getRandom());
         } else if (!waterAnimations.isEmpty() && entity.isInWater()) {
@@ -59,7 +60,14 @@ public class AnimationHolder {
         return getRandomAnimation(animations, entity.getRandom());
     }
 
-    private static AnimationInfo getRandomAnimation(NavigableMap<Double, AnimationInfo> map, Random random) {
-        return map.higherEntry(random.nextDouble(map.lastKey())).getValue();
+    private static @Nullable AnimationInfo getRandomAnimation(NavigableMap<Double, AnimationInfo> map, Random random) {
+        if (map.isEmpty()) {
+            return null;
+        }
+        var entry = map.higherEntry(random.nextDouble(map.lastKey()));
+        if (entry == null) {
+            return null;
+        }
+        return entry.getValue();
     }
 }
