@@ -25,6 +25,11 @@ public class Desmatosuchus extends Prehistoric {
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.DESMATOSUCHUS;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.8f;
     }/*
 
     @Nullable

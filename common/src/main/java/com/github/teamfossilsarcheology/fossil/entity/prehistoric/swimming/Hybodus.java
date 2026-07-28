@@ -1,9 +1,11 @@
-package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
+package com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming;
 
 import com.github.teamfossilsarcheology.fossil.entity.ai.DinoHurtByTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimmingBucketable;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 
 public class Hybodus extends PrehistoricSwimmingBucketable {
@@ -21,6 +23,11 @@ public class Hybodus extends PrehistoricSwimmingBucketable {
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.HYBODUS;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.45f;
     }/*
 
     @Nullable

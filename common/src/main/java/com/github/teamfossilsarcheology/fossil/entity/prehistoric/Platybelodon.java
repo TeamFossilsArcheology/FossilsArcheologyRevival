@@ -41,6 +41,11 @@ public class Platybelodon extends Prehistoric {
     }
 
     @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.75f;
+    }
+
+    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.1f : super.getGenderedScale();
     }

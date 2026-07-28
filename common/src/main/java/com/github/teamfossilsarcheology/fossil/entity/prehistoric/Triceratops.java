@@ -39,6 +39,11 @@ public class Triceratops extends Prehistoric {
         return PrehistoricEntityInfo.TRICERATOPS;
     }
 
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.65f;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

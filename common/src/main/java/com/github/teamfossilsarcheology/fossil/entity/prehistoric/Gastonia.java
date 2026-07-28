@@ -25,6 +25,11 @@ public class Gastonia extends Prehistoric {
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.GASTONIA;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.75f;
     }/*
 
     @Nullable

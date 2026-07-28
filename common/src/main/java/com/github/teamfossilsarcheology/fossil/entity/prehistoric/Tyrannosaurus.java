@@ -46,6 +46,11 @@ public class Tyrannosaurus extends Prehistoric {
         return 2;
     }
 
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.9f;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

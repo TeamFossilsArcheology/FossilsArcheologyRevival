@@ -41,6 +41,11 @@ public class Ceratosaurus extends Prehistoric {
         return 1.25f;
     }
 
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.9f;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

@@ -31,6 +31,11 @@ public class Gastornis extends Prehistoric {
         return PrehistoricEntityInfo.GASTORNIS;
     }
 
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.95f;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

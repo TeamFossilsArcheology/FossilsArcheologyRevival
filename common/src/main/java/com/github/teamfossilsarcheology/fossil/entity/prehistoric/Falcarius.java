@@ -25,6 +25,11 @@ public class Falcarius extends Prehistoric {
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.FALCARIUS;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight();
     }/*
 
     @Nullable

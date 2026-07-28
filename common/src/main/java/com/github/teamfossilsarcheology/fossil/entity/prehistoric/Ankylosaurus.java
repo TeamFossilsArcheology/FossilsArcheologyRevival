@@ -72,6 +72,12 @@ public class Ankylosaurus extends Prehistoric {
             return false;*/
         return getAllAnimations().get(ATTACK_FRONT_RIGHT);
     }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.65f;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
