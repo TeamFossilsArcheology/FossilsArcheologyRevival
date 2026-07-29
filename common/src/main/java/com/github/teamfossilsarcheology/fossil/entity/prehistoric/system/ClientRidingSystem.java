@@ -179,21 +179,38 @@ public class ClientRidingSystem {
     }
 
     public void waterTravel(LivingEntity rider) {
-        boolean fastInWater = dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC;
-        float targetYRot = rider.getYRot() + (DebugScreen.rotate ? 90 : 0);
+        double direction = Mth.sign(rider.zza);
+        float riderYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick() * 0.75f;
-        dino.setYRot(rotlerp(dino.getYRot(), targetYRot, maxTurn));
-        dino.yBodyRot = dino.getYRot();
-        dino.yHeadRot = rider.getYRot();
-        //Tail rotations are delayed by some ticks
-        tailRotations.add(rider.getYRot());
-        if (tailRotations.size() > TAIL_ROTATION_DELAY) {
-            tailRotations.pop();
-        }
         //Limit x rotation to ensure the players view isn't blocked
         dino.setXRot(Mth.clamp(rider.getXRot(), -75f, 75f));
 
-        final float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
+
+        if (tailRotations.isEmpty()) {
+            tailRotations.add(dino.getYRot());
+        }
+        //is moving?
+        if (direction > 0) {
+            dino.setYRot(rotlerp(dino.getYRot(), riderYRot, maxTurn));
+            //Tail rotations are delayed by some ticks
+
+            float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), riderYRot), -45, 45);
+            dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
+
+            float tail = dino.yHeadRot;
+            tailRotations.add(tail);
+        } else {
+            dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
+            tailRotations.add(Mth.approachDegrees(tailRotations.getLast(), dino.getYRot(), 5));
+        }
+
+        dino.yBodyRot = dino.getYRot();
+        if (tailRotations.size() > TAIL_ROTATION_DELAY) {
+            tailRotations.pop();
+        }
+
+
+        final float accelerationTicks = dino.getBbWidth() * 15;
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
         Vec3 look = calculateViewVector(rider.getXRot(), dino.getYRot());
         //Vertical speed is proportional to look angle
@@ -209,13 +226,17 @@ public class ClientRidingSystem {
         }
         double targetSpeed = Mth.sign(rider.zza) * speed / accelerationTicks;
         double zVelocity = prevVelocity.z + targetSpeed;
-        float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
-        float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.9f);
+        float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), riderYRot) - maxTurn);
+        float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.94f);
         zVelocity *= turnMod;
         if (rider.zza == 0 || zVelocity > speed) {
             //Slow down mob when no movement key is pressed or when switching from sprinting to walking
-            final float friction = 0.915f;//Water friction
+            final float friction = 0.915f;//Water frictionw
             zVelocity *= friction;
+        }
+        //No swimming backwards
+        if (zVelocity < 0) {
+            zVelocity = 0;
         }
         prevVelocity = new Vec3(0, 0, zVelocity);
         Vec3 targetMoveDelta = new Vec3(zVelocity * look.x, yVelocity, zVelocity * look.z);

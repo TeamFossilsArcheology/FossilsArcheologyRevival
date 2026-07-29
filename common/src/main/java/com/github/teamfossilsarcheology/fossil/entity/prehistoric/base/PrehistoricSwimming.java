@@ -21,7 +21,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -209,7 +208,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
                 timeInWater++;
                 timeOnLand = 0;
                 setNoGravity(true);
-                if (isSleeping() && level.getBlockState(blockPosition().offset(0, getBbHeight() + 1, 0)).isAir()) {
+                if (isSleeping() && level.getFluidState(blockPosition().offset(0, getBbHeight() + 1, 0)).isEmpty()) {
                     setNoGravity(false);
                 }
             } else if (onGround) {
@@ -221,6 +220,9 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             if (isDoingGrabAttack() && !isVehicle()) {
                 //Failsafe
                 setDoingGrabAttack(false);
+            }
+            if (beached && isVehicle() && getRidingPlayer() != null) {
+                getRidingPlayer().stopRiding();
             }
         } else {
             if (wasBeached != beached) {
@@ -317,13 +319,22 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     }
 
     @Override
+    public boolean isImmobile() {
+        return super.isImmobile() || (!isAmphibious() && isOnGround());
+    }
+
+    @Override
     public void travel(Vec3 travelVector) {
-        if (isImmobile() && !isVehicle() || !isAmphibious() && !isInWater()) {
+        if (isImmobile() && !isVehicle() || (!isAmphibious() && !isInWater())) {
             super.travel(Vec3.ZERO);
             return;
         }
+        if (isAmphibious() && !isInWater()) {
+            super.travel(travelVector);
+            return;
+        }
         LivingEntity rider = (LivingEntity) getControllingPassenger();
-        if (rider == null || !canBeControlledByRider() || (isControlledByLocalInstance() && !steering.trySteering(rider))) {
+        if (rider == null || !canBeControlledByRider()) {
             if (isEffectiveAi() && isInWater()) {
                 moveRelative(getSpeed(), travelVector);
                 move(MoverType.SELF, getDeltaMovement());
@@ -337,21 +348,11 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             }
             return;
         }
-        if (!isInWater()) {
-            super.travel(travelVector);
-            return;
+        if (level.isClientSide) {
+            ridingSystem.tick(rider);
+            ridingSystem.waterTravel(rider);
         }
-        setYRot(rider.getYRot());
-        yRotO = getYRot();
-        setXRot(rider.getXRot() * 0.5f);
-        setRot(getYRot(), getXRot());
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
-        float newStrafeMovement = rider.xxa * 0.5f;
-        float newForwardMovement = rider.zza;
         if (isControlledByLocalInstance()) {
-            setSpeed((float) getAttributeValue(Attributes.MOVEMENT_SPEED));
-            steering.waterTravel(new Vec3(newStrafeMovement, travelVector.y, newForwardMovement), (Player) rider);
         } else {
             setDeltaMovement(Vec3.ZERO);
             calculateEntityAnimation(this, this instanceof FlyingAnimal);
@@ -384,11 +385,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             }
 
         }
-    }
-
-    @Override
-    public boolean canBeControlledByRider() {
-        return !isAmphibious() ? isInWater() && super.canBeControlledByRider() : super.canBeControlledByRider();
     }
 
     public boolean isBeached() {
@@ -425,6 +421,9 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::grabAttackPredicate));
+        if (data().canBeRidden()) {
+            data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
+        }
     }
 
     @Override

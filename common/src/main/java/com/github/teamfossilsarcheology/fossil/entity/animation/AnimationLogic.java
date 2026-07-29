@@ -297,6 +297,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         if (animationSpeed <= 0.1) {
             //The transition to idle works better than slowing down the animation
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
+            animationSpeed = 1;
         } else {
             if (animationSpeed < prevAnimationSpeeds.getOrDefault(controller.getName(), 0f) - Mth.EPSILON) {
                 //Add some inertia to prevent sudden animation stops
