@@ -41,7 +41,7 @@ public class PassiveFoodGoal extends MoveToFoodGoal {
         entity.heal(0.1f);
         if (entity.level.getGameTime() > animEndTick) {
             AnimationInfo animationInfo = entity.nextEatingAnimation();
-            entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+            entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
             animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
         }
     }

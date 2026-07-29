@@ -399,10 +399,10 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
             }
             return PlayState.CONTINUE;
         });
-        registerEatingListeners(ctrl);
         data.addAnimationController(ctrl);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        registerEatController(data);
     }
 
     class MeganeuraSleepSystem extends SleepSystem {

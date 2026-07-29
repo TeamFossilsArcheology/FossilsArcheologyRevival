@@ -1621,20 +1621,43 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     public void registerControllers(AnimationData data) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, animationLogic::landPredicate);
-        registerEatingListeners(controller);
+        registerGenericListeners(controller);
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, animationLogic::attackPredicate));
         if (data().canBeRidden()) {
             data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
         }
+        registerEatController(data);
     }
 
     /**
      * Calls an additional particle listener
      */
-    protected void registerEatingListeners(AnimationController<? extends IAnimatable> controller, Consumer<String> additional) {
-        controller.registerParticleListener(event -> {
+    protected void registerGenericListeners(AnimationController<? extends IAnimatable> idle, Consumer<String> additional) {
+        idle.registerParticleListener(event -> {
+            additional.accept(event.effect);
+        });
+        idle.registerSoundListener(event -> {
+            if ("call".equals(event.sound)) {
+                playAmbientSound();
+            }
+        });
+    }
+
+    protected void registerGenericListeners(AnimationController<? extends IAnimatable> idle) {
+        registerGenericListeners(idle, effect -> {
+        });
+    }
+
+    protected void registerEatController(AnimationData data) {
+        var eat = new PausableAnimationController<>(this, AnimationLogic.EAT_CTRL, 5, getAnimationLogic()::eatPredicate);
+        registerEatingListeners(eat);
+        data.addAnimationController(eat);
+    }
+
+    protected void registerEatingListeners(AnimationController<? extends IAnimatable> eat) {
+        eat.registerParticleListener(event -> {
             if ("eat".equals(event.effect)) {
                 //TODO: Could use event.script + getScale to increase the aabb size
                 AABB aabb = eatPos == null ? getBoundingBoxForCulling() : new AABB(eatPos, eatPos);
@@ -1646,20 +1669,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                     default -> Util.spawnItemParticles(level, Items.BEEF, 4, aabb);
                 }
             }
-            additional.accept(event.effect);
         });
-        controller.registerSoundListener(event -> {
+        eat.registerSoundListener(event -> {
             if ("eat".equals(event.sound)) {
                 makeEatingSounds();
             }
-            if ("call".equals(event.sound)) {
-                playAmbientSound();
-            }
-        });
-    }
-
-    protected void registerEatingListeners(AnimationController<? extends Prehistoric> controller) {
-        registerEatingListeners(controller, effect -> {
         });
     }
 

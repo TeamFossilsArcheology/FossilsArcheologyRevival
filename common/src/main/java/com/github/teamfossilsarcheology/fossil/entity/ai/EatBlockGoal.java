@@ -52,7 +52,7 @@ public class EatBlockGoal extends MoveToFoodGoal {
             entity.heal(foodAmount / 10f);
             entity.level.destroyBlock(targetPos, false);
             AnimationInfo animationInfo = entity.nextEatingAnimation();
-            entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+            entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
             animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
             done = true;
         }

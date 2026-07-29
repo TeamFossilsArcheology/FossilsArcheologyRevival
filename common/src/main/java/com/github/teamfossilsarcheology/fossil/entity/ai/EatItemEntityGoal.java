@@ -63,7 +63,7 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
             recentlyAte = true;
             if (entity.level.getGameTime() > animEndTick) {
                 AnimationInfo animationInfo = entity.nextEatingAnimation();
-                entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+                entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
                 animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
             }
         }

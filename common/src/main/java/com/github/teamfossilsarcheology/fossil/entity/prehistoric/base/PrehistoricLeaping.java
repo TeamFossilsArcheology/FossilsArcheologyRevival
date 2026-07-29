@@ -138,7 +138,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
         var controller = new PausableAnimationController<>(
                 this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::leapingPredicate);
         data.addAnimationController(controller);
-        registerEatingListeners(controller, effect -> {
+        registerGenericListeners(controller, effect -> {
             if ("land".equals(effect) && isOnGround()) {
                 BlockState below = level.getBlockState(new BlockPos(getX(), getY() - 0.2, getZ()));
                 if (below.getRenderShape() != RenderShape.INVISIBLE) {
@@ -154,6 +154,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
         });
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        registerEatController(data);
     }
 
     class LeapMoveControl extends SmoothTurningMoveControl {

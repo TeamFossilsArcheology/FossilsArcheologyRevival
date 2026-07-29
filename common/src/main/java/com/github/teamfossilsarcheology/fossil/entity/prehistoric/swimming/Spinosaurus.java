@@ -100,10 +100,11 @@ public class Spinosaurus extends PrehistoricSwimming {
     @Override
     public void registerControllers(AnimationData data) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, animationLogic::spinoPredicate);
-        registerEatingListeners(controller);
+        registerGenericListeners(controller);
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::grabAttackPredicate));
+        registerEatController(data);
     }
 
     static class SpinoAnimationLogic extends AnimationLogic<Prehistoric> {

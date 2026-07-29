@@ -424,6 +424,17 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         return PlayState.CONTINUE;
     }
 
+    public PlayState eatPredicate(AnimationEvent<Prehistoric> event) {
+        AnimationController<Prehistoric> controller = event.getController();
+        if (tryNextAnimation(controller)) {
+            return PlayState.CONTINUE;
+        }
+        if (!isAnimationDone(controller.getName())) {
+            return PlayState.CONTINUE;
+        }
+        return PlayState.STOP;
+    }
+
     public PlayState attackPredicate(AnimationEvent<Prehistoric> event) {
         AnimationController<Prehistoric> controller = event.getController();
         if (tryNextAnimation(controller)) {
