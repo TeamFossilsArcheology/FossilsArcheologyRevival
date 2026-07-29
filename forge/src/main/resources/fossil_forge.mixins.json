@@ -5,7 +5,8 @@
   "compatibilityLevel": "JAVA_17",
   "client": [
     "AbstractClientPlayerMixin", "AnimationControllerMixin", "AnimationProcessorMixin", "CameraMixin", "DebugLevelRendererMixin", "DebugMinecraftMixin", "DebugMouseHandlerMixin",
-    "GeoEntityRendererMixin", "HotbarManagerMixin", "ItemInHandRendererMixin", "ParticleAccessor", "PlayerInfoMixin", "TerrainParticleMixin", "TitleScreenMixin"
+    "GeoEntityRendererMixin", "HotbarManagerMixin", "ItemInHandRendererMixin", "ParticleAccessor", "PlayerInfoMixin", "PlayerModelMixin", "PlayerRendererMixin",
+    "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
     "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin",
