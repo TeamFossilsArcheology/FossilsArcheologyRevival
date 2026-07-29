@@ -132,6 +132,52 @@ public class ClientRidingSystem {
 
     }
 
+    public void slowWater(LivingEntity rider) {
+        double direction = Mth.sign(rider.zza);
+        float riderYRot = Mth.wrapDegrees(rider.getYRot());
+        float maxTurn = dino.getMaxTurnDistancePerTick();
+        if (tailRotations.isEmpty()) {
+            tailRotations.add(dino.getYRot());
+        }
+        if (direction > 0) {
+            dino.setYRot(rotlerp(dino.getYRot(), riderYRot, maxTurn));
+            float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), riderYRot), -45, 45);
+            dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
+            tailRotations.add(dino.yHeadRot);
+        } else {
+            dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
+            tailRotations.add(Mth.approachDegrees(tailRotations.getLast(), dino.getYRot(), 5));
+        }
+        dino.yBodyRot = dino.getYRot();
+        if (tailRotations.size() > TAIL_ROTATION_DELAY) {
+            tailRotations.pop();
+        }
+
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5;
+        //Apply gravity if too high (small dead zone above jump threshold)
+        double downwardMovement = dino.getFluidHeight(FluidTags.WATER) < dino.getFluidJumpThreshold() - 0.1 ? -0.04 : 0;
+        //Float if too low
+        double upwardMovement = dino.getFluidHeight(FluidTags.WATER) > dino.getFluidJumpThreshold() ? 0.04 : 0;
+        //Float when hitting a wall to get out of the water
+        upwardMovement += dino.horizontalCollision ? 0.15 : 0;
+        Vec3 newVelocity = new Vec3(0, downwardMovement + upwardMovement, prevVelocity.z + (direction * speed / 20));
+        //Slow down mob when no movement key is pressed or when max speed is reached
+        if (direction == 0 || newVelocity.z > speed) {
+            final float friction = 0.915f;//Water friction
+            newVelocity = newVelocity.multiply(0, 1, friction);
+        }
+        //No swimming backwards
+        if (newVelocity.z < 0) {
+            newVelocity = new Vec3(0, newVelocity.y, 0);
+        }
+
+        prevVelocity = newVelocity;
+        Vec3 targetMoveDelta = getInputVector(newVelocity, dino.getYRot());
+        dino.setDeltaMovement(targetMoveDelta);
+        dino.move(MoverType.SELF, dino.getDeltaMovement());
+        dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+    }
+
     public void waterTravel(LivingEntity rider) {
         boolean fastInWater = dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC;
         float targetYRot = rider.getYRot() + (DebugScreen.rotate ? 90 : 0);

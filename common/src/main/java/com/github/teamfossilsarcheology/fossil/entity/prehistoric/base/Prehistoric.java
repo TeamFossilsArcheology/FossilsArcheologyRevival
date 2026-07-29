@@ -132,6 +132,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public final MoodSystem moodSystem = registerSystem(new MoodSystem(this));
     public final SleepSystem sleepSystem = registerSystem(createSleepSystem());
     public final SitSystem sitSystem = registerSystem(new SitSystem(this));
+    public final ClientRidingSystem ridingSystem;
     protected final WhipSteering steering = new WhipSteering(this);
     private final AnimationLogic<Prehistoric> animationLogic = new AnimationLogic<>(this);
     private final InstructionSystem instructionSystem = registerSystem(new InstructionSystem(this));
@@ -165,6 +166,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             this.getNavigation().getNodeEvaluator().setCanFloat(true);
         }
         setPersistenceRequired();
+        if (level.isClientSide) {
+            ridingSystem = new ClientRidingSystem(this);
+        } else {
+            ridingSystem = null;
+        }
     }
 
     protected Prehistoric(EntityType<? extends Prehistoric> entityType, Level level) {
@@ -559,9 +565,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     public void positionRider(Entity passenger) {
         super.positionRider(passenger);
-        if (canBeControlledByRider() && passenger instanceof LivingEntity livingEntity) {
-            yBodyRot = livingEntity.yHeadRot;
-        }
         getEntityHitboxData().getAnchorData().getAnchorPos("rider_pos").ifPresentOrElse(pos -> {
             if (passenger instanceof Player) {
                 passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset() - 0.2, pos.z);
@@ -623,44 +626,44 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             super.travel(travelVector);
             return;
         }
-        setYRot(rider.getYRot());
-        yRotO = getYRot();
-        setXRot(rider.getXRot() * 0.5f);
-        setRot(getYRot(), getXRot());
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
-        float newStrafeMovement = rider.xxa * 0.5f;
-        float newForwardMovement = rider.zza;
-        boolean fastInWater = aiMovingType() == Moving.AQUATIC || aiMovingType() == Moving.SEMI_AQUATIC;
-        if (playerJumpPendingScale > 0) {
-            double newYMovement = getJumpStrength() * playerJumpPendingScale * getBlockJumpFactor() + getJumpBoostPower();
-            if (isInWater()) {
-                if (fastInWater) {
-                    doJump(newYMovement, newForwardMovement);
-                } else {
-                    doJump(newYMovement / 2, newForwardMovement / 2);
-                }
-            } else if (isOnGround()) {
-                doJump(newYMovement, newForwardMovement);
-            }
-            playerJumpPendingScale = 0;
-            //TODO: Fall damage reset
-        }
-        if (isControlledByLocalInstance()) {
-            setSpeed((float) getAttributeValue(Attributes.MOVEMENT_SPEED));
-            Vec3 newMovement = new Vec3(newStrafeMovement, travelVector.y, newForwardMovement).scale(0.5);
-            if (isInWater()) {
-                steering.slowWaterTravel(newMovement);
+        if (level.isClientSide) {
+            ridingSystem.tick(rider);
+
+            if (aiMovingType() == Moving.AQUATIC) {
+                ridingSystem.waterTravel(rider);
+            } else if (hasToSwim()) {
+                ridingSystem.slowWater(rider);
             } else {
-                super.travel(newMovement);
+                ridingSystem.tickLand(rider);
             }
+        }
+    }
+
+
+    private boolean hasToSwim() {
+        if (aiMovingType() != PrehistoricEntityInfoAI.Moving.AQUATIC) {
+            //Shouldn't be called by purely aquatic mobs but just to be sure
+            return true;
+        }
+        int maxWaterHeightToStand = Math.max(0, Mth.floor(getEyeHeight() - 0.12));
+        if (isInWater() && (isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0)) {
+            return true;
         } else {
-            setDeltaMovement(Vec3.ZERO);
-            calculateEntityAnimation(this, this instanceof FlyingAnimal);
+            BlockPos groundPos = null;
+            //Find ground
+            for (int i = 1; i <= maxWaterHeightToStand; i++) {
+                BlockPos below = blockPosition().below(i);
+                if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                    groundPos = below;
+                    break;
+                }
+            }
+            //If water column above ground too high
+            if (groundPos == null || !level.getFluidState(groundPos.above(maxWaterHeightToStand)).isEmpty()) {
+                return true;
+            }
         }
-        if (isOnGround()) {
-            playerJumpPendingScale = 0;
-        }
+        return false;
     }
 
     @Override
@@ -693,7 +696,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (useLowerFluidJumpThreshold) {
             return super.getFluidJumpThreshold();
         }
-        return 0.7 * getBbHeight();
+        return 0.9 * getEyeHeight();
     }
 
     private void setUseLowerFluidJumpThreshold(boolean b) {
