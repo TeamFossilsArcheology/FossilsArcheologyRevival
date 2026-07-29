@@ -38,7 +38,7 @@ public class Dimorphodon extends PrehistoricFlying {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * 0.8f;
+        return getBbHeight() * (isInWater() ? 0.75f : 0.8f);
     }
 
     @Override

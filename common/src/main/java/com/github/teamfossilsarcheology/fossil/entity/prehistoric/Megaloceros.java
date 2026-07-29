@@ -51,6 +51,11 @@ public class Megaloceros extends Prehistoric {
     }
 
     @Override
+    public double getFluidJumpThreshold() {
+        return super.getFluidJumpThreshold() * 0.85;
+    }
+
+    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return getBbHeight() * 0.95f;
     }

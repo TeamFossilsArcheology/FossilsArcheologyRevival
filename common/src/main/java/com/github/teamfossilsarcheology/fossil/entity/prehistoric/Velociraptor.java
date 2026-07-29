@@ -59,6 +59,11 @@ public class Velociraptor extends PrehistoricLeaping {
         return RIDE;
     }
 
+    @Override
+    public double getFluidJumpThreshold() {
+        return super.getFluidJumpThreshold() * 0.7;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

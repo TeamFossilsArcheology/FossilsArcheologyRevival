@@ -65,7 +65,7 @@ public class Compsognathus extends PrehistoricLeaping {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * 0.8f;
+        return getBbHeight() * (isInWater() ? 0.5f : 0.8f);
     }
 
     @Nullable

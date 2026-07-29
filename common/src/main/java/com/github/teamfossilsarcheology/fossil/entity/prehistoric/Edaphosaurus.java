@@ -31,13 +31,8 @@ public class Edaphosaurus extends Prehistoric {
     }
 
     @Override
-    public double getFluidJumpThreshold() {
-        return 0.3 * getBbHeight();
-    }
-
-    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * 0.7f;
+        return getBbHeight() * (isInWater() ? 0.55f : 0.7f);
     }
 
     @Nullable

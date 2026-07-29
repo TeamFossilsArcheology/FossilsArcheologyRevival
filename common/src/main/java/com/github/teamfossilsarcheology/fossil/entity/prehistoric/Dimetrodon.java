@@ -32,7 +32,7 @@ public class Dimetrodon extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * 0.6f;
+        return getBbHeight() * (isInWater() ? 0.7f : 0.6f);
     }
 
     @Nullable

@@ -41,7 +41,7 @@ public class Triceratops extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * 0.65f;
+        return getBbHeight() * (isInWater() ? 0.75f : 0.65f);
     }
 
     @Nullable

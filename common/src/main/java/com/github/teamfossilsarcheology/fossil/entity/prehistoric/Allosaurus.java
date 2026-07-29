@@ -41,6 +41,11 @@ public class Allosaurus extends Prehistoric {
         return super.getSoundVolume() * 1.25f;
     }
 
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.8f;
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {

@@ -47,8 +47,13 @@ public class Confuciusornis extends PrehistoricFlying {
     }
 
     @Override
+    public double getFluidJumpThreshold() {
+        return super.getFluidJumpThreshold() * 0.7;
+    }
+
+    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * 0.75f; //TODO: isflying (also other flyers)
+        return getBbHeight() * (isInWater() ? 0.5f : 0.75f); //TODO: isflying (also other flyers)
     }
 
     @Nullable

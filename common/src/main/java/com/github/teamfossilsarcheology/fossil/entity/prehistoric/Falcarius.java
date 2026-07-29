@@ -29,7 +29,7 @@ public class Falcarius extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight();
+        return getBbHeight() * 0.85f;
     }/*
 
     @Nullable
