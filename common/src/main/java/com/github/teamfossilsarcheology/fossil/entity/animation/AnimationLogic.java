@@ -311,10 +311,15 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 }
                 addActiveAnimation(controller.getName(), sprintAnim.animation, AnimationCategory.SPRINT, false);
             } else {
-                addActiveAnimation(controller.getName(), walkAnim.animation, AnimationCategory.WALK, false);
+                if (entity.isVehicle() && entity.getControllingPassenger() instanceof Player player && player.zza < 0) {
+                    //TODO: Properly select this animation. (Technically also need to calculate speed with bps again)
+                    addActiveAnimation(controller.getName(), entity.getAnimation(AnimationCategory.WALK_BACKWARDS).animation, AnimationCategory.WALK, false);
+                } else {
+                    addActiveAnimation(controller.getName(), walkAnim.animation, AnimationCategory.WALK, false);
+                }
             }
         }
-        return animationSpeed;
+        return Math.max(animationSpeed, 0.1);
     }
 
     public PlayState leapingPredicate(AnimationEvent<PrehistoricLeaping> event) {
@@ -505,6 +510,18 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
         newAnimation.ifPresent(newInfo -> controller.setAnimation(new AnimationBuilder().addAnimation(newInfo.animationName(), newInfo.loop ? LOOP : PLAY_ONCE)));
         return PlayState.CONTINUE;
+    }
+
+    public PlayState ridePredicate(AnimationEvent<Prehistoric> event) {
+        if (entity.isVehicle()) {//Todo: Better check, multiplayer, transition on stop
+            var ride = entity.getAnimation(AnimationCategory.RIDE);
+            if (ride != null) {
+                AnimationBuilder rideAnim = new AnimationBuilder().addAnimation(ride.animation.animationName, ride.animation.loop);
+                event.getController().setAnimation(rideAnim);
+                return PlayState.CONTINUE;
+            }
+        }
+        return PlayState.STOP;
     }
 
     public record ActiveAnimationInfo(String animationName, double endTick, AnimationCategory category,

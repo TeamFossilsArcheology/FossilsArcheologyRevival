@@ -975,6 +975,46 @@
 				}
 			}
 		},
+		"animation.triceratops.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"lowerBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*20", "head_delta_y*5"]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*15", "head_delta_y*-5"]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-20", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-20", 0]
+					}
+				}
+			}
+		},
 		"animation.triceratops.run": {
 			"loop": true,
 			"animation_length": 1,

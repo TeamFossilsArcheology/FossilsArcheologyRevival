@@ -552,9 +552,21 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         return super.canBeLeashed(player) && isOwnedBy(player);
     }
 
+    public boolean canBeRiddenBy(Player player) {
+        return isOwnedBy(player) && data().canBeRidden() && !isWeak();
+    }
+
     @Nullable
     public Player getRidingPlayer() {
         return getControllingPassenger() instanceof Player player ? player : null;
+    }
+
+    @Override
+    protected float tickHeadTurn(float yRot, float animStep) {
+        if (isVehicle()) {
+            return animStep;
+        }
+        return super.tickHeadTurn(yRot, animStep);
     }
 
     @Override
@@ -1278,10 +1290,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
         } else if (stack.is(ModItems.WHIP.get()) && aiTameType() != Taming.NONE && isAdult()) {
-            if (isOwnedBy(player) && data().canBeRidden()) {
-                if (!level.isClientSide && getRidingPlayer() == null) {
-                    player.yBodyRot = this.yBodyRot;
-                    player.setXRot(getXRot());
+            if (canBeRiddenBy(player)) {
+                if (!level.isClientSide && getRidingPlayer() == null) {;
                     player.startRiding(this);
                     sitSystem.setSitting(false);
                     sleepSystem.setSleeping(false);
@@ -1504,7 +1514,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     public float getMaxTurnDistancePerTick() {
-        return Mth.clamp(90 - getBbWidth() * 35, 5, 90);
+        return Mth.clamp(90 - Math.max(getBbWidth(), getBbHeight()) * 35, 5, 90);
     }
 
     public float getProximityToNextPathSkip() {
@@ -1606,6 +1616,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, animationLogic::attackPredicate));
+        if (data().canBeRidden()) {
+            data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
+        }
     }
 
     /**

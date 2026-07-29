@@ -4,12 +4,16 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming.Mosasaurus;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.ClientRidingSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.molang.MolangParser;
 import software.bernie.geckolib3.core.processor.IBone;
+import software.bernie.geckolib3.resource.GeckoLibCache;
 
 public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnimatableModel<T> {
     private final ResourceLocation modelLocation;
@@ -26,31 +30,37 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
 
     @Override
     public void setCustomAnimations(T animatable, int instanceId, AnimationEvent animationEvent) {
-        super.setCustomAnimations(animatable, instanceId, animationEvent);
         if (Minecraft.getInstance().isPaused()) {
             return;
         }
-        if (animatable instanceof PrehistoricSwimming && animatable.isInWater() || (animatable instanceof PrehistoricFlying flying && flying.isFlying())) {
-            if (!animatable.isVehicle()) {
-                IBone root = getAnimationProcessor().getBone("pitch_root");
-                if (root != null) {
-                    float pitch = Mth.lerp(animationEvent.getPartialTick(), animatable.xRotO, animatable.getXRot());
-                    root.setRotationX(-pitch * Mth.DEG_TO_RAD + root.getRotationX());
-                }
-            } else if (animatable instanceof PrehistoricFlying flying) {
-                IBone root = getAnimationProcessor().getBone("pitch_root");
-                if (root != null && animatable.getControllingPassenger() instanceof Player) {
-                    //TODO: I would prefer using the molang query but its very laggy
-                    //GeckoLibCache.getInstance().parser.setValue("rider_rot_x", () -> Mth.lerp(animationEvent.getPartialTick(), flying.prevPitch, flying.currentPitch));
-                    //GeckoLibCache.getInstance().parser.setValue("rider_rot_z", () -> Mth.lerp(animationEvent.getPartialTick(), flying.prevYaw, flying.currentYaw));
-
-                    float pitch = Mth.lerp(animationEvent.getPartialTick(), flying.prevPitch, flying.currentPitch);
-                    root.setRotationX(-pitch * Mth.DEG_TO_RAD + root.getRotationX());
-                    float yaw = Mth.lerp(animationEvent.getPartialTick(), flying.prevYaw, flying.currentYaw);
-                    root.setRotationZ(yaw * Mth.DEG_TO_RAD + root.getRotationZ());
-                }
+        final float partial = animationEvent.getPartialTick();
+        MolangParser molangParser = GeckoLibCache.getInstance().parser;
+        if (animatable instanceof PrehistoricSwimming && animatable.isInWater()) {
+            IBone root = getAnimationProcessor().getBone("pitch_root");
+            if (root != null) {
+                molangParser.setValue("rider_rot_x", () -> -Mth.lerp(animationEvent.getPartialTick(), animatable.xRotO, animatable.getXRot()));
+            }
+        } else if (animatable instanceof PrehistoricFlying flying && flying.isFlying() && flying.isVehicle()) {
+            IBone root = getAnimationProcessor().getBone("pitch_root");
+            if (root != null && animatable.getControllingPassenger() instanceof Player) {
+                //TODO: In 1.21.1 https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/loading/math/MolangQueries.java
+                molangParser.setValue("rider_rot_x", () -> Mth.lerp(partial, flying.prevPitch, flying.currentPitch));
+                molangParser.setValue("rider_rot_z", () -> Mth.lerp(partial, flying.prevYaw, flying.currentYaw));
             }
         }
+
+        if (animatable.data().canBeRidden() && animatable.isVehicle()) {
+            ClientRidingSystem ridingSystem = animatable.ridingSystem;
+            final float maxRotation = 45;
+            float delta = -Mth.clamp(ridingSystem.getHeadRotationDelta(partial) / maxRotation, -1, 1);
+            molangParser.setValue("head_delta_y", () -> delta);
+            float deltaTail = -Mth.clamp(ridingSystem.getTailRotationDelta(partial) / maxRotation, -1, 1);
+            molangParser.setValue("tail_delta_y", () -> deltaTail);
+            if (animatable instanceof Mosasaurus) {
+                molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
+            }
+        }
+        super.setCustomAnimations(animatable, instanceId, animationEvent);
     }
 
     @Override
