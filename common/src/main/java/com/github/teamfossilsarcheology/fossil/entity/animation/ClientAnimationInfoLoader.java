@@ -31,7 +31,7 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
     private Map<ResourceLocation, BakedAnimationInfo<ClientAnimationInfo>> clientAnimationInfos = ImmutableMap.of();
 
     public ClientAnimationInfoLoader(Gson gson) {
-        super(gson, "animations/data");
+        super(gson, "animation_data");
     }
 
     @Override
