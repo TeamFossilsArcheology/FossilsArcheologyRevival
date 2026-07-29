@@ -13,11 +13,14 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import software.bernie.geckolib3.core.builder.Animation;
+import software.bernie.geckolib3.core.keyframe.BoneAnimation;
+import software.bernie.geckolib3.core.keyframe.KeyFrame;
+import software.bernie.geckolib3.core.keyframe.VectorKeyFrameList;
 import software.bernie.geckolib3.file.AnimationFile;
 import software.bernie.geckolib3.resource.GeckoLibCache;
+import software.bernie.shadowed.eliotlash.mclib.math.IValue;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Loads dino animation server information from data/animations files
@@ -55,9 +58,15 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
                 continue;
             }
             Map<String, ClientAnimationInfo> bakedMap = new Object2ObjectOpenHashMap<>();
-            for (Map.Entry<String, Animation> animationEntry : fileEntry.getValue().animations().entrySet()) {
+            //Copy the animation set so that we can add the new backwards animation during the loop
+            for (Map.Entry<String, Animation> animationEntry : new HashSet<>(fileEntry.getValue().animations().entrySet())) {
                 double blocksPerSecond = data.getOrDefault(fileEntry.getKey(), new HashMap<>()).getOrDefault(animationEntry.getKey(), 0.0);
                 bakedMap.put(animationEntry.getKey(), new ClientAnimationInfo(animationEntry.getValue(), blocksPerSecond));
+                if (AnimationCategory.WALK.canMapAnimation(animationEntry.getKey())) {
+                    Animation backwards = createBackwardsWalk(animationEntry.getValue());
+                    fileEntry.getValue().putAnimation(backwards.animationName, backwards);
+                    bakedMap.put(backwards.animationName, new ClientAnimationInfo(backwards, blocksPerSecond));
+                }
             }
             builder.put(fileEntry.getKey(), new BakedAnimationInfo<>(bakedMap));
         }
@@ -79,5 +88,51 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
      */
     public BakedAnimationInfo<ClientAnimationInfo> getAnimations(ResourceLocation animationFile) {
         return clientAnimationInfos.getOrDefault(animationFile, EMPTY);
+    }
+
+    private Animation createBackwardsWalk(Animation walk) {
+        Animation anim = new Animation();
+        anim.animationName = walk.animationName + "_backwards";
+        anim.animationLength = walk.animationLength;
+        anim.loop = walk.loop;
+        List<BoneAnimation> bones = new ArrayList<>();
+        for (BoneAnimation boneAnimation : walk.boneAnimations) {
+            BoneAnimation newBoneAnimation = new BoneAnimation(boneAnimation.boneName);
+
+            VectorKeyFrameList<KeyFrame<IValue>> pos = new VectorKeyFrameList<>();
+            pos.xKeyFrames = reverseKeyFrames(boneAnimation.positionKeyFrames.xKeyFrames);
+            pos.yKeyFrames = reverseKeyFrames(boneAnimation.positionKeyFrames.yKeyFrames);
+            pos.zKeyFrames = reverseKeyFrames(boneAnimation.positionKeyFrames.zKeyFrames);
+            newBoneAnimation.positionKeyFrames = pos;
+
+            VectorKeyFrameList<KeyFrame<IValue>> rot = new VectorKeyFrameList<>();
+            rot.xKeyFrames = reverseKeyFrames(boneAnimation.rotationKeyFrames.xKeyFrames);
+            rot.yKeyFrames = reverseKeyFrames(boneAnimation.rotationKeyFrames.yKeyFrames);
+            rot.zKeyFrames = reverseKeyFrames(boneAnimation.rotationKeyFrames.zKeyFrames);
+            newBoneAnimation.rotationKeyFrames = rot;
+
+            VectorKeyFrameList<KeyFrame<IValue>> scale = new VectorKeyFrameList<>();
+            scale.xKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames.xKeyFrames);
+            scale.yKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames.yKeyFrames);
+            scale.zKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames.zKeyFrames);
+            newBoneAnimation.scaleKeyFrames = scale;
+
+            bones.add(newBoneAnimation);
+        }
+        anim.boneAnimations = bones;
+        anim.soundKeyFrames = reverseList(walk.soundKeyFrames);
+        anim.particleKeyFrames = reverseList(walk.particleKeyFrames);
+        anim.customInstructionKeyframes = reverseList(walk.customInstructionKeyframes);
+        return anim;
+    }
+
+    private List<KeyFrame<IValue>> reverseKeyFrames(List<KeyFrame<IValue>> list) {
+        return reverseList(list).stream().map(f -> new KeyFrame<>(f.getLength(), f.getEndValue(), f.getStartValue(), f.easingType, f.easingArgs)).toList();
+    }
+
+    private <T> List<T> reverseList(List<T> list) {
+        var newList = new ArrayList<>(list);
+        Collections.reverse(newList);
+        return newList;
     }
 }
