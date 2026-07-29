@@ -48,7 +48,7 @@ public class SitSystem extends AISystem {
         } else if (mob.aiMovingType() == Moving.SEMI_AQUATIC) {
             return mob.isInWater() || mob.isOnGround();
         } else {
-            return mob.isOnGround();
+            return !mob.isInWater() && mob.isOnGround();
         }
     }
 
