@@ -325,7 +325,7 @@ public class ClientInit {
         });
         ClientGuiEvent.RENDER_HUD.register((poseStack, v) -> {
             Minecraft mc = Minecraft.getInstance();
-            OverlayRenderer.renderHelmet(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+            //OverlayRenderer.renderHelmet(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
         });
         ClientTickEvent.CLIENT_POST.register(instance -> {
             Minecraft mc = Minecraft.getInstance();

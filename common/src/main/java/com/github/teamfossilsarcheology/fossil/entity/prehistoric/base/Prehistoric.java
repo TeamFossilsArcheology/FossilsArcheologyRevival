@@ -765,6 +765,17 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                     fleeTicks = 0;
                 }
             }
+
+            if (isVehicle() && getHunger() < getMaxHunger() * 0.25) {
+                Player rider = getRidingPlayer();
+                if (rider != null) {
+                    //TODO: Move to the serverside riding system and delay the stopRiding until actionDelay
+                    rider.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
+                    rider.stopRiding();
+                    level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
+                    startAttack();
+                }
+            }
         } else {
             aiSystems.forEach(AISystem::clientTick);
         }
@@ -1283,7 +1294,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             }
         } else if (stack.is(ModItems.WHIP.get()) && aiTameType() != Taming.NONE && isAdult()) {
             if (canBeRiddenBy(player)) {
-                if (!level.isClientSide && getRidingPlayer() == null) {;
+                if (getHunger() < getMaxHunger() * 0.25) {
+                    player.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
+                    level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
+                } else if (!level.isClientSide && getRidingPlayer() == null) {
                     player.startRiding(this);
                     sitSystem.setSitting(false);
                     sleepSystem.setSleeping(false);
@@ -1478,6 +1492,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public static final byte BEEF_PARTICLES = 64;
     public static final byte HAPPY_VILLAGER_PARTICLES = 65;
     public static final byte GROW_UP_PARTICLES = 66;
+    public static final byte ANGRY_VILLAGER_PARTICLES = 67;
 
     @Override
     public void handleEntityEvent(byte id) {
@@ -1493,6 +1508,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             Util.spawnParticles(this, ParticleTypes.HAPPY_VILLAGER, 6);
         } else if (id == GROW_UP_PARTICLES) {
             Util.spawnParticles(this, ParticleTypes.HAPPY_VILLAGER, getAgeInDays());
+        } else if (id == ANGRY_VILLAGER_PARTICLES) {
+            Util.spawnParticles(this, ParticleTypes.ANGRY_VILLAGER, 6);
         } else {
             super.handleEntityEvent(id);
         }

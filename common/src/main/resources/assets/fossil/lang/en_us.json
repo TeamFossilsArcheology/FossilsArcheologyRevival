@@ -661,6 +661,7 @@
   "entity.fossil.friendly_piglin.kill": "I have killed another creature for you!",
   "entity.fossil.friendly_piglin.summon": "My Lord! I will fight for you till the death!",
   "entity.fossil.prehistoric.tamed": "You have tamed this %s",
+  "entity.fossil.ride.too_hungry": "%s is too hungry to be ridden",
   "entity.fossil.failuresaurus": "Failuresaurus",
   "entity.fossil.javelin": "Javelin",
   "entity.fossil.poster": "Poster",

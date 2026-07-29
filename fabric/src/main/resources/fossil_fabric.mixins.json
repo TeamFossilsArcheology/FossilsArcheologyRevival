@@ -7,9 +7,9 @@
     "GeoEntityRendererMixin", "HotbarManagerMixin", "ItemInHandRendererMixin", "ParticleAccessor", "ScreenEffectRendererMixin", "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "ExplosionMixin", "JigsawPlacementMixin", "LivingEntityMixin", "MidnightConfigMixin",
-    "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin", "ServerPlayerMixin",
-    "WalkNodeEvaluatorMixin"
+    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin", "LivingEntityMixin",
+    "MidnightConfigMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin",
+    "ServerEntityMixin", "ServerPlayerMixin", "WalkNodeEvaluatorMixin"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.fabric.FabricFossilMixinPlugin",
   "injectors": {

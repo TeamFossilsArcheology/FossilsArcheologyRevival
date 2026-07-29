@@ -8,7 +8,7 @@
     "GeoEntityRendererMixin", "HotbarManagerMixin", "ItemInHandRendererMixin", "ParticleAccessor", "PlayerInfoMixin", "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "JigsawPlacementMixin",
+    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin",
     "LivingEntityMixin", "MachineContainerBlockEntityMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PathNodeDefaultsMixin", "PlayerAdvancementsMixin",
     "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin", "WalkNodeEvaluatorMixinOpt"
   ],
