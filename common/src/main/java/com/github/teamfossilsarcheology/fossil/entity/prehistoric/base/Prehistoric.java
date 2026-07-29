@@ -468,7 +468,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             setAgeInDays(((PrehistoricGroupData) spawnDataIn).ageInDays);
         }
         updateAbilities();
-        setHunger(getMaxHunger() / 2);
+        setHunger(getMaxHunger() / (reason == MobSpawnType.SPAWN_EGG ? 1 : 2));
         refreshDimensions();
         moodSystem.setPlayingCooldown(0);
         setMatingCooldown(24000);
