@@ -406,6 +406,9 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.SIT);
         } else if (entity.isInWater() && !entity.isOnGround()) {
             ActiveAnimationInfo info = addActiveAnimation(controller.getName(), AnimationCategory.SWIM, true);
+            if (info != null) {
+                additionalLogic.put(info, entity::isOnGround);
+            }
         } else if (event.isMoving()) {
             animationSpeed = addMovementAnimation(event, true);
         } else {

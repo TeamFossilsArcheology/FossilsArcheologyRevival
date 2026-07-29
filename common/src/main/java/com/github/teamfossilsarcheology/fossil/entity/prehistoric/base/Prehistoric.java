@@ -141,7 +141,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public int prevClimbTick;
     public Direction prevClimbDirection = Direction.UP;
     protected DinoMatingGoal matingGoal;
-    protected float playerJumpPendingScale;
     private int fleeTicks = 0;
     private int matingCooldown = random.nextInt(6000) + 6000;
     private int ticksClimbing = 0;
@@ -586,18 +585,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     public double getJumpStrength() {
-        return 0.3;
+        return 0.5;
     }
 
-    private void doJump(double upwardMovement, double forwardMovement) {
-        hasImpulse = true;
-        if (forwardMovement > 0) {
-            float h = Mth.sin(getYRot() * ((float) Math.PI / 180));
-            float i = Mth.cos(getYRot() * ((float) Math.PI / 180));
-            setDeltaMovement(getDeltaMovement().add(-0.4f * h * playerJumpPendingScale, upwardMovement, 0.4f * i * playerJumpPendingScale));
-        } else {
-            setDeltaMovement(getDeltaMovement().x, upwardMovement, getDeltaMovement().z);
-        }
+    public double getFullJumpStrength() {
+        return getJumpStrength() * getBlockJumpFactor();
     }
 
     @Override
@@ -616,7 +608,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
     @Override
     public void onPlayerJump(int jumpPower) {
-        playerJumpPendingScale = jumpPower >= 90 ? 1.0f : 0.4f + 0.4f * jumpPower / 90.0f;
+        ridingSystem.onPlayerJump(jumpPower);
     }
 
     @Override
@@ -650,12 +642,15 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
 
     private boolean hasToSwim() {
-        if (aiMovingType() != PrehistoricEntityInfoAI.Moving.AQUATIC) {
+        if (aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC) {
             //Shouldn't be called by purely aquatic mobs but just to be sure
             return true;
         }
+        if (!isInWater()) {
+            return false;
+        }
         int maxWaterHeightToStand = Math.max(0, Mth.floor(getEyeHeight() - 0.12));
-        if (isInWater() && (isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0)) {
+        if (isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0) {
             return true;
         } else {
             BlockPos groundPos = null;

@@ -24,6 +24,7 @@ public class ClientRidingSystem {
     private Vec3 prevVelocity = Vec3.ZERO;
     private int sprintTriggerTime;
     private boolean sprinting;
+    private boolean prevForward;
     private float playerJumpPendingScale;
 
 
@@ -32,25 +33,24 @@ public class ClientRidingSystem {
     }
 
     public void tick(LivingEntity rider) {
-        //TODO: Double W
         if (this.sprintTriggerTime > 0) {
             this.sprintTriggerTime--;
         }
-        if (!isSprinting()) {
-            /*if (this.sprintTriggerTime <= 0 && !Minecraft.getInstance().options.keySprint.isDown()) {
-                this.sprintTriggerTime = 7;
+        boolean forwardPressed = Minecraft.getInstance().options.keyUp.isDown();
+        if (!isSprinting() && forwardPressed && !prevForward) {
+            if (sprintTriggerTime == 0) {
+                sprintTriggerTime = 7;
             } else {
                 setSprinting(true);
-            }*/
+            }
         }
         if (!isSprinting() && Minecraft.getInstance().options.keySprint.isDown() && !(dino instanceof PrehistoricFlying)) {
             setSprinting(true);
-            dino.setSprinting(true);
         }
-        if (isSprinting() && rider.zza <= 0) {
+        if (isSprinting() && !forwardPressed) {
             setSprinting(false);
-            dino.setSprinting(false);
         }
+        prevForward = forwardPressed;
     }
 
     public void tickLand(LivingEntity rider) {
@@ -325,6 +325,7 @@ public class ClientRidingSystem {
 
     public void setSprinting(boolean sprinting) {
         this.sprinting = sprinting;
+        dino.setSprinting(sprinting);
     }
 
     private BlockPos getBlockPosBelowThatAffectsMyMovement() {
