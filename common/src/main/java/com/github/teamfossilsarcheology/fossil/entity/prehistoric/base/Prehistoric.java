@@ -79,6 +79,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -584,6 +585,53 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         });
     }
 
+    //Copied from AbstractHorse
+    @Nullable
+    private Vec3 getDismountLocationInDirection(Vec3 direction, LivingEntity passenger) {
+        double d = getX() + direction.x;
+        double e = getBoundingBox().minY;
+        double f = getZ() + direction.z;
+        BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
+
+        for (Pose pose : passenger.getDismountPoses()) {
+            mutableBlockPos.set(d, e, f);
+            double g = getBoundingBox().maxY + 0.75;
+
+            do {
+                double h = level.getBlockFloorHeight(mutableBlockPos);
+                if ((double)mutableBlockPos.getY() + h > g) {
+                    break;
+                }
+
+                if (DismountHelper.isBlockFloorValid(h)) {
+                    AABB aABB = passenger.getLocalBoundsForPose(pose);
+                    Vec3 vec3 = new Vec3(d, (double)mutableBlockPos.getY() + h, f);
+                    if (DismountHelper.canDismountTo(level, passenger, aABB.move(vec3))) {
+                        passenger.setPose(pose);
+                        return vec3;
+                    }
+                }
+
+                mutableBlockPos.move(Direction.UP);
+            } while (!((double)mutableBlockPos.getY() < g));
+        }
+
+        return null;
+    }
+
+    @Override
+    public @NotNull Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+        Vec3 vec3 = getCollisionHorizontalEscapeVector(getBbWidth(), passenger.getBbWidth(), getYRot() + (passenger.getMainArm() == HumanoidArm.RIGHT ? 90 : -90));
+        Vec3 vec32 = getDismountLocationInDirection(vec3, passenger);
+        if (vec32 != null) {
+            return vec32;
+        } else {
+            Vec3 vec33 = getCollisionHorizontalEscapeVector(getBbWidth(), passenger.getBbWidth(), getYRot() + (passenger.getMainArm() == HumanoidArm.LEFT ? 90 : -90));
+            Vec3 vec34 = getDismountLocationInDirection(vec33, passenger);
+            return vec34 != null ? vec34 : position();
+        }
+    }
+
     public double getJumpStrength() {
         return 0.5;
     }
@@ -655,8 +703,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         } else {
             BlockPos groundPos = null;
             //Find ground
-            for (int i = 1; i <= maxWaterHeightToStand; i++) {
-                BlockPos below = blockPosition().below(i);
+            BlockPos.MutableBlockPos below = blockPosition().mutable();
+            for (int i = 0; i < maxWaterHeightToStand; i++) {
+                below.move(0, -1, 0);
                 if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
                     groundPos = below;
                     break;
