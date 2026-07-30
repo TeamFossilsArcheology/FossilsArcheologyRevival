@@ -4,6 +4,8 @@ import com.github.teamfossilsarcheology.fossil.client.gui.debug.DebugScreen;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
+import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
@@ -33,24 +35,27 @@ public class ClientRidingSystem {
     }
 
     public void tick(LivingEntity rider) {
-        if (this.sprintTriggerTime > 0) {
-            this.sprintTriggerTime--;
-        }
-        boolean forwardPressed = Minecraft.getInstance().options.keyUp.isDown();
-        if (!isSprinting() && forwardPressed && !prevForward) {
-            if (sprintTriggerTime == 0) {
-                sprintTriggerTime = 7;
-            } else {
+        if (dino.isControlledByLocalInstance()) {
+            if (this.sprintTriggerTime > 0) {
+                this.sprintTriggerTime--;
+            }
+            boolean forwardPressed = Minecraft.getInstance().options.keyUp.isDown();
+            if (!isSprinting() && forwardPressed && !prevForward) {
+                if (sprintTriggerTime == 0) {
+                    sprintTriggerTime = 7;
+                } else {
+                    setSprinting(true);
+                }
+            }
+            if (!isSprinting() && Minecraft.getInstance().options.keySprint.isDown() && !(dino instanceof PrehistoricFlying)) {
                 setSprinting(true);
             }
+            if (isSprinting() && !forwardPressed) {
+                setSprinting(false);
+            }
+
+            prevForward = forwardPressed;
         }
-        if (!isSprinting() && Minecraft.getInstance().options.keySprint.isDown() && !(dino instanceof PrehistoricFlying)) {
-            setSprinting(true);
-        }
-        if (isSprinting() && !forwardPressed) {
-            setSprinting(false);
-        }
-        prevForward = forwardPressed;
     }
 
     public void tickLand(LivingEntity rider) {
@@ -326,6 +331,8 @@ public class ClientRidingSystem {
     public void setSprinting(boolean sprinting) {
         this.sprinting = sprinting;
         dino.setSprinting(sprinting);
+        C2SRidingActionMessage.Action action = sprinting ? C2SRidingActionMessage.Action.START_SPRINTING : C2SRidingActionMessage.Action.STOP_SPRINTING;
+        MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(dino.getId(), action));
     }
 
     private BlockPos getBlockPosBelowThatAffectsMyMovement() {

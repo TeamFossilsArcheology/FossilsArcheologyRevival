@@ -788,7 +788,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         updatePose();
 
         if (!level.isClientSide) {
-            setSprinting(getDeltaMovement().horizontalDistance() > 0.06 && getMoveControl().getSpeedModifier() >= attributes().sprintMod());
+            if (!isVehicle()) {
+                setSprinting(getDeltaMovement().horizontalDistance() > 0.06 && getMoveControl().getSpeedModifier() >= attributes().sprintMod());
+            }
             if (getHunger() > getMaxHunger()) {
                 setHunger(getMaxHunger());
             }

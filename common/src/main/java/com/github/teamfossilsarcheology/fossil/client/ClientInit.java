@@ -11,7 +11,6 @@ import com.github.teamfossilsarcheology.fossil.client.gui.debug.PathingScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.*;
 import com.github.teamfossilsarcheology.fossil.client.gui.filters.CreativeTabFilters;
 import com.github.teamfossilsarcheology.fossil.client.particle.*;
-import com.github.teamfossilsarcheology.fossil.client.renderer.OverlayRenderer;
 import com.github.teamfossilsarcheology.fossil.client.renderer.blockentity.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.*;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
@@ -20,7 +19,7 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.ClientAnimationI
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.inventory.ModMenus;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
-import com.github.teamfossilsarcheology.fossil.network.C2SRiderForceFlyingMessage;
+import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
 import com.github.teamfossilsarcheology.fossil.network.C2SVerticalFlightMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.util.Version;
@@ -337,9 +336,9 @@ public class ClientInit {
                         jumpTriggerTime = 7;
                     } else {
                         if (!flying.isTakingOff() && !isFlying) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRiderForceFlyingMessage(flying.getId(), true));
+                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.START_FLYING));
                         } else if (isFlying) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRiderForceFlyingMessage(flying.getId(), false));
+                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.STOP_FLYING));
                         }
                     }
                 }
