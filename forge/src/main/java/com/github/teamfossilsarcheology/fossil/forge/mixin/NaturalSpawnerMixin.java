@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(NaturalSpawner.class)
-public class NaturalSpawnerMixin {
+public abstract class NaturalSpawnerMixin {
 
     @Inject(method="getRandomPosWithin", at= @At("RETURN"), cancellable = true, locals = LocalCapture.CAPTURE_FAILSOFT)
     private static void fixAnuLairMobSpawning(Level level, LevelChunk chunk, CallbackInfoReturnable<BlockPos> cir, ChunkPos chunkPos, int x, int z, int maxY, int y) {

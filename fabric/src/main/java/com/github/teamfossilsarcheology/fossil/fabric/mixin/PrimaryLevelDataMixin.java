@@ -13,12 +13,12 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PrimaryLevelData.class)
-public class PrimaryLevelDataMixin {
+public abstract class PrimaryLevelDataMixin {
 
     @Shadow @Nullable private CompoundTag loadedPlayerTag;
 
     @Inject(method = "updatePlayerTag", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/storage/PrimaryLevelData;upgradedPlayerTag:Z", opcode = Opcodes.PUTFIELD))
-    public void injectDataFixers(CallbackInfo ci) {
+    private void injectDataFixers(CallbackInfo ci) {
         if (loadedPlayerTag != null) {
             loadedPlayerTag = ModDataFixers.injectDataFixers(DataFixTypes.PLAYER, loadedPlayerTag);
         }

@@ -20,12 +20,12 @@ public abstract class LivingEntityMixin extends Entity {
     }
 
     @ModifyExpressionValue(method = "baseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isEyeInFluid(Lnet/minecraft/tags/TagKey;)Z"))
-    public boolean test(boolean original) {
+    private boolean addTarToDrowningFluids(boolean original) {
         return original || isEyeInFluid(ModFluids.TAR_FLUID);
     }
 
     @Inject(method = "getVisibilityPercent", at = @At("RETURN"), cancellable = true)
-    public void getVisibilityPercent(Entity lookingEntity, CallbackInfoReturnable<Double> cir) {
+    private void getVisibilityPercent(Entity lookingEntity, CallbackInfoReturnable<Double> cir) {
         if (((LivingEntity) (Object) this).hasEffect(ModEffects.COMFY_BED.get())) {
             cir.setReturnValue(cir.getReturnValue() * 0.5);
         }

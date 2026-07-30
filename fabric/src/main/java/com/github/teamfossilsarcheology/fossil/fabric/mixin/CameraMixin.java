@@ -19,7 +19,7 @@ public abstract class CameraMixin {
     protected abstract void move(double distanceOffset, double verticalOffset, double horizontalOffset);
 
     @Inject(method = "setup", at = @At(value = "RETURN"))
-    public void moveCameraWhenRiding(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse, float partialTick, CallbackInfo ci) {
+    private void moveCameraWhenRiding(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse, float partialTick, CallbackInfo ci) {
         if (entity instanceof Player player && detached) {
             if (player.getVehicle() instanceof Prehistoric mob && mob.getBbHeight() > 2) {
                 move(-1 * Mth.lerp(Math.min(mob.getBbHeight() - 2, 1.5) / 1.5, 0, 2), 1, 0);

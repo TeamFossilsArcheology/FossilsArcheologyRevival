@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HotbarManager.class)
-public class HotbarManagerMixin {
+public abstract class HotbarManagerMixin {
 
     @Inject(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;putInt(Ljava/lang/String;I)V", ordinal = 0))
     private void writeModDataVersion(CallbackInfo ci, @Local CompoundTag compoundTag) {

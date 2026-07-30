@@ -24,7 +24,7 @@ public abstract class WalkNodeEvaluatorMixin extends NodeEvaluator {
     }
 
     @WrapOperation(method = "findAcceptedNode", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/pathfinder/WalkNodeEvaluator;canReachWithoutCollision(Lnet/minecraft/world/level/pathfinder/Node;)Z"))
-    public boolean preventMobFromGettingStuck(WalkNodeEvaluator instance, Node node, Operation<Boolean> original) {
+    private boolean preventMobFromGettingStuck(WalkNodeEvaluator instance, Node node, Operation<Boolean> original) {
         boolean collides = !original.call(instance, node);
         if (collides && mob instanceof Prehistoric && mob.blockPosition().equals(node.asBlockPos())) {
             //Mobs with certain BB widths ie 1-1.3 etc will get stuck in fence corners. See Trello

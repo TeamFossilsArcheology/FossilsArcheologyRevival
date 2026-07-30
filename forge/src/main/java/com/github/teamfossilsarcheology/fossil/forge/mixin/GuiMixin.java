@@ -25,7 +25,7 @@ public abstract class GuiMixin extends GuiComponent {
     protected abstract int getVehicleMaxHearts(LivingEntity mountEntity);
 
     @Inject(method = "renderVehicleHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;getVehicleMaxHearts(Lnet/minecraft/world/entity/LivingEntity;)I"))
-    public void renderVehicleHungerBar(PoseStack poseStack, CallbackInfo ci, @Local LivingEntity livingEntity) {
+    private void renderVehicleHungerBar(PoseStack poseStack, CallbackInfo ci, @Local LivingEntity livingEntity) {
         OverlayRenderer.renderVehicleHungerBar(poseStack, livingEntity, screenWidth, screenHeight, getBlitOffset());
     }
 }

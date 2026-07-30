@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 @Mixin(AnimationController.class)
-public class AnimationControllerMixin<T extends IAnimatable> {
+public abstract class AnimationControllerMixin<T extends IAnimatable> {
 
     @Shadow
     protected Animation currentAnimation;
@@ -44,7 +44,7 @@ public class AnimationControllerMixin<T extends IAnimatable> {
     public boolean isJustStarting;
 
     @Inject(method = "process", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/core/controller/AnimationController;setAnimTime(Lsoftware/bernie/geckolib3/core/molang/MolangParser;D)V"))
-    public void tickAdditiveAnimations(double tick, AnimationEvent<T> event, List<IBone> modelRendererList, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshotCollection,
+    private void tickAdditiveAnimations(double tick, AnimationEvent<T> event, List<IBone> modelRendererList, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshotCollection,
                                        MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci,
                                        @Local(name = "adjustedTick") double adjustedTick) {
         if (event.getAnimatable() instanceof PrehistoricAnimatable<?>) {

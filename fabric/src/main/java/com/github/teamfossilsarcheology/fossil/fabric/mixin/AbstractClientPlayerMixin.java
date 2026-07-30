@@ -11,10 +11,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(AbstractClientPlayer.class)
-public class AbstractClientPlayerMixin {
+public abstract class AbstractClientPlayerMixin {
 
     @WrapOperation(method = "getFieldOfViewModifier", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/world/item/Item;)Z"))
-    public boolean addScarabBowCheck(ItemStack itemStack, Item item, Operation<Boolean> original) {
+    private boolean addScarabBowCheck(ItemStack itemStack, Item item, Operation<Boolean> original) {
         if (item == Items.BOW && itemStack.is(ModItems.SCARAB_BOW.get())) {
             return true;
         }

@@ -18,14 +18,14 @@ import java.util.List;
 import java.util.function.Consumer;
 
 @Mixin(ServerEntity.class)
-public class ServerEntityMixin {
+public abstract class ServerEntityMixin {
 
     @Shadow
     @Final
     private Entity entity;
 
     @WrapOperation(method = "sendChanges", at = @At(value = "INVOKE", target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V", ordinal = 0))
-    public void sendPassengersToPlayerIfPlayerIsVehicle(Consumer<Packet<?>> instance, Object t, Operation<Void> original) {
+    private void sendPassengersToPlayerIfPlayerIsVehicle(Consumer<Packet<?>> instance, Object t, Operation<Void> original) {
         if (entity instanceof ServerPlayer serverPlayer && fossilsArcheologyRevival$hasFAMobAsPassenger(serverPlayer.getPassengers())) {
             serverPlayer.connection.send((Packet<?>) t);
         }

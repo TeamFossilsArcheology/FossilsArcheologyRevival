@@ -17,7 +17,7 @@ public abstract class LivingEntityMixin extends Entity {
     }
 
     @ModifyExpressionValue(method = "baseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isEyeInFluid(Lnet/minecraft/tags/TagKey;)Z"))
-    public boolean test(boolean original) {
+    private boolean addTarToDrowningFluids(boolean original) {
         return original || isEyeInFluid(ModFluids.TAR_FLUID);
     }
 }
