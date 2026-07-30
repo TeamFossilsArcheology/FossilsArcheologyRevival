@@ -288,8 +288,14 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         //the deltaMovement of the animation should match the mobs deltaMovement
         double f = entity.isOnGround() ? entity.level.getBlockState(entity.blockPosition().below()).getBlock().getFriction() * 0.91F : 0.91F;
         double mobSpeed = entity.getDeltaMovement().horizontalDistance() / f * 20;
-        //Limit mobSpeed to the mobs maximum natural movement speed
-        mobSpeed = Math.min(Util.attributeToSpeed(entity.getAttributeValue(Attributes.MOVEMENT_SPEED), event.getAnimatable().attributes().sprintMod(), entity.isSprinting()), mobSpeed);
+        if (mobSpeed == 0 || entity.isVehicle()) {
+            //deltaMovement is incorrect for vehicles
+            //TODO: Maybe figure out what the riding limit could be
+            mobSpeed = entity.position().subtract(entity.xo, entity.yo, entity.zo).horizontalDistance() * 20;
+        } else {
+            //Limit mobSpeed to the mobs maximum natural movement speed
+            mobSpeed = Math.min(Util.attributeToSpeed(entity.getAttributeValue(Attributes.MOVEMENT_SPEED), event.getAnimatable().attributes().sprintMod(), entity.isSprinting()), mobSpeed);
+        }
         //All animations were done for a specific movespeed -> Slow down animation if mobSpeed is slower than that speed
         if (walkAnim.blocksPerSecond > 0) {
             animationSpeed *= mobSpeed / walkAnim.blocksPerSecond;

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.LinkedList;
@@ -71,7 +72,8 @@ public class ClientRidingSystem {
             tailRotations.add(dino.getYRot());
         }
         //is moving?
-        if (direction != 0) {
+        boolean local = dino.isControlledByLocalInstance();
+        if (local && direction != 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
             dino.setYRot(rotlerp(dino.getYRot(), targetYRot, maxTurn));
             //Tail rotations are delayed by some ticks
 
@@ -95,43 +97,47 @@ public class ClientRidingSystem {
             tailRotations.pop();
         }
 
-        //Faster acceleration while sprinting (but also higher max speed)
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() && !dino.horizontalCollision ? dino.attributes().sprintMod() * 2.5 : 1);
-        float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
-        Vec3 targetVelocitay = new Vec3(0, 0, direction * speed / accelerationTicks);
-        //Slow down mob while turning. Similar to SmoothTurningMoveControl
-        //Turn of 180 becomes 180-maxTurn to speed up smaller mobs
-        float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
-        float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
-        boolean slowDownTargetVelocity = true;//TODO: Probably stick with this option
-        if (slowDownTargetVelocity) {
-            targetVelocitay = targetVelocitay.multiply(0, 0, turnMod);
-        }
-        Vec3 newVelocity = prevVelocity.add(targetVelocitay);
-        if (!slowDownTargetVelocity) {
-            //TODO: Use turnmod end = 0.9 for walking and 0.95 for sprinting. Or maybe subtract constant value instead. Or scale slowdown based on speed
-            newVelocity = newVelocity.multiply(0, 1, turnMod);
-        }
-        //Slow down mob when no movement key is pressed or when reversing. Subtract a constant value to stop walking faster than sprinting
-        if (direction == 0 || direction != Mth.sign(newVelocity.z)) {
-            newVelocity = new Vec3(0, newVelocity.y, Math.max(0, newVelocity.z - Mth.sign(newVelocity.z) * 0.01));
-        }
-        //Slow down mob when no movement key is pressed or when switching from sprinting to walking. Also enforce a lower max speed when walking backwards
-        if (direction == 0 || newVelocity.z > speed || newVelocity.z < -speed / 2) {
-            float friction = dino.level.getBlockState(getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction();
-            friction = Mth.lerp(friction, 0.86f, 0.95f);
-            newVelocity = newVelocity.multiply(0, 1, friction);
-        }
+        if (dino.isControlledByLocalInstance()) {
+            //Faster acceleration while sprinting (but also higher max speed)
+            double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() && !dino.horizontalCollision ? dino.attributes().sprintMod() * 2.5 : 1);
+            float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
+            Vec3 targetVelocitay = new Vec3(0, 0, direction * speed / accelerationTicks);
+            //Slow down mob while turning. Similar to SmoothTurningMoveControl
+            //Turn of 180 becomes 180-maxTurn to speed up smaller mobs
+            float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
+            float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
+            boolean slowDownTargetVelocity = true;//TODO: Probably stick with this option
+            if (slowDownTargetVelocity) {
+                targetVelocitay = targetVelocitay.multiply(0, 0, turnMod);
+            }
+            Vec3 newVelocity = prevVelocity.add(targetVelocitay);
+            if (!slowDownTargetVelocity) {
+                //TODO: Use turnmod end = 0.9 for walking and 0.95 for sprinting. Or maybe subtract constant value instead. Or scale slowdown based on speed
+                newVelocity = newVelocity.multiply(0, 1, turnMod);
+            }
+            //Slow down mob when no movement key is pressed or when reversing. Subtract a constant value to stop walking faster than sprinting
+            if (direction == 0 || direction != Mth.sign(newVelocity.z)) {
+                newVelocity = new Vec3(0, newVelocity.y, Math.max(0, newVelocity.z - Mth.sign(newVelocity.z) * 0.01));
+            }
+            //Slow down mob when no movement key is pressed or when switching from sprinting to walking. Also enforce a lower max speed when walking backwards
+            if (direction == 0 || newVelocity.z > speed || newVelocity.z < -speed / 2) {
+                float friction = dino.level.getBlockState(getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction();
+                friction = Mth.lerp(friction, 0.86f, 0.95f);
+                newVelocity = newVelocity.multiply(0, 1, friction);
+            }
 
-        newVelocity = calcGravity(newVelocity);
-        newVelocity = tickJump(newVelocity);
+            newVelocity = calcGravity(newVelocity);
+            newVelocity = tickJump(newVelocity);
 
-        //Remember velocity without rotation
-        prevVelocity = newVelocity;
-        //Rotate velocity vector
-        Vec3 targetMoveDelta = getInputVector(newVelocity, dino.getYRot());
-        dino.setDeltaMovement(targetMoveDelta.multiply(1, 1 / 0.98f, 1));
-        dino.move(MoverType.SELF, dino.getDeltaMovement());
+            //Remember velocity without rotation
+            prevVelocity = newVelocity;
+            //Rotate velocity vector
+            Vec3 targetMoveDelta = getInputVector(newVelocity, dino.getYRot());
+            dino.setDeltaMovement(targetMoveDelta.multiply(1, 1 / 0.98f, 1));
+            dino.move(MoverType.SELF, dino.getDeltaMovement());
+        } else if (rider instanceof Player) {
+            dino.setDeltaMovement(Vec3.ZERO);
+        }
         dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
         //TODO: Extract methods
 
@@ -144,7 +150,8 @@ public class ClientRidingSystem {
         if (tailRotations.isEmpty()) {
             tailRotations.add(dino.getYRot());
         }
-        if (direction > 0) {
+        boolean local = dino.isControlledByLocalInstance();
+        if (local && direction > 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
             dino.setYRot(rotlerp(dino.getYRot(), riderYRot, maxTurn));
             float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), riderYRot), -45, 45);
             dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
@@ -158,28 +165,32 @@ public class ClientRidingSystem {
             tailRotations.pop();
         }
 
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5;
-        //Apply gravity if too high (small dead zone above jump threshold)
-        double downwardMovement = dino.getFluidHeight(FluidTags.WATER) < dino.getFluidJumpThreshold() - 0.1 ? -0.04 : 0;
-        //Float if too low
-        double upwardMovement = dino.getFluidHeight(FluidTags.WATER) > dino.getFluidJumpThreshold() ? 0.04 : 0;
-        //Float when hitting a wall to get out of the water
-        upwardMovement += dino.horizontalCollision ? 0.15 : 0;
-        Vec3 newVelocity = new Vec3(0, downwardMovement + upwardMovement, prevVelocity.z + (direction * speed / 20));
-        //Slow down mob when no movement key is pressed or when max speed is reached
-        if (direction == 0 || newVelocity.z > speed) {
-            final float friction = 0.915f;//Water friction
-            newVelocity = newVelocity.multiply(0, 1, friction);
-        }
-        //No swimming backwards
-        if (newVelocity.z < 0) {
-            newVelocity = new Vec3(0, newVelocity.y, 0);
-        }
+        if (dino.isControlledByLocalInstance()) {
+            double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5;
+            //Apply gravity if too high (small dead zone above jump threshold)
+            double downwardMovement = dino.getFluidHeight(FluidTags.WATER) < dino.getFluidJumpThreshold() - 0.1 ? -0.04 : 0;
+            //Float if too low
+            double upwardMovement = dino.getFluidHeight(FluidTags.WATER) > dino.getFluidJumpThreshold() ? 0.04 : 0;
+            //Float when hitting a wall to get out of the water
+            upwardMovement += dino.horizontalCollision ? 0.15 : 0;
+            Vec3 newVelocity = new Vec3(0, downwardMovement + upwardMovement, prevVelocity.z + (direction * speed / 20));
+            //Slow down mob when no movement key is pressed or when max speed is reached
+            if (direction == 0 || newVelocity.z > speed) {
+                final float friction = 0.915f;//Water friction
+                newVelocity = newVelocity.multiply(0, 1, friction);
+            }
+            //No swimming backwards
+            if (newVelocity.z < 0) {
+                newVelocity = new Vec3(0, newVelocity.y, 0);
+            }
 
-        prevVelocity = newVelocity;
-        Vec3 targetMoveDelta = getInputVector(newVelocity, dino.getYRot());
-        dino.setDeltaMovement(targetMoveDelta);
-        dino.move(MoverType.SELF, dino.getDeltaMovement());
+            prevVelocity = newVelocity;
+            Vec3 targetMoveDelta = getInputVector(newVelocity, dino.getYRot());
+            dino.setDeltaMovement(targetMoveDelta);
+            dino.move(MoverType.SELF, dino.getDeltaMovement());
+        } else if (rider instanceof Player) {
+            dino.setDeltaMovement(Vec3.ZERO);
+        }
         dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
     }
 
@@ -195,7 +206,8 @@ public class ClientRidingSystem {
             tailRotations.add(dino.getYRot());
         }
         //is moving?
-        if (direction > 0) {
+        boolean local = dino.isControlledByLocalInstance();
+        if (local && direction > 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
             dino.setYRot(rotlerp(dino.getYRot(), riderYRot, maxTurn));
             //Tail rotations are delayed by some ticks
 
@@ -215,38 +227,42 @@ public class ClientRidingSystem {
         }
 
 
-        final float accelerationTicks = dino.getBbWidth() * 15;
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
-        Vec3 look = calculateViewVector(rider.getXRot(), dino.getYRot());
-        //Vertical speed is proportional to look angle
-        double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
-        if (isSprinting()) {
-            speed *= dino.attributes().sprintMod();
-            yVelocity *= dino.attributes().sprintMod();
+        if (dino.isControlledByLocalInstance()) {
+            final float accelerationTicks = dino.getBbWidth() * 15;
+            double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
+            Vec3 look = calculateViewVector(rider.getXRot(), dino.getYRot());
+            //Vertical speed is proportional to look angle
+            double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
+            if (isSprinting()) {
+                speed *= dino.attributes().sprintMod();
+                yVelocity *= dino.attributes().sprintMod();
+            }
+            if (!dino.level.getFluidState(dino.blockPosition().above(2)).is(FluidTags.WATER)) {
+                //Prevent the mob from rising above the water
+                //TODO: Different mobs might need different distance
+                yVelocity = Math.min(0, yVelocity);
+            }
+            double targetSpeed = Mth.sign(rider.zza) * speed / accelerationTicks;
+            double zVelocity = prevVelocity.z + targetSpeed;
+            float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), riderYRot) - maxTurn);
+            float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.94f);
+            zVelocity *= turnMod;
+            if (rider.zza == 0 || zVelocity > speed) {
+                //Slow down mob when no movement key is pressed or when switching from sprinting to walking
+                final float friction = 0.915f;//Water frictionw
+                zVelocity *= friction;
+            }
+            //No swimming backwards
+            if (zVelocity < 0) {
+                zVelocity = 0;
+            }
+            prevVelocity = new Vec3(0, 0, zVelocity);
+            Vec3 targetMoveDelta = new Vec3(zVelocity * look.x, yVelocity, zVelocity * look.z);
+            dino.setDeltaMovement(targetMoveDelta);
+            dino.move(MoverType.SELF, dino.getDeltaMovement());
+        } else if (rider instanceof Player) {
+            dino.setDeltaMovement(Vec3.ZERO);
         }
-        if (!dino.level.getFluidState(dino.blockPosition().above(2)).is(FluidTags.WATER)) {
-            //Prevent the mob from rising above the water
-            //TODO: Different mobs might need different distance
-            yVelocity = Math.min(0, yVelocity);
-        }
-        double targetSpeed = Mth.sign(rider.zza) * speed / accelerationTicks;
-        double zVelocity = prevVelocity.z + targetSpeed;
-        float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), riderYRot) - maxTurn);
-        float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.94f);
-        zVelocity *= turnMod;
-        if (rider.zza == 0 || zVelocity > speed) {
-            //Slow down mob when no movement key is pressed or when switching from sprinting to walking
-            final float friction = 0.915f;//Water frictionw
-            zVelocity *= friction;
-        }
-        //No swimming backwards
-        if (zVelocity < 0) {
-            zVelocity = 0;
-        }
-        prevVelocity = new Vec3(0, 0, zVelocity);
-        Vec3 targetMoveDelta = new Vec3(zVelocity * look.x, yVelocity, zVelocity * look.z);
-        dino.setDeltaMovement(targetMoveDelta);
-        dino.move(MoverType.SELF, dino.getDeltaMovement());
         dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
     }
 
