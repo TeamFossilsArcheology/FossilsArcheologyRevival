@@ -189,6 +189,8 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         BlockPos target = hitResult.getBlockPos().relative(hitResult.getDirection());
         if (positionMode == Instruction.Type.MOVE_TO) {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.MoveTo(target));
+        } else if (positionMode == Instruction.Type.SPRINT_TO) {
+            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.SprintTo(target));
         } else if (positionMode == Instruction.Type.FLY_LAND) {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.FlyLand(target));
         } else if (positionMode == Instruction.Type.TELEPORT_TO) {

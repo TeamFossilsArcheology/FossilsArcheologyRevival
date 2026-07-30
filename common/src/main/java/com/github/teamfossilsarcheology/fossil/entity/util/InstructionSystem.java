@@ -16,6 +16,7 @@ import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.debug.InstructionMessage;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -73,7 +74,9 @@ public class InstructionSystem extends AISystem {
         }
 
         if (current instanceof Instruction.MoveTo moveTo) {
-            return tryUpdatePath(moveTo);
+            return tryUpdatePath(moveTo.target, 1);
+        } else if (current instanceof Instruction.SprintTo sprintTo) {
+            return tryUpdatePath(sprintTo.target, mob.attributes().sprintMod());
         } else if (current instanceof Instruction.FlyTo flyTo) {
             if (mob instanceof PrehistoricFlying flying) {
                 if (flying.isUsingStuckNavigation()) {
@@ -171,7 +174,7 @@ public class InstructionSystem extends AISystem {
         return false;
     }
 
-    private boolean tryUpdatePath(Instruction.MoveTo moveTo) {
+    private boolean tryUpdatePath(BlockPos target, double speed) {
         PathNavigation navigation = mob.getNavigation();
         if (tries >= 15) {
             tries = 0;
@@ -185,20 +188,20 @@ public class InstructionSystem extends AISystem {
         }
 
         if (navigation.getPath() == null) {
-            Path path = navigation.createPath(moveTo.target, 1);
+            Path path = navigation.createPath(target, 1);
             if (path == null) {
                 tries++;
                 return true;
             }
-            return navigation.moveTo(path, 1);
+            return navigation.moveTo(path, speed);
         }
-        if (navigation.getPath().isDone() && !moveTo.target.closerToCenterThan(mob.position(), acceptedDistance())) {
-            Path path = navigation.createPath(moveTo.target, 1);
+        if (navigation.getPath().isDone() && !target.closerToCenterThan(mob.position(), acceptedDistance())) {
+            Path path = navigation.createPath(target, 1);
             if (path == null) {
                 tries++;
                 return true;
             }
-            return navigation.moveTo(path, 1);
+            return navigation.moveTo(path, speed);
         }
         return !navigation.getPath().isDone();
     }
@@ -227,6 +230,8 @@ public class InstructionSystem extends AISystem {
         Instruction current = instructions.get(index);
         if (current instanceof Instruction.MoveTo moveTo) {
             mob.getNavigation().moveTo(moveTo.target.getX(), moveTo.target.getY(), moveTo.target.getZ(), 1);
+        } else if (current instanceof Instruction.SprintTo moveTo) {
+            mob.getNavigation().moveTo(moveTo.target.getX(), moveTo.target.getY(), moveTo.target.getZ(), mob.attributes().sprintMod());
         } else if (current instanceof Instruction.FlyTo flyTo) {
             if (mob instanceof PrehistoricFlying flying) {
                 flying.moveTo(Vec3.atCenterOf(flyTo.target), false, true);

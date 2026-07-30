@@ -74,6 +74,8 @@ public class InstructionRenderer {
             InstructionRenderUtil.renderTextBatch(poseStack, mc, texts);
             if (InstructionTab.highlightInstruction instanceof Instruction.MoveTo moveTo) {
                 addPosition(poseStack, buffer, moveTo, moveTo.target, Color.RED);
+            } else if (InstructionTab.highlightInstruction instanceof Instruction.SprintTo sprintTo) {
+                addPosition(poseStack, buffer, sprintTo, sprintTo.target, Color.RED);
             }
             if (InstructionTab.activeEntity != null && frustum.isVisible(InstructionTab.activeEntity.getBoundingBoxForCulling())) {
                 Prehistoric entity = InstructionTab.activeEntity;

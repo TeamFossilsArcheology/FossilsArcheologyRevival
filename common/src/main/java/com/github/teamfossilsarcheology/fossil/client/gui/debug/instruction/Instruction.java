@@ -45,6 +45,7 @@ public abstract class Instruction {
                 case PLAY_ANIM -> PlayAnim.decodeTag(tag);
                 case IDLE -> Idle.decodeTag(tag);
                 case SLEEP -> Sleep.decodeTag(tag);
+                case SPRINT_TO -> SprintTo.decodeTag(tag);
             };
         } catch (RuntimeException e) {
             FossilMod.LOGGER.error("Could not read Instruction enum from tag: ", e);
@@ -147,6 +148,31 @@ public abstract class Instruction {
 
         protected static Instruction decodeTag(CompoundTag tag) {
             return new MoveTo(NbtUtils.readBlockPos(tag.getCompound("Target")));
+        }
+
+        @Override
+        public String toString() {
+            return type.name() + ": " + target.getX() + " " + target.getY() + " " + target.getZ();
+        }
+    }
+
+    public static class SprintTo extends Instruction {
+        public final BlockPos target;
+
+        public SprintTo(BlockPos target) {
+            super(Type.SPRINT_TO);
+            this.target = target;
+        }
+
+        @Override
+        public CompoundTag encodeTag() {
+            CompoundTag tag = super.encodeTag();
+            tag.put("Target", NbtUtils.writeBlockPos(target));
+            return tag;
+        }
+
+        protected static Instruction decodeTag(CompoundTag tag) {
+            return new SprintTo(NbtUtils.readBlockPos(tag.getCompound("Target")));
         }
 
         @Override
@@ -357,6 +383,6 @@ public abstract class Instruction {
     }
 
     public enum Type {
-        MOVE_TO, FLY_TO, FLY_LAND, PLAY_ANIM, IDLE, TELEPORT_TO, LEAP_ATTACK, LEAP_LAND, ATTACH_TO, SLEEP;
+        MOVE_TO, FLY_TO, FLY_LAND, PLAY_ANIM, IDLE, TELEPORT_TO, LEAP_ATTACK, LEAP_LAND, ATTACH_TO, SLEEP, SPRINT_TO;
     }
 }
