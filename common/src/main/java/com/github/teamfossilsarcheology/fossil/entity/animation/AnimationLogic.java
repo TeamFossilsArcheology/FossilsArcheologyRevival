@@ -12,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
+import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib3.core.PlayState;
 import software.bernie.geckolib3.core.builder.Animation;
 import software.bernie.geckolib3.core.builder.AnimationBuilder;
@@ -277,6 +278,20 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             return true;
         }
         return false;
+    }
+
+    public double addNoMovementTurningAnimation(AnimationEvent<? extends Prehistoric> event) {
+        //Not used because ridden mobs now only turn while moving
+        AnimationController<? extends Prehistoric> controller = event.getController();
+        ClientAnimationInfo walkAnim = (ClientAnimationInfo) entity.nextWalkingAnimation();
+        //All animations were done at a scale of 1 -> Slow down animation if scale is bigger than 1
+        double scaleMult = 1 / event.getAnimatable().getScale();
+        double bps = walkAnim.blocksPerSecond;
+        float diff = Mth.degreesDifferenceAbs(entity.getControllingPassenger().getYHeadRot(), entity.yRotO);
+        double factor = Mth.clamp(diff, 0, 30) / 30;
+        double animationSpeed = Mth.lerp(factor, 0, scaleMult * bps * entity.getBbWidth());
+        addActiveAnimation(controller.getName(), walkAnim.animation, AnimationCategory.WALK, false);
+        return animationSpeed;
     }
 
     public double addMovementAnimation(AnimationEvent<? extends Prehistoric> event, boolean canSprint) {
