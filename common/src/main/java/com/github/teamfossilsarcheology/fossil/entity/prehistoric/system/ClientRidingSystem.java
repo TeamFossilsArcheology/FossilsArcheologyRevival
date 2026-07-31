@@ -1,8 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system;
 
-import com.github.teamfossilsarcheology.fossil.client.gui.debug.DebugScreen;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
@@ -17,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.LinkedList;
 
@@ -59,10 +58,10 @@ public class ClientRidingSystem {
         }
     }
 
-    public void tickLand(LivingEntity rider) {
+    public void tickLand(@NotNull LivingEntity rider) {
         double direction = Mth.sign(rider.zza);
         float riderYRot = Mth.wrapDegrees(rider.getYRot());
-        float targetYRot = riderYRot + (DebugScreen.rotate ? 90 : 0);
+        float targetYRot = riderYRot;
         float maxTurn = dino.getMaxTurnDistancePerTick();
         if (direction < 0) {
             //Slow down turn while walking backwards
@@ -99,7 +98,7 @@ public class ClientRidingSystem {
 
         if (dino.isControlledByLocalInstance()) {
             //Faster acceleration while sprinting (but also higher max speed)
-            double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() && !dino.horizontalCollision ? dino.attributes().sprintMod() * 2.5 : 1);
+            double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (isSprinting() && !dino.horizontalCollision ? dino.attributes().sprintMod() * 1.5 : 1);
             float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
             Vec3 targetVelocitay = new Vec3(0, 0, direction * speed / accelerationTicks);
             //Slow down mob while turning. Similar to SmoothTurningMoveControl
@@ -267,6 +266,65 @@ public class ClientRidingSystem {
     }
 
     public void airTravel(LivingEntity rider) {
+        if (dino instanceof PrehistoricFlying flying) {
+            float targetYRot = rider.getYRot();
+            float maxTurn = dino.getMaxTurnDistancePerTick();
+            dino.setYRot(rotlerp(dino.getYRot(), targetYRot, maxTurn));
+            dino.yBodyRot = dino.getYRot();
+            dino.yHeadRot = rider.getYRot();
+            float yawDiff = dino.yBodyRot - dino.yBodyRotO;
+            flying.prevYaw = flying.currentYaw;
+            flying.prevPitch = flying.currentPitch;
+            if (yawDiff < -1) {
+                flying.currentYaw = Mth.approach(flying.currentYaw, 60, 9);
+            } else if (yawDiff > 1) {
+                flying.currentYaw = Mth.approach(flying.currentYaw, -60, 9);
+            } else {
+                flying.currentYaw = Mth.approach(flying.currentYaw, 0, 3);
+            }
+            flying.currentYaw = -Mth.clamp(Mth.wrapDegrees(dino.yHeadRot - dino.yBodyRot) / 90, -1, 1) * 60;
+
+            //Tail rotations are delayed by some ticks
+            tailRotations.add(rider.getYRot());
+            if (tailRotations.size() > TAIL_ROTATION_DELAY) {
+                tailRotations.pop();
+            }
+            //Limit x rotation to ensure the players view isn't blocked
+            float targetX = Mth.clamp(rider.getXRot(), -75f, 75f);
+            dino.setXRot(Mth.approach(dino.getXRot(), targetX, 10));
+            flying.currentPitch = dino.getXRot();
+            float b = Mth.clamp(Math.abs(rider.getXRot()) / 90, 0, 1);
+            float a = (1 - b * b);
+            if (a != 1) {
+                //flying.currentYaw = flying.currentYaw * a;
+            }
+            float accelerationTicks = isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
+            double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
+            Vec3 look = calculateViewVector(rider.getXRot(), dino.getYRot());
+            //Vertical speed is proportional to look angle
+            double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
+            if (isSprinting()) {
+                speed *= dino.attributes().sprintMod() * 1.5;
+                yVelocity *= dino.attributes().sprintMod() * 1.5;
+            }
+            double targetSpeed = Mth.sign(rider.zza) * speed / accelerationTicks;
+            double zVelocity = prevVelocity.z + targetSpeed;
+            float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
+            float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
+            zVelocity *= turnMod;
+            if (rider.zza == 0 || zVelocity > speed) {
+                //Slow down mob when no movement key is pressed or when switching from sprinting to walking
+                float friction = 0.95f;//Water friction
+                zVelocity *= friction;
+            }
+            prevVelocity = new Vec3(0, 0, zVelocity);
+            Vec3 targetMoveDelta = new Vec3(zVelocity * look.x, yVelocity, zVelocity * look.z);
+            dino.setDeltaMovement(dino.getDeltaMovement().scale(0.9).add(targetMoveDelta.scale(0.1)));
+            dino.setDeltaMovement(targetMoveDelta);
+            dino.move(MoverType.SELF, dino.getDeltaMovement());
+            dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+        }
+
 
     }
 

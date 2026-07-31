@@ -205,25 +205,14 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             return;
         }
         LivingEntity rider = (LivingEntity) getControllingPassenger();
-        setYRot(rider.getYRot());
-        setXRot(rider.getXRot() * 0.5f);
-        setRot(getYRot(), getXRot());
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
-        float newStrafeMovement = rider.xxa * 0.5f;
-        float newForwardMovement = rider.zza;
 
-        if (isControlledByLocalInstance()) {
-            setSpeed((float) getAttributeValue(Attributes.MOVEMENT_SPEED));
-            Vec3 newMovement = new Vec3(newStrafeMovement, travelVector.y, newForwardMovement).scale(0.5);
+        if (level.isClientSide) {
+            ridingSystem.tick(rider);
             if (isFlying()) {
-                steering.airTravel(newMovement);
+                ridingSystem.airTravel(rider);
             } else {
-                super.travel(newMovement);
+                ridingSystem.tickLand(rider);
             }
-        } else {
-            setDeltaMovement(Vec3.ZERO);
-            calculateEntityAnimation(this, true);
         }
     }
 
@@ -246,16 +235,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                     autoPitch = Mth.approach(autoPitch, 0, 2);
                 }
                 prevPitch = currentPitch;
-                currentPitch = Mth.clamp(rider.xRotO + autoPitch, -70, 70);
-                prevYaw = currentYaw;
-                float yawDiff = yRotO - getYRot();
-                if (yawDiff > 1) {
-                    currentYaw = Mth.approach(currentYaw, 10, 3);
-                } else if (yawDiff < -1) {
-                    currentYaw = Mth.approach(currentYaw, -10, 3);
-                } else {
-                    currentYaw = Mth.approach(currentYaw, 0, 3);
-                }
+               // currentPitch = Mth.clamp(rider.xRotO + autoPitch, -70, 70);
             }
         }
     }
@@ -467,6 +447,9 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         registerEatController(data);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        if (data().canBeRidden()) {
+            data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
+        }
     }
 
     public boolean hasTakeOffAnimation() {
