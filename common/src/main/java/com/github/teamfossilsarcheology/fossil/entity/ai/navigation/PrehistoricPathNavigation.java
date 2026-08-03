@@ -80,7 +80,7 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
     public void tick() {
         super.tick();
         if (getTargetPos() != null) {
-            mob.getLookControl().setLookAt(getTargetPos().getX(), getTargetPos().getY(), getTargetPos().getZ());
+            mob.getLookControl().setLookAt(getTargetPos().getX(), getTargetPos().getY() + mob.getEyeHeight(), getTargetPos().getZ());
         }
     }
 
