@@ -22,6 +22,13 @@
 			"ref": "tail_hitbox"
 		},
 		{
+			"name": "attack",
+			"pos": [0, 0, -41.65],
+			"width": 32,
+			"height": 24,
+			"ref": "attack_hitbox"
+		},
+		{
 			"name": "rider_pos",
 			"pos": [0, 23.75, 1],
 			"ref": "rider_pos",

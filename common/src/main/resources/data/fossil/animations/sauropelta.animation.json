@@ -7,7 +7,14 @@
         0.67
       ]
     },
-    "animation.sauropelta.attack_strong": {
+    "animation.sauropelta.attack_strong_left": {
+      "animation_length": 1.84,
+      "action_delay": [
+        0.9
+      ],
+      "uses_attack_box": true
+    },
+    "animation.sauropelta.attack_strong_right": {
       "animation_length": 1.84,
       "action_delay": [
         0.9

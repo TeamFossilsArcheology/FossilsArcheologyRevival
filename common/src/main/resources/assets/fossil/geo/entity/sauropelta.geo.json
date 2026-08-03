@@ -52,6 +52,12 @@
 					]
 				},
 				{
+					"name": "attack_hitbox",
+					"parent": "tail3",
+					"pivot": [0, 10.2295, 38.38458],
+					"cubes": []
+				},
+				{
 					"name": "tail_hitbox",
 					"parent": "tail",
 					"pivot": [0, 9, 21],
