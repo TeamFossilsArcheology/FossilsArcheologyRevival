@@ -35,16 +35,28 @@ public class PosterItem extends Item {
         if (compoundTag != null) {
             EntityType.updateCustomEntityTag(level, player, poster, compoundTag);
         }
-        if (poster.survives()) {
-            if (!level.isClientSide) {
-                poster.playPlacementSound();
-                poster.gameEvent(GameEvent.ENTITY_PLACE, player);
-                level.addFreshEntity(poster);
+        //All posters are 64x32 therefore try a few more position so the player doesn't have to find that one spot
+        Direction[] toTest = new Direction[] {direction.getClockWise(), direction.getCounterClockWise(), Direction.UP, Direction.DOWN};
+        boolean valid = false;
+        for (int i = 0; i < toTest.length + 1; i++) {
+            if (poster.survives()) {
+                valid = true;
+                break;
             }
-            itemStack.shrink(1);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if (i < toTest.length) {
+                poster.setPosition(placePos.relative(toTest[i]));
+            }
         }
-        return InteractionResult.CONSUME;
+        if (!valid) {
+            return InteractionResult.CONSUME;
+        }
+        if (!level.isClientSide) {
+            poster.playPlacementSound();
+            poster.gameEvent(GameEvent.ENTITY_PLACE, player);
+            level.addFreshEntity(poster);
+        }
+        itemStack.shrink(1);
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     protected boolean mayPlace(Player player, Direction direction, ItemStack hangingEntityStack, BlockPos pos) {

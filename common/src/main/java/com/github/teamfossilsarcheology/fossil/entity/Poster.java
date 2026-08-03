@@ -65,6 +65,10 @@ public class Poster extends HangingEntity implements EntitySpawnExtension {
         return variant;
     }
 
+    public void setPosition(BlockPos pos) {
+        this.pos = pos;
+    }
+
     @Override
     public int getWidth() {
         if (variant == null) {
