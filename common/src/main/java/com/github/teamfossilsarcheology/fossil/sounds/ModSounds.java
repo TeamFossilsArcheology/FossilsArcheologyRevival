@@ -36,6 +36,9 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> WHIP = SOUND_EVENTS.register("whip",
             () -> new SoundEvent(FossilMod.location("whip")));
 
+    public static final RegistrySupplier<SoundEvent> ACROCANTHOSAURUS_AMBIENT = registerSound("acrocanthosaurus_ambient");
+    public static final RegistrySupplier<SoundEvent> ACROCANTHOSAURUS_HURT = registerSound("acrocanthosaurus_hurt");
+    public static final RegistrySupplier<SoundEvent> ACROCANTHOSAURUS_DEATH = registerSound("acrocanthosaurus_death");
     public static final RegistrySupplier<SoundEvent> ALLOSAURUS_AMBIENT = registerSound("allosaurus_ambient");
     public static final RegistrySupplier<SoundEvent> ALLOSAURUS_HURT = registerSound("allosaurus_hurt");
     public static final RegistrySupplier<SoundEvent> ALLOSAURUS_DEATH = registerSound("allosaurus_death");
@@ -141,10 +144,16 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> QUAGGA_AMBIENT = registerSound("quagga_ambient");
     public static final RegistrySupplier<SoundEvent> QUAGGA_HURT = registerSound("quagga_hurt");
     public static final RegistrySupplier<SoundEvent> QUAGGA_DEATH = registerSound("quagga_death");
+    public static final RegistrySupplier<SoundEvent> QUETZALCOATLUS_AMBIENT = registerSound("quetzalcoatlus_ambient");
+    public static final RegistrySupplier<SoundEvent> QUETZALCOATLUS_HURT = registerSound("quetzalcoatlus_hurt");
+    public static final RegistrySupplier<SoundEvent> QUETZALCOATLUS_DEATH = registerSound("quetzalcoatlus_death");
     public static final RegistrySupplier<SoundEvent> SARCOSUCHUS_BABY_AMBIENT = registerSound("sarcosuchus_baby_ambient");
     public static final RegistrySupplier<SoundEvent> SARCOSUCHUS_AMBIENT = registerSound("sarcosuchus_ambient");
     public static final RegistrySupplier<SoundEvent> SARCOSUCHUS_HURT = registerSound("sarcosuchus_hurt");
     public static final RegistrySupplier<SoundEvent> SARCOSUCHUS_DEATH = registerSound("sarcosuchus_death");
+    public static final RegistrySupplier<SoundEvent> SAUROPELTA_AMBIENT = registerSound("sauropelta_ambient");
+    public static final RegistrySupplier<SoundEvent> SAUROPELTA_HURT = registerSound("sauropelta_hurt");
+    public static final RegistrySupplier<SoundEvent> SAUROPELTA_DEATH = registerSound("sauropelta_death");
     public static final RegistrySupplier<SoundEvent> SMILODON_AMBIENT = registerSound("smilodon_ambient");
     public static final RegistrySupplier<SoundEvent> SMILODON_HURT = registerSound("smilodon_hurt");
     public static final RegistrySupplier<SoundEvent> SMILODON_DEATH = registerSound("smilodon_death");
@@ -154,6 +163,9 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> STEGOSAURUS_AMBIENT = registerSound("stegosaurus_ambient");
     public static final RegistrySupplier<SoundEvent> STEGOSAURUS_HURT = registerSound("stegosaurus_hurt");
     public static final RegistrySupplier<SoundEvent> STEGOSAURUS_DEATH = registerSound("stegosaurus_death");
+    public static final RegistrySupplier<SoundEvent> TENONTOSAURUS_AMBIENT = registerSound("tenontosaurus_ambient");
+    public static final RegistrySupplier<SoundEvent> TENONTOSAURUS_HURT = registerSound("tenontosaurus_hurt");
+    public static final RegistrySupplier<SoundEvent> TENONTOSAURUS_DEATH = registerSound("tenontosaurus_death");
     public static final RegistrySupplier<SoundEvent> TERROR_BIRD_AMBIENT = registerSound("terror_bird_ambient");
     public static final RegistrySupplier<SoundEvent> TERROR_BIRD_HURT = registerSound("terror_bird_hurt");
     public static final RegistrySupplier<SoundEvent> TERROR_BIRD_DEATH = registerSound("terror_bird_death");

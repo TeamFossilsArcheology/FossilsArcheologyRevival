@@ -65,18 +65,18 @@ public class Quetzalcoatlus extends PrehistoricFlying {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.PTERANODON_AMBIENT.get();
+        return ModSounds.QUETZALCOATLUS_AMBIENT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.PTERANODON_HURT.get();
+        return ModSounds.QUETZALCOATLUS_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.PTERANODON_DEATH.get();
+        return ModSounds.QUETZALCOATLUS_DEATH.get();
     }
 }
