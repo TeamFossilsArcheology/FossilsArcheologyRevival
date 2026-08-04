@@ -1420,8 +1420,13 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 }
             }
         }
+        builder.append(appendTexturePath());
         builder.append(".png");
         textureLocation = FossilMod.location(builder.toString());
+    }
+
+    protected String appendTexturePath() {
+        return "";
     }
 
     @Override

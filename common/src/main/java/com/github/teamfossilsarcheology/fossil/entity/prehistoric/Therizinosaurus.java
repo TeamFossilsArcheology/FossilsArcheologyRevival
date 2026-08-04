@@ -1,13 +1,11 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FleeBattleGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricShearable;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
-import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -41,26 +39,10 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
         goalSelector.addGoal(Util.IMMOBILE + 3, new FleeBattleGoal(this, 1.0D));
     }
 
-    @Override
-    public void refreshTexturePath() {
-        if (!level.isClientSide) {
-            return;
-        }
-        StringBuilder builder = new StringBuilder();
-        builder.append("textures/entity/therizinosaurus/therizinosaurus");
-        if (isBaby()) builder.append("_baby");
-        if (isTeen()) builder.append("_teen");
-        if (isAdult()) {
-            if (getGender() == Gender.MALE) {
-                builder.append("_male");
-            } else {
-                builder.append("_female");
-            }
-        }
-        //if (isSheared()) builder.append("_shaved");
-        builder.append(".png");
-        textureLocation = FossilMod.location(builder.toString());
-    }
+    /*@Override
+    protected String appendTexturePath() {
+        return isSheared() ? "_shaved" : super.appendTexturePath();
+    }*/
 
     @Override
     protected void defineSynchedData() {

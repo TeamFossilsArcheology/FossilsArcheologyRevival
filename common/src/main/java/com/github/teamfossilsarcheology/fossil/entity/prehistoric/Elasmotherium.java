@@ -1,6 +1,5 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FleeBattleGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
@@ -46,23 +45,8 @@ public class Elasmotherium extends Prehistoric implements PrehistoricShearable {
     }
 
     @Override
-    public void refreshTexturePath() {
-        if (!level.isClientSide) {
-            return;
-        }
-        StringBuilder builder = new StringBuilder();
-        builder.append("textures/entity/elasmotherium/elasmotherium");
-        if (isBaby()) builder.append("_baby");
-        if (isTeen() || isAdult()) {
-            if (getGender() == Gender.MALE) {
-                builder.append("_male");
-            } else {
-                builder.append("_female");
-            }
-        }
-        if (isSheared()) builder.append("_shaved");
-        builder.append(".png");
-        textureLocation = FossilMod.location(builder.toString());
+    protected String appendTexturePath() {
+        return isSheared() ? "_shaved" : super.appendTexturePath();
     }
 
     @Override
