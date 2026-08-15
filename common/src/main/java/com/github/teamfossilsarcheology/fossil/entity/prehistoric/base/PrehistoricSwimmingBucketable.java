@@ -1,7 +1,10 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
+import com.github.teamfossilsarcheology.fossil.entity.variant.VariantCondition;
+import com.github.teamfossilsarcheology.fossil.entity.variant.VariantRegistry;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -17,6 +20,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Map;
 
 public abstract class PrehistoricSwimmingBucketable extends PrehistoricSwimming implements Bucketable {
     private static final EntityDataAccessor<Boolean> FROM_BUCKET = SynchedEntityData.defineId(PrehistoricSwimmingBucketable.class, EntityDataSerializers.BOOLEAN);
@@ -80,6 +85,14 @@ public abstract class PrehistoricSwimmingBucketable extends PrehistoricSwimming 
         tag.putInt("Age", getAge());
         tag.putBoolean("AgingDisabled", isAgingDisabled());
         tag.putByte("Gender", (byte) getGender().ordinal());
+        ListTag saved = new ListTag();
+        for (Map.Entry<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> entry : allVariants.entrySet()) {
+            //Save condition
+            if (entry.getValue().condition().shouldSave()) {
+                saved.add(entry.getKey().save(new CompoundTag(), entry.getValue()));
+            }
+        }
+        tag.put("Variants", saved);
     }
 
     @Override
@@ -108,6 +121,15 @@ public abstract class PrehistoricSwimmingBucketable extends PrehistoricSwimming 
         }
         if (tag.contains("Gender", Tag.TAG_BYTE)) {
             setGender(Gender.values()[tag.getByte("Gender")]);
+        }
+        ListTag saved = tag.getList("Variants", Tag.TAG_COMPOUND);
+        allVariants.clear();
+        for (Tag savedTag : saved) {
+            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse((CompoundTag) savedTag);
+            String variantId = tag.getString("VariantId");
+            if (variants().containsKey(variantId)) {
+                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load((CompoundTag) savedTag), variants().get(variantId)));
+            }
         }
     }
 
