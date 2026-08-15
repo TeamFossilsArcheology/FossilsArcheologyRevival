@@ -43,6 +43,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DispensibleContainerItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -61,18 +62,8 @@ public class ModEvents {
             }
             return EventResult.pass();
         });
-        BlockEvent.BREAK.register((level, pos, state, player, xp) -> {
-            if (level.dimension() == ModDimensions.ANU_LAIR && level instanceof ServerLevel serverLevel) {
-                if (!isBreakableInAnuLair(state) && !player.isCreative() && serverLevel.getServer().getProfilePermissions(player.getGameProfile()) < serverLevel.getServer().getOperatorUserPermissionLevel()) {
-                    AnuBoss.AnuLair anuLair = serverLevel.getDataStorage().get(c -> new AnuBoss.AnuLair(), "anu_lair");
-                    if (anuLair == null || !anuLair.isAnuKilled()) {
-                        player.displayClientMessage(ANU_BREAK_BLOCK, true);
-                        return EventResult.interruptFalse();
-                    }
-                }
-            }
-            return EventResult.pass();
-        });
+        BlockEvent.PLACE.register((level, pos, state, entity) -> testAnuBlockInteraction(level, entity, state, true));
+        BlockEvent.BREAK.register((level, pos, state, player, xp) -> testAnuBlockInteraction(level, player, state, false));
         LifecycleEvent.SETUP.register(() -> {
             ModRecipes.initRecipes();
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
@@ -144,6 +135,26 @@ public class ModEvents {
 
     private static boolean isBreakableInAnuLair(BlockState state) {
         return state.getBlock().getDescriptionId().toLowerCase(Locale.ROOT).contains("grave") || state.is(ModBlocks.FAKE_OBSIDIAN.get()) || state.is(BlockTags.FIRE);
+    }
+
+    private static EventResult testAnuBlockInteraction(Level level, Entity entity, BlockState state, boolean place) {
+        if (level.dimension() != ModDimensions.ANU_LAIR || !(level instanceof ServerLevel serverLevel)) {
+            return EventResult.pass();
+        }
+        if (!place && isBreakableInAnuLair(state)) {
+            return EventResult.pass();
+        }
+        AnuBoss.AnuLair anuLair = serverLevel.getDataStorage().get(c -> new AnuBoss.AnuLair(), "anu_lair");
+        if (anuLair != null && anuLair.isAnuKilled()) {
+            return EventResult.pass();
+        }
+        if (entity instanceof Player player) {
+            if (player.isCreative() || serverLevel.getServer().getProfilePermissions(player.getGameProfile()) < serverLevel.getServer().getOperatorUserPermissionLevel()) {
+                return EventResult.pass();
+            }
+            player.displayClientMessage(ANU_BREAK_BLOCK, true);
+        }
+        return EventResult.interruptFalse();
     }
 
     private static boolean isLivestock(PathfinderMob mob) {
