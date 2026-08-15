@@ -27,12 +27,12 @@ public class AbstractAnimationList extends DebugSelectionList<AbstractAnimationL
     protected boolean loop;
 
     public AbstractAnimationList(int x0, int height, int itemHeight, int yOffset, Map<String, ? extends AnimationInfo> animations, Minecraft minecraft, Consumer<AnimationObject> function) {
-        super(minecraft, 100, 215, height, yOffset, height + 60, itemHeight);
+        super(minecraft, 100, 205, height, yOffset, height + 60, itemHeight);
         this.x0 = x0;
         this.x1 = x0 + width;
-        List<String> sortedAnimations = animations.entrySet().stream().sorted(Map.Entry.comparingByKey()).map(Map.Entry::getKey).toList();
-        sortedAnimations.forEach(animation -> addEntry(new AnimationEntry(animation)));
-        setRenderBackground(false);
+        List<? extends Map.Entry<String, ? extends AnimationInfo>> sortedAnimations = animations.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList();
+        sortedAnimations.forEach(animation -> addEntry(new AnimationEntry(animation.getKey(), animation.getValue())));
+        setRenderBackground(true);
         setRenderTopAndBottom(false);
         this.consumer = function;
     }
@@ -60,11 +60,11 @@ public class AbstractAnimationList extends DebugSelectionList<AbstractAnimationL
     protected class AnimationEntry extends ContainerObjectSelectionList.Entry<AnimationEntry> {
         private final Button changeButton;
 
-        AnimationEntry(String animation) {
+        AnimationEntry(String animation, AnimationInfo info) {
             String[] split = animation.split("\\.");
             Component display = new TextComponent(split.length > 0 ? StringUtils.capitalize(split[split.length - 1]) : "");
             changeButton = new Button(0, 0, 100, 20, display, button -> {
-                consumer.accept(new AnimationObject(animation, currentControllerName, speed, transitionLength, loop));
+                consumer.accept(new AnimationObject(animation, currentControllerName, speed, transitionLength, loop, info.animation.animationLength));
             });
         }
 
@@ -97,7 +97,10 @@ public class AbstractAnimationList extends DebugSelectionList<AbstractAnimationL
         }
     }
 
-    public record AnimationObject(String name, String controller, double speed, double transitionLength, boolean loop) {
-
+    public record AnimationObject(String name, String controller, double speed, double transitionLength, boolean loop, double length) {
+        @Override
+        public String toString() {
+            return name;
+        }
     }
 }

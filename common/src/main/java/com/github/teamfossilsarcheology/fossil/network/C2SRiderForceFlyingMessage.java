@@ -12,7 +12,10 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.function.Supplier;
 
-@Deprecated
+/**
+ * @deprecated replaced by {@link C2SRidingActionMessage}
+ */
+@Deprecated(forRemoval = true)
 public class C2SRiderForceFlyingMessage {
     private static final Component FLYING_DISABLED = new TranslatableComponent("entity.fossil.flying.disabled");
     private final int entityId;

@@ -142,7 +142,7 @@ public class ClientRidingSystem {
 
     }
 
-    public void slowWater(LivingEntity rider) {
+    public void slowWater(@NotNull LivingEntity rider) {
         double direction = Mth.sign(rider.zza);
         float riderYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick();
@@ -193,7 +193,7 @@ public class ClientRidingSystem {
         dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
     }
 
-    public void waterTravel(LivingEntity rider) {
+    public void waterTravel(@NotNull LivingEntity rider) {
         double direction = Mth.sign(rider.zza);
         float riderYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick() * 0.75f;
@@ -265,7 +265,7 @@ public class ClientRidingSystem {
         dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
     }
 
-    public void airTravel(LivingEntity rider) {
+    public void airTravel(@NotNull LivingEntity rider) {
         if (dino instanceof PrehistoricFlying flying) {
             float targetYRot = rider.getYRot();
             float maxTurn = dino.getMaxTurnDistancePerTick();
