@@ -10,14 +10,10 @@ import dev.architectury.event.events.client.ClientGuiEvent;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.core.NonNullList;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Map;
-import java.util.Optional;
 
 import static com.github.teamfossilsarcheology.fossil.client.gui.filters.FilterTab.Filter;
 import static com.github.teamfossilsarcheology.fossil.tags.ModItemTags.*;
@@ -52,34 +48,29 @@ public class CreativeTabFilters {
             }
         });
         ClientGuiEvent.RENDER_PRE.register((screen, matrices, mouseX, mouseY, delta) -> {
-            if (screen instanceof CreativeModeInventoryScreen creativeScreen && tabs.containsKey(creativeScreen.getSelectedTab())) {
-                boolean first = activeTab == -1;
+            if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
                 int oldTab = activeTab;
                 activeTab = creativeScreen.getSelectedTab();
                 boolean switchedTab = activeTab != oldTab;
-                creativeScreen.getMenu().items.clear();
-                FilterTab filterTab = tabs.get(activeTab);
-                if (first) {
-                    filterTab.enableButtons();
-                } else if (switchedTab) {
-                    tabs.get(oldTab).disableButtons();
-                    filterTab.enableButtons();
+                if (switchedTab) {
+                    if (tabs.containsKey(oldTab)) {
+                        FilterTab filterTab = tabs.get(oldTab);
+                        filterTab.disableButtons();
+                    }
+                    if (tabs.containsKey(activeTab)) {
+                        FilterTab filterTab = tabs.get(activeTab);
+                        filterTab.enableButtons();
+                        filterTab.filterItems(creativeScreen);
+                    }
                 }
-                NonNullList<ItemStack> stacks = NonNullList.create();
-                CreativeModeTab.TABS[activeTab].fillItemList(stacks);
-                Optional<TagKey<Item>> selectedTag = filterTab.getTag();
-                selectedTag.ifPresent(tag -> stacks.removeIf(stack -> !stack.is(tag)));
-                creativeScreen.getMenu().items.addAll(stacks);
-                //List<Item> list = tabs.get(creativeScreen.getSelectedTab()).getItems();
-                //creativeScreen.getMenu().items.addAll(stacks.stream().filter(stack -> list.contains(stack.getItem())).toList());
                 creativeScreen.getMenu().scrollTo(switchedTab ? 0 : creativeScreen.scrollOffs);
             }
             return EventResult.pass();
         });
         ClientGuiEvent.INIT_POST.register((screen, access) -> {
-            if (screen instanceof CreativeModeInventoryScreen) {
-                tabs.put(ModTabs.FA_MOB_ITEM_TAB.getId(), FilterTab.build(screen, entityItems, access));
-                tabs.put(ModTabs.FA_BLOCK_TAB.getId(), FilterTab.build(screen, blocks, access));
+            if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
+                tabs.put(ModTabs.FA_MOB_ITEM_TAB.getId(), FilterTab.build(creativeScreen, entityItems, access));
+                tabs.put(ModTabs.FA_BLOCK_TAB.getId(), FilterTab.build(creativeScreen, blocks, access));
                 activeTab = -1;
             }
         });
