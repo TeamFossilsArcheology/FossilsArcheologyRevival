@@ -89,13 +89,13 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.ARTHROPLEURA_HURT.get();
+        return ModSounds.TRILOBITE_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.ARTHROPLEURA_DEATH.get();
+        return ModSounds.TRILOBITE_DEATH.get();
     }
 
     @Override

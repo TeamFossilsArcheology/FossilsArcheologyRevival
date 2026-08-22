@@ -55,12 +55,12 @@ public class Sarcosuchus extends PrehistoricSwimming {
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.SARCOSUCHUS_HURT.get();
+        return isBaby() ? ModSounds.SARCOSUCHUS_BABY_HURT.get() : ModSounds.SARCOSUCHUS_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.SARCOSUCHUS_DEATH.get();
+        return isBaby() ? ModSounds.SARCOSUCHUS_BABY_DEATH.get() : ModSounds.SARCOSUCHUS_DEATH.get();
     }
 }

@@ -40,6 +40,9 @@ public class Smilodon extends Prehistoric {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
+        if (random.nextInt(10000) == 0) {
+            return ModSounds.SMILODON_EASTER_EGG.get();
+        }
         return ModSounds.SMILODON_AMBIENT.get();
     }
 

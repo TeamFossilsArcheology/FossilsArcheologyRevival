@@ -77,6 +77,9 @@ public class Spinosaurus extends PrehistoricSwimming {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
+        if (random.nextInt(10000) == 0) {
+            return ModSounds.SPINOSAURUS_EASTER_EGG.get();
+        }
         return ModSounds.SPINOSAURUS_AMBIENT.get();
     }
 
