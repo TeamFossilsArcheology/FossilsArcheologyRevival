@@ -9,9 +9,9 @@
     "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin",
-    "LivingEntityMixin", "MachineContainerBlockEntityMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PathNodeDefaultsMixin", "PlayerAdvancementsMixin",
-    "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin", "WalkNodeEvaluatorMixinOpt"
+    "AbstractArrowMixin", "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "ChunkSerializerMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "GuiMixin",
+    "JigsawPlacementMixin", "LivingEntityMixin", "MachineContainerBlockEntityMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PathNodeDefaultsMixin",
+    "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin", "WalkNodeEvaluatorMixinOpt"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.forge.ForgeFossilMixinPlugin",
   "injectors": {

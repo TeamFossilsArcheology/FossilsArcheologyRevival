@@ -10,6 +10,7 @@ import com.github.teamfossilsarcheology.fossil.client.OptionalTextureLoader;
 import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.github.teamfossilsarcheology.fossil.entity.LaserPointEntity;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
+import com.github.teamfossilsarcheology.fossil.entity.ScarabBowArrow;
 import com.github.teamfossilsarcheology.fossil.entity.ai.*;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl;
@@ -79,6 +80,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Ghast;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -1258,8 +1260,25 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             if (source.getEntity() != null) {
                 moodSystem.increaseMood(-5);
             }
+            if (aiTameType() == Taming.GEM && source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() >= 2) {
+                arrow.setPierceLevel((byte) (arrow.getPierceLevel() - 2));
+            }
         }
         return hurt;
+    }
+
+    @Override
+    public boolean isDamageSourceBlocked(DamageSource source) {
+        if (aiTameType() == Taming.GEM && source.isProjectile()) {
+            if (source.getDirectEntity() instanceof ScarabBowArrow arrow && arrow.fossilsArcheologyRevival$isShotFromScarabBow()) {
+                return false;
+            }
+            if (source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() >= 2) {
+                return false;
+            }
+            return true;
+        }
+        return super.isDamageSourceBlocked(source);
     }
 
     @Override
