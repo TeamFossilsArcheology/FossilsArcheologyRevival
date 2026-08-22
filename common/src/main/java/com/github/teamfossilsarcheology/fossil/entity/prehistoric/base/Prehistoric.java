@@ -601,13 +601,13 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
             do {
                 double h = level.getBlockFloorHeight(mutableBlockPos);
-                if ((double)mutableBlockPos.getY() + h > g) {
+                if ((double) mutableBlockPos.getY() + h > g) {
                     break;
                 }
 
                 if (DismountHelper.isBlockFloorValid(h)) {
                     AABB aABB = passenger.getLocalBoundsForPose(pose);
-                    Vec3 vec3 = new Vec3(d, (double)mutableBlockPos.getY() + h, f);
+                    Vec3 vec3 = new Vec3(d, (double) mutableBlockPos.getY() + h, f);
                     if (DismountHelper.canDismountTo(level, passenger, aABB.move(vec3))) {
                         passenger.setPose(pose);
                         return vec3;
@@ -615,7 +615,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 }
 
                 mutableBlockPos.move(Direction.UP);
-            } while (!((double)mutableBlockPos.getY() < g));
+            } while (!((double) mutableBlockPos.getY() < g));
         }
 
         return null;
@@ -1245,6 +1245,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (source == DamageSource.IN_WALL) {
             return false;
         }
+        boolean wasWeak = isWeak();
         boolean hurt = super.hurt(source, amount);
         if (hurt) {
             if (getLastHurtByMob() instanceof Player player && getOwner() == player && moodSystem.getMoodFace() == PrehistoricMoodType.SAD) {
@@ -1260,8 +1261,14 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             if (source.getEntity() != null) {
                 moodSystem.increaseMood(-5);
             }
-            if (aiTameType() == Taming.GEM && source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() >= 2) {
-                arrow.setPierceLevel((byte) (arrow.getPierceLevel() - 2));
+            if (aiTameType() == Taming.GEM) {
+                if (source.getDirectEntity() instanceof AbstractArrow arrow && arrow.getPierceLevel() >= 2) {
+                    //Apex mobs have piercing reduction
+                    arrow.setPierceLevel((byte) (arrow.getPierceLevel() - 2));
+                }
+                if (source.getEntity() instanceof ServerPlayer player && !wasWeak && isWeak() && source.getDirectEntity() instanceof ScarabBowArrow arrow && arrow.fossilsArcheologyRevival$isShotFromScarabBow()) {
+                    ModTriggers.APEX_DEFEATED_BY_SCARAB_BOW_TRIGGER.trigger(player);
+                }
             }
         }
         return hurt;
