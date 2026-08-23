@@ -36,7 +36,6 @@ val moreHitboxesVersion: String by rootProject
 val terraBlenderVersion: String by rootProject
 val geckoLibVersion: String by project
 val carryOnVersion: String by project
-val farmersDelightVersion: String by project
 val alexsMobsVersion: String by project
 val createVersion: String by project
 val flywheelVersion: String by project
@@ -71,38 +70,6 @@ dependencies {
     modCompileOnly("mezz.jei:jei-$minecraftVersion-forge-api:${jeiVersion}")
     //modRuntimeOnly("mezz.jei:jei-$minecraftVersion-forge:${jeiVersion}")
     modCompileOnly("maven.modrinth:carry-on:$carryOnVersion")
-    //(Optional) FD & Addons
-    modCompileOnly("maven.modrinth:farmers-delight:$farmersDelightVersion")
-    modCompileOnly("maven.modrinth:oceans-delight:1.0.0-1.18.2")
-    modCompileOnly("curse.maven:nethers-delight-496394:3756127") //1.18.2 2.2.0
-    modCompileOnly("curse.maven:delightful-637529:4275637") //1.18.2 3.2.1 modrinth 1.19+
-    modCompileOnly("maven.modrinth:ars-nouveau:2.9.0") //for delightful
-    modCompileOnly("maven.modrinth:biomesyougo:4Bo5c6or") //1.5.1
-    modCompileOnly("maven.modrinth:enders-delight:1.18.2-1.2.1")
-    modCompileOnly("maven.modrinth:ends-delight:1.18.2-1.2.1")
-    modCompileOnly("maven.modrinth:crabbers-delight:raWodeSb")
-    modCompileOnly("maven.modrinth:miners-delight:1.18.2-1.1.1")
-    //modCompileOnly("curse.maven:miners-delight-plus-689630:4738271") //1.18.2 1.1.2
-    modCompileOnly("maven.modrinth:corn-delight:1.0.6-1.18.2")
-    modCompileOnly("maven.modrinth:mmlib:1.4.7-1.18.2") //For corn delight
-    modCompileOnly("curse.maven:cultural-delights-574622:4000179") //1.18.2 0.14 modrinth 1.19+
-    //modCompileOnly("maven.modrinth:pineapple-delight:1.1.2-1.18.2-forge")
-    modCompileOnly("curse.maven:large-meals-an-add-on-for-farmers-delight-625110:4032025") //1.18.2 1.2.0
-    modCompileOnly("maven.modrinth:festive-delight:1.1.0")
-    modCompileOnly("maven.modrinth:butchers-delight:1.18.22.1.0") //1.18.2 2.1.0
-    modCompileOnly("maven.modrinth:butchers-delight-foods:1.18.21.0.3") //1.18.2 2.1.0
-    modCompileOnly("maven.modrinth:coffee-delight:GUalG4PE") //1.18.2 1.4
-    modCompileOnly("curse.maven:casualness-delight-909519:5194377") //1.18.2 0.4
-    modCompileOnly("curse.maven:italians-delight-669167:4435561") //1.18.2 1.5
-    modCompileOnly("maven.modrinth:seed-delight:1.0.1")
-    modCompileOnly("curse.maven:argentinasdelight-831127:4818251") //1.18.2 3.0 beta
-    modCompileOnly("curse.maven:honey-expansion-add-on-for-farmers-delight-541951:3751480") //1.18.2 1.1.1
-    modCompileOnly("curse.maven:brewin-and-chewin-637808:3851036") //1.18.2 1.0.0
-    modCompileOnly("curse.maven:alexs-delight-556448:3984913") //1.18.2 1.3.3
-    modCompileOnly("curse.maven:farmers-respite-551453:3859156") //1.18.2 1.3.0
-    //modCompileOnly("curse.maven:citadel-331936:3783096") //For alex's delight/alex's mobs
-    //modCompileOnly("curse.maven:curios-309927:4985315") //For ars nouveau
-    //modCompileOnly("curse.maven:patchouli-306770:3846086") //For ars nouveau
 
     modCompileOnly("maven.modrinth:alexs-mobs:$alexsMobsVersion")
     modCompileOnly("curse.maven:radium-570017:3707226")

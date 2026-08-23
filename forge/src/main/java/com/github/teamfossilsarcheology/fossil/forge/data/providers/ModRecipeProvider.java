@@ -137,6 +137,11 @@ public class ModRecipeProvider extends RecipeProvider {
             smithing(Items.DIAMOND_PICKAXE, SCARAB_GEM.get(), SCARAB_PICKAXE.get(), consumer);
             smithing(Items.DIAMOND_SHOVEL, SCARAB_GEM.get(), SCARAB_SHOVEL.get(), consumer);
             smithing(Items.DIAMOND_SWORD, SCARAB_GEM.get(), SCARAB_SWORD.get(), consumer);
+            smithing(Items.DIAMOND_HELMET, SCARAB_GEM.get(), SCARAB_HELMET.get(), consumer);
+            smithing(Items.DIAMOND_CHESTPLATE, SCARAB_GEM.get(), SCARAB_CHESTPLATE.get(), consumer);
+            smithing(Items.DIAMOND_LEGGINGS, SCARAB_GEM.get(), SCARAB_LEGGINGS.get(), consumer);
+            smithing(Items.DIAMOND_BOOTS, SCARAB_GEM.get(), SCARAB_BOOTS.get(), consumer);
+            smithing(Items.BOW, SCARAB_GEM.get(), SCARAB_BOW.get(), consumer);
 
             var bonesSkull = ModItemTags.SKULL_BONES;
             var bonesUnique = ModItemTags.UNIQUE_BONES;

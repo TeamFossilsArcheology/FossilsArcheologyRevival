@@ -10,11 +10,8 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.Coelacanth;
 import com.github.teamfossilsarcheology.fossil.fabric.capabilities.FirstHatchComponent;
 import com.github.teamfossilsarcheology.fossil.fabric.capabilities.MammalComponent;
-import com.github.teamfossilsarcheology.fossil.fabric.compat.farmers.FarmersDelightCompat;
 import com.github.teamfossilsarcheology.fossil.fabric.world.biome.FabricFossilRegion;
 import com.github.teamfossilsarcheology.fossil.fabric.world.biome.FabricModBiomes;
-import com.github.teamfossilsarcheology.fossil.food.FoodMappingsManager;
-import com.github.teamfossilsarcheology.fossil.util.ModConstants;
 import com.github.teamfossilsarcheology.fossil.world.chunk.AnuLairChunkGenerator;
 import com.github.teamfossilsarcheology.fossil.world.chunk.TreasureChunkGenerator;
 import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
@@ -26,7 +23,6 @@ import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.mixin.object.builder.SpawnRestrictionAccessor;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Registry;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
@@ -64,11 +60,6 @@ public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityC
         FabricModBiomes.register();
         ModRegistries.register();
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> FossilMod.syncData(player));
-        ServerLifecycleEvents.SERVER_STARTING.register(minecraftServer -> {
-            if (FabricLoader.getInstance().isModLoaded(ModConstants.FARMERS)) {
-                FoodMappingsManager.INSTANCE.listen(FarmersDelightCompat::registerFoodMappings);
-            }
-        });
         ModBlockEntities.ANALYZER.listen(blockEntityType -> {
             EnergyStorage.SIDED.registerForBlockEntity((blockEntity, direction) -> (EnergyStorage) blockEntity.getEnergyStorage(), blockEntityType);
         });

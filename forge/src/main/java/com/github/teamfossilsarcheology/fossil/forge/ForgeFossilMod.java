@@ -16,7 +16,6 @@ import com.github.teamfossilsarcheology.fossil.forge.client.model.PlantModelLoad
 import com.github.teamfossilsarcheology.fossil.forge.client.renderer.armor.ForgeAncientHelmetRenderer;
 import com.github.teamfossilsarcheology.fossil.forge.compat.alexsmobs.AlexsMobsCompat;
 import com.github.teamfossilsarcheology.fossil.forge.compat.carryon.CarryOnCompat;
-import com.github.teamfossilsarcheology.fossil.forge.compat.farmers.FarmersDelightCompat;
 import com.github.teamfossilsarcheology.fossil.forge.world.biome.ForgeFossilRegion;
 import com.github.teamfossilsarcheology.fossil.item.forge.AncientHelmetItemImpl;
 import com.github.teamfossilsarcheology.fossil.util.ModConstants;
@@ -79,9 +78,6 @@ public class ForgeFossilMod {
 
     public void onCommon(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            if (ModList.get().isLoaded(ModConstants.FARMERS)) {
-                FoodMappingsManager.INSTANCE.listen(FarmersDelightCompat::registerFoodMappings);
-            }
             if (ModList.get().isLoaded(ModConstants.ALEXS_MOBS)) {
                 FoodMappingsManager.INSTANCE.listen(AlexsMobsCompat::register);
             }
