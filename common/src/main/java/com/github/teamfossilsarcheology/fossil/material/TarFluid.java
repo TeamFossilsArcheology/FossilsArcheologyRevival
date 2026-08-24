@@ -58,8 +58,13 @@ public class TarFluid {
         }
 
         @Override
-        public void tick(Level level, BlockPos pos, FluidState state) {
-            super.tick(level, pos, state);
+        protected boolean isRandomlyTicking() {
+            return true;
+        }
+
+        @Override
+        protected void randomTick(Level level, BlockPos pos, FluidState state, Random random) {
+            super.randomTick(level, pos, state, random);
             trySpawnTarSlime(level, pos, isSource(state));
         }
 
@@ -81,8 +86,13 @@ public class TarFluid {
         }
 
         @Override
-        public void tick(Level level, BlockPos pos, FluidState state) {
-            super.tick(level, pos, state);
+        protected boolean isRandomlyTicking() {
+            return true;
+        }
+
+        @Override
+        protected void randomTick(Level level, BlockPos pos, FluidState state, Random random) {
+            super.randomTick(level, pos, state, random);
             trySpawnTarSlime(level, pos, isSource(state));
         }
 
