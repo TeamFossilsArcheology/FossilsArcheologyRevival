@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smithing",
+  "base": {
+    "item": "minecraft:bow"
+  },
+  "addition": {
+    "item": "fossil:scarab_gem"
+  },
+  "result": {
+    "item": "fossil:scarab_bow"
+  }
+}
