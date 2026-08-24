@@ -35,6 +35,7 @@ public class ModItemTags {
     public static final TagKey<Item> SKULL_BONES = TagKey.create(key, FossilMod.location("bones_skull"));
     public static final TagKey<Item> UNIQUE_BONES = TagKey.create(key, FossilMod.location("bones_unique"));
     public static final TagKey<Item> UNCOOKED_MEAT = TagKey.create(key, FossilMod.location("meat_uncooked"));
+    public static final TagKey<Item> EXTRA_ENCHANT_LEVELS = TagKey.create(key, FossilMod.location("extra_enchant_levels"));
 
     public static final TagKey<Item> FILTER_BONES = TagKey.create(key, FossilMod.location("filter_bones"));
     public static final TagKey<Item> FILTER_DNA = TagKey.create(key, FossilMod.location("filter_dna"));

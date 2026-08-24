@@ -221,6 +221,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ItemTags.CREEPER_DROP_MUSIC_DISCS, MUSIC_DISC_ANU, MUSIC_DISC_BONES, MUSIC_DISC_DISCOVERY, MUSIC_DISC_SCARAB);
         addTag(ModItemTags.SIFTER_INPUTS, ItemTags.SAND, ItemTags.DIRT).add(DENSE_SAND.get().asItem(),
                 VOLCANIC_ASH.get().asItem(), Blocks.SOUL_SAND.asItem());
+        addTag(ModItemTags.EXTRA_ENCHANT_LEVELS, SCARAB_SWORD, SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_BOW, SCARAB_HELMET, SCARAB_CHESTPLATE, SCARAB_LEGGINGS, SCARAB_BOOTS);
     }
 
     @SafeVarargs

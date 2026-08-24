@@ -24,14 +24,14 @@ public class AncientSwordItem extends SwordItem {
         if (attacker instanceof ServerPlayer player) {
             Level level = player.level;
             if (player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.ANCIENT_HELMET.get())) {
-                if (target instanceof Pig || target instanceof AbstractPiglin || target instanceof ZombifiedPiglin) {
+                if (!target.isAlive() && (target instanceof Pig || target instanceof AbstractPiglin || target instanceof ZombifiedPiglin)) {
                     FriendlyPiglin piglin = ModEntities.FRIENDLY_PIGLIN.get().create(level);
-                    piglin.finalizeSpawn((ServerLevelAccessor) level, level.getCurrentDifficultyAt(target.blockPosition()), MobSpawnType.MOB_SUMMONED,
-                            null, null);
                     piglin.moveTo(target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
                     piglin.tame(player);
-                    if (target instanceof AgeableMob) {
-                        piglin.setAge(((Pig) target).getAge());
+                    piglin.finalizeSpawn((ServerLevelAccessor) level, level.getCurrentDifficultyAt(target.blockPosition()), MobSpawnType.MOB_SUMMONED,
+                            null, null);
+                    if (target instanceof AgeableMob ageableMob) {
+                        piglin.setAge(ageableMob.getAge());
                     } else {
                         piglin.setAge(target.isBaby() ? -level.random.nextInt(6000, 24000) : 0);
                     }

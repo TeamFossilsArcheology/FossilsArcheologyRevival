@@ -1,6 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.forge.mixin;
 
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,7 +25,7 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
 
     @WrapOperation(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/EnchantmentHelper;setEnchantments(Ljava/util/Map;Lnet/minecraft/world/item/ItemStack;)V"))
     private void increaseMaxLevelForScarabBow(Map<Enchantment, Integer> map, ItemStack stack, Operation<Void> original) {
-        if (stack.is(ModItems.SCARAB_BOW.get())) {
+        if (stack.is(ModItemTags.EXTRA_ENCHANT_LEVELS)) {
             ItemStack left = inputSlots.getItem(0);
             ItemStack right = inputSlots.getItem(1);
             Map<Enchantment, Integer> leftEnchantments = EnchantmentHelper.getEnchantments(left);

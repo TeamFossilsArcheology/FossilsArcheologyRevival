@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "fossil:scarab_sword",
+    "fossil:scarab_pickaxe",
+    "fossil:scarab_axe",
+    "fossil:scarab_shovel",
+    "fossil:scarab_bow",
+    "fossil:scarab_helmet",
+    "fossil:scarab_chestplate",
+    "fossil:scarab_leggings",
+    "fossil:scarab_boots"
+  ]
+}

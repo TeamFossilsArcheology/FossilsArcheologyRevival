@@ -3075,6 +3075,7 @@ ee94c7d0a8aed0f6cbb40badabb54dd05262788c data/fossil/tags/items/dna_limbless.jso
 14bbd737f0e930f5441e6881b3db4a3d570c3baf data/fossil/tags/items/dna_plants.json
 bed6aafef5aba9f6881ec059d2826f89d7def5cb data/fossil/tags/items/embryo_dna.json
 ff3aff475eddfa7e3638138dd0596774215c1521 data/fossil/tags/items/embryos.json
+2b91317cd06c4101a6dd0e8081bc6fd8ba5ab937 data/fossil/tags/items/extra_enchant_levels.json
 10460075539ccb49e59b8e8db23a8234a217c4ba data/fossil/tags/items/figurines.json
 e20cfb1bef816ca1869ed4a6fc010588768ba237 data/fossil/tags/items/filter_bones.json
 1ce317daf25f0044990191304880fed6eb7097a9 data/fossil/tags/items/filter_buckets.json

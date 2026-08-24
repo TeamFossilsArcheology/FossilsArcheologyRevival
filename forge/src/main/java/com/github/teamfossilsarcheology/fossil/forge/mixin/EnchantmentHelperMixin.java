@@ -1,6 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.forge.mixin;
 
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -18,7 +18,7 @@ public class EnchantmentHelperMixin {
 
     @Inject(method = "getAvailableEnchantmentResults", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/Enchantment;getMaxLevel()I"))
     private static void increaseMaxLevelForScarabBow(int level, ItemStack stack, boolean allowTreasure, CallbackInfoReturnable<List<EnchantmentInstance>> cir, @Local List<EnchantmentInstance> list, @Local Enchantment enchantment) {
-        if (stack.is(ModItems.SCARAB_BOW.get())) {
+        if (stack.is(ModItemTags.EXTRA_ENCHANT_LEVELS)) {
             int i = enchantment.getMaxLevel() + 1;
 
             if (level >= enchantment.getMinCost(i) && level <= enchantment.getMaxCost(i)) {
