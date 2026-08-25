@@ -64,6 +64,8 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement brokenSword = simple(root, consumer, BROKEN_SWORD, BROKEN_HELMET);
         Advancement worktable = simple(brokenSword, consumer, WORKTABLE);
         Advancement ancientSword = simple(worktable, consumer, ANCIENT_SWORD, ANCIENT_HELMET);
+        Advancement friendlyPiglin = other(ancientSword, ANCIENT_HELMET, "tamed_piglin", FriendlyPiglinTrigger.TriggerInstance.tamed(), consumer);
+        Advancement friendlyPiglinBuffed = other(friendlyPiglin, SCARAB_HELMET, "buffed_piglin", FriendlyPiglinTrigger.TriggerInstance.buffed(), consumer);
 
         Advancement dna = tag(TRICERATOPS.dnaItem, ModItemTags.DNA, analyzer, consumer);
         Advancement cultureVat = simple(dna, consumer, CULTURE_VAT);
