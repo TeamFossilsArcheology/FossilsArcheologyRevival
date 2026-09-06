@@ -63,6 +63,8 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -1380,7 +1382,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                     sleepSystem.setSleeping(false);
                     setCurrentOrder(OrderType.WANDER);
                 } else if (getRidingPlayer() == player) {
-                    setSprinting(true);//TODO: Not needed
+                    addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 15, 0, false, false));
                     moodSystem.increaseMood(-5);
                 }
             } else if (FossilConfig.isEnabled(FossilConfig.WHIP_TO_TAME_DINO) && !isTame() && aiTameType() != Taming.AQUATIC_GEM && aiTameType() != Taming.GEM) {
