@@ -408,6 +408,10 @@ public class DinopediaScreen extends Screen {
                     toolTipList.add(shearable.isSheared() ? SHEARED : NOT_SHEARED);
                 }
             }
+            if (dino.data().canBeRidden()) {
+                x += 16;
+                itemRenderer.renderAndDecorateItem(new ItemStack(Items.SADDLE), x, y);
+            }
             if (Minecraft.getInstance().player.isCreative()) {
                 var tag = dino.getDebugTag();
                 if (dino.isNoAi() || tag.getBoolean("disableGoalAI") || tag.getBoolean("disableMoveAI") || tag.getBoolean("disableLookAI")) {
