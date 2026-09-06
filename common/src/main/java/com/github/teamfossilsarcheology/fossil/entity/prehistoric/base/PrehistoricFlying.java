@@ -204,9 +204,8 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             super.travel(travelVector);
             return;
         }
-        LivingEntity rider = (LivingEntity) getControllingPassenger();
 
-        if (level.isClientSide) {
+        if (level.isClientSide && getControllingPassenger() instanceof LivingEntity rider) {
             ridingSystem.tick(rider);
             if (isFlying()) {
                 ridingSystem.airTravel(rider);

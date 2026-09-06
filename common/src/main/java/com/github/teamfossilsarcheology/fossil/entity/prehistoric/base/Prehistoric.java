@@ -135,7 +135,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public final SleepSystem sleepSystem = registerSystem(createSleepSystem());
     public final SitSystem sitSystem = registerSystem(new SitSystem(this));
     public final ClientRidingSystem ridingSystem;
-    protected final WhipSteering steering = new WhipSteering(this);
     private final AnimationLogic<Prehistoric> animationLogic = new AnimationLogic<>(this);
     private final InstructionSystem instructionSystem = registerSystem(new InstructionSystem(this));
     public final ResourceLocation animationLocation;
@@ -675,7 +674,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             return;
         }
         LivingEntity rider = (LivingEntity) getControllingPassenger();
-        if (rider == null || !canBeControlledByRider() || !steering.trySteering(rider)) {
+        if (rider == null || !canBeControlledByRider()) {
             super.travel(travelVector);
             return;
         }
