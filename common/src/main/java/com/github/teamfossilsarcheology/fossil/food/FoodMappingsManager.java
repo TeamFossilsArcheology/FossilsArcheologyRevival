@@ -5,7 +5,6 @@ import com.github.teamfossilsarcheology.fossil.client.ResourceLoader;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncFoodMappingsMessage;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Sets;
 import com.google.gson.*;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -20,6 +19,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
@@ -34,6 +34,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapPair> {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
@@ -225,7 +226,13 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         });
         Supplier<TreeSet<ItemLike>> set = () -> new TreeSet<>(byId);
         items = Arrays.stream(Diet.values()).collect(Collectors.toMap(Function.identity(), diet -> diet.flags().stream()
-                .flatMap(type -> Sets.union(itemValues.get(type).keySet(), blockValues.get(type).keySet()).stream()).collect(Collectors.toCollection(set))));
+                .flatMap(type ->
+                        Stream.concat(
+                                itemValues.get(type).keySet().stream(),
+                                blockValues.get(type).keySet().stream().filter(block -> block.asItem() != Items.AIR)//Blocks without BlockItem
+                        )
+                )
+                .collect(Collectors.toCollection(set))));
     }
 
     public Map<Block, Integer> getBlockValues(FoodType type) {
