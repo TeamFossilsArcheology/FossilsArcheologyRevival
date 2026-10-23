@@ -577,15 +577,17 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     public void positionRider(Entity passenger) {
         super.positionRider(passenger);
-        getEntityHitboxData().getAnchorData().getAnchorPos("rider_pos").ifPresentOrElse(pos -> {
-            if (passenger instanceof Player) {
-                passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset() - 0.2, pos.z);
-            } else {
-                passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset(), pos.z);
-            }
-        }, () -> {
-            passenger.setPos(getX(), getY() + getPassengersRidingOffset() + passenger.getMyRidingOffset(), getZ());
-        });
+        if (level.isClientSide) {
+            ridingSystem.positionRider(passenger);
+        } else {
+            getEntityHitboxData().getAnchorData().getAnchorPos("rider_pos").ifPresent(pos -> {
+                if (passenger instanceof Player) {
+                    passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset() - 0.2, pos.z);
+                } else {
+                    passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset(), pos.z);
+                }
+            });
+        }
     }
 
     //Copied from AbstractHorse

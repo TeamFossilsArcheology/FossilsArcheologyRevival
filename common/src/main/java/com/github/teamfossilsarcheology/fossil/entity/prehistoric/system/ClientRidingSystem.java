@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -326,6 +327,59 @@ public class ClientRidingSystem {
         }
 
 
+    }
+
+    //TODO: Multiple riders
+    private final IdleDeadzone riderX = new IdleDeadzone();
+    private final IdleDeadzone riderY = new IdleDeadzone();
+    private final IdleDeadzone riderZ = new IdleDeadzone();
+
+    public void positionRider(Entity passenger) {
+        dino.getEntityHitboxData().getAnchorData().getAnchorPos("rider_pos").ifPresent(pos -> {
+            if (passenger instanceof Player player) {
+                if (player.isLocalPlayer()) {
+                    //Small changes in camera positions when the player isn't moving cause wavering in distant blocks
+                    //we try to ignore the movement from for example idle animations
+                    if (dino.getY() - dino.yo >= 0.5) {
+                        // Teleports like upStep (rider_pos is currently outdated by 1 tick so this can mask large jumps)
+                        passenger.setPos(dino.getX(), dino.getY() + dino.getPassengersRidingOffset() + passenger.getMyRidingOffset(), dino.getZ());
+                    } else {
+                        double targetY = pos.y + passenger.getMyRidingOffset() - 0.2;
+                        double newX = riderX.apply(pos.x - dino.getX()) + dino.getX();
+                        double newY = riderY.apply(targetY - dino.getY()) + dino.getY();
+                        double newZ = riderZ.apply(pos.z - dino.getZ()) + dino.getZ();
+                        passenger.setPos(newX,  newY, newZ);
+                    }
+                } else {
+                    passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset() - 0.2, pos.z);
+                }
+            } else {
+                passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset(), pos.z);
+            }
+        });
+    }
+
+    private class IdleDeadzone {
+        private static final double DEADZONE = 0.05;
+        private static final double MOVEMENT_DISTANCE = 0.05;
+        private static final double RESET_DISTANCE = 0.5;
+        private double prevValue;
+
+        double apply(double target) {
+            if (dino.position().subtract(dino.xo, dino.yo, dino.zo).horizontalDistance() > MOVEMENT_DISTANCE) {
+                prevValue = target;
+            } else if (Math.abs(target - prevValue) > RESET_DISTANCE) {
+                prevValue = target;
+            } else {
+                double diff = target - prevValue;
+                if (diff > DEADZONE) {
+                    prevValue = target - DEADZONE;
+                } else if (diff < -DEADZONE) {
+                    prevValue = target + DEADZONE;
+                }
+            }
+            return prevValue;
+        }
     }
 
     private Vec3 calcGravity(Vec3 vec3) {

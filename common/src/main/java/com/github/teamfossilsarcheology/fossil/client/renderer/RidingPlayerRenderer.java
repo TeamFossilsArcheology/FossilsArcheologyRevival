@@ -43,8 +43,8 @@ public class RidingPlayerRenderer {
         //scale down player model
         float s = 1 / (prehistoric.getScale());
         poseStack.scale(s, s, s);
-        //translate player model by riding offset
-        double playerTranslate = player.getMyRidingOffset() - 0.2;
+        //translate player model by riding offset 1.8 * 0.3125 + a little bit
+        double playerTranslate = -0.65;
         poseStack.translate(0, playerTranslate, 0);
         float yaw = Mth.lerp(partialTicks, prehistoric.yBodyRotO, prehistoric.yBodyRot);
         //Fix player rotation to vehicle rotation
