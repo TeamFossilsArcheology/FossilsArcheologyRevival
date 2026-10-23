@@ -26,7 +26,7 @@ public abstract class DebugLevelRendererMixin {
     @Shadow
     private Frustum cullingFrustum;
 
-    @Inject(method = "renderLevel", at = @At(value = "TAIL"))
+    @Inject(method = "renderLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;renderEntity(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V"))
     private void renderDebugPaths(PoseStack poseStack, float partialTick, long finishNanoTime, boolean renderBlockOutline, Camera camera, GameRenderer gameRenderer, LightTexture lightTexture, Matrix4f projectionMatrix, CallbackInfo ci) {
         if (Version.debugEnabled()) {
             MultiBufferSource.BufferSource bufferSource = renderBuffers.bufferSource();
