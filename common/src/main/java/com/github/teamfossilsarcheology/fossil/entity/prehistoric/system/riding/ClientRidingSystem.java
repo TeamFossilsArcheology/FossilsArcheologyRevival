@@ -1,4 +1,4 @@
-package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system;
+package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
@@ -18,12 +18,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.LinkedList;
-
 public class ClientRidingSystem {
-    private static final int TAIL_ROTATION_DELAY = 4;
     private final Prehistoric dino;
-    private final LinkedList<Float> tailRotations = new LinkedList<>();
+    final DelayedRotation tailRotations = new DelayedRotation(4);
     private Vec3 prevVelocity = Vec3.ZERO;
     private int sprintTriggerTime;
     private boolean sprinting;
@@ -68,9 +65,7 @@ public class ClientRidingSystem {
             //Slow down turn while walking backwards
             maxTurn /= 2;
         }
-        if (tailRotations.isEmpty()) {
-            tailRotations.add(dino.getYRot());
-        }
+        tailRotations.initIfEmpty(dino.getYRot());
         //is moving?
         boolean local = dino.isControlledByLocalInstance();
         if (local && direction != 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
@@ -89,13 +84,10 @@ public class ClientRidingSystem {
             tailRotations.add(tail);
         } else {
             dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
-            tailRotations.add(Mth.approachDegrees(tailRotations.getLast(), dino.getYRot(), 5));
+            tailRotations.addMax(dino.getYRot(), 5);
         }
 
         dino.yBodyRot = dino.getYRot();
-        if (tailRotations.size() > TAIL_ROTATION_DELAY) {//TODO: Maybe move this to a separate class. Could initialize first entry
-            tailRotations.pop();
-        }
 
         if (dino.isControlledByLocalInstance()) {
             //Faster acceleration while sprinting (but also higher max speed)
@@ -138,7 +130,7 @@ public class ClientRidingSystem {
         } else if (rider instanceof Player) {
             dino.setDeltaMovement(Vec3.ZERO);
         }
-        dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+        dino.calculateEntityAnimation(dino, dino instanceof FlyingAnimal);
         //TODO: Extract methods
 
     }
@@ -147,9 +139,7 @@ public class ClientRidingSystem {
         double direction = Mth.sign(rider.zza);
         float riderYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        if (tailRotations.isEmpty()) {
-            tailRotations.add(dino.getYRot());
-        }
+        tailRotations.initIfEmpty(dino.getYRot());
         boolean local = dino.isControlledByLocalInstance();
         if (local && direction > 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
             dino.setYRot(rotlerp(dino.getYRot(), riderYRot, maxTurn));
@@ -158,12 +148,9 @@ public class ClientRidingSystem {
             tailRotations.add(dino.yHeadRot);
         } else {
             dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
-            tailRotations.add(Mth.approachDegrees(tailRotations.getLast(), dino.getYRot(), 5));
+            tailRotations.addMax(dino.getYRot(), 5);
         }
         dino.yBodyRot = dino.getYRot();
-        if (tailRotations.size() > TAIL_ROTATION_DELAY) {
-            tailRotations.pop();
-        }
 
         if (dino.isControlledByLocalInstance()) {
             double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5;
@@ -191,7 +178,7 @@ public class ClientRidingSystem {
         } else if (rider instanceof Player) {
             dino.setDeltaMovement(Vec3.ZERO);
         }
-        dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+        dino.calculateEntityAnimation(dino, dino instanceof FlyingAnimal);
     }
 
     public void waterTravel(@NotNull LivingEntity rider) {
@@ -202,9 +189,7 @@ public class ClientRidingSystem {
         dino.setXRot(Mth.clamp(rider.getXRot(), -75f, 75f));
 
 
-        if (tailRotations.isEmpty()) {
-            tailRotations.add(dino.getYRot());
-        }
+        tailRotations.initIfEmpty(dino.getYRot());
         //is moving?
         boolean local = dino.isControlledByLocalInstance();
         if (local && direction > 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
@@ -218,7 +203,7 @@ public class ClientRidingSystem {
             tailRotations.add(tail);
         } else {
             dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
-            tailRotations.add(Mth.approachDegrees(tailRotations.getLast(), dino.getYRot(), 5));
+            tailRotations.addMax(dino.getYRot(), 5);
         }
 
         dino.yBodyRot = dino.getYRot();
@@ -263,7 +248,7 @@ public class ClientRidingSystem {
         } else if (rider instanceof Player) {
             dino.setDeltaMovement(Vec3.ZERO);
         }
-        dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+        dino.calculateEntityAnimation(dino, dino instanceof FlyingAnimal);
     }
 
     public void airTravel(@NotNull LivingEntity rider) {
@@ -287,9 +272,6 @@ public class ClientRidingSystem {
 
             //Tail rotations are delayed by some ticks
             tailRotations.add(rider.getYRot());
-            if (tailRotations.size() > TAIL_ROTATION_DELAY) {
-                tailRotations.pop();
-            }
             //Limit x rotation to ensure the players view isn't blocked
             float targetX = Mth.clamp(rider.getXRot(), -75f, 75f);
             dino.setXRot(Mth.approach(dino.getXRot(), targetX, 10));
@@ -323,7 +305,7 @@ public class ClientRidingSystem {
             dino.setDeltaMovement(dino.getDeltaMovement().scale(0.9).add(targetMoveDelta.scale(0.1)));
             dino.setDeltaMovement(targetMoveDelta);
             dino.move(MoverType.SELF, dino.getDeltaMovement());
-            dino.calculateEntityAnimation(dino, this instanceof FlyingAnimal);
+            dino.calculateEntityAnimation(dino, true);
         }
 
 
@@ -434,18 +416,8 @@ public class ClientRidingSystem {
         playerJumpPendingScale = jumpPower >= 90 ? 1.0f : 0.4f + 0.4f * jumpPower / 90.0f;
     }
 
-    public float getDelayedTailRotation(float partialTick) {
-        if (tailRotations.size() < TAIL_ROTATION_DELAY) {
-            return dino.getYRot();
-        }
-        float prev = tailRotations.get(1);
-        float current = tailRotations.get(0);
-        //Can't use Mth.lerp since current can be -180 and prev can be +180
-        return Mth.wrapDegrees(current + partialTick * Mth.degreesDifference(current, prev));
-    }
-
     public float getTailRotationDelta(float partialTick) {
-        return Mth.wrapDegrees(getDelayedTailRotation(partialTick) - Mth.lerp(partialTick, dino.yBodyRotO, dino.yBodyRot));
+        return Mth.wrapDegrees(tailRotations.getDelayed(partialTick, dino.getYRot()) - Mth.lerp(partialTick, dino.yBodyRotO, dino.yBodyRot));
     }
 
     public float getHeadRotationDelta(float partialTick) {
