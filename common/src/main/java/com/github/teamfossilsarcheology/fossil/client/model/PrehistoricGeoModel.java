@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming.Mosasaurus;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -52,9 +53,9 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
         if (animatable.data().canBeRidden() && animatable.isVehicle()) {
             ClientRidingSystem ridingSystem = animatable.ridingSystem;
             final float maxRotation = 45;
-            float delta = -Mth.clamp(ridingSystem.getHeadRotationDelta(partial) / maxRotation, -1, 1);
+            float delta = -Util.clampedMap(ridingSystem.getHeadRotationDelta(partial), maxRotation, 1);
             molangParser.setValue("head_delta_y", () -> delta);
-            float deltaTail = -Mth.clamp(ridingSystem.getTailRotationDelta(partial) / maxRotation, -1, 1);
+            float deltaTail = -Util.clampedMap(ridingSystem.getTailRotationDelta(partial), maxRotation, 1);
             molangParser.setValue("tail_delta_y", () -> deltaTail);
             if (animatable instanceof Mosasaurus) {
                 molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));

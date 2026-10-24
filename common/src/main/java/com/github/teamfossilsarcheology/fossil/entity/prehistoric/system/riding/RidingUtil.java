@@ -3,8 +3,9 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-public class Util {
-    static Vec3 getInputVector(Vec3 relative, float facing) {
+public class RidingUtil {
+
+    public static Vec3 getInputVector(Vec3 relative, float facing) {
         double d = relative.lengthSqr();
         if (d < 1.0E-7) {
             return Vec3.ZERO;
@@ -18,7 +19,7 @@ public class Util {
     /**
      * Attempt to rotate the first angle to become the second angle, but only allow overall direction change to at max be third parameter
      */
-    static float rotlerp(float sourceAngle, float targetAngle, float maximumChange) {
+    public static float rotlerp(float sourceAngle, float targetAngle, float maximumChange) {
         float f = Mth.wrapDegrees(targetAngle - sourceAngle);
         if (f > maximumChange) {
             f = maximumChange;
@@ -61,7 +62,7 @@ public class Util {
         return g;
     }
 
-    protected static Vec3 calculateViewVector(float xRot, float yRot) {
+    public static Vec3 calculateViewVector(float xRot, float yRot) {
         float f = xRot * (float) (Math.PI / 180.0);
         float g = -yRot * (float) (Math.PI / 180.0);
         float h = Mth.cos(g);

@@ -173,6 +173,17 @@ public class Util {
     }
 
     /**
+     * Maps the given value in the range [{@code -from}, {@code from}] to [{@code -to}, {@code to}]. Any value outside that range gets clamped
+     */
+    public static float clampedMap(float value, float from, float to) {
+        return Mth.clamp(value / from, -1, 1) * to;
+    }
+
+    public static float clampedMap(float value, float fromStart, float fromEnd, float toStart, float toEnd) {
+        return Mth.clampedMap(value, fromStart, fromEnd, toStart, toEnd);
+    }
+
+    /**
      * Returns the directional vector from start to end
      */
     public static Vec3 directionVecTo(Entity start, Entity end) {

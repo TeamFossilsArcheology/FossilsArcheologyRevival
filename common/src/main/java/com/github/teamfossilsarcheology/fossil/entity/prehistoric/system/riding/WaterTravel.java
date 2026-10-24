@@ -15,14 +15,15 @@ public class WaterTravel {
 
     public static void tick(Prehistoric dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         double direction = Mth.sign(rider.zza);
+        float targetXRot = rider.getXRot();
         float targetYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick() * 0.75f;
         //Limit x rotation to ensure the players view isn't blocked
-        dino.setXRot(Mth.clamp(rider.getXRot(), -75f, 75f));
+        dino.setXRot(Mth.clamp(targetXRot, -75f, 75f));
         rotateVehicle(dino, ridingSystem, direction, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
-            Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, rider, targetYRot, maxTurn);
+            Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, Mth.sign(rider.zza), targetXRot, targetYRot, maxTurn);
             dino.setDeltaMovement(targetMoveDelta);
             dino.move(MoverType.SELF, dino.getDeltaMovement());
         } else if (rider instanceof Player) {
@@ -33,10 +34,10 @@ public class WaterTravel {
 
     public static void rotateVehicle(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetYRot, float maxTurn) {
         ridingSystem.getTailRotations().initIfEmpty(dino.getYRot());
-        //is moving?
         boolean local = dino.isControlledByLocalInstance();
-        if (local && direction > 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
-            dino.setYRot(Util.rotlerp(dino.getYRot(), targetYRot, maxTurn));
+        boolean isMoving = local ? direction > 0 : dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01;
+        if (isMoving) {
+            dino.setYRot(RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn));
             //Tail rotations are delayed by some ticks
             float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), targetYRot), -45, 45);
             dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
@@ -48,10 +49,10 @@ public class WaterTravel {
         dino.yBodyRot = dino.getYRot();
     }
 
-    private static Vec3 calculateMoveDelta(Prehistoric dino, ClientRidingSystem ridingSystem, LivingEntity rider, float targetYRot, float maxTurn) {
-        final float accelerationTicks = dino.getBbWidth() * 15;
+    private static Vec3 calculateMoveDelta(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
-        Vec3 look = Util.calculateViewVector(rider.getXRot(), dino.getYRot());
+        final float accelerationTicks = dino.getBbWidth() * 15;
+        Vec3 look = RidingUtil.calculateViewVector(targetXRot, dino.getYRot());
         //Vertical speed is proportional to look angle
         double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
         if (ridingSystem.isSprinting()) {
@@ -63,22 +64,27 @@ public class WaterTravel {
             //TODO: Different mobs might need different distance
             yVelocity = Math.min(0, yVelocity);
         }
-        double targetSpeed = Mth.sign(rider.zza) * speed / accelerationTicks;
-        double zVelocity = ridingSystem.getPrevVelocity().z + targetSpeed;
+        double acceleration = direction * speed / accelerationTicks;
+        double zVelocity = ridingSystem.getPrevVelocity().z + acceleration;
         float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
         float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.94f);
-        zVelocity *= turnMod;
-        if (rider.zza == 0 || zVelocity > speed) {
+        Vec3 newVelocity = new Vec3(0, 0, applyFriction(zVelocity * turnMod, direction, speed));
+        //Remember velocity without rotation and y component
+        ridingSystem.setPrevVelocity(newVelocity);
+        //Rotate velocity vector
+        return new Vec3(newVelocity.z * look.x, yVelocity, newVelocity.z * look.z);
+    }
+
+    static double applyFriction(double velocity, double direction, double speed) {
+        if (direction == 0 || velocity > speed) {
             //Slow down mob when no movement key is pressed or when switching from sprinting to walking
-            final float friction = 0.915f;//Water frictionw
-            zVelocity *= friction;
+            final float friction = 0.915f;//Water friction
+            velocity *= friction;
         }
         //No swimming backwards
-        if (zVelocity < 0) {
-            zVelocity = 0;
+        if (velocity < 0) {
+            velocity = 0;
         }
-
-        ridingSystem.setPrevVelocity(new Vec3(0, 0, zVelocity));
-        return new Vec3(zVelocity * look.x, yVelocity, zVelocity * look.z);
+        return velocity;
     }
 }

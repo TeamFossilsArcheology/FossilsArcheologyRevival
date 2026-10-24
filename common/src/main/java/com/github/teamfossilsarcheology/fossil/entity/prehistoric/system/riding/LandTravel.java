@@ -38,10 +38,10 @@ public class LandTravel {
 
     private static void rotateVehicle(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetYRot, float maxTurn) {
         ridingSystem.getTailRotations().initIfEmpty(dino.getYRot());
-        //is moving?
         boolean local = dino.isControlledByLocalInstance();
-        if (local && direction != 0 || (!local && dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01)) {
-            dino.setYRot(Util.rotlerp(dino.getYRot(), targetYRot, maxTurn));
+        boolean isMoving = local ? direction != 0 : dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01;
+        if (isMoving) {
+            dino.setYRot(RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn));
             //Tail rotations are delayed by some ticks
             float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), targetYRot), -45, 45);
             headTarget = direction < 0 ? -headTarget : headTarget;
@@ -62,42 +62,48 @@ public class LandTravel {
 
     private static Vec3 calculateMoveDelta(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetYRot, float maxTurn) {
         //Faster acceleration while sprinting (but also higher max speed)
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() && !dino.horizontalCollision ? dino.attributes().sprintMod() * 1.5 : 1);
+        boolean sprintMove = ridingSystem.isSprinting() && !dino.horizontalCollision;
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (sprintMove ? dino.attributes().sprintMod() * 1.5 : 1);
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
-        Vec3 targetVelocitay = new Vec3(0, 0, direction * speed / accelerationTicks);
+        double acceleration = direction * speed / accelerationTicks;
         //Slow down mob while turning. Similar to SmoothTurningMoveControl
         //Turn of 180 becomes 180-maxTurn to speed up smaller mobs
         float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
         float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
-        boolean slowDownTargetVelocity = true;//TODO: Probably stick with this option
+        boolean slowDownTargetVelocity = true;
         if (slowDownTargetVelocity) {
-            targetVelocitay = targetVelocitay.multiply(0, 0, turnMod);
+            acceleration *= turnMod;
         }
 
-        Vec3 newVelocity = ridingSystem.getPrevVelocity().add(targetVelocitay);
+        Vec3 newVelocity = new Vec3(0, 0, ridingSystem.getPrevVelocity().z + acceleration);
         if (!slowDownTargetVelocity) {
             //TODO: Use turnmod end = 0.9 for walking and 0.95 for sprinting. Or maybe subtract constant value instead. Or scale slowdown based on speed
             newVelocity = newVelocity.multiply(0, 1, turnMod);
         }
-        //Slow down mob when no movement key is pressed or when reversing. Subtract a constant value to stop walking faster than sprinting
-        if (direction == 0 || direction != Mth.sign(newVelocity.z)) {
-            newVelocity = new Vec3(0, newVelocity.y, Math.max(0, newVelocity.z - Mth.sign(newVelocity.z) * 0.01));
-        }
-        //Slow down mob when no movement key is pressed or when switching from sprinting to walking. Also enforce a lower max speed when walking backwards
-        if (direction == 0 || newVelocity.z > speed || newVelocity.z < -speed / 2) {
-            float friction = dino.level.getBlockState(getBlockPosBelowThatAffectsMyMovement(dino)).getBlock().getFriction();
-            friction = Mth.lerp(friction, 0.86f, 0.95f);
-            newVelocity = newVelocity.multiply(0, 1, friction);
-        }
-        newVelocity = calcGravity(dino, newVelocity);
+        newVelocity = applyFriction(dino, newVelocity, direction, speed);
+        newVelocity = applyGravity(dino, newVelocity);
         newVelocity = ridingSystem.tickJump(newVelocity);
         //Remember velocity without rotation
         ridingSystem.setPrevVelocity(newVelocity);
         //Rotate velocity vector
-        return Util.getInputVector(newVelocity, dino.getYRot());
+        return RidingUtil.getInputVector(newVelocity, dino.getYRot());
     }
 
-    private static Vec3 calcGravity(LivingEntity entity, Vec3 vec3) {
+    private static @NotNull Vec3 applyFriction(Prehistoric dino, Vec3 velocity, double direction, double targetSpeed) {
+        //Slow down mob when no movement key is pressed or when reversing. Subtract a constant value to stop walking faster than sprinting
+        if (direction == 0 || direction != Mth.sign(velocity.z)) {
+            velocity = new Vec3(0, velocity.y, Math.max(0, velocity.z - Mth.sign(velocity.z) * 0.01));
+        }
+        //Slow down mob when no movement key is pressed or when switching from sprinting to walking. Also enforce a lower max speed when walking backwards
+        if (direction == 0 || velocity.z > targetSpeed || velocity.z < -targetSpeed / 2) {
+            float friction = dino.level.getBlockState(getBlockPosBelowThatAffectsMyMovement(dino)).getBlock().getFriction();
+            friction = Mth.lerp(friction, 0.86f, 0.95f);
+            velocity = velocity.multiply(0, 1, friction);
+        }
+        return velocity;
+    }
+
+    private static @NotNull Vec3 applyGravity(LivingEntity entity, Vec3 vec3) {
         if (entity.isOnGround()) {
             vec3 = new Vec3(vec3.x, 0, vec3.z);
         }

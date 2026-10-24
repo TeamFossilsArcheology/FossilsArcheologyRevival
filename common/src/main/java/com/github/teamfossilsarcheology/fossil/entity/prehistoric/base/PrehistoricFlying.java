@@ -228,7 +228,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 } else {
                     autoPitch = Mth.approach(autoPitch, 0, 2);
                 }
-                prevPitch = currentPitch;
+                //prevPitch = currentPitch;
                // currentPitch = Mth.clamp(rider.xRotO + autoPitch, -70, 70);
             }
         }
