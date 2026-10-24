@@ -3,7 +3,7 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
-public class IdleDeadzone {
+public class Vec3Deadzone {
     private static final double DEADZONE = 0.05;
     private static final double MOVEMENT_THRESHOLD = 0.05;
     private static final double RESET_DISTANCE = 0.5;

@@ -18,7 +18,7 @@ public class ClientRidingSystem {
     private final Prehistoric dino;
     private final DelayedRotation tailRotations = new DelayedRotation(4);
     //TODO: Need more when vehicle has multiple riders
-    private final IdleDeadzone deadzone = new IdleDeadzone();
+    private final Vec3Deadzone deadzone = new Vec3Deadzone();
     private Vec3 prevVelocity = Vec3.ZERO;
     private int sprintTriggerTime;
     private boolean sprinting;
