@@ -17,6 +17,8 @@ import net.minecraft.world.phys.Vec3;
 public class ClientRidingSystem {
     private final Prehistoric dino;
     private final DelayedRotation tailRotations = new DelayedRotation(4);
+    //TODO: Need more when vehicle has multiple riders
+    private final IdleDeadzone deadzone = new IdleDeadzone();
     private Vec3 prevVelocity = Vec3.ZERO;
     private int sprintTriggerTime;
     private boolean sprinting;
@@ -98,11 +100,6 @@ public class ClientRidingSystem {
         return false;
     }
 
-    //TODO: Multiple riders
-    private final IdleDeadzone riderX = new IdleDeadzone();
-    private final IdleDeadzone riderY = new IdleDeadzone();
-    private final IdleDeadzone riderZ = new IdleDeadzone();
-
     public void positionRider(Entity passenger) {
         dino.getEntityHitboxData().getAnchorData().getAnchorPos("rider_pos").ifPresent(pos -> {
             if (passenger instanceof Player player) {
@@ -114,10 +111,8 @@ public class ClientRidingSystem {
                         passenger.setPos(dino.getX(), dino.getY() + dino.getPassengersRidingOffset() + passenger.getMyRidingOffset(), dino.getZ());
                     } else {
                         double targetY = pos.y + passenger.getMyRidingOffset() - 0.2;
-                        double newX = riderX.apply(dino, pos.x - dino.getX()) + dino.getX();
-                        double newY = riderY.apply(dino, targetY - dino.getY()) + dino.getY();
-                        double newZ = riderZ.apply(dino, pos.z - dino.getZ()) + dino.getZ();
-                        passenger.setPos(newX, newY, newZ);
+                        Vec3 newOffset = deadzone.apply(dino, new Vec3(pos.x, targetY, pos.z).subtract(dino.position()));
+                        passenger.setPos(newOffset.add(dino.position()));
                     }
                 } else {
                     passenger.setPos(pos.x, pos.y + passenger.getMyRidingOffset() - 0.2, pos.z);
