@@ -685,46 +685,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
         if (level.isClientSide) {
             ridingSystem.tick(rider);
-
-            if (aiMovingType() == Moving.AQUATIC) {
-                ridingSystem.waterTravel(rider);
-            } else if (hasToSwim()) {
-                ridingSystem.slowWater(rider);
-            } else {
-                ridingSystem.tickLand(rider);
-            }
         }
-    }
-
-
-    private boolean hasToSwim() {
-        if (aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC) {
-            //Shouldn't be called by purely aquatic mobs but just to be sure
-            return true;
-        }
-        if (!isInWater()) {
-            return false;
-        }
-        int maxWaterHeightToStand = Math.max(0, Mth.floor(getEyeHeight() - 0.12));
-        if (isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0) {
-            return true;
-        } else {
-            BlockPos groundPos = null;
-            //Find ground
-            BlockPos.MutableBlockPos below = blockPosition().mutable();
-            for (int i = 0; i < maxWaterHeightToStand; i++) {
-                below.move(0, -1, 0);
-                if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
-                    groundPos = below;
-                    break;
-                }
-            }
-            //If water column above ground too high
-            if (groundPos == null || !level.getFluidState(groundPos.above(maxWaterHeightToStand)).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
     }
 
     @Override

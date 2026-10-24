@@ -350,12 +350,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         }
         if (level.isClientSide) {
             ridingSystem.tick(rider);
-            ridingSystem.waterTravel(rider);
-        }
-        if (isControlledByLocalInstance()) {
-        } else {
-            setDeltaMovement(Vec3.ZERO);
-            calculateEntityAnimation(this, this instanceof FlyingAnimal);
         }
     }
 
