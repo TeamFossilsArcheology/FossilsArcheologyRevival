@@ -53,11 +53,11 @@ public enum Diet implements DinopediaInfo {
     }
 
     public static Diet readBuf(FriendlyByteBuf buf) {
-        return Diet.valueOf(buf.readUtf());
+        return buf.readEnum(Diet.class);
     }
 
     public static void writeBuf(FriendlyByteBuf buf, Diet diet) {
-        buf.writeUtf(diet.name());
+        buf.writeEnum(diet);
     }
 
     public static class Deserializer implements JsonDeserializer<Diet> {

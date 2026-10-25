@@ -21,10 +21,13 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": false
+  },
   "adultAgeDays": 12,
   "teenAgeDays": 5,
   "breaksBlocks": true,
-  "canBeRidden": true,
   "diet": "PISCI_CARNIVORE",
   "maxHunger": 150,
   "maxPopulation": 15,

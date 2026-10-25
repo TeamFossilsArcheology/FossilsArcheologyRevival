@@ -408,7 +408,7 @@ public class DinopediaScreen extends Screen {
                     toolTipList.add(shearable.isSheared() ? SHEARED : NOT_SHEARED);
                 }
             }
-            if (dino.data().canBeRidden()) {
+            if (dino.data().riding().canBeRidden()) {
                 x += 16;
                 itemRenderer.renderAndDecorateItem(new ItemStack(Items.SADDLE), x, y);
             }

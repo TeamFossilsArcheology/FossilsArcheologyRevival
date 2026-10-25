@@ -24,7 +24,10 @@
   "adultAgeDays": 12,
   "teenAgeDays": 5,
   "breaksBlocks": true,
-  "canBeRidden": false,
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "diet": "PISCI_CARNIVORE",
   "maxHunger": 175,
   "maxPopulation": 15,

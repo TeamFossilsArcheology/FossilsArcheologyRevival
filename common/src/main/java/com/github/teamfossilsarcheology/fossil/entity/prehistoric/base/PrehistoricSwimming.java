@@ -415,7 +415,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::grabAttackPredicate));
-        if (data().canBeRidden()) {
+        if (data().riding().canBeRidden()) {
             data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
         }
         registerEatController(data);

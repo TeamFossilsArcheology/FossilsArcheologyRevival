@@ -19,10 +19,13 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": false
+  },
   "adultAgeDays": 10,
   "teenAgeDays": 4,
   "breaksBlocks": false,
-  "canBeRidden": true,
   "diet": "OMNIVORE",
   "maxHunger": 100,
   "maxPopulation": 15,

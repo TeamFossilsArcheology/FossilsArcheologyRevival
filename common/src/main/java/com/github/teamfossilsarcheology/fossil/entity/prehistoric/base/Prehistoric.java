@@ -556,7 +556,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     public boolean canBeRiddenBy(Player player) {
-        return isOwnedBy(player) && data().canBeRidden() && !isWeak();
+        return isOwnedBy(player) && data().riding().canBeRidden() && !isWeak();
     }
 
     @Nullable
@@ -669,7 +669,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
     @Override
     public boolean canBeControlledByRider() {
-        return data().canBeRidden() && getControllingPassenger() instanceof LivingEntity rider && isOwnedBy(rider);
+        return data().riding().canBeRidden() && getControllingPassenger() instanceof LivingEntity rider && isOwnedBy(rider);
     }
 
     @Override
@@ -1674,7 +1674,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, animationLogic::attackPredicate));
-        if (data().canBeRidden()) {
+        if (data().riding().canBeRidden()) {
             data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
         }
         registerEatController(data);

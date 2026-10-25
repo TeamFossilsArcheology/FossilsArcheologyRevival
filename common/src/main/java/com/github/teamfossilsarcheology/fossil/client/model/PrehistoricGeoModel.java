@@ -50,7 +50,7 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
             }
         }
 
-        if (animatable.data().canBeRidden() && animatable.isVehicle()) {
+        if (animatable.data().riding().canBeRidden() && animatable.isVehicle()) {
             ClientRidingSystem ridingSystem = animatable.ridingSystem;
             final float maxRotation = 45;
             float delta = -Util.clampedMap(ridingSystem.getHeadRotationDelta(partial), maxRotation, 1);

@@ -19,10 +19,13 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": false
+  },
   "adultAgeDays": 10,
   "teenAgeDays": 5,
   "breaksBlocks": false,
-  "canBeRidden": true,
   "diet": "CARNIVORE_EGG",
   "maxHunger": 125,
   "maxPopulation": 5,

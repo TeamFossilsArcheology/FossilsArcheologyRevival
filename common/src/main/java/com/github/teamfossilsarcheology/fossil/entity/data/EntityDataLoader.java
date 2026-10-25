@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity.data;
 
+
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.food.Diet;
 import com.google.common.collect.ImmutableMap;
@@ -21,8 +22,11 @@ import java.util.Map;
  * Loads static dino information from data/entity_info files
  */
 public class EntityDataLoader extends SimpleJsonResourceReloadListener {
-    private static final Gson GSON = new GsonBuilder().registerTypeAdapter(Attribute.class, new Attribute.Deserializer())
-            .registerTypeAdapter(AI.class, new AI.Deserializer()).registerTypeAdapter(Diet.class, new Diet.Deserializer())
+    private static final Gson GSON = new GsonBuilder()
+            .registerTypeAdapter(Attribute.class, new Attribute.Deserializer())
+            .registerTypeAdapter(AI.class, new AI.Deserializer())
+            .registerTypeAdapter(Diet.class, new Diet.Deserializer())
+            .registerTypeAdapter(Riding.class, new Riding.Deserializer())
             .registerTypeAdapter(Data.class, new Data.Deserializer())
             .disableHtmlEscaping().create();
     public static final EntityDataLoader INSTANCE = new EntityDataLoader(GSON);
@@ -62,52 +66,54 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
         FossilMod.LOGGER.info("Replacing client data for {} entities", entities.size());
     }
 
-    public record Data(Attribute attributes, AI ai, Diet diet, float eggScale, float minScale, float maxScale,
+    public record Data(Attribute attributes, AI ai, Diet diet, Riding riding, float eggScale, float minScale, float maxScale,
                        int teenAgeDays, int adultAgeDays,
-                       int maxHunger, int maxPopulation, boolean canBeRidden, boolean breaksBlocks, Item orderItem) {
+                       int maxHunger, int maxPopulation, boolean breaksBlocks, Item orderItem) {
 
         public static Data readBuf(FriendlyByteBuf buf) {
-            return new Data(Attribute.readBuf(buf), AI.readBuf(buf), Diet.readBuf(buf), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), buf.readBoolean(), Item.byId(buf.readInt()));
+            return new Data(Attribute.readBuf(buf), AI.readBuf(buf), Diet.readBuf(buf), Riding.readBuf(buf), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), Item.byId(buf.readInt()));
         }
 
         public static void writeBuf(FriendlyByteBuf buf, Data data) {
             Attribute.writeBuf(buf, data.attributes);
             AI.writeBuf(buf, data.ai);
             Diet.writeBuf(buf, data.diet);
+            Riding.writeBuf(buf, data.riding);
             buf.writeFloat(data.eggScale).writeFloat(data.minScale).writeFloat(data.maxScale).writeInt(data.teenAgeDays).writeInt(data.adultAgeDays)
-                    .writeInt(data.maxHunger).writeInt(data.maxPopulation).writeBoolean(data.canBeRidden).writeBoolean(data.breaksBlocks).writeInt(Item.getId(data.orderItem));
+                    .writeInt(data.maxHunger).writeInt(data.maxPopulation).writeBoolean(data.breaksBlocks).writeInt(Item.getId(data.orderItem));
         }
 
         public static class Deserializer implements JsonDeserializer<Data> {
             @Override
             public Data deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
                 JsonObject root = json.getAsJsonObject();
-                Attribute attribute = GSON.getAdapter(Attribute.class).fromJsonTree(root.getAsJsonObject("attributes"));
-                AI ai = GSON.getAdapter(AI.class).fromJsonTree(root.getAsJsonObject("ai"));
-                Diet diet = GSON.fromJson(root, Diet.class);
+                Attribute attribute = context.deserialize(root.get("attributes"), Attribute.class);
+                AI ai = context.deserialize(root.get("ai"), AI.class);
+                Diet diet = context.deserialize(root, Diet.class);
+                Riding riding = context.deserialize(GsonHelper.getAsJsonObject(root, "riding", new JsonObject()), Riding.class);
                 float eggScale = GsonHelper.getAsFloat(root, "eggScale", 1);
-                float minScale = root.get("scaleBase").getAsFloat();
-                float maxScale = root.get("scaleMax").getAsFloat();
-                int teenAgeDays = root.get("teenAgeDays").getAsInt();
-                int adultAgeDays = root.get("adultAgeDays").getAsInt();
-                int maxHunger = root.get("maxHunger").getAsInt();
+                float minScale = GsonHelper.getAsFloat(root, "scaleBase");
+                float maxScale = GsonHelper.getAsFloat(root, "scaleMax");
+                int teenAgeDays = GsonHelper.getAsInt(root, "teenAgeDays");
+                int adultAgeDays = GsonHelper.getAsInt(root, "adultAgeDays");
+                int maxHunger = GsonHelper.getAsInt(root, "maxHunger");
                 int maxPopulation = GsonHelper.getAsInt(root, "maxPopulation", 15);
-                boolean canBeRidden = GsonHelper.getAsBoolean(root, "canBeRidden", false);
                 boolean breaksBlocks = GsonHelper.getAsBoolean(root, "breaksBlocks", false);
-                Item orderItem = Items.AIR;
-                if (root.has("orderItem")) {
-                    String key = root.get("orderItem").getAsString();
-                    if (!key.equals("none")) {
-                        orderItem = Registry.ITEM.get(new ResourceLocation(key));
-                        if (orderItem == Items.AIR) {
-                            FossilMod.LOGGER.error("Order item does not exist: {}", key);
-                        }
-                    }
-                } else {
+                Item orderItem = getOrderItem(root);
+                return new Data(attribute, ai, diet, riding, eggScale, minScale, maxScale, teenAgeDays, adultAgeDays,
+                        maxHunger, maxPopulation, breaksBlocks, orderItem);
+            }
+
+            private Item getOrderItem(JsonObject json) {
+                String key = GsonHelper.getAsString(json, "orderItem", "none");
+                if (key.equals("none")) {
                     FossilMod.LOGGER.error("Missing entry for order item");
+                    return Items.AIR;
                 }
-                return new Data(attribute, ai, diet, eggScale, minScale, maxScale, teenAgeDays, adultAgeDays,
-                        maxHunger, maxPopulation, canBeRidden, breaksBlocks, orderItem);
+                return Registry.ITEM.getOptional(new ResourceLocation(key)).orElseGet(() -> {
+                    FossilMod.LOGGER.error("Order item does not exist: {}", key);
+                    return Items.AIR;
+                });
             }
         }
 
