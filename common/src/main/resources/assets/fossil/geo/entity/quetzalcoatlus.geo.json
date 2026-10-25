@@ -148,15 +148,15 @@
 					]
 				},
 				{
-					"name": "head1_hitbox",
-					"parent": "neck1",
-					"pivot": [0, 35, -7],
+					"name": "neck2_hitbox",
+					"parent": "neck2",
+					"pivot": [0, 48.58148, -15.58889],
 					"cubes": []
 				},
 				{
-					"name": "head2_hitbox",
+					"name": "neck1_hitbox",
 					"parent": "neck1",
-					"pivot": [0, 53, -7],
+					"pivot": [0, 33.87579, -5.88177],
 					"cubes": []
 				},
 				{

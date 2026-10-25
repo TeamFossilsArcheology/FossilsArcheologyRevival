@@ -967,12 +967,26 @@
 						"vector": [1.4, 0.3, 1.4]
 					}
 				},
-				"head1_hitbox": {
+				"neck2_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [26.44, 0, 0]
+					},
+					"position": {
+						"vector": [0, 8, 2]
+					}
+				},
+				"neck1_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
 					"rotation": {
 						"vector": [54.4, 0, 0]
 					},
 					"position": {
-						"vector": [0, 7, 0]
+						"vector": [0, 0, 0]
 					},
 					"scale": {
 						"vector": [1, 0.5, 1]
@@ -1876,12 +1890,29 @@
 						"vector": [1.8, 0.4, 1.8]
 					}
 				},
-				"head1_hitbox": {
+				"neck2_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [26.44, 0, 0]
+					},
+					"position": {
+						"vector": [0, 5, 10]
+					},
+					"scale": {
+						"vector": [1, 0.6, 1]
+					}
+				},
+				"neck1_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
 					"rotation": {
 						"vector": [54.4, 0, 0]
 					},
 					"position": {
-						"vector": [0, 7, 0]
+						"vector": [0, 2, 0]
 					},
 					"scale": {
 						"vector": [1, 0.6, 1]

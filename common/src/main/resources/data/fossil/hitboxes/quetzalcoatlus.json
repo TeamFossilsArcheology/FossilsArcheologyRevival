@@ -8,18 +8,18 @@
 			"ref": "body_hitbox"
 		},
 		{
-			"name": "head1",
+			"name": "neck1",
 			"pos": [0, 28, 11],
 			"width": 16,
 			"height": 16,
-			"ref": "head1_hitbox"
+			"ref": "neck1_hitbox"
 		},
 		{
-			"name": "head2",
+			"name": "neck2",
 			"pos": [0, 38, 28],
 			"width": 18,
 			"height": 16,
-			"ref": "head2_hitbox"
+			"ref": "neck2_hitbox"
 		},
 		{
 			"name": "rider_pos",
