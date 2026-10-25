@@ -21,7 +21,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -54,6 +53,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> TAKING_OFF = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLYING_UP = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
 
     private int flyingTicks = 0;
     private int groundTicks = 0;
@@ -63,7 +63,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     public float prevPitch;
     public float currentPitch;
     public float prevYaw;
-    public float autoPitch;
     public float currentYaw;
 
     protected PrehistoricFlying(EntityType<? extends PrehistoricFlying> entityType, Level level) {
@@ -112,6 +111,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         entityData.define(FLYING, false);
         entityData.define(TAKING_OFF, false);
         entityData.define(FLYING_UP, false);
+        entityData.define(DIVING, false);
     }
 
     @Override
@@ -175,6 +175,14 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         this.flyingDown = flyingDown;
     }
 
+    public boolean isDiving() {
+        return entityData.get(DIVING);
+    }
+
+    public void setDiving(boolean diving) {
+        entityData.set(DIVING, diving);
+    }
+
     public void doStuckNavigation(Vec3 target) {
         switchNavigator(true);
         getNavigation().moveTo(target.x, target.y, target.z, 1);
@@ -213,25 +221,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     @Override
     protected @NotNull MovementEmission getMovementEmission() {
         return !isFlying() ? super.getMovementEmission() : MovementEmission.NONE;
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (level.isClientSide) {
-            Entity rider = getControllingPassenger();
-            if (rider != null) {
-                if (isFlyingUp()) {
-                    autoPitch = Mth.approach(autoPitch, -70, 5);
-                } else if (isFlyingDown()) {
-                    autoPitch = Mth.approach(autoPitch, 70, 5);
-                } else {
-                    autoPitch = Mth.approach(autoPitch, 0, 2);
-                }
-                //prevPitch = currentPitch;
-               // currentPitch = Mth.clamp(rider.xRotO + autoPitch, -70, 70);
-            }
-        }
     }
 
     @Override

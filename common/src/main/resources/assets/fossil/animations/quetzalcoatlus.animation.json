@@ -1000,7 +1000,7 @@
 			"bones": {
 				"root": {
 					"position": {
-						"vector": ["-0.1+math.sin(query.anim_time*4000/4)* 0.1", "0+math.sin(query.anim_time*8000/4)*0.1", "0+math.sin(query.anim_time*8000/4)*0.1"]
+						"vector": ["-0.1+math.sin(query.anim_time*4000/4)* 0.1", "-20+math.sin(query.anim_time*8000/4)*0.1", "0+math.sin(query.anim_time*8000/4)*0.1"]
 					}
 				},
 				"tail": {
@@ -1087,11 +1087,6 @@
 				"Jaw1": {
 					"rotation": {
 						"vector": [0, 0, 0]
-					}
-				},
-				"pitch_root": {
-					"rotation": {
-						"vector": ["rider_rot_x", 0, "rider_rot_z"]
 					}
 				}
 			}

@@ -1,6 +1,5 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding;
 
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.util.Mth;
@@ -70,7 +69,7 @@ public class AirTravel {
     }
 
     private static void rotateVehicle(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
-        //TODO: autopitch
+        //TODO: Implement camera lock/unlock
         dino.prevYaw = dino.currentYaw;
         dino.prevPitch = dino.currentPitch;
         dino.yBodyRot = RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn);
@@ -95,15 +94,15 @@ public class AirTravel {
         }
     }
 
-    private static Vec3 calculateMoveDelta(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
+    private static Vec3 calculateMoveDelta(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? 3 : 2);
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 6 : 2);
         Vec3 look = RidingUtil.calculateViewVector(targetXRot, dino.getYRot());
-        //Vertical speed is proportional to look angle
-        double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
-        if (ridingSystem.isSprinting()) {
-            speed *= dino.attributes().sprintMod() * 1.5;
-            yVelocity *= dino.attributes().sprintMod() * 1.5;
+        if (look.y < -0.75 && direction != 0) {
+            dino.setDiving(true);
+            speed *= 2;
+        } else if (look.y > -0.5 || direction == 0) {
+            dino.setDiving(false);
         }
         double acceleration = direction * speed / accelerationTicks;
         double zVelocity = ridingSystem.getPrevVelocity().z + acceleration;
@@ -121,6 +120,10 @@ public class AirTravel {
         if (direction == 0 || velocity > targetSpeed) {
             float friction = 0.95f;//Water friction
             velocity *= friction;
+        }
+        //No flying backwards
+        if (velocity < 0) {
+            velocity = 0;
         }
         return velocity;
     }
