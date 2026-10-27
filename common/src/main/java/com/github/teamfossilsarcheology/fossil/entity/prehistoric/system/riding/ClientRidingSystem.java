@@ -63,6 +63,8 @@ public class ClientRidingSystem {
             WaterTravel.tick(dino, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFlying()) {
             AirTravel.tick(flying, rider, this);
+        } else if (dino instanceof PrehistoricFlying flying && flying.isFallFlying()) {
+            GlideTravel.tick(flying, rider, this);
         } else if (hasToSwim()) {
             SlowWaterTravel.tick(dino, rider, this);
         } else {

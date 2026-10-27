@@ -21,6 +21,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -40,6 +41,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -183,6 +186,10 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         entityData.set(DIVING, diving);
     }
 
+    public void setFallFlying(boolean fallFlying) {
+        setSharedFlag(7, fallFlying);
+    }
+
     public void doStuckNavigation(Vec3 target) {
         switchNavigator(true);
         getNavigation().moveTo(target.x, target.y, target.z, 1);
@@ -215,6 +222,12 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
         if (level.isClientSide && getControllingPassenger() instanceof LivingEntity rider) {
             ridingSystem.tick(rider);
+            if (isFallFlying() && ridingSystem.isSprinting()) {
+                ridingSystem.setSprinting(false);
+            }
+        }
+        if (!level.isClientSide && isOnGround()) {
+            setFallFlying(false);
         }
     }
 
@@ -226,7 +239,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!isOnGround() && getDeltaMovement().y < 0 && !isFlying()) {
+        if (!isOnGround() && getDeltaMovement().y < 0 && !isFlying() && !isFallFlying()) {
             setDeltaMovement(getDeltaMovement().multiply(1, 0.6, 1));
         }
         if (!level.isClientSide) {
@@ -252,13 +265,40 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             } else {
                 groundTicks = 0;
             }
-            boolean debug = false;
-            if (debug || flyingTicks > getMaxExhaustion()) {
+            if (flyingTicks > getMaxExhaustion()) {
                 moveTo(Vec3.atCenterOf(findLandPosition(true)), true, true);
             }
             if (isFlyingUp() && (!isFlying() || !isVehicle())) {
                 setFlyingUp(false);
             }
+            if (isOnGround() && isDiving()) {
+                setDiving(false);
+            }
+        }
+    }
+
+    @Override
+    public void updateFallFlying() {
+        boolean fallFlying = false;
+        if (!isOnGround() && !isFlying() && !hasEffect(MobEffects.LEVITATION)) {
+            boolean canFallFly = true;
+            if (fallFlyTicks == 0) {
+                //Don't start gliding if too close to ground
+                BlockState below = level.getBlockState(blockPosition().below());
+                BlockState below2 = level.getBlockState(blockPosition().below(2));
+                canFallFly = below.isAir() && below2.isAir();
+            }
+            if (canFallFly) {
+                fallFlying = true;
+                int i = fallFlyTicks + 1;
+                if (!level.isClientSide && i % 10 == 0) {
+                    gameEvent(GameEvent.ELYTRA_FREE_FALL);
+                }
+            }
+        }
+
+        if (!level.isClientSide) {
+            setFallFlying(fallFlying);
         }
     }
 

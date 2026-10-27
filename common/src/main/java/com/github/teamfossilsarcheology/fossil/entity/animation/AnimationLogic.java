@@ -525,6 +525,16 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 } else {
                     addActiveAnimation(controller.getName(), AnimationCategory.FLY);
                 }
+            } else if (entity.isFallFlying()) {
+                if (event.getAnimatable().isDiving()) {
+                    //TODO: Properly implement
+                    putActiveAnimation(controller.getName(),
+                            new Builder(entity.getAllAnimations().get(Quetzalcoatlus.DIVE).animation, entity.level.getGameTime(), AnimationCategory.NONE).transitionLength(20).keepActive(false).build());
+                } else {
+                    addActiveAnimation(controller.getName(), AnimationCategory.FLY);
+                    controller.transitionLengthTicks = 10;
+                    animationSpeed = 0.5;
+                }
             } else if (entity.isSleeping()) {
                 addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
             } else if (event.getAnimatable().sitSystem.isSitting()) {

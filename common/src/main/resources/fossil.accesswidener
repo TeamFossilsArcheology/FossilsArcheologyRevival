@@ -26,3 +26,4 @@ extendable method net/minecraft/world/entity/LivingEntity getCurrentSwingDuratio
 accessible field net/minecraft/world/entity/Entity dimensions Lnet/minecraft/world/entity/EntityDimensions;
 accessible field net/minecraft/world/entity/Entity eyeHeight F
 accessible field net/minecraft/data/HashCache oldCache Ljava/util/Map;
+extendable method net/minecraft/world/entity/LivingEntity updateFallFlying ()V

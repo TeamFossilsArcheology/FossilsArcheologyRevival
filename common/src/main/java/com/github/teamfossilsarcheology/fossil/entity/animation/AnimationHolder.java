@@ -54,7 +54,7 @@ public class AnimationHolder {
             return getRandomAnimation(babyAnimations, entity.getRandom());
         } else if (!waterAnimations.isEmpty() && entity.isInWater()) {
             return getRandomAnimation(waterAnimations, entity.getRandom());
-        } else if (entity instanceof PrehistoricFlying flying && !airAnimations.isEmpty() && flying.isFlying()) {
+        } else if (entity instanceof PrehistoricFlying flying && !airAnimations.isEmpty() && (flying.isFlying() || entity.isFallFlying())) {
             return getRandomAnimation(airAnimations, entity.getRandom());
         }
         return getRandomAnimation(animations, entity.getRandom());

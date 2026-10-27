@@ -1,0 +1,98 @@
+package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding;
+
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+
+public class GlideTravel {
+    private static final float MAX_PITCH = 75f;
+    private static final float PITCH_SPEED = 10f;
+    private static final float MAX_YAW = 60f;
+    private static final float YAW_SPEED = 9f;
+
+
+    public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
+        float targetXRot = rider.getXRot();
+        float targetYRot = rider.getYRot();
+        float maxTurn = dino.getMaxTurnDistancePerTick();
+        rotateVehicle(dino, ridingSystem, targetXRot, targetYRot, maxTurn);
+
+        if (dino.isControlledByLocalInstance()) {
+            Vec3 targetMoveDelta = calculateMoveDeltaGlide(dino, ridingSystem);
+            dino.setDeltaMovement(targetMoveDelta.multiply(0.99, 0.98, 0.99));
+            dino.move(MoverType.SELF, dino.getDeltaMovement());
+        } else if (rider instanceof Player) {
+            dino.setDeltaMovement(Vec3.ZERO);
+        }
+        dino.calculateEntityAnimation(dino, true);
+    }
+
+    private static void rotateVehicle(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float targetXRot, float targetYRot, float maxTurn) {
+        //TODO: Implement camera lock/unlock
+        dino.prevYaw = dino.currentYaw;
+        dino.prevPitch = dino.currentPitch;
+        dino.yBodyRot = RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn);
+        dino.yHeadRot = RidingUtil.rotlerp(dino.yHeadRot, targetYRot, maxTurn);
+        dino.setYRot(dino.yBodyRot);
+
+        float targetYaw = Util.clampedMap(Mth.wrapDegrees(targetYRot - dino.yBodyRot), 90, MAX_YAW);
+        dino.currentYaw = Mth.approach(dino.currentYaw, -targetYaw, YAW_SPEED);
+
+        //Tail rotations are delayed by some ticks
+        ridingSystem.getTailRotations().add(targetYRot);
+        //Limit x rotation to ensure the players view isn't blocked
+        float targetX = Mth.clamp(targetXRot, -90, 90);
+        dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));
+        dino.currentPitch = dino.getXRot();
+    }
+    private static Vec3 calculateMoveDeltaGlide(PrehistoricFlying dino, ClientRidingSystem ridingSystem) {
+        Vec3 move = dino.getDeltaMovement();
+        Vec3 look = dino.getLookAngle();
+        float xRotRad = dino.getXRot() * Mth.DEG_TO_RAD;
+        double lookDist = look.horizontalDistance();
+        double prevDist = move.horizontalDistance();
+        double lookLength = look.length();
+        double l = Math.cos(xRotRad);
+        l = l * l * Math.min(1.0, lookLength / 0.4);
+        double d = 0.08;
+        move = dino.getDeltaMovement().add(0.0, d * (-1.0 + l * 0.75), 0.0);
+        if (move.y < 0.0 && lookDist > 0.0) {
+            double m = move.y * -0.1 * l;
+            move = move.add(look.x * m / lookDist, m, look.z * m / lookDist);
+        }
+
+        if (xRotRad < 0.0F && lookDist > 0.0) {
+            double m = prevDist * (double)(-Mth.sin(xRotRad)) * 0.04;
+            move = move.add(-look.x * m / lookDist, m * 3.2, -look.z * m / lookDist);
+        }
+
+        if (lookDist > 0.0) {
+            move = move.add((look.x / lookDist * prevDist - move.x) * 0.1, 0.0, (look.z / lookDist * prevDist - move.z) * 0.1);
+        }
+
+        if (look.y < -0.75) {
+            dino.setDiving(true);
+        } else if (look.y > -0.5) {
+            dino.setDiving(false);
+        }
+        return move;
+    }
+
+    private static double applyFriction(double velocity, double direction, double targetSpeed) {
+        //Slow down mob when no movement key is pressed or when switching from sprinting to walking
+        if (direction == 0 || velocity > targetSpeed) {
+            float friction = 0.95f;//Water friction
+            velocity *= friction;
+        }
+        //No flying backwards
+        if (velocity < 0) {
+            velocity = 0;
+        }
+        return velocity;
+    }
+}
