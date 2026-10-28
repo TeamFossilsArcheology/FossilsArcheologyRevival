@@ -2,10 +2,7 @@ package com.github.teamfossilsarcheology.fossil.advancements;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.google.gson.JsonObject;
-import net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance;
-import net.minecraft.advancements.critereon.DeserializationContext;
-import net.minecraft.advancements.critereon.EntityPredicate;
-import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
+import net.minecraft.advancements.critereon.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
@@ -20,7 +17,7 @@ public class FriendlyPiglinTrigger extends SimpleCriterionTrigger<FriendlyPiglin
 
     @Override
     protected @NotNull FriendlyPiglinTrigger.TriggerInstance createInstance(JsonObject json, EntityPredicate.Composite player, DeserializationContext context) {
-        return new TriggerInstance(ID, player, GsonHelper.getAsBoolean(json, "tamed"));
+        return new TriggerInstance(ID, player, GsonHelper.getAsBoolean(json, "tamed", false));
     }
 
     @Override
@@ -34,6 +31,13 @@ public class FriendlyPiglinTrigger extends SimpleCriterionTrigger<FriendlyPiglin
         public TriggerInstance(ResourceLocation resourceLocation, EntityPredicate.Composite player, boolean tamed) {
             super(resourceLocation, EntityPredicate.Composite.ANY);
             this.tamed = tamed;
+        }
+
+        @Override
+        public @NotNull JsonObject serializeToJson(SerializationContext context) {
+            JsonObject jsonObject = super.serializeToJson(context);
+            jsonObject.addProperty("tamed", tamed);
+            return super.serializeToJson(context);
         }
 
         public static TriggerInstance tamed() {
