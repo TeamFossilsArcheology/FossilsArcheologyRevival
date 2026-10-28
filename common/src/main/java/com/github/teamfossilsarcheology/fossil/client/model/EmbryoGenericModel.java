@@ -13,9 +13,9 @@ import net.minecraft.util.Mth;
  * Model displayed in an active culture vat
  */
 public class EmbryoGenericModel {
-    public static final ResourceLocation TEXTURE_GENERIC = FossilMod.location("textures/block/culture_vat/embryo_generic.png");
-    public static final ResourceLocation TEXTURE_LIMBLESS = FossilMod.location("textures/block/culture_vat/embryo_limbless.png");
-    public static final ResourceLocation TEXTURE_INSECT = FossilMod.location("textures/block/culture_vat/embryo_insect.png");
+    public static final ResourceLocation TEXTURE_GENERIC = FossilMod.location("textures/block/machine/embryo_generic.png");
+    public static final ResourceLocation TEXTURE_LIMBLESS = FossilMod.location("textures/block/machine/embryo_limbless.png");
+    public static final ResourceLocation TEXTURE_INSECT = FossilMod.location("textures/block/machine/embryo_insect.png");
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/tempskya_door"
+    "layer0": "fossil:item/wood/tempskya_door"
   }
 }

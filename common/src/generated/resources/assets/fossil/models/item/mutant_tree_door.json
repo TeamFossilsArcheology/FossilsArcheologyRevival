@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/mutant_tree_door"
+    "layer0": "fossil:item/wood/mutant_tree_door"
   }
 }

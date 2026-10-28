@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/bucket_item_shovelnose_sturgeon"
+    "layer0": "fossil:item/bucket/bucket_item_shovelnose_sturgeon"
   }
 }

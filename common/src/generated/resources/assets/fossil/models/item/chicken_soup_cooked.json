@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/chicken_soup_cooked"
+    "layer0": "fossil:item/food/chicken_soup_cooked"
   }
 }

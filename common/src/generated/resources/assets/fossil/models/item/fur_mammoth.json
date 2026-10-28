@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/fur_mammoth"
+    "layer0": "fossil:item/paleontology/fur_mammoth"
   }
 }

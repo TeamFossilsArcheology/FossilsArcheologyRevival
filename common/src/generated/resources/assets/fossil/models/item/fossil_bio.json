@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/fossil_bio"
+    "layer0": "fossil:item/paleontology/fossil_bio"
   }
 }

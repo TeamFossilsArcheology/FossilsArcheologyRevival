@@ -64,6 +64,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
             } else if (flower instanceof FourTallFlowerBlock tallFlower) {
                 fourTallFlowerBlock(tallFlower);
             }
+            if (info == PrehistoricPlantInfo.WELWITSCHIA) {
+                itemModels().customItem(flower.asItem(), "plant");
+            }
         }
         var blockState = getVariantBuilder(FERNS.get());
         ResourceLocation[] textures = IntStream.rangeClosed(0, FernsBlock.UPPER_MAX_AGE).mapToObj(age -> FossilMod.location("block/plants/plant_ferns_stage" + age)).toArray(ResourceLocation[]::new);
@@ -103,9 +106,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         wallBlock(ANCIENT_STONE_WALL.get(), ancientStone);
 
         ResourceLocation ancientWood = blockTexture(ANCIENT_WOOD_PLANKS.get());
-        simpleBlock(ANCIENT_WOOD_PLANKS.get());
-        slabBlock(ANCIENT_WOOD_SLAB.get(), ancientWood);
-        stairsBlock(ANCIENT_WOOD_STAIRS.get(), ancientWood);
+        customBlock(ANCIENT_WOOD_PLANKS.get(), "wood");
+        woodSlabBlock(ANCIENT_WOOD_SLAB.get(), ancientWood);
+        woodStairsBlock(ANCIENT_WOOD_STAIRS.get(), ancientWood);
         logBlock(ANCIENT_WOOD_LOG.get());
 
         ResourceLocation volcanicBrick = blockTexture(VOLCANIC_BRICKS.get());
@@ -123,9 +126,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         wallBlock(VOLCANIC_TILE_WALL.get(), volcanicTile);
 
         ResourceLocation calamites = blockTexture(CALAMITES_PLANKS.get());
-        simpleBlock(CALAMITES_PLANKS.get());
-        stairsBlock(CALAMITES_STAIRS.get(), calamites);
-        slabBlock(CALAMITES_SLAB.get(), calamites);
+        customBlock(CALAMITES_PLANKS.get(), "wood");
+        woodStairsBlock(CALAMITES_STAIRS.get(), calamites);
+        woodSlabBlock(CALAMITES_SLAB.get(), calamites);
         fenceBlock(CALAMITES_FENCE.get(), calamites);
         fenceGateBlock(CALAMITES_FENCE_GATE.get(), calamites);
         doorBlock(CALAMITES_DOOR.get());
@@ -140,9 +143,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crossBlock(CALAMITES_SAPLING.get());
 
         ResourceLocation cordaites = blockTexture(CORDAITES_PLANKS.get());
-        simpleBlock(CORDAITES_PLANKS.get());
-        stairsBlock(CORDAITES_STAIRS.get(), cordaites);
-        slabBlock(CORDAITES_SLAB.get(), cordaites);
+        customBlock(CORDAITES_PLANKS.get(), "wood");
+        woodStairsBlock(CORDAITES_STAIRS.get(), cordaites);
+        woodSlabBlock(CORDAITES_SLAB.get(), cordaites);
         fenceBlock(CORDAITES_FENCE.get(), cordaites);
         fenceGateBlock(CORDAITES_FENCE_GATE.get(), cordaites);
         doorBlock(CORDAITES_DOOR.get());
@@ -157,9 +160,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crossBlock(CORDAITES_SAPLING.get());
 
         ResourceLocation mutantTree = blockTexture(MUTANT_TREE_PLANKS.get());
-        simpleBlock(MUTANT_TREE_PLANKS.get());
-        stairsBlock(MUTANT_TREE_STAIRS.get(), mutantTree);
-        slabBlock(MUTANT_TREE_SLAB.get(), mutantTree);
+        customBlock(MUTANT_TREE_PLANKS.get(), "wood");
+        woodStairsBlock(MUTANT_TREE_STAIRS.get(), mutantTree);
+        woodSlabBlock(MUTANT_TREE_SLAB.get(), mutantTree);
         fenceBlock(MUTANT_TREE_FENCE.get(), mutantTree);
         fenceGateBlock(MUTANT_TREE_FENCE_GATE.get(), mutantTree);
         doorBlock(MUTANT_TREE_DOOR.get());
@@ -174,9 +177,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crossBlock(MUTANT_TREE_SAPLING.get());
 
         ResourceLocation palm = blockTexture(PALM_PLANKS.get());
-        simpleBlock(PALM_PLANKS.get());
-        stairsBlock(PALM_STAIRS.get(), palm);
-        slabBlock(PALM_SLAB.get(), palm);
+        customBlock(PALM_PLANKS.get(), "wood");
+        woodStairsBlock(PALM_STAIRS.get(), palm);
+        woodSlabBlock(PALM_SLAB.get(), palm);
         fenceBlock(PALM_FENCE.get(), palm);
         fenceGateBlock(PALM_FENCE_GATE.get(), palm);
         doorBlock(PALM_DOOR.get());
@@ -191,9 +194,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crossBlock(PALM_SAPLING.get());
 
         ResourceLocation sigillaria = blockTexture(SIGILLARIA_PLANKS.get());
-        simpleBlock(SIGILLARIA_PLANKS.get());
-        stairsBlock(SIGILLARIA_STAIRS.get(), sigillaria);
-        slabBlock(SIGILLARIA_SLAB.get(), sigillaria);
+        customBlock(SIGILLARIA_PLANKS.get(), "wood");
+        woodStairsBlock(SIGILLARIA_STAIRS.get(), sigillaria);
+        woodSlabBlock(SIGILLARIA_SLAB.get(), sigillaria);
         fenceBlock(SIGILLARIA_FENCE.get(), sigillaria);
         fenceGateBlock(SIGILLARIA_FENCE_GATE.get(), sigillaria);
         doorBlock(SIGILLARIA_DOOR.get());
@@ -209,8 +212,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         ResourceLocation tempskya = blockTexture(TEMPSKYA_PLANKS.get());
         simpleBlock(TEMPSKYA_PLANKS.get());
-        stairsBlock(TEMPSKYA_STAIRS.get(), tempskya);
-        slabBlock(TEMPSKYA_SLAB.get(), tempskya);
+        woodStairsBlock(TEMPSKYA_STAIRS.get(), tempskya);
+        woodSlabBlock(TEMPSKYA_SLAB.get(), tempskya);
         fenceBlock(TEMPSKYA_FENCE.get(), tempskya);
         fenceGateBlock(TEMPSKYA_FENCE_GATE.get(), tempskya);
         doorBlock(TEMPSKYA_DOOR.get());
@@ -237,11 +240,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(TARRED_DIRT.get());
         simpleBlock(CALCITE_FOSSIL.get());
         simpleBlock(DEEPSLATE_FOSSIL.get());
-        simpleBlock(DRIPSTONE_FOSSIL.get());
-        simpleBlock(RED_SANDSTONE_FOSSIL.get());
-        simpleBlock(SANDSTONE_FOSSIL.get());
-        simpleBlock(STONE_FOSSIL.get());
-        simpleBlock(TUFF_FOSSIL.get());
+        paleoBlock(DRIPSTONE_FOSSIL.get());
+        paleoBlock(RED_SANDSTONE_FOSSIL.get());
+        paleoBlock(SANDSTONE_FOSSIL.get());
+        paleoBlock(STONE_FOSSIL.get());
+        paleoBlock(TUFF_FOSSIL.get());
 
         simpleBlock(HOME_PORTAL.get());
         horizontalBlockWithBack(SKULL_BLOCK.get(), "side", "front_off", "side", "back");
@@ -291,16 +294,28 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     public void woodBlock(RotatedPillarBlock block, RotatedPillarBlock log) {
-        itemModels().blockItem(key(block));
-        ModelFile wood = models().cubeColumn(key(block).getPath(), blockTexture(log), blockTexture(log));
+        itemModels().blockItem(key(block), "wood", "");
+        ResourceLocation texture = itemModels().key(log.getRegistryName(), "block", "wood");
+        ModelFile wood = models().cubeColumn(key(block).getPath(), texture, texture);
         axisBlock(block, wood, wood);
     }
 
     @Override
     public void logBlock(RotatedPillarBlock block) {
-        itemModels().blockItem(key(block));
-        models().registerExistingTexture(FossilMod.location(blockTexture(block).getPath() + "_top"));
-        super.logBlock(block);
+        itemModels().blockItem(key(block), "wood", "");
+        ResourceLocation texture = itemModels().key(block.getRegistryName(), "block", "wood");
+        ResourceLocation textureTop = expand(texture, "_top");
+        models().registerExistingTexture(textureTop);
+        axisBlock(block, texture, textureTop);
+    }
+
+    public void paleoBlock(Block block) {
+        customBlock(block, "paleontology");
+    }
+
+    public void customBlock(Block block, String subFolder) {
+        itemModels().blockItem(key(block), subFolder, "");
+        simpleBlock(block, models().cubeAll(block.getRegistryName().getPath(), itemModels().key(block.getRegistryName(), "block", subFolder)));
     }
 
     @Override
@@ -309,10 +324,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
         super.simpleBlock(block);
     }
 
+    public void woodStairsBlock(StairBlock block, ResourceLocation texture) {
+        itemModels().blockItem(key(block), "wood", "");
+        super.stairsBlock(block, texture);
+    }
+
     @Override
     public void stairsBlock(StairBlock block, ResourceLocation texture) {
         itemModels().blockItem(key(block));
         super.stairsBlock(block, texture);
+    }
+
+    public void woodSlabBlock(SlabBlock block, ResourceLocation texture) {
+        itemModels().blockItem(key(block), "wood", "");
+        getVariantBuilder(block)
+                .partialState().with(SlabBlock.TYPE, SlabType.BOTTOM).addModels(new ConfiguredModel(models().slab(key(block).getPath(), texture, texture, texture)))
+                .partialState().with(SlabBlock.TYPE, SlabType.TOP).addModels(new ConfiguredModel(models().slabTop(key(block).getPath() + "_top", texture, texture, texture)))
+                .partialState().with(SlabBlock.TYPE, SlabType.DOUBLE).addModels(new ConfiguredModel(models().getExistingFile(texture)));
     }
 
     public void slabBlock(SlabBlock block, ResourceLocation texture) {
@@ -325,14 +353,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     public void wallBlock(WallBlock block, ResourceLocation texture) {
-        itemModels().blockItem(key(block), "_inventory");
+        itemModels().blockItem(key(block), "inventory");
         models().singleTexture(BLOCK_FOLDER2 + key(block).getPath() + "_inventory", mcLoc("wall_inventory"), "wall", texture);
         super.wallBlock(block, texture);
     }
 
     @Override
     public void fenceBlock(FenceBlock block, ResourceLocation texture) {
-        itemModels().blockItem(key(block), "_inventory");
+        itemModels().blockItem(key(block), "wood", "inventory");
         models().singleTexture(BLOCK_FOLDER2 + key(block).getPath() + "_inventory", mcLoc("fence_inventory"), texture);
         //getVariantBuilder(block).partialState().setModels(ConfiguredModel.builder().modelFile(file).buildLast());
         super.fenceBlock(block, texture);
@@ -340,7 +368,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     public void fenceGateBlock(FenceGateBlock block, ResourceLocation texture) {
-        itemModels().blockItem(key(block));
+        itemModels().blockItem(key(block), "wood", "");
         super.fenceGateBlock(block, texture);
     }
 
@@ -349,22 +377,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     public void doorBlock(DoorBlock block) {
-        itemModels().simpleItem(key(block), false);
-        ResourceLocation bottom = expand(blockTexture(block), "_bottom");
-        ResourceLocation top = expand(blockTexture(block), "_top");
+        itemModels().simpleItem(key(block), "item", "wood");
+        ResourceLocation bottom = itemModels().key(block.getRegistryName(), "block", "wood", "", "bottom");
+        ResourceLocation top = itemModels().key(block.getRegistryName(), "block", "wood", "", "top");
         models().registerExistingTexture(bottom, top);
         super.doorBlock(block, bottom, top);
     }
 
     public void trapdoorBlock(TrapDoorBlock block, boolean orientable) {
-        itemModels().blockItem(key(block), "_bottom");
-        models().registerExistingTexture(blockTexture(block));
-        super.trapdoorBlock(block, blockTexture(block), orientable);
+        itemModels().blockItem(key(block), "wood", "bottom");
+        ResourceLocation texture = itemModels().key(block.getRegistryName(), "block", "wood");
+        models().registerExistingTexture(texture);
+        super.trapdoorBlock(block, texture, orientable);
     }
 
     @Override
     public void buttonBlock(ButtonBlock block, ResourceLocation texture) {
-        itemModels().blockItem(key(block), "_inventory");
+        itemModels().blockItem(key(block), "wood", "inventory");
         models().singleTexture(BLOCK_FOLDER2 + key(block).getPath() + "_inventory", mcLoc("button_inventory"), texture);
         //getVariantBuilder(block).partialState().setModels(ConfiguredModel.builder().modelFile(file).buildLast());
         super.buttonBlock(block, texture);
@@ -372,21 +401,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     public void pressurePlateBlock(PressurePlateBlock block, ResourceLocation texture) {
-        itemModels().blockItem(key(block));
+        itemModels().blockItem(key(block), "wood", "");
         super.pressurePlateBlock(block, texture);
     }
 
     public void crossBlock(Block block) {
-        itemModels().simpleItem(key(block), true);
-        ResourceLocation texture = blockTexture(block);
+        itemModels().simpleItem(key(block), "block", "wood");
+        ResourceLocation texture = itemModels().key(block.getRegistryName(), "block", "wood");
         models().registerExistingTexture(texture);
         ModelFile file = models().singleTexture(BLOCK_FOLDER2 + key(block).getPath(), mcLoc("cross"), "cross", texture);
         getVariantBuilder(block).partialState().setModels(ConfiguredModel.builder().modelFile(file).buildLast());
     }
 
     public void leavesBlock(LeavesBlock block) {
-        itemModels().blockItem(key(block));
-        ResourceLocation texture = blockTexture(block);
+        itemModels().blockItem(key(block), "wood", "");
+        ResourceLocation texture = itemModels().key(block.getRegistryName(), "block", "wood");
         models().registerExistingTexture(texture);
         ModelFile file = models().singleTexture(BLOCK_FOLDER2 + key(block).getPath(), mcLoc("leaves"), "all", texture);
         getVariantBuilder(block).partialState().setModels(ConfiguredModel.builder().modelFile(file).buildLast());
@@ -428,15 +457,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
     public void amberChunkBlock(Block block) {
         ResourceLocation template = FossilMod.location("block/amber_chunk_template");
         models().registerExistingModel(template);
-        itemModels().basicItem(key(block));
-        ResourceLocation texture = FossilMod.location(BLOCK_FOLDER2 + key(block).getPath());
+        itemModels().customItem(key(block), "paleontology");
+        ResourceLocation texture = itemModels().key(key(block), "block", "paleontology");
         models().registerExistingTexture(texture);
         ModelFile file = models().singleTexture(BLOCK_FOLDER2 + key(block).getPath(), template, "all", texture);
         horizontalBlock(block, file, 90);
     }
 
     private void shortBerryBlock(PrehistoricPlantInfo info, ShortBerryBushBlock block) {
-        itemModels().plantBlockItem(block, "_stage" + info.maxAge());
+        itemModels().plantBlockItem(block, "stage" + info.maxAge());
         String name = key(block).getPath();
         var blockState = getVariantBuilder(block);
         ResourceLocation[] textures = IntStream.rangeClosed(0, info.maxAge()).mapToObj(age -> FossilMod.location("block/plants/plant_" + name + "_stage" + age)).toArray(ResourceLocation[]::new);
@@ -447,7 +476,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void tallBerryBlock(PrehistoricPlantInfo info, TallBerryBushBlock block) {
-        itemModels().plantBlockItem(block, "_2_stage" + info.maxAge());
+        itemModels().plantBlockItem(block, "2_stage" + info.maxAge());
         String name = key(block).getPath();
         var blockState = getVariantBuilder(block);
         ResourceLocation[] lower = IntStream.rangeClosed(0, info.maxAge()).mapToObj(age -> FossilMod.location("block/plants/plant_" + name + "_1_stage" + age)).toArray(ResourceLocation[]::new);
@@ -470,7 +499,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     public void tallFlowerBlock(TallFlowerBlock block) {
-        itemModels().plantBlockItem(block, "_2");
+        itemModels().plantBlockItem(block, "2");
         ResourceLocation lower = FossilMod.location("block/plants/plant_" + key(block).getPath() + "_1");
         ResourceLocation upper = FossilMod.location("block/plants/plant_" + key(block).getPath() + "_2");
         models().registerExistingTexture(lower, upper);
@@ -482,7 +511,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     public void fourTallFlowerBlock(FourTallFlowerBlock block) {
-        itemModels().plantBlockItem(block, "_1");
+        itemModels().plantBlockItem(block, "1");
         ResourceLocation first = FossilMod.location("block/plants/plant_" + key(block).getPath() + "_1");
         ResourceLocation second = FossilMod.location("block/plants/plant_" + key(block).getPath() + "_2");
         ResourceLocation third = FossilMod.location("block/plants/plant_" + key(block).getPath() + "_3");
