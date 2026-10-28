@@ -1,7 +1,7 @@
 {
   "parent": "item/bow",
   "textures": {
-    "layer0": "fossil:item/scarab_bow"
+    "layer0": "fossil:item/equipment/scarab_bow"
   },
   "overrides": [
     {

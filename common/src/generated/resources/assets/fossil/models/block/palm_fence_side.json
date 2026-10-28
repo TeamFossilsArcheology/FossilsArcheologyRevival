@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/fence_side",
   "textures": {
-    "texture": "fossil:block/palm_planks"
+    "texture": "fossil:block/wood/palm_planks"
   }
 }
