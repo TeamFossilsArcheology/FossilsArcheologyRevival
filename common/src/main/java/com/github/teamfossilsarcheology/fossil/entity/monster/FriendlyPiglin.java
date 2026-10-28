@@ -1,11 +1,13 @@
 package com.github.teamfossilsarcheology.fossil.entity.monster;
 
+import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
@@ -83,8 +85,9 @@ public class FriendlyPiglin extends TamableAnimal {
             noActionTime += 2;
         }
         if (!level.isClientSide) {
-            if (getOwner() instanceof Player owner && owner.distanceTo(this) < 30 && playerWearingFullScarabArmor(owner)) {
+            if (getOwner() instanceof ServerPlayer owner && owner.distanceTo(this) < 30 && playerWearingFullScarabArmor(owner)) {
                 if (!hasEffect(MobEffects.REGENERATION)) {
+                    ModTriggers.FRIENDLY_PIGLIN_TRIGGER.trigger(owner, false);
                     addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 0, false, true));
                 }
             } else {

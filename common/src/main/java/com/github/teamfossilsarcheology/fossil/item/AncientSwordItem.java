@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.item;
 
+import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.monster.FriendlyPiglin;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +36,7 @@ public class AncientSwordItem extends SwordItem {
                     } else {
                         piglin.setAge(target.isBaby() ? -level.random.nextInt(6000, 24000) : 0);
                     }
+                    ModTriggers.FRIENDLY_PIGLIN_TRIGGER.trigger(player, true);
                     piglin.sendMessageToOwner(FriendlyPiglin.WAS_SUMMONED);
                     target.discard();
                     level.addFreshEntity(piglin);
