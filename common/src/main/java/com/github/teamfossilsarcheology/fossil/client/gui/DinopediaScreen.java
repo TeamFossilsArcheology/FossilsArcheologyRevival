@@ -71,6 +71,7 @@ public class DinopediaScreen extends Screen {
     private static final Component STUNTED_GROWTH = new TranslatableComponent("pedia.fossil.condition.stunted");
     private static final Component SHEARED = new TranslatableComponent("pedia.fossil.condition.sheared");
     private static final Component NOT_SHEARED = new TranslatableComponent("pedia.fossil.condition.not_sheared");
+    private static final Component CAN_BE_RIDDEN = new TranslatableComponent("pedia.fossil.condition.can_be_ridden");
     private static final int MOOD_FACE_WIDTH = 16;
     private static final int MOOD_FACE_HEIGHT = 15;
     private static final int MOOD_BAR_WIDTH = 206;
@@ -411,6 +412,9 @@ public class DinopediaScreen extends Screen {
             if (dino.data().riding().canBeRidden()) {
                 x += 16;
                 itemRenderer.renderAndDecorateItem(new ItemStack(Items.SADDLE), x, y);
+                if (toolTipList.isEmpty() && mouseX >= x && mouseY >= y && mouseX < x + renderSize && mouseY < y + renderSize) {
+                    toolTipList.add(CAN_BE_RIDDEN);
+                }
             }
             if (Minecraft.getInstance().player.isCreative()) {
                 var tag = dino.getDebugTag();
