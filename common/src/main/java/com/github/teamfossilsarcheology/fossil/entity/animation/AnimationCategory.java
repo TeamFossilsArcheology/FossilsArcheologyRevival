@@ -22,6 +22,9 @@ public record AnimationCategory(String name, @Nullable AnimationCategory backup,
 
     public static final AnimationCategory FLY = register("fly", IDLE, s -> s.contains("fly") && !s.contains("fast"));
     public static final AnimationCategory FLY_FAST = register("fly_fast", FLY, s -> s.contains("fly") && s.contains("fast"));
+    public static final AnimationCategory DIVE = register("dive", FLY_FAST, 1, 20, s -> s.contains("dive"));
+    public static final AnimationCategory GLIDE = register("glide", FLY, s -> s.contains("glide"));
+
     public static final AnimationCategory WALK = register("walk", IDLE, s -> s.contains("walk") && !s.contains("backward"));
     public static final AnimationCategory WALK_BACKWARDS = register("walk_backward", WALK);
     public static final AnimationCategory SPRINT = register("sprint", WALK, s -> s.contains("sprint") || s.contains("run"));

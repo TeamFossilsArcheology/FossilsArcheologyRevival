@@ -18,7 +18,6 @@ import org.jetbrains.annotations.Nullable;
 
 public class Quetzalcoatlus extends PrehistoricFlying {
     public static final String WALK = "walk";
-    public static final String DIVE = "dive";
 
     public Quetzalcoatlus(EntityType<Quetzalcoatlus> entityType, Level level) {
         super(entityType, level);

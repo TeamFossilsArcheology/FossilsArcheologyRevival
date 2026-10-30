@@ -10,7 +10,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 public class GlideTravel {
-    private static final float MAX_PITCH = 75f;
+    public static final float MIN_PITCH = -25f;
+    private static final float MAX_PITCH = 90f;
     private static final float PITCH_SPEED = 10f;
     private static final float MAX_YAW = 60f;
     private static final float YAW_SPEED = 9f;
@@ -46,7 +47,7 @@ public class GlideTravel {
         //Tail rotations are delayed by some ticks
         ridingSystem.getTailRotations().add(targetYRot);
         //Limit x rotation to ensure the players view isn't blocked
-        float targetX = Mth.clamp(targetXRot, -90, 90);
+        float targetX = Mth.clamp(targetXRot, MIN_PITCH, MAX_PITCH);
         dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));
         dino.currentPitch = dino.getXRot();
     }
@@ -75,6 +76,7 @@ public class GlideTravel {
             move = move.add((look.x / lookDist * prevDist - move.x) * 0.1, 0.0, (look.z / lookDist * prevDist - move.z) * 0.1);
         }
 
+        //TODO: dont dive if too close too ground
         if (look.y < -0.75) {
             dino.setDiving(true);
         } else if (look.y > -0.5) {

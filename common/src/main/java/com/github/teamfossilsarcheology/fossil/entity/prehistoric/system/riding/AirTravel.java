@@ -85,19 +85,13 @@ public class AirTravel {
         float targetX = Mth.clamp(targetXRot, -MAX_PITCH, MAX_PITCH);
         dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));
         dino.currentPitch = dino.getXRot();
-
-        //TODO:
-        float b = Mth.clamp(Math.abs(targetXRot) / 90, 0, 1);
-        float a = (1 - b * b);
-        if (a != 1) {
-            //dino.currentYaw = dino.currentYaw * a;
-        }
     }
 
     private static Vec3 calculateMoveDelta(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 6 : 2);
         Vec3 look = RidingUtil.calculateViewVector(targetXRot, dino.getYRot());
+        //TODO: dont dive if too close too ground
         if (look.y < -0.75 && direction != 0) {
             dino.setDiving(true);
             speed *= 2;

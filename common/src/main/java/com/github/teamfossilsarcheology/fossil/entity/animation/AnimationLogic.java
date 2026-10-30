@@ -1,7 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.flying.Quetzalcoatlus;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncActiveAnimationMessage;
@@ -517,9 +516,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         if (!event.getAnimatable().isTakingOff()) {
             if (event.getAnimatable().isFlying()) {
                 if (event.getAnimatable().isDiving()) {
-                    //TODO: Properly implement
-                    putActiveAnimation(controller.getName(),
-                            new Builder(entity.getAllAnimations().get(Quetzalcoatlus.DIVE).animation, entity.level.getGameTime(), AnimationCategory.NONE).transitionLength(20).keepActive(false).build());
+                    addActiveAnimation(controller.getName(), AnimationCategory.DIVE);
                 } else if (entity.isSprinting()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.FLY_FAST);
                 } else {
@@ -527,12 +524,9 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 }
             } else if (entity.isFallFlying()) {
                 if (event.getAnimatable().isDiving()) {
-                    //TODO: Properly implement
-                    putActiveAnimation(controller.getName(),
-                            new Builder(entity.getAllAnimations().get(Quetzalcoatlus.DIVE).animation, entity.level.getGameTime(), AnimationCategory.NONE).transitionLength(20).keepActive(false).build());
+                    addActiveAnimation(controller.getName(), AnimationCategory.DIVE);
                 } else {
-                    addActiveAnimation(controller.getName(), AnimationCategory.FLY);
-                    controller.transitionLengthTicks = 10;
+                    addActiveAnimation(controller.getName(), AnimationCategory.GLIDE);
                     animationSpeed = 0.5;
                 }
             } else if (entity.isSleeping()) {
@@ -546,10 +540,6 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 if (info != null) {
                     additionalLogic.put(info, entity::isOnGround);
                 }
-            } else if (!entity.isOnGround()) {
-                addActiveAnimation(controller.getName(), AnimationCategory.FLY);
-                controller.transitionLengthTicks = 10;
-                animationSpeed = 0.5;
             } else if (event.isMoving()) {
                 //TODO: Flying mob might need different limit
                 animationSpeed = addMovementAnimation(event, false);

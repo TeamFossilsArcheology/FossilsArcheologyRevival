@@ -13,6 +13,7 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.FlyingSleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SleepSystem;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.GlideTravel;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,6 +23,7 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
@@ -257,6 +259,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 groundTicks = 0;
                 flyingTicks = 0;
             }
+            //TODO: land instantly if riding and on ground
             if (flyingTicks > 80 && isOnGround()) {
                 groundTicks++;
                 if (groundTicks > 80) {
@@ -299,6 +302,14 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
         if (!level.isClientSide) {
             setFallFlying(fallFlying);
+        }
+    }
+
+    @Override
+    public void onPassengerTurned(Entity passenger) {
+        super.onPassengerTurned(passenger);
+        if (isFallFlying()) {
+            passenger.setXRot(Math.max(passenger.getXRot(), GlideTravel.MIN_PITCH));
         }
     }
 
