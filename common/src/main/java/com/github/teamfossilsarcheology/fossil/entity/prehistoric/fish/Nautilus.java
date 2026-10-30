@@ -217,7 +217,11 @@ public class Nautilus extends PrehistoricFish {
             } else if (event.isMoving()) {
                 ctrl.setAnimation(new AnimationBuilder().addAnimation(nextWalkingAnimation().animation.animationName));
             } else {
-                ctrl.setAnimation(new AnimationBuilder().addAnimation(nextIdleAnimation().animation.animationName));
+                var anim = nextIdleAnimation();
+                if (anim == null) {
+                    return PlayState.STOP;
+                }
+                ctrl.setAnimation(new AnimationBuilder().addAnimation(anim.animation.animationName));
             }
             return PlayState.CONTINUE;
         }));

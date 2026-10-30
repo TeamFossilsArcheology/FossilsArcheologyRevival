@@ -32,7 +32,7 @@ public interface PrehistoricAnimatable<T extends Mob & PrehistoricAnimatable<T>>
         return getAnimation(AnimationCategory.EAT);
     }
 
-    default @NotNull AnimationInfo nextIdleAnimation() {
+    default @Nullable AnimationInfo nextIdleAnimation() {
         return getAnimation(AnimationCategory.IDLE);
     }
 

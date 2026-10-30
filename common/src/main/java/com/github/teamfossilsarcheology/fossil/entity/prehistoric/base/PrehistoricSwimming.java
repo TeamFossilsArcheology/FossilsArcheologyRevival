@@ -405,7 +405,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     public @NotNull AnimationInfo nextGrabbingAnimation() {
         //TODO: Grab category
-        return nextIdleAnimation();
+        return nextAttackAnimation();
     }
 
     @Override

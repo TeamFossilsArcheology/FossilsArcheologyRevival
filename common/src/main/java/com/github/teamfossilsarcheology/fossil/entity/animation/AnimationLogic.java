@@ -324,7 +324,18 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 //Add some inertia to prevent sudden animation stops
                 animationSpeed = Mth.approach(prevAnimationSpeeds.get(controller.getName()), (float) animationSpeed, 0.05f);
             }
-            if (canSprint && (animationSpeed > 2.75 || entity.isSprinting())) {
+            boolean useSprint;
+            Optional<ActiveAnimationInfo> current = getActiveAnimation(controller.getName());
+            if (!canSprint) {
+                useSprint = false;
+            } else if (entity.isSprinting()) {
+                useSprint = true;
+            } else if (current.isPresent() && current.get().category() == AnimationCategory.SPRINT) {
+                useSprint = animationSpeed > 2.65;
+            } else {
+                useSprint = animationSpeed > 2.75;
+            }
+            if (useSprint) {
                 //Choose sprint
                 ClientAnimationInfo sprintAnim = (ClientAnimationInfo) entity.nextSprintingAnimation();
                 animationSpeed = scaleMult;
@@ -555,7 +566,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
 
     public PlayState ridePredicate(AnimationEvent<Prehistoric> event) {
         if (entity.isVehicle()) {//Todo: Better check, multiplayer, transition on stop
-            var ride = entity.getAnimation(AnimationCategory.RIDE);
+            AnimationInfo ride = entity.getAnimation(AnimationCategory.RIDE);
             if (ride != null) {
                 AnimationBuilder rideAnim = new AnimationBuilder().addAnimation(ride.animation.animationName, ride.animation.loop);
                 event.getController().setAnimation(rideAnim);
