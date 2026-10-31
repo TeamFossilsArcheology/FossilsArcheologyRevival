@@ -57,7 +57,6 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 public abstract class PrehistoricFlying extends Prehistoric implements FlyingAnimal {
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> TAKING_OFF = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> FLYING_UP = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> BRAKING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
 
@@ -65,7 +64,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private int groundTicks = 0;
     private long takeOffStartTick = 0;
     private boolean usingStuckNavigation;
-    private boolean flyingDown;
     public float prevPitch;
     public float currentPitch;
     public float prevYaw;
@@ -117,7 +115,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         super.defineSynchedData();
         entityData.define(FLYING, false);
         entityData.define(TAKING_OFF, false);
-        entityData.define(FLYING_UP, false);
         entityData.define(DIVING, false);
         entityData.define(BRAKING, false);
     }
@@ -159,28 +156,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     public void setFlying(boolean flying) {
         entityData.set(FLYING, flying);
         updatePose();
-    }
-
-    /**
-     * If the mob should fly up and look up while being ridden
-     */
-    public boolean isFlyingUp() {
-        return entityData.get(FLYING_UP);
-    }
-
-    public void setFlyingUp(boolean flyingUp) {
-        entityData.set(FLYING_UP, flyingUp);
-    }
-
-    /**
-     * If the mob should fly down and look down while being ridden
-     */
-    public boolean isFlyingDown() {
-        return flyingDown;
-    }
-
-    public void setFlyingDown(boolean flyingDown) {
-        this.flyingDown = flyingDown;
     }
 
     public boolean isDiving() {
@@ -278,7 +253,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 groundTicks = 0;
                 flyingTicks = 0;
             }
-            //TODO: land instantly if riding and on ground
             if (flyingTicks > 80 && isOnGround()) {
                 groundTicks++;
                 if (groundTicks > 80) {

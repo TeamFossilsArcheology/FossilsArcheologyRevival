@@ -45,7 +45,6 @@ public class MessageHandler {
         C2SHitPlayerMessage.register(SYNC_CHANNEL);
         C2SRiderForceFlyingMessage.register(SYNC_CHANNEL);
         C2SRidingActionMessage.register(SYNC_CHANNEL);
-        C2SVerticalFlightMessage.register(SYNC_CHANNEL);
         S2CActivateAttackBoxesMessage.register(SYNC_CHANNEL);
     }
 }

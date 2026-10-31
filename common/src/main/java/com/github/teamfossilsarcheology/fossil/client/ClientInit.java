@@ -20,7 +20,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.inventory.ModMenus;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
-import com.github.teamfossilsarcheology.fossil.network.C2SVerticalFlightMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -66,11 +65,6 @@ public class ClientInit {
     public static KeyMapping debugAdvanceKey;
     public static KeyMapping debugReverseKey;
     public static KeyMapping debugHelpKey;
-
-    public static final KeyMapping flyUpKey = new KeyMapping("key.fossil.fly_up", InputConstants.Type.KEYSYM, InputConstants.KEY_SPACE,
-            "category.fossil.controls");
-    public static final KeyMapping flyDownKey = new KeyMapping("key.fossil.fly_down", InputConstants.Type.KEYSYM, InputConstants.KEY_LALT,
-            "category.fossil.controls");
 
     private static boolean jumpLastTick;
     private static int jumpTriggerTime;
@@ -158,8 +152,6 @@ public class ClientInit {
             });
             ClientGuiEvent.RENDER_HUD.register((poseStack, v) -> PathingRenderer.renderOverlay(poseStack));
         }
-        KeyMappingRegistry.register(flyUpKey);
-        KeyMappingRegistry.register(flyDownKey);
         registerBlockRenderers();
         registerEventHandlers();
         registerItemProperties();
@@ -340,25 +332,6 @@ public class ClientInit {
                         } else if (isFlying) {
                             MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.STOP_FLYING));
                         }
-                    }
-                }
-                if (flying.isFlying()) {
-                    if (mc.player.input.jumping) {
-                        if (!flying.isFlyingUp()) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(C2SVerticalFlightMessage.flyUp(flying.getId()));
-                        }
-                        flying.setFlyingUp(true);
-                    } else if (flyDownKey.isDown()) {
-                        if (!flying.isFlyingDown()) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(C2SVerticalFlightMessage.flyDown(flying.getId()));
-                        }
-                        flying.setFlyingDown(true);
-                    } else {
-                        if (flying.isFlyingUp() || flying.isFlyingDown()) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(C2SVerticalFlightMessage.stop(flying.getId()));
-                        }
-                        flying.setFlyingUp(false);
-                        flying.setFlyingDown(false);
                     }
                 }
             }
