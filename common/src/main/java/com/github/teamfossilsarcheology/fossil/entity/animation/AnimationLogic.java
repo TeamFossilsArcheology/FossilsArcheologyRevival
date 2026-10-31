@@ -150,7 +150,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             replaceAnim = active.loop && (!active.keepActive || additionalLogic.getOrDefault(active, () -> false).getAsBoolean()) || isAnimationDone(active);
         }
         if (replaceAnim) {
-            int transitionLength = Math.max(category.transitionLength(), active.category.transitionLength());
+            int transitionLength = AnimationCategory.getTransitionLength(active.category, category);
             return putActiveAnimation(controller, new Builder(animation, entity.level.getGameTime(), category).transitionLength(transitionLength).keepActive(keepActive).build());
         }
         return null;
@@ -564,7 +564,10 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         }
         setAnimationSpeed(controller, animationSpeed, event.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
-        newAnimation.ifPresent(newInfo -> controller.setAnimation(new AnimationBuilder().addAnimation(newInfo.animationName(), newInfo.loop ? LOOP : PLAY_ONCE)));
+        newAnimation.ifPresent(newInfo -> {
+            controller.transitionLengthTicks = newInfo.transitionLength;
+            controller.setAnimation(new AnimationBuilder().addAnimation(newInfo.animationName(), newInfo.loop ? LOOP : PLAY_ONCE));
+        });
         return PlayState.CONTINUE;
     }
 
@@ -599,7 +602,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             this.animationName = animation.animationName;
             this.endTick = currentTime + animation.animationLength;
             this.category = category;
-            this.transitionLength = category.transitionLength();
+            this.transitionLength = category.transitionIn();
             this.loop = animation.loop.isRepeatingAfterEnd();
         }
 
@@ -607,7 +610,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             this.animationName = animationName;
             this.endTick = endTick;
             this.category = category;
-            transitionLength = category.transitionLength();
+            transitionLength = category.transitionIn();
         }
 
         public Builder forced() {
