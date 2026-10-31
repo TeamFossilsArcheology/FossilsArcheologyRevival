@@ -49,7 +49,7 @@ public class ClientRidingSystem {
                 setSprinting(true);
             }
         }
-        if (!isSprinting() && Minecraft.getInstance().options.keySprint.isDown() && !(dino instanceof PrehistoricFlying)) {
+        if (!isSprinting() && Minecraft.getInstance().options.keySprint.isDown()) {
             setSprinting(true);
         }
         if (isSprinting() && !forwardPressed) {
