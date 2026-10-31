@@ -20,6 +20,7 @@ public class ClientRidingSystem {
     //TODO: Need more when vehicle has multiple riders
     private final Vec3Deadzone deadzone = new Vec3Deadzone();
     private Vec3 prevVelocity = Vec3.ZERO;
+    private Vec3 prevPos = Vec3.ZERO;
     private int sprintTriggerTime;
     private boolean sprinting;
     private boolean prevForward;
@@ -174,6 +175,14 @@ public class ClientRidingSystem {
 
     public void setPrevVelocity(Vec3 prevVelocity) {
         this.prevVelocity = prevVelocity;
+    }
+
+    public Vec3 getPrevPos() {
+        return prevPos;
+    }
+
+    public void setPrevPos(Vec3 prevPos) {
+        this.prevPos = prevPos;
     }
 
     public boolean isSprinting() {

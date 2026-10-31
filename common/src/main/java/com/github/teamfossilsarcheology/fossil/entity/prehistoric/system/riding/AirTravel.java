@@ -7,6 +7,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -16,23 +18,80 @@ public class AirTravel {
     private static final float MAX_YAW = 60f;
     private static final float YAW_SPEED = 9f;
 
+    /** Rider looks up past this -> will stop braking */
+    private static final float BRAKE_RIDER_RELEASE_PITCH = -10;
+    /** The x rotation the mob will target when braking */
+    private static final float BRAKE_PULL_UP_PITCH = -25f;
+    /** How far from the ground the braking will stop */
+    private static final float BRAKE_RELEASE_DISTANCE = 6;
+    /** The minimum distance to the ground at which any mob will start braking */
+    private static final float BRAKE_MIN_DISTANCE = 4;
+    /** Multiplied with the descent speed to have faster mobs start braking sooner than BRAKE_MIN_DISTANCE */
+    private static final float BRAKE_LOOKAHEAD = 5;
+    private static final float BRAKE_MIN_DESCENT_SPEED = 0.05f;
+    /** How much the mob slows down at full brake */
+    private static final float BRAKE_MIN_SPEED_FRACTION = 0.3f;
+    /** How fast the mob slows down */
+    private static final float BRAKE_DRAG = 0.15f;
+    private static final float BRAKE_RAMP_UP = 0.25f;
+    private static final float BRAKE_RAMP_DOWN = 0.1f;
+
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         double direction = Mth.sign(rider.zza);
-        float targetXRot = rider.getXRot();
+        float brake = calculateBrakeFactor(dino, ridingSystem, rider.getXRot());
+        float targetXRot = applyBrakePitch(rider.getXRot(), brake);
         float targetYRot = rider.getYRot();
         float maxTurn = dino.getMaxTurnDistancePerTick();
         rotateVehicle(dino, ridingSystem, direction, targetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
-            Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, targetXRot, targetYRot, maxTurn);
-            dino.setDeltaMovement(dino.getDeltaMovement().scale(0.9).add(targetMoveDelta.scale(0.1)));
+            Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, rider.getXRot(), targetYRot, maxTurn, brake);
             dino.setDeltaMovement(targetMoveDelta);
+            ridingSystem.setPrevPos(dino.position());
             dino.move(MoverType.SELF, dino.getDeltaMovement());
         } else if (rider instanceof Player) {
             dino.setDeltaMovement(Vec3.ZERO);
         }
         dino.calculateEntityAnimation(dino, true);
+    }
+
+    private static float calculateBrakeFactor(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float riderXRot) {
+        Vec3 pos = dino.position();
+        Vec3 last = ridingSystem.getPrevPos();
+        Vec3 vel = pos.subtract(last);
+
+        boolean braking = dino.isBraking();
+        if (vel.lengthSqr() > 25) {
+            braking = false;
+        } else if (!braking) {
+            double speed = vel.length();
+            double descent = -vel.y;
+
+            if (descent >= BRAKE_MIN_DESCENT_SPEED || speed > Mth.EPSILON) {
+                double steepness = descent / speed;
+                if (steepness > 0.15) {
+                    double brakeStart = BRAKE_MIN_DISTANCE + descent * BRAKE_LOOKAHEAD;
+                    braking = groundDistance(dino, brakeStart) < brakeStart;
+                }
+            }
+        } else {
+            boolean pullUp = riderXRot < BRAKE_RIDER_RELEASE_PITCH;
+            braking = !pullUp && groundDistance(dino, BRAKE_RELEASE_DISTANCE) < BRAKE_RELEASE_DISTANCE;
+        }
+        dino.setBraking(braking);
+        float target = braking ? 1 : 0;
+        float factor = Mth.approach(dino.getBrakeDegree(), target, braking ? BRAKE_RAMP_UP : BRAKE_RAMP_DOWN);
+        dino.setBrakeDegree(factor);
+        return factor;
+    }
+
+    private static float applyBrakePitch(float playerXRot, float brake) {
+        if (brake <= 0) {
+            return playerXRot;
+        }
+        float pullUp = Math.min(playerXRot, BRAKE_PULL_UP_PITCH);
+        return Mth.lerp(brake, playerXRot, pullUp);
     }
 
     private static void rotateVehicleOnlyWhenMoving(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
@@ -87,15 +146,14 @@ public class AirTravel {
         dino.currentPitch = dino.getXRot();
     }
 
-    private static Vec3 calculateMoveDelta(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
+    private static Vec3 calculateMoveDelta(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn, float brake) {
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 6 : 2);
+        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 2 : 2);
         Vec3 look = RidingUtil.calculateViewVector(targetXRot, dino.getYRot());
-        //TODO: dont dive if too close too ground
-        if (look.y < -0.75 && direction != 0) {
+        if (look.y < -0.75 && direction != 0 && brake <= 0) {
             dino.setDiving(true);
             speed *= 2;
-        } else if (look.y > -0.5 || direction == 0) {
+        } else if (look.y > -0.5 || direction == 0 || brake > 0) {
             dino.setDiving(false);
         }
         double acceleration = direction * speed / accelerationTicks;
@@ -103,6 +161,13 @@ public class AirTravel {
         float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
         float turnMod = Mth.lerp(turnDiff / 180f, 1, 0.95f);
         zVelocity = applyFriction(zVelocity * turnMod, direction, speed);
+        if (brake > 0) {
+            double landingSpeed = speed * BRAKE_MIN_SPEED_FRACTION;
+            double maxSpeed = Mth.lerp(brake, speed, landingSpeed);
+            if (zVelocity > maxSpeed) {
+                zVelocity = Mth.lerp(BRAKE_DRAG, zVelocity, maxSpeed);
+            }
+        }
         //Remember velocity without rotation and y component
         ridingSystem.setPrevVelocity(new Vec3(0, 0, zVelocity));
         //Rotate velocity vector
@@ -120,5 +185,12 @@ public class AirTravel {
             velocity = 0;
         }
         return velocity;
+    }
+
+    public static double groundDistance(PrehistoricFlying dino, double maxDistance) {
+        Vec3 start = dino.position();
+        Vec3 end = start.add(0, -maxDistance, 0);
+        HitResult hit = dino.level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, dino));
+        return hit.getType() == HitResult.Type.MISS ? Double.MAX_VALUE : start.y - hit.getLocation().y;
     }
 }

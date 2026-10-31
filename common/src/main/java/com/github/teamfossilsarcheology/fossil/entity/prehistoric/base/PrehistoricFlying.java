@@ -59,6 +59,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private static final EntityDataAccessor<Boolean> TAKING_OFF = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> FLYING_UP = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> BRAKING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
 
     private int flyingTicks = 0;
     private int groundTicks = 0;
@@ -69,6 +70,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     public float currentPitch;
     public float prevYaw;
     public float currentYaw;
+    private float brakeDegree;
 
     protected PrehistoricFlying(EntityType<? extends PrehistoricFlying> entityType, Level level) {
         super(entityType, level);
@@ -117,6 +119,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         entityData.define(TAKING_OFF, false);
         entityData.define(FLYING_UP, false);
         entityData.define(DIVING, false);
+        entityData.define(BRAKING, false);
     }
 
     @Override
@@ -186,6 +189,22 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     public void setDiving(boolean diving) {
         entityData.set(DIVING, diving);
+    }
+
+    public boolean isBraking() {
+        return entityData.get(BRAKING);
+    }
+
+    public void setBraking(boolean braking) {
+        entityData.set(BRAKING, braking);
+    }
+
+    public float getBrakeDegree() {
+        return brakeDegree;
+    }
+
+    public void setBrakeDegree(float brakeDegree) {
+        this.brakeDegree = brakeDegree;
     }
 
     public void setFallFlying(boolean fallFlying) {
@@ -287,9 +306,8 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             boolean canFallFly = true;
             if (fallFlyTicks == 0) {
                 //Don't start gliding if too close to ground
-                BlockState below = level.getBlockState(blockPosition().below());
-                BlockState below2 = level.getBlockState(blockPosition().below(2));
-                canFallFly = below.isAir() && below2.isAir();
+                double dist = AirTravel.groundDistance(this, 3);
+                canFallFly = dist > 3;
             }
             if (canFallFly) {
                 fallFlying = true;

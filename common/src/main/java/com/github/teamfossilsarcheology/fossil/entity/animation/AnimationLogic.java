@@ -530,12 +530,16 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                     addActiveAnimation(controller.getName(), AnimationCategory.DIVE);
                 } else if (entity.isSprinting()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.FLY_FAST);
+                } else if (event.getAnimatable().isBraking()) {
+                    addActiveAnimation(controller.getName(), AnimationCategory.BRAKE);
                 } else {
                     addActiveAnimation(controller.getName(), AnimationCategory.FLY);
                 }
             } else if (entity.isFallFlying()) {
                 if (event.getAnimatable().isDiving()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.DIVE);
+                } else if (event.getAnimatable().isBraking()) {
+                    addActiveAnimation(controller.getName(), AnimationCategory.BRAKE);
                 } else {
                     addActiveAnimation(controller.getName(), AnimationCategory.GLIDE);
                     animationSpeed = 0.5;
