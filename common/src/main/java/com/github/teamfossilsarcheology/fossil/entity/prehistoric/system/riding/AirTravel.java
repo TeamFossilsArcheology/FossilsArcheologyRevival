@@ -40,10 +40,10 @@ public class AirTravel {
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         double direction = Mth.sign(rider.zza);
         float brake = calculateBrakeFactor(dino, ridingSystem, rider.getXRot());
-        float targetXRot = applyBrakePitch(rider.getXRot(), brake);
+        float visualTargetXRot = calculateBrakePitch(rider.getXRot(), brake);
         float targetYRot = rider.getYRot();
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        rotateVehicle(dino, ridingSystem, direction, targetXRot, targetYRot, maxTurn);
+        rotateVehicle(dino, ridingSystem, direction, visualTargetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, rider.getXRot(), targetYRot, maxTurn, brake);
@@ -56,7 +56,7 @@ public class AirTravel {
         dino.calculateEntityAnimation(dino, true);
     }
 
-    private static float calculateBrakeFactor(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float riderXRot) {
+    public static float calculateBrakeFactor(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float riderXRot) {
         Vec3 pos = dino.position();
         Vec3 last = ridingSystem.getPrevPos();
         Vec3 vel = pos.subtract(last);
@@ -86,12 +86,12 @@ public class AirTravel {
         return factor;
     }
 
-    private static float applyBrakePitch(float playerXRot, float brake) {
+    public static float calculateBrakePitch(float riderXRot, float brake) {
         if (brake <= 0) {
-            return playerXRot;
+            return riderXRot;
         }
-        float pullUp = Math.min(playerXRot, BRAKE_PULL_UP_PITCH);
-        return Mth.lerp(brake, playerXRot, pullUp);
+        float pullUp = Math.min(riderXRot, BRAKE_PULL_UP_PITCH);
+        return Mth.lerp(brake, riderXRot, pullUp);
     }
 
     private static void rotateVehicleOnlyWhenMoving(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {

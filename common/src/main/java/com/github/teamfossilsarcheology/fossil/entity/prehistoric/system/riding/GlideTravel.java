@@ -20,12 +20,15 @@ public class GlideTravel {
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         float targetXRot = rider.getXRot();
         float targetYRot = rider.getYRot();
+        float brake = AirTravel.calculateBrakeFactor(dino, ridingSystem, 0);
+        float visualTargetXRot = AirTravel.calculateBrakePitch(rider.getXRot(), brake);
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        rotateVehicle(dino, ridingSystem, targetXRot, targetYRot, maxTurn);
+        rotateVehicle(dino, ridingSystem, visualTargetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
-            Vec3 targetMoveDelta = calculateMoveDeltaGlide(dino, ridingSystem);
+            Vec3 targetMoveDelta = calculateMoveDeltaGlide(dino, ridingSystem, targetXRot, brake);
             dino.setDeltaMovement(targetMoveDelta.multiply(0.99, 0.98, 0.99));
+            ridingSystem.setPrevPos(dino.position());
             dino.move(MoverType.SELF, dino.getDeltaMovement());
         } else if (rider instanceof Player) {
             dino.setDeltaMovement(Vec3.ZERO);
@@ -51,9 +54,10 @@ public class GlideTravel {
         dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));
         dino.currentPitch = dino.getXRot();
     }
-    private static Vec3 calculateMoveDeltaGlide(PrehistoricFlying dino, ClientRidingSystem ridingSystem) {
+    private static Vec3 calculateMoveDeltaGlide(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float targetXRot, float brake) {
         Vec3 move = dino.getDeltaMovement();
-        Vec3 look = dino.getLookAngle();
+        float physicsXRot = Mth.lerp(brake, dino.getXRot(), targetXRot);
+        Vec3 look = RidingUtil.calculateViewVector(physicsXRot, dino.getYRot());
         float xRotRad = dino.getXRot() * Mth.DEG_TO_RAD;
         double lookDist = look.horizontalDistance();
         double prevDist = move.horizontalDistance();
@@ -76,10 +80,17 @@ public class GlideTravel {
             move = move.add((look.x / lookDist * prevDist - move.x) * 0.1, 0.0, (look.z / lookDist * prevDist - move.z) * 0.1);
         }
 
-        //TODO: dont dive if too close too ground
-        if (look.y < -0.75) {
+        if (brake > 0) {
+            double speed = move.length();
+            if (speed > 0.3) {
+                double newSpeed = speed - (speed - 0.3) * 0.3 * brake;
+                move = move.scale(newSpeed / speed);
+            }
+        }
+
+        if (look.y < -0.75 && brake <= 0) {
             dino.setDiving(true);
-        } else if (look.y > -0.5) {
+        } else if (look.y > -0.5 || brake > 0) {
             dino.setDiving(false);
         }
         return move;
