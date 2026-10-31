@@ -13,6 +13,7 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.FlyingSleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SleepSystem;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.AirTravel;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.GlideTravel;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
@@ -264,11 +264,16 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             if (flyingTicks > getMaxExhaustion()) {
                 moveTo(Vec3.atCenterOf(findLandPosition(true)), true, true);
             }
-            if (isFlyingUp() && (!isFlying() || !isVehicle())) {
-                setFlyingUp(false);
-            }
-            if (isOnGround() && isDiving()) {
-                setDiving(false);
+            if (isOnGround()) {
+                if (isDiving()) {
+                    setDiving(false);
+                }
+                if (isFlying() && isVehicle() && flyingTicks > 40) {
+                    setFlying(false);
+                }
+                if (isBraking()) {
+                    setBraking(false);
+                }
             }
         }
     }
