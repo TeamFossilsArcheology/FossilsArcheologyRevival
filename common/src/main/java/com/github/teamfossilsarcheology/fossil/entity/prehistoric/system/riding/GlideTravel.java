@@ -83,7 +83,9 @@ public class GlideTravel {
         if (brake > 0) {
             double speed = move.length();
             if (speed > 0.3) {
-                double newSpeed = speed - (speed - 0.3) * 0.3 * brake;
+                final double targetSpeed = 0.3;
+                final double drag = 0.3;
+                double newSpeed = Mth.lerp(drag * brake, speed, targetSpeed);
                 move = move.scale(newSpeed / speed);
             }
         }

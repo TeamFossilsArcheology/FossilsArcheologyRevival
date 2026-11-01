@@ -8,6 +8,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -42,6 +43,11 @@ public class Dimorphodon extends PrehistoricFlying {
     }
 
     @Override
+    protected int flyingLoopDuration() {
+        return 10;
+    }
+
+    @Override
     public @NotNull AnimationInfo nextTakeOffAnimation() {
         return getAllAnimations().get(TAKEOFF);
     }
@@ -62,5 +68,10 @@ public class Dimorphodon extends PrehistoricFlying {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.COMPSOGNATHUS_DEATH.get();
+    }
+
+    @Override
+    public void playFlapSound() {
+        level.playLocalSound(getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, getSoundSource(), 2.5f, 2.8f + random.nextFloat() * 0.3f, false);
     }
 }

@@ -8,6 +8,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -78,5 +79,10 @@ public class Quetzalcoatlus extends PrehistoricFlying {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.QUETZALCOATLUS_DEATH.get();
+    }
+
+    @Override
+    public void playFlapSound() {
+        level.playLocalSound(getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, getSoundSource(), 5, 0.8f + random.nextFloat() * 0.3f, false);
     }
 }

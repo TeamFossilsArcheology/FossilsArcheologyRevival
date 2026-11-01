@@ -60,7 +60,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> BRAKING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
 
-    private int flyingTicks = 0;
+    protected int flyingTicks = 0;
     private int groundTicks = 0;
     private long takeOffStartTick = 0;
     private boolean usingStuckNavigation;
@@ -225,11 +225,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         if (!level.isClientSide && isOnGround()) {
             setFallFlying(false);
         }
-    }
-
-    @Override
-    protected @NotNull MovementEmission getMovementEmission() {
-        return !isFlying() ? super.getMovementEmission() : MovementEmission.NONE;
     }
 
     @Override
@@ -470,10 +465,33 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         return furthest != null ? Vec3.atCenterOf(furthest.getBlockPos().relative(furthest.getDirection())) : null;
     }
 
+    protected int flyingLoopDuration() {
+        return (int) getAnimation(AnimationCategory.FLY).animation.animationLength;
+    }
+
+    @Override
+    protected boolean isFlapping() {
+        if (!level.isClientSide) {
+            return flyingTicks % flyingLoopDuration() == 0;
+        }
+        return false;
+    }
+
     @Override
     public void registerControllers(AnimationData data) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::flyingPredicate);
-        registerGenericListeners(controller);
+
+        controller.registerParticleListener(event -> {
+        });
+        controller.registerSoundListener(event -> {
+            if (!isSilent()) {
+                if ("call".equals(event.sound)) {
+                    playAmbientSound();
+                } else if ("flap".equals(event.sound)) {
+                    playFlapSound();
+                }
+            }
+        });
         data.addAnimationController(controller);
         registerEatController(data);
         data.addAnimationController(new PausableAnimationController<>(
@@ -488,4 +506,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     }
 
     public abstract @NotNull AnimationInfo nextTakeOffAnimation();
+
+    public abstract void playFlapSound();
 }

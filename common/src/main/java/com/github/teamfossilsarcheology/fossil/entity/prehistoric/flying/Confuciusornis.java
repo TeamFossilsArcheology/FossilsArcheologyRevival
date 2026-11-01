@@ -7,6 +7,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -72,5 +73,10 @@ public class Confuciusornis extends PrehistoricFlying {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.CONFUCIUSORNIS_DEATH.get();
+    }
+
+    @Override
+    public void playFlapSound() {
+        level.playLocalSound(getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, getSoundSource(), 0.5f, 10.8f + random.nextFloat() * 0.3f, false);
     }
 }

@@ -1010,6 +1010,11 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.9": {
+					"effect": "flap"
+				}
 			}
 		},
 		"animation.confuciusornis.fly_fast": {
@@ -1187,6 +1192,11 @@
 					"rotation": {
 						"vector": [-90, 0, 0]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.4167": {
+					"effect": "flap"
 				}
 			}
 		},
@@ -1580,6 +1590,5 @@
 				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

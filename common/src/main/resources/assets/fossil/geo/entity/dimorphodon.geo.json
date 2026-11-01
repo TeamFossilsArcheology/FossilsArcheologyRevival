@@ -102,11 +102,6 @@
 					]
 				},
 				{
-					"name": "bone",
-					"parent": "leftWingLower",
-					"pivot": [21.7, 6.55, -4.25]
-				},
-				{
 					"name": "rightWingUpper",
 					"parent": "upperBody",
 					"pivot": [-1.7, 6.65, -2.5],

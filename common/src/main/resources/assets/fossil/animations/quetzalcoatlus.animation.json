@@ -1108,6 +1108,11 @@
 						"vector": [1, 0.5, 1]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.5": {
+					"effect": "flap"
+				}
 			}
 		},
 		"glide": {
@@ -1453,6 +1458,11 @@
 					"scale": {
 						"vector": [1, 0.5, 1]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.5": {
+					"effect": "flap"
 				}
 			}
 		},
@@ -6423,6 +6433,11 @@
 					"scale": {
 						"vector": [1, 0.5, 1]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.5": {
+					"effect": "flap"
 				}
 			}
 		}
