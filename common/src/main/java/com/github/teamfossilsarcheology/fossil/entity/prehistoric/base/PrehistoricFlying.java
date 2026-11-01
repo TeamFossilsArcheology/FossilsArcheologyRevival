@@ -297,6 +297,13 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         }
     }
 
+    public boolean preventRiderHeadTurn() {
+        if (!isFlying()) {
+            return false;
+        }
+        return ridingSystem != null && !ridingSystem.isUnlockedCamera();
+    }
+
     @Override
     public void onPassengerTurned(Entity passenger) {
         super.onPassengerTurned(passenger);

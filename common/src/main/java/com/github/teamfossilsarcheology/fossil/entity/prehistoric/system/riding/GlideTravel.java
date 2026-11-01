@@ -18,8 +18,8 @@ public class GlideTravel {
 
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
-        float targetXRot = rider.getXRot();
-        float targetYRot = rider.getYRot();
+        float targetXRot = ridingSystem.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
+        float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
         float brake = AirTravel.calculateBrakeFactor(dino, ridingSystem, 0);
         float visualTargetXRot = AirTravel.calculateBrakePitch(rider.getXRot(), brake);
         float maxTurn = dino.getMaxTurnDistancePerTick();

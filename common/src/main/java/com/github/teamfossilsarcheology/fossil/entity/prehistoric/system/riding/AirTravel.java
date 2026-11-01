@@ -39,14 +39,15 @@ public class AirTravel {
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         double direction = Mth.sign(rider.zza);
-        float brake = calculateBrakeFactor(dino, ridingSystem, rider.getXRot());
-        float visualTargetXRot = calculateBrakePitch(rider.getXRot(), brake);
-        float targetYRot = rider.getYRot();
+        float targetXRot = ridingSystem.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
+        float brake = calculateBrakeFactor(dino, ridingSystem, targetXRot);
+        float visualTargetXRot = calculateBrakePitch(targetXRot, brake);
+        float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
         float maxTurn = dino.getMaxTurnDistancePerTick();
         rotateVehicle(dino, ridingSystem, direction, visualTargetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
-            Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, rider.getXRot(), targetYRot, maxTurn, brake);
+            Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, targetXRot, targetYRot, maxTurn, brake);
             dino.setDeltaMovement(targetMoveDelta);
             ridingSystem.setPrevPos(dino.position());
             dino.move(MoverType.SELF, dino.getDeltaMovement());

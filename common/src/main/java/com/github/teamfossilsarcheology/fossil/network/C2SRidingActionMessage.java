@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.network;
 
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
@@ -54,7 +55,7 @@ public class C2SRidingActionMessage {
         contextSupplier.get().queue(() -> {
             Player player = contextSupplier.get().getPlayer();
             Entity entity = player.level.getEntity(entityId);
-            if (entity == null) {
+            if (!(entity instanceof Prehistoric dino)) {
                 return;
             }
             Entity rider = entity.getControllingPassenger();
@@ -74,6 +75,13 @@ public class C2SRidingActionMessage {
                 case STOP_SPRINTING -> {
                     entity.setSprinting(false);
                 }
+                case START_CAMERA_UNLOCK -> {
+                    //TODO: Implement server side so that other clients can see head turn?
+                    //dino.ridingSystem.setUnlockedCamera(true);
+                }
+                case STOP_CAMERA_UNLOCK -> {
+                    //dino.ridingSystem.setUnlockedCamera(false);
+                }
             }
         });
     }
@@ -86,6 +94,8 @@ public class C2SRidingActionMessage {
         START_FLYING,
         STOP_FLYING,
         START_SPRINTING,
-        STOP_SPRINTING
+        STOP_SPRINTING,
+        START_CAMERA_UNLOCK,
+        STOP_CAMERA_UNLOCK
     }
 }

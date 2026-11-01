@@ -25,6 +25,7 @@ public class ClientRidingSystem {
     private boolean sprinting;
     private boolean prevForward;
     private float playerJumpPendingScale;
+    private boolean unlockedCamera;
 
     public ClientRidingSystem(Prehistoric dino) {
         this.dino = dino;
@@ -187,6 +188,14 @@ public class ClientRidingSystem {
 
     public boolean isSprinting() {
         return sprinting;
+    }
+
+    public boolean isUnlockedCamera() {
+        return unlockedCamera;
+    }
+
+    public void setUnlockedCamera(boolean unlockedCamera) {
+        this.unlockedCamera = unlockedCamera;
     }
 
     public void setSprinting(boolean sprinting) {
