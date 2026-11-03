@@ -475,7 +475,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         if (!isAnimationDone(controller.getName())) {
             return PlayState.CONTINUE;
         }
-        return PlayState.STOP;
+        return PlayState.CONTINUE;
     }
 
     public PlayState grabAttackPredicate(AnimationEvent<PrehistoricSwimming> event) {
