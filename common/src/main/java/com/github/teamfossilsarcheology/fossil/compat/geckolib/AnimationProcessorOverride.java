@@ -1,11 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
+import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import org.apache.commons.lang3.tuple.Pair;
-import software.bernie.geckolib3.core.AnimationState;
 import software.bernie.geckolib3.core.IAnimatable;
 import software.bernie.geckolib3.core.controller.AnimationController;
-import software.bernie.geckolib3.core.easing.EasingManager;
-import software.bernie.geckolib3.core.easing.EasingType;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.keyframe.AnimationPoint;
 import software.bernie.geckolib3.core.keyframe.BoneAnimationQueue;
@@ -18,7 +16,6 @@ import software.bernie.geckolib3.core.util.MathUtil;
 
 import java.util.List;
 import java.util.Map;
-import java.util.function.DoubleUnaryOperator;
 
 public class AnimationProcessorOverride {
 
@@ -58,6 +55,13 @@ public class AnimationProcessorOverride {
             BoneSnapshot snapshot = boneSnapshots.get(bone.getName()).getRight();
             BoneSnapshot initialSnapshot = bone.getInitialSnapshot();
             for (AnimationController<T> controller : manager.getAnimationControllers().values()) {
+                if (!(controller instanceof PausableAnimationController<T> pause)) {
+                    continue;
+                }
+                //FA: Used to store the next bone snapshot but only the initialSnapshot(for rotations) + the anim values for this specific controller
+                //FA: These are then used during transition to have only
+                //TODO: What happens if controller A stops playing but most of the rotation was in that snapshot?
+                BoneSnapshot transitionSnapshot = pause.getTransitionSnapshot().get(bone.getName());
                 // Loop through every single bone and lerp each property
                 BoneAnimationQueue boneAnimation = controller.getBoneAnimationQueues().get(bone.getName());
 
@@ -75,65 +79,62 @@ public class AnimationProcessorOverride {
 
                 // If there's any rotation points for this bone
                 if (rXPoint != null && rYPoint != null && rZPoint != null) {
-                    //FA: If this is the first rotation we add the initial snapshot (model values). Otherwise, we add the result of the previous animations
-                    //FA: Uses a custom lerp function for animations that are currently transitioning because in that case the animation points have the
-                    // bone.getRotation() value as start value which we need to ignore
-                    bone.setRotationX(lerpValues(rXPoint, controller, firstRot) + (firstRot ? initialSnapshot.rotationValueX : bone.getRotationX()));
-                    bone.setRotationY(lerpValues(rYPoint, controller, firstRot) + (firstRot ? initialSnapshot.rotationValueY : bone.getRotationY()));
-                    bone.setRotationZ(lerpValues(rZPoint, controller, firstRot) + (firstRot ? initialSnapshot.rotationValueZ : bone.getRotationZ()));
-                    snapshot.rotationValueX = bone.getRotationX();
-                    snapshot.rotationValueY = bone.getRotationY();
-                    snapshot.rotationValueZ = bone.getRotationZ();
-                    snapshot.isCurrentlyRunningRotationAnimation = true;
-                    dirtyTracker.hasRotationChanged = true;
+                    //FA: If this is the first rotation we add the initial snapshot (model values). Otherwise, we add the result of the previous animations/controllers
+                    float lerpRotX = MathUtil.lerpValues(rXPoint, controller.easingType, controller.customEasingMethod);
+                    float lerpRotY = MathUtil.lerpValues(rYPoint, controller.easingType, controller.customEasingMethod);
+                    float lerpRotZ = MathUtil.lerpValues(rZPoint, controller.easingType, controller.customEasingMethod);
+                    transitionSnapshot.rotationValueX = lerpRotX + initialSnapshot.rotationValueX;
+                    transitionSnapshot.rotationValueY = lerpRotY + initialSnapshot.rotationValueY;
+                    transitionSnapshot.rotationValueZ = lerpRotZ + initialSnapshot.rotationValueZ;
+                    bone.setRotationX(lerpRotX + (firstRot ? initialSnapshot.rotationValueX : bone.getRotationX()));
+                    bone.setRotationY(lerpRotY + (firstRot ? initialSnapshot.rotationValueY : bone.getRotationY()));
+                    bone.setRotationZ(lerpRotZ + (firstRot ? initialSnapshot.rotationValueZ : bone.getRotationZ()));
                     firstRot = false;
                 }
 
                 // If there's any position points for this bone
                 if (pXPoint != null && pYPoint != null && pZPoint != null) {
-                    bone.setPositionX(lerpValues(pXPoint, controller, firstPos) + (firstPos ? 0 : bone.getPositionX()));
-                    bone.setPositionY(lerpValues(pYPoint, controller, firstPos) + (firstPos ? 0 : bone.getPositionY()));
-                    bone.setPositionZ(lerpValues(pZPoint, controller, firstPos) + (firstPos ? 0 : bone.getPositionZ()));
-                    snapshot.positionOffsetX = bone.getPositionX();
-                    snapshot.positionOffsetY = bone.getPositionY();
-                    snapshot.positionOffsetZ = bone.getPositionZ();
-                    snapshot.isCurrentlyRunningPositionAnimation = true;
-                    dirtyTracker.hasPositionChanged = true;
+                    transitionSnapshot.positionOffsetX = MathUtil.lerpValues(pXPoint, controller.easingType, controller.customEasingMethod);
+                    transitionSnapshot.positionOffsetY = MathUtil.lerpValues(pYPoint, controller.easingType, controller.customEasingMethod);
+                    transitionSnapshot.positionOffsetZ = MathUtil.lerpValues(pZPoint, controller.easingType, controller.customEasingMethod);
+                    bone.setPositionX(transitionSnapshot.positionOffsetX + (firstPos ? 0 : bone.getPositionX()));
+                    bone.setPositionY(transitionSnapshot.positionOffsetY + (firstPos ? 0 : bone.getPositionY()));
+                    bone.setPositionZ(transitionSnapshot.positionOffsetZ + (firstPos ? 0 : bone.getPositionZ()));
                     firstPos = false;
                 }
 
                 // If there's any scale points for this bone
                 if (sXPoint != null && sYPoint != null && sZPoint != null) {
-                    bone.setScaleX(lerpValues(sXPoint, controller, firstScale) * (firstScale ? 1 : bone.getScaleX()));
-                    bone.setScaleY(lerpValues(sYPoint, controller, firstScale) * (firstScale ? 1 : bone.getScaleY()));
-                    bone.setScaleZ(lerpValues(sZPoint, controller, firstScale) * (firstScale ? 1 : bone.getScaleZ()));
-                    snapshot.scaleValueX = bone.getScaleX();
-                    snapshot.scaleValueY = bone.getScaleY();
-                    snapshot.scaleValueZ = bone.getScaleZ();
-                    snapshot.isCurrentlyRunningScaleAnimation = true;
-                    dirtyTracker.hasScaleChanged = true;
+                    transitionSnapshot.scaleValueX = MathUtil.lerpValues(sXPoint, controller.easingType, controller.customEasingMethod);
+                    transitionSnapshot.scaleValueY = MathUtil.lerpValues(sYPoint, controller.easingType, controller.customEasingMethod);
+                    transitionSnapshot.scaleValueZ = MathUtil.lerpValues(sZPoint, controller.easingType, controller.customEasingMethod);
+                    bone.setScaleX(transitionSnapshot.scaleValueX * (firstScale ? 1 : bone.getScaleX()));
+                    bone.setScaleY(transitionSnapshot.scaleValueY * (firstScale ? 1 : bone.getScaleY()));
+                    bone.setScaleZ(transitionSnapshot.scaleValueZ * (firstScale ? 1 : bone.getScaleZ()));
                     firstScale = false;
                 }
             }
+            if (!firstRot) {
+                snapshot.rotationValueX = bone.getRotationX();
+                snapshot.rotationValueY = bone.getRotationY();
+                snapshot.rotationValueZ = bone.getRotationZ();
+                snapshot.isCurrentlyRunningRotationAnimation = true;
+                dirtyTracker.hasRotationChanged = true;
+            }
+            if (!firstPos) {
+                snapshot.positionOffsetX = bone.getPositionX();
+                snapshot.positionOffsetY = bone.getPositionY();
+                snapshot.positionOffsetZ = bone.getPositionZ();
+                snapshot.isCurrentlyRunningPositionAnimation = true;
+                dirtyTracker.hasPositionChanged = true;
+            }
+            if (!firstScale) {
+                snapshot.scaleValueX = bone.getScaleX();
+                snapshot.scaleValueY = bone.getScaleY();
+                snapshot.scaleValueZ = bone.getScaleZ();
+                snapshot.isCurrentlyRunningScaleAnimation = true;
+                dirtyTracker.hasScaleChanged = true;
+            }
         }
-    }
-
-    private static float lerpValues(AnimationPoint animationPoint, AnimationController<?> controller, boolean first) {
-        if (animationPoint.currentTick >= animationPoint.animationEndTick) {
-            return (float) animationPoint.animationEndValue;
-        }
-
-        EasingType easingType = controller.easingType;
-        DoubleUnaryOperator customEasingMethod = controller.customEasingMethod;
-        double startValue = !first && controller.getAnimationState() == AnimationState.Transitioning ? 0 : animationPoint.animationStartValue;
-        if (easingType == EasingType.CUSTOM && customEasingMethod != null) {
-            return MathUtil.lerpValues(customEasingMethod.applyAsDouble(animationPoint.currentTick / animationPoint.animationEndTick),
-                    startValue, animationPoint.animationEndValue);
-        } else if (easingType == EasingType.NONE && animationPoint.keyframe != null) {
-            easingType = animationPoint.keyframe.easingType;
-        }
-        double ease = EasingManager.ease(animationPoint.currentTick / animationPoint.animationEndTick, easingType,
-                animationPoint.keyframe == null ? null : animationPoint.keyframe.easingArgs);
-        return MathUtil.lerpValues(ease, startValue, animationPoint.animationEndValue);
     }
 }

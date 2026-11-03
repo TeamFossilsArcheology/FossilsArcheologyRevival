@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.fabric.mixin;
 
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationControllerOverride;
+import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
 import com.llamalad7.mixinextras.sugar.Local;
 import org.apache.commons.lang3.tuple.Pair;
@@ -45,10 +46,18 @@ public abstract class AnimationControllerMixin<T extends IAnimatable> {
 
     @Inject(method = "process", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/core/controller/AnimationController;setAnimTime(Lsoftware/bernie/geckolib3/core/molang/MolangParser;D)V"))
     private void tickAdditiveAnimations(double tick, AnimationEvent<T> event, List<IBone> modelRendererList, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshotCollection,
-                                       MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci,
-                                       @Local(name = "adjustedTick") double adjustedTick) {
+                                        MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci,
+                                        @Local(name = "adjustedTick") double adjustedTick) {
         if (event.getAnimatable() instanceof PrehistoricAnimatable<?>) {
-            AnimationControllerOverride.fixTransitions(modelRendererList, currentAnimation, boneSnapshots, adjustedTick, adjustedTick == 0 || isJustStarting, boneSnapshotCollection, transitionLengthTicks, boneAnimationQueues);
+            AnimationControllerOverride.addPreviousBonesToTransition(modelRendererList, currentAnimation, boneSnapshots, adjustedTick, adjustedTick == 0 || isJustStarting, boneSnapshotCollection, transitionLengthTicks, boneAnimationQueues);
+        }
+    }
+
+    @Inject(method = "saveSnapshotsForAnimation", remap = false, at = @At(value = "HEAD"), cancellable = true)
+    public void saveCustomSnapshots(Animation animation, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshotCollection, CallbackInfo ci) {
+        if ((Object) this instanceof PausableAnimationController<?> pause) {
+            AnimationControllerOverride.saveSnapshotPerController(animation, pause, boneSnapshots);
+            ci.cancel();
         }
     }
 }
