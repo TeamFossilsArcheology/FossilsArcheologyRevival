@@ -54,6 +54,7 @@ public class GlideTravel {
         dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));
         dino.currentPitch = dino.getXRot();
     }
+
     private static Vec3 calculateMoveDeltaGlide(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float targetXRot, float brake) {
         Vec3 move = dino.getDeltaMovement();
         float physicsXRot = Mth.lerp(brake, dino.getXRot(), targetXRot);
@@ -72,7 +73,7 @@ public class GlideTravel {
         }
 
         if (xRotRad < 0.0F && lookDist > 0.0) {
-            double m = prevDist * (double)(-Mth.sin(xRotRad)) * 0.04;
+            double m = prevDist * (-Mth.sin(xRotRad)) * 0.04;
             move = move.add(-look.x * m / lookDist, m * 3.2, -look.z * m / lookDist);
         }
 

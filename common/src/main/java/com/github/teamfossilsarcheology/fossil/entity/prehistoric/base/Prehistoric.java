@@ -24,6 +24,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.AISyste
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.MoodSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SitSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SleepSystem;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.AttackSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.InstructionSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
@@ -137,6 +138,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public final MoodSystem moodSystem = registerSystem(new MoodSystem(this));
     public final SleepSystem sleepSystem = registerSystem(createSleepSystem());
     public final SitSystem sitSystem = registerSystem(new SitSystem(this));
+    public final AttackSystem attackSystem = registerSystem(new AttackSystem(this));
     public final ClientRidingSystem ridingSystem;
     private final AnimationLogic<Prehistoric> animationLogic = new AnimationLogic<>(this);
     private final InstructionSystem instructionSystem = registerSystem(new InstructionSystem(this));

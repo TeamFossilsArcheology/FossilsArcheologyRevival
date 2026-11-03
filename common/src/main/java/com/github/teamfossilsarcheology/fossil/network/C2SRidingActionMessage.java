@@ -82,6 +82,9 @@ public class C2SRidingActionMessage {
                 case STOP_CAMERA_UNLOCK -> {
                     //dino.ridingSystem.setUnlockedCamera(false);
                 }
+                case ATTACK -> {
+                    dino.attackSystem.startRidingAttack();
+                }
             }
         });
     }
@@ -96,6 +99,7 @@ public class C2SRidingActionMessage {
         START_SPRINTING,
         STOP_SPRINTING,
         START_CAMERA_UNLOCK,
-        STOP_CAMERA_UNLOCK
+        STOP_CAMERA_UNLOCK,
+        ATTACK
     }
 }
