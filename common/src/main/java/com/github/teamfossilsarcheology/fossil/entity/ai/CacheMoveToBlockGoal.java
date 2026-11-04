@@ -99,7 +99,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      * Returns an integer that is used to the delay between two goal executions.
      *
      * @return an integer that is used to the delay between two goal executions
-     * @implSpec Returns a random integer between {@link CacheMoveToBlockGoal#INTERVAL_TICKS} and 2x {@link CacheMoveToBlockGoal#INTERVAL_TICKS}
+     * @implSpec Returns a random integer between {@value CacheMoveToBlockGoal#INTERVAL_TICKS} and 2x {@value CacheMoveToBlockGoal#INTERVAL_TICKS}
      */
     protected int nextStartTick() {
         return reducedTickDelay(INTERVAL_TICKS + entity.getRandom().nextInt(INTERVAL_TICKS));

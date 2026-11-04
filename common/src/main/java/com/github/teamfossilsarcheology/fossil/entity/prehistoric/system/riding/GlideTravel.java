@@ -58,7 +58,7 @@ public class GlideTravel {
     private static Vec3 calculateMoveDeltaGlide(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float targetXRot, float brake) {
         Vec3 move = dino.getDeltaMovement();
         float physicsXRot = Mth.lerp(brake, dino.getXRot(), targetXRot);
-        Vec3 look = RidingUtil.calculateViewVector(physicsXRot, dino.getYRot());
+        Vec3 look = Vec3.directionFromRotation(physicsXRot, dino.getYRot());
         float xRotRad = dino.getXRot() * Mth.DEG_TO_RAD;
         double lookDist = look.horizontalDistance();
         double prevDist = move.horizontalDistance();

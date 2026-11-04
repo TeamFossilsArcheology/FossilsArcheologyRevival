@@ -52,7 +52,7 @@ public class WaterTravel {
     private static Vec3 calculateMoveDelta(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2;
         final float accelerationTicks = dino.getBbWidth() * 15;
-        Vec3 look = RidingUtil.calculateViewVector(targetXRot, dino.getYRot());
+        Vec3 look = Vec3.directionFromRotation(targetXRot, dino.getYRot());
         //Vertical speed is proportional to look angle
         double yVelocity = look.y < -0.3 || look.y > 0.2 ? look.y / 5 : 0;
         if (ridingSystem.isSprinting()) {

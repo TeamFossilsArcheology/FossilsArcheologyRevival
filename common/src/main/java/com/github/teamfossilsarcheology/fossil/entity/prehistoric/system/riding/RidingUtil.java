@@ -62,6 +62,7 @@ public class RidingUtil {
         return g;
     }
 
+    //Use Vec3.directionFromRotation instead
     public static Vec3 calculateViewVector(float xRot, float yRot) {
         float f = xRot * (float) (Math.PI / 180.0);
         float g = -yRot * (float) (Math.PI / 180.0);

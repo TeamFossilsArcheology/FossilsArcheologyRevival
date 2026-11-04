@@ -150,7 +150,7 @@ public class AirTravel {
     private static Vec3 calculateMoveDelta(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn, float brake) {
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 2 : 2);
-        Vec3 look = RidingUtil.calculateViewVector(targetXRot, dino.getYRot());
+        Vec3 look = Vec3.directionFromRotation(targetXRot, dino.getYRot());
         if (look.y < -0.75 && direction != 0 && brake <= 0) {
             dino.setDiving(true);
             speed *= 2;
