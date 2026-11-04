@@ -1193,6 +1193,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.125": {
+					"effect": "step"
+				},
+				"0.4583": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.allosaurus.sit": {
@@ -2029,8 +2037,15 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"1.0": {
+					"effect": "step"
+				},
+				"2.0": {
+					"effect": "step"
+				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

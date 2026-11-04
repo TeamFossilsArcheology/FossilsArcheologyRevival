@@ -61,6 +61,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -96,6 +97,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -857,6 +860,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 }
             }
         }
+    }
+
+    @Override
+    protected @NotNull MovementEmission getMovementEmission() {
+        return MovementEmission.EVENTS;
     }
 
     protected boolean canClimb() {
@@ -1692,6 +1700,15 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         idle.registerSoundListener(event -> {
             if ("call".equals(event.sound)) {
                 playAmbientSound();
+            }
+            if ("step".equals(event.sound)) {
+                BlockPos blockPos = getOnPos();
+                BlockState state = level.getBlockState(blockPos);
+                if (!state.getMaterial().isLiquid()) {
+                    BlockState blockState = level.getBlockState(blockPos.above());
+                    SoundType soundType = blockState.is(BlockTags.INSIDE_STEP_SOUND_BLOCKS) ? blockState.getSoundType() : state.getSoundType();
+                    level.playLocalSound(getX(), getY(), getZ(), soundType.getStepSound(), getSoundSource(), soundType.getVolume() * 0.15F, soundType.getPitch(), false);
+                }
             }
         });
     }
