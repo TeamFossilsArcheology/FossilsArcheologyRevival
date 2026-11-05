@@ -129,7 +129,6 @@ public class AirTravel {
     }
 
     private static void rotateVehicle(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
-        //TODO: Implement camera lock/unlock
         dino.prevYaw = dino.currentYaw;
         dino.prevPitch = dino.currentPitch;
         dino.yBodyRot = RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn);

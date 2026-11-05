@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 
+import com.github.teamfossilsarcheology.fossil.client.VariantRenderTypes;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.InstructionTab;
 import com.github.teamfossilsarcheology.fossil.client.model.PrehistoricGeoModel;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Arthropleura;
@@ -79,6 +80,10 @@ public class PrehistoricGeoRenderer<T extends Prehistoric> extends FixedGeoEntit
 
     @Override
     public RenderType getRenderType(T animatable, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, VertexConsumer buffer, int packedLight, ResourceLocation texture) {
+        String variantId = animatable.getVariantId();
+        if (!variantId.isBlank() && animatable.variants().containsKey(variantId)) {
+            return VariantRenderTypes.resolve(animatable.variants().get(variantId), texture, renderType.apply(texture));
+        }
         return renderType.apply(texture);
     }
 

@@ -37,7 +37,6 @@ public class GlideTravel {
     }
 
     private static void rotateVehicle(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float targetXRot, float targetYRot, float maxTurn) {
-        //TODO: Implement camera lock/unlock
         dino.prevYaw = dino.currentYaw;
         dino.prevPitch = dino.currentPitch;
         dino.yBodyRot = RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn);
