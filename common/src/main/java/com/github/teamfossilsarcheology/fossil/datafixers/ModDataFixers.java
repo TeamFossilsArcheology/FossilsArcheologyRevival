@@ -28,7 +28,7 @@ import java.util.function.UnaryOperator;
 public class ModDataFixers {
     private static final BiFunction<Integer, Schema, Schema> SAME = Schema::new;
     private static final BiFunction<Integer, Schema, Schema> SAME_NAMESPACED = NamespacedSchema::new;
-    private static final String DATA_KEY = FossilMod.MOD_ID + "_DataVersion";
+    private static final String DATA_KEY = FossilMod.MOD_ID + "_data_version";
     private static DataFixer dataFixer;
 
     public static void register() {
