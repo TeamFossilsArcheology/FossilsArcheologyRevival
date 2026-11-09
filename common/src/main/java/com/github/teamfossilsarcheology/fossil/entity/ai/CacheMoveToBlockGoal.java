@@ -1,20 +1,18 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
-import it.unimi.dsi.fastutil.longs.LongArrayList;
-import it.unimi.dsi.fastutil.longs.LongList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
-import java.util.Comparator;
 import java.util.EnumSet;
 
 /**
@@ -35,9 +33,9 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     protected final Prehistoric entity;
     protected final int searchRange;
     /**
-     * Cache that contains all block positions that should be avoided
+     * Cache that contains all block positions that should be avoided. Set for O(1) lookups
      */
-    protected final LongList avoidCache = new LongArrayList();
+    protected final LongSet avoidCache = new LongOpenHashSet();
     private final int verticalSearchRange;
     /**
      * Controls task execution delay
@@ -216,9 +214,16 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     }
 
     protected boolean checkReachedTarget() {
-        double horizontal = Vec3.atBottomCenterOf(targetPos).subtract(entity.position()).horizontalDistanceSqr();
-        double vertical = Mth.square(targetPos.getY() - entity.getY());
-        return horizontal < Mth.square(acceptedDistance()) && vertical < Mth.square(entity.getBbHeight() + 0.1);
+        //double horizontal = Vec3.atBottomCenterOf(targetPos).subtract(entity.position()).horizontalDistanceSqr();
+        //double vertical = Mth.square(targetPos.getY() - entity.getY());
+        //return horizontal < Mth.square(acceptedDistance()) && vertical < Mth.square(entity.getBbHeight() + 0.1);
+        double distX = targetPos.getX() + 0.5 - entity.getX();
+        double distZ = targetPos.getZ() + 0.5 - entity.getZ();
+        if (Mth.square(distX) + Mth.square(distZ) > Mth.square(acceptedDistance())) {
+            return false;
+        }
+        double distY = targetPos.getY() - entity.getY();
+        return Mth.square(distY) < Mth.square(entity.getBbHeight() + 0.1);
     }
 
     protected boolean isReachedTarget() {
@@ -233,17 +238,38 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      */
     protected boolean findNearestBlock() {
         BlockPos pos = entity.blockPosition();
-        AABB searchArea = new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ())
-                .inflate(searchRange, verticalSearchRange, searchRange);
-        var target = BlockPos.betweenClosedStream(searchArea)
-                .map(BlockPos::immutable)
-                .filter(pos1 -> isValidTarget(entity.level, pos1))
-                .sorted(Comparator.comparingInt(value -> value.distManhattan(pos)))
-                .filter(this::canSeeTarget)
-                .findFirst();
-        if (target.isPresent()) {
-            setTargetPos(target.get());
-            return true;
+        Level level = entity.level;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int sX = pos.getX();
+        int sY = pos.getY();
+        int sZ = pos.getZ();
+        //TODO: Maybe some of this could be optimized
+        int maxDistance = searchRange + verticalSearchRange + searchRange;
+        //Search outwards in a circle (-ish more like layer by layer)
+        for (int dist = 0; dist <= maxDistance; dist++) {
+            int maxDistY = Math.min(verticalSearchRange, dist);
+            for (int distY = -maxDistY; distY <= maxDistY; distY++) {
+                //Part of the distance that is remaining after "spending" it on distY
+                int remaining = dist - Math.abs(distY);
+                int maxDistX = Math.min(searchRange, remaining);
+                for (int distX = -maxDistX; distX <= maxDistX; distX++) {
+                    int distZ = remaining - Math.abs(distX);
+                    if (distZ > searchRange || distX * distX + distY * distY + distZ * distZ > searchRange * searchRange) {
+                        //Outside of circle
+                        continue;
+                    }
+                    cursor.set(sX + distX, sY + distY, sZ + distZ);
+                    if (isValidTarget(level, cursor) && canSeeTarget(cursor)) {
+                        setTargetPos(cursor.immutable());
+                        return true;
+                    }
+                    cursor.set(sX + distX, sY + distY, sZ - distZ);
+                    if (distZ != 0 && isValidTarget(level, cursor) && canSeeTarget(cursor)) {
+                        setTargetPos(cursor.immutable());
+                        return true;
+                    }
+                }
+            }
         }
         clearTicks = !avoidCache.isEmpty() ? CLEAR_TICKS : 0;
         return false;
