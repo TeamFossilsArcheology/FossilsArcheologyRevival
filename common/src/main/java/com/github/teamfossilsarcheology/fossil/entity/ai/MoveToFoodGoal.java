@@ -45,10 +45,14 @@ public abstract class MoveToFoodGoal extends CacheMoveToBlockGoal {
         if (entity.getHunger() >= entity.getMaxHunger()) {
             return false;
         }
-        if (!entity.level.getBlockState(targetPos).is(targetBlock)) {
+        if (!isStillValidBlock()) {
             return false;
         }
         return super.canContinueToUse();
+    }
+
+    protected boolean isStillValidBlock() {
+        return entity.level.getBlockState(getMoveToTarget()).is(targetBlock);
     }
 
     @Override

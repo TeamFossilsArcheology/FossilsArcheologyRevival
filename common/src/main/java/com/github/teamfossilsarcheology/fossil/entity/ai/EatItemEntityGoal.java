@@ -28,6 +28,11 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
         super(entity, 1, 16);
     }
 
+    @Override
+    protected boolean isStillValidBlock() {
+        return true;
+    }
+
     /**
      * @implNote Will return a much shorter tick amount if the entity ate an item last execution. This way multiple different itemstacks close to each
      * other can be eaten more quickly.
@@ -53,6 +58,11 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
     }
 
     @Override
+    protected BlockPos getMoveToTarget() {
+        return targetItem != null ? targetItem.blockPosition() : super.getMoveToTarget();
+    }
+
+    @Override
     public void tick() {
         super.tick();
         if (isReachedTarget()) {
@@ -74,7 +84,7 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
         if (!super.isValidTarget(level, pos)) {
             return false;
         }
-        return targetItem != null && targetItem.isAlive();
+        return targetItem != null && !targetItem.getItem().isEmpty() && targetItem.isAlive();
     }
 
     /**
