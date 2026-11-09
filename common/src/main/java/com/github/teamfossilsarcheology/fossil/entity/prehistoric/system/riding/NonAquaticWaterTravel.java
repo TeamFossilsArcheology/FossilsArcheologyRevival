@@ -5,19 +5,18 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-public class SlowWaterTravel {
+public class NonAquaticWaterTravel {
 
     public static void tick(Prehistoric dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         double direction = Mth.sign(rider.zza);
         float riderYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        WaterTravel.rotateVehicle(dino, ridingSystem, direction, riderYRot, maxTurn);
+        AquaticWaterTravel.rotateVehicle(dino, ridingSystem, direction, riderYRot, rider.getXRot(), maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction);
@@ -30,11 +29,11 @@ public class SlowWaterTravel {
     }
 
     private static Vec3 calculateMoveDelta(Prehistoric dino, ClientRidingSystem ridingSystem, double direction) {
-        double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 0.5;
+        double speed = dino.swimSpeed * 0.5;
         final float accelerationTicks = 20;
         double acceleration = direction * speed / accelerationTicks;
         double zVelocity = ridingSystem.getPrevVelocity().z + acceleration;
-        Vec3 newVelocity = new Vec3(0, 0, WaterTravel.applyFriction(zVelocity, direction, speed));
+        Vec3 newVelocity = new Vec3(0, 0, AquaticWaterTravel.applyFriction(zVelocity, direction, speed));
         //Remember velocity without rotation and y component
         ridingSystem.setPrevVelocity(newVelocity);
 

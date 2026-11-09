@@ -222,7 +222,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         } else if (entity.isSleeping()) {
             addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
         } else if (event.isMoving()) {
-            //TODO: AnimSpeed for amphibians on land
+            //TODO: AnimSpeed for amphibians in water
             if (entity.isInWater()) {
                 if (entity.isSprinting()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.SWIM_FAST);
@@ -572,7 +572,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     }
 
     public PlayState ridePredicate(AnimationEvent<Prehistoric> event) {
-        if (entity.isVehicle()) {//Todo: Better check, multiplayer, transition on stop
+        if (entity.isVehicle()) {
             AnimationInfo ride = entity.getAnimation(AnimationCategory.RIDE);
             if (ride != null) {
                 AnimationBuilder rideAnim = new AnimationBuilder().addAnimation(ride.animation.animationName, ride.animation.loop);

@@ -159,7 +159,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     private int climbingCooldown = 0;
     private Vec3 eatPos;
     private final EntityHitboxData<Prehistoric> hitboxData = EntityHitboxDataFactory.create(this);
-    protected double swimSpeed;
+    public double swimSpeed;
     private boolean useLowerFluidJumpThreshold;
     protected final Map<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> allVariants = new HashMap<>();
 
@@ -303,8 +303,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
                 }
             }
-        } else if (AGE_TICK.equals(key)) {
-            updateAbilities();
         } else if (DATA_CUSTOM_NAME.equals(key)) {
             for (VariantCondition.WithVariant<NameTagCondition> pair : variantsByCondition(NameTagCondition.class)) {
                 if (pair.condition().test(this)) {
@@ -317,6 +315,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
         if (AGE_TICK.equals(key)) {
             refreshDimensions();
+            updateAbilities();
         }
         super.onSyncedDataUpdated(key);
     }
@@ -904,21 +903,23 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public void updateAbilities() {
         float scale = (data().minScale() + (data().maxScale() - data().minScale()) / (data().adultAgeInTicks()) * getAge());
         scale = Math.min(scale, data().maxScale());
-        double percent = Math.min((double) getAge() / data().adultAgeInTicks(), 1);
-        getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(Mth.lerp(percent, attributes().baseKnockBackResistance(), attributes().maxKnockBackResistance()));
+        if (!level.isClientSide) {
+            double percent = Math.min((double) getAge() / data().adultAgeInTicks(), 1);
+            getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(Mth.lerp(percent, attributes().baseKnockBackResistance(), attributes().maxKnockBackResistance()));
 
-        double speed = Util.calculateSpeed(data(), scale, false);
+            double speed = Util.calculateSpeed(data(), scale, false);
 
-        double healthDifference = getAttributeValue(Attributes.MAX_HEALTH);
-        getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.round(Mth.lerp(percent, attributes().baseHealth(), attributes().maxHealth())));
-        healthDifference = getAttributeValue(Attributes.MAX_HEALTH) - healthDifference;
-        if (healthDifference > 0) {
-            heal((float) healthDifference);
+            double healthDifference = getAttributeValue(Attributes.MAX_HEALTH);
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.round(Mth.lerp(percent, attributes().baseHealth(), attributes().maxHealth())));
+            healthDifference = getAttributeValue(Attributes.MAX_HEALTH) - healthDifference;
+            if (healthDifference > 0) {
+                heal((float) healthDifference);
+            }
+            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(Math.round(Mth.lerp(percent, attributes().baseDamage(), attributes().maxDamage())));
+            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
+            getAttribute(Attributes.ARMOR).setBaseValue(Mth.lerp(percent, attributes().baseArmor(), attributes().maxArmor()));
         }
-        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(Math.round(Mth.lerp(percent, attributes().baseDamage(), attributes().maxDamage())));
-        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
         swimSpeed = Util.calculateSpeed(data(), scale, true);
-        getAttribute(Attributes.ARMOR).setBaseValue(Mth.lerp(percent, attributes().baseArmor(), attributes().maxArmor()));
     }
 
     public void breakBlock(float maxHardness) {

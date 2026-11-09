@@ -61,14 +61,14 @@ public class ClientRidingSystem {
     }
 
     private void tickTravel(LivingEntity rider) {
-        if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC) {
-            WaterTravel.tick(dino, rider, this);
+        if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC && dino.isInWater())) {
+            AquaticWaterTravel.tick(dino, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFlying()) {
             AirTravel.tick(flying, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFallFlying()) {
             GlideTravel.tick(flying, rider, this);
         } else if (hasToSwim()) {
-            SlowWaterTravel.tick(dino, rider, this);
+            NonAquaticWaterTravel.tick(dino, rider, this);
         } else {
             LandTravel.tick(dino, rider, this);
         }
