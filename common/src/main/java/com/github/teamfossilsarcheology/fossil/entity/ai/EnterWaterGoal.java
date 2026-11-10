@@ -4,10 +4,10 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 
-import java.util.EnumSet;
 import java.util.Random;
 
 import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming.MAX_TIME_ON_LAND;
@@ -15,10 +15,9 @@ import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Pr
 /**
  * Will move an amphibious mob to a random spot in water if it has spent too much time on land
  */
-public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal {
+public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends MoveToBlockGoal {
     protected final T dino;
     private final int searchRange;
-    private final float speedModifier;
     private BlockPos shelterPos;
 
     public EnterWaterGoal(T dino, float speedModifier) {
@@ -26,10 +25,9 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
     }
 
     public EnterWaterGoal(T dino, int searchRange, float speedModifier) {
+        super(dino, speedModifier, 0);
         this.dino = dino;
         this.searchRange = searchRange;
-        this.speedModifier = speedModifier;
-        setFlags(EnumSet.of(Flag.MOVE));
     }
 
     @Override
@@ -40,7 +38,7 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
         if (dino.timeInWater() != 0 || dino.timeOnLand() <= MAX_TIME_ON_LAND) {
             return false;
         }
-        return findPossibleShelter();
+        return super.canUse();
     }
 
     @Override
@@ -53,7 +51,8 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
         dino.getNavigation().moveTo(shelterPos.getX(), shelterPos.getY(), shelterPos.getZ(), speedModifier);
     }
 
-    private boolean findPossibleShelter() {
+    @Override
+    protected boolean findNearestBlock() {
         Random random = dino.getRandom();
         Level level = dino.level;
         BlockPos original = dino.blockPosition();
@@ -66,6 +65,11 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
                 return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    protected boolean isValidTarget(LevelReader level, BlockPos pos) {
         return false;
     }
 }
