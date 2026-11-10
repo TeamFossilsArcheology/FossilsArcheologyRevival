@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -18,10 +19,10 @@ import java.util.Optional;
 public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
     protected final PrehistoricFlying dino;
     private final int chunkRadius;
-    private Vec3 targetPos;
+    private Vec3 landingPos;
 
     public FlyingLandNearFoodGoal(PrehistoricFlying dino) {
-        super(dino, 1, 32);
+        super(dino, 0.75f, 32);
         this.dino = dino;
         this.chunkRadius = 2;
     }
@@ -44,12 +45,12 @@ public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
 
     @Override
     protected boolean createPath() {
-        return targetPos != null;
+        return landingPos != null;
     }
 
     @Override
     protected void moveMobToBlock() {
-        dino.moveTo(targetPos, true, true);
+        dino.moveTo(landingPos, true, true);
     }
 
     @Override
@@ -62,17 +63,30 @@ public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
         //chunkRadius of 2 is 25 chunks. Should not be too slow
         Optional<BlockPos> target = ChunkPos.rangeClosed(new ChunkPos(mobPos), chunkRadius)
                 .flatMap(chunkPos -> dino.level.getChunk(chunkPos.x, chunkPos.z).getBlockEntities().entrySet().stream())
-                .filter(this::isValidTarget)
+                .filter(entry -> isValidTarget(entry.getKey(), entry.getValue()))
                 .map(Map.Entry::getKey)
                 .min(Comparator.comparingInt(pos -> pos.distManhattan(mobPos)));
         if (target.isPresent()) {
-            targetPos = Vec3.atCenterOf(target.get()).add(0, 1, 0);
+            landingPos = findFreeLandingPos(target.get());
             return true;
         }
         return false;
     }
 
-    private boolean isValidTarget(Map.Entry<BlockPos, BlockEntity> entry) {
-        return entry.getValue() instanceof FeederBlockEntity feeder && !feeder.isEmpty(dino.data().diet()) && Util.canSeeFood(dino, entry.getKey());
+    private Vec3 findFreeLandingPos(BlockPos target) {
+        //TODO: find free landing pos
+        return Vec3.atCenterOf(target).add(0, 1, 0);
+    }
+
+    @Override
+    protected boolean isValidTarget(LevelReader level, BlockPos pos) {
+        return isValidTarget(pos, level.getBlockEntity(pos));
+    }
+
+    protected boolean isValidTarget(BlockPos pos, BlockEntity blockEntity) {
+        if (avoidCache.contains(pos.asLong())) {
+            return false;
+        }
+        return blockEntity instanceof FeederBlockEntity feeder && !feeder.isEmpty(entity.data().diet()) && Util.canSeeFood(dino, pos);
     }
 }
