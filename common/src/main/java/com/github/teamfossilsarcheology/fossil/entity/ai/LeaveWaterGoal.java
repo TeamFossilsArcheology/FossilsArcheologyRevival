@@ -3,8 +3,11 @@ package com.github.teamfossilsarcheology.fossil.entity.ai;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingAnimal;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 import java.util.Random;
@@ -39,7 +42,7 @@ public class LeaveWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
 
     @Override
     public boolean canContinueToUse() {
-        return dino.isInWater();
+        return dino.isInWater() && !dino.getNavigation().isDone();
     }
 
     @Override
@@ -55,10 +58,15 @@ public class LeaveWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
 
         for (int i = 0; i < 10; i++) {
             mutable.set(original).move(random.nextInt(20) - 10, 1 + random.nextInt(6), random.nextInt(20) - 10);
-            if (level.getBlockState(mutable).isSolidRender(level, mutable) && level.getBlockState(mutable.above()).isAir() && mutable.getY() >= original.getY()) {
-                shelterPos = mutable.immutable();
+            if (level.getBlockState(mutable).isFaceSturdy(level, mutable, Direction.UP) && level.getBlockState(mutable.above()).isAir()) {
+                shelterPos = mutable.above().immutable();
                 return true;
             }
+        }
+        Vec3 land = LandRandomPos.getPos(dino, 10, 7);
+        if (land != null) {
+            shelterPos = new BlockPos(land);
+            return true;
         }
         return false;
     }
