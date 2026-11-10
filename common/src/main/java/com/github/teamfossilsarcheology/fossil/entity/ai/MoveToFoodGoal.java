@@ -17,7 +17,6 @@ public abstract class MoveToFoodGoal extends CacheMoveToBlockGoal {
     @Override
     public void start() {
         super.start();
-        feedingTicks = 0;
         animEndTick = 0;
     }
 

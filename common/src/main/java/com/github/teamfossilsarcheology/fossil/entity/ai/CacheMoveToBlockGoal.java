@@ -88,7 +88,14 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             nextStartTick = 40;
             return false;
         }
-        return createPath();
+        if (!createPath()) {
+            nextStartTick = 20;
+            return false;
+        }
+        if (entity.tickCount % 1200 == 0) {
+            clearTicks = CLEAR_TICKS;
+        }
+        return true;
     }
 
     /**
@@ -115,6 +122,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
         tryTicks = 0;
         stuckTicks = 0;
         lastStuckPos = null;
+        reachedTarget = false;
     }
 
     @Override
@@ -180,6 +188,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             entity.getNavigation().stop();
             --tryTicks;
         } else if (stuckTicks > getStuckPatience()) {
+            reachedTarget = false;
             avoidCache.add(blockPos.asLong());
             tryTicks = GIVE_UP_TICKS;
         } else {

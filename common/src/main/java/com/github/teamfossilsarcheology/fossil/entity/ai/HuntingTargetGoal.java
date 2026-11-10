@@ -16,13 +16,13 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 
 /**
- * A Goal that will set the target of an entity to either a huntable creature or a toy
+ * A Goal that will set the target of an entity to either a huntable creature
  */
 public class HuntingTargetGoal extends TargetGoal {
     private static final int DEFAULT_RANDOM_INTERVAL = 10;
     private final int randomInterval = reducedTickDelay(DEFAULT_RANDOM_INTERVAL);
     private final Prehistoric dino;
-    private final TargetingConditions huntTargetConditions = TargetingConditions.forCombat().range(getFollowDistance()).selector(this::canTarget);
+    private final TargetingConditions huntTargetConditions = TargetingConditions.forCombat().selector(this::canTarget);
     @Nullable
     private LivingEntity target;
 
@@ -65,7 +65,7 @@ public class HuntingTargetGoal extends TargetGoal {
         } else {
             //Calm and can hunt
             //TODO: Maybe use attack damage to limit
-            return FoodMappings.getMobFoodPoints(entity, dino.data().diet()) > 0 && dino.getBbWidth() * dino.getTargetScale() >= entity.getBbWidth();
+            return FoodMappings.getMobFoodPoints(entity, dino.data().diet()) > 0 && dino.getBoundingBox().getSize() * dino.getTargetScale() >= entity.getBbWidth();
         }
     }
 
@@ -81,7 +81,7 @@ public class HuntingTargetGoal extends TargetGoal {
         if (!super.canContinueToUse()) {
             return false;
         }
-        if (target instanceof Player player) {
+        if (mob.getTarget() instanceof Player player) {
             return !player.isCreative() && canTargetPlayer(player);
         }
         return true;
@@ -124,7 +124,7 @@ public class HuntingTargetGoal extends TargetGoal {
      * {@code getClass() != getClass() && target.size < acceptedSize}
      */
     private LivingEntity findHuntingTarget() {
-        return mob.level.getNearestEntity(LivingEntity.class, huntTargetConditions, mob, mob.getX(), mob.getEyeY(), mob.getZ(),
+        return mob.level.getNearestEntity(LivingEntity.class, huntTargetConditions.range(getFollowDistance()), mob, mob.getX(), mob.getEyeY(), mob.getZ(),
                 getTargetSearchArea(getFollowDistance()));
     }
 

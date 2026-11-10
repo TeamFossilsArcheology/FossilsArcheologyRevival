@@ -39,7 +39,6 @@ public class EatFromFeederGoal extends MoveToFoodGoal {
         if (isReachedTarget()) {
             //Only start if entity has stopped because eating and moving animations cant stack
             if (entity.level.getBlockEntity(getMoveToTarget()) instanceof FeederBlockEntity feeder && Math.abs(entity.animationSpeed) <= Util.SWING_ANIM_THRESHOLD) {
-                feedingTicks++;
                 if (entity.getHunger() < entity.getMaxHunger()) {
                     //Prevent overfeeding when goal is not done due to the running animation
                     feeder.feedDinosaur(entity);

@@ -33,7 +33,6 @@ public class PassiveFoodGoal extends MoveToFoodGoal {
 
     @Override
     public void tick() {
-        feedingTicks++;
         if (entity.getHunger() < entity.getMaxHunger()) {
             //Prevent overfeeding when goal is not done due to the running animation
             entity.feed(1);
