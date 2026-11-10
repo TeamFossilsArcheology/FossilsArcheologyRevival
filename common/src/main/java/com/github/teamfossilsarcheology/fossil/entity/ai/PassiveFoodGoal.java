@@ -36,7 +36,7 @@ public class PassiveFoodGoal extends MoveToFoodGoal {
         feedingTicks++;
         if (entity.getHunger() < entity.getMaxHunger()) {
             //Prevent overfeeding when goal is not done due to the running animation
-            entity.feed(5);
+            entity.feed(1);
         }
         entity.heal(0.1f);
         if (entity.level.getGameTime() > animEndTick) {
