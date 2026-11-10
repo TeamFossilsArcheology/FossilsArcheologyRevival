@@ -253,7 +253,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
     @Override
     protected void updateControlFlags() {
-        boolean enabled = !isSleeping() && !isWeak();
+        boolean enabled = !isSleeping() && !isWeak() && !isVehicle();
         goalSelector.setControlFlag(Goal.Flag.MOVE, enabled && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.JUMP, enabled && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.LOOK, enabled);

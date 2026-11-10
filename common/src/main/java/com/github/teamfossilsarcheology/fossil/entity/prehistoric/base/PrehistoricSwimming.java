@@ -105,7 +105,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     protected void updateControlFlags() {
-        boolean bl = !isBeached() && !isSleeping();
+        boolean bl = !isBeached() && !isSleeping() && !isVehicle() && !isWeak();
         goalSelector.setControlFlag(Goal.Flag.MOVE, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.JUMP, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.LOOK, bl);

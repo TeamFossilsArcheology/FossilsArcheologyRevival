@@ -44,7 +44,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
 
     @Override
     protected void updateControlFlags() {
-        boolean bl = !leapSystem.isLeaping() && !isSleeping();
+        boolean bl = !leapSystem.isLeaping() && !isSleeping() && !isVehicle();
         goalSelector.setControlFlag(Goal.Flag.MOVE, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.JUMP, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.LOOK, bl);
