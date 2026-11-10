@@ -54,7 +54,7 @@ public class LeaveWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
         BlockPos.MutableBlockPos mutable = original.mutable();
 
         for (int i = 0; i < 10; i++) {
-            mutable.move(random.nextInt(20) - 10, 1 + random.nextInt(6), random.nextInt(20) - 10);
+            mutable.set(original).move(random.nextInt(20) - 10, 1 + random.nextInt(6), random.nextInt(20) - 10);
             if (level.getBlockState(mutable).isSolidRender(level, mutable) && level.getBlockState(mutable.above()).isAir() && mutable.getY() >= original.getY()) {
                 shelterPos = mutable.immutable();
                 return true;

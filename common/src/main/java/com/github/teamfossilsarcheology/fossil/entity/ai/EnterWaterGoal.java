@@ -60,7 +60,7 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
         BlockPos.MutableBlockPos mutable = original.mutable();
 
         for (int i = 0; i < 10; i++) {
-            mutable.move(random.nextInt(searchRange) - 10, random.nextInt(6) - 3, random.nextInt(searchRange) - 10);
+            mutable.set(original).move(random.nextInt(searchRange) - 10, random.nextInt(6) - 3, random.nextInt(searchRange) - 10);
             if (level.getFluidState(mutable).is(FluidTags.WATER)) {
                 shelterPos = mutable.immutable();
                 return true;
