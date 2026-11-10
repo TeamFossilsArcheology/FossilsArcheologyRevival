@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.client.gui.debug;
 
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.PathingDebug;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.PlayerPathNavigation;
+import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.CycleOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -22,13 +23,34 @@ public class PathingScreen extends Screen {
     public static int edge = 14;
     public static int face = 10;
     public static PlayerPathNavigation currentNav = PathingDebug.pathNavigation1;
+    private double prevGuiScale;
 
     public PathingScreen() {
         super(new TextComponent("Pathing Screen"));
     }
 
     @Override
+    public void onClose() {
+        super.onClose();
+        minecraft.getWindow().setGuiScale(prevGuiScale);
+    }
+
+    private void fixGuiScale() {
+        Window window = minecraft.getWindow();
+        prevGuiScale = window.getGuiScale();
+        while (height < 340) {
+            if (window.getGuiScale() == 1) {
+                break;
+            }
+            window.setGuiScale(Math.max(1, window.getGuiScale() - 1));
+            width = window.getGuiScaledWidth();
+            height = window.getGuiScaledHeight();
+        }
+    }
+
+    @Override
     protected void init() {
+        fixGuiScale();
         addRenderableWidget(new DebugSlider(470, height - 70, 150, 20, new TextComponent("Width: "), new TextComponent(""), 0.1, 5, bbWidth, 0.01, 3, true) {
             @Override
             protected void applyValue() {

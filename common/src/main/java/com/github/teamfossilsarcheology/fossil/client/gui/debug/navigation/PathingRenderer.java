@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation;
 import com.github.teamfossilsarcheology.fossil.client.ClientInit;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.PathingScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.instruction.InstructionRenderUtil;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -98,6 +99,7 @@ public class PathingRenderer {
         boolean renderLine = true;
         boolean renderOpenSet = false;
         boolean renderClosedSet = true;
+        boolean renderFindNearestBlock = false;
         boolean renderSweep = true;
         boolean renderWantedPos = true;
         if (path != null) {
@@ -145,6 +147,41 @@ public class PathingRenderer {
                     LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES), targetArea, 1, i == PathingScreen.tick ? 1 : 0, 0, 0.5f);
                 }
                 PathingRenderUtil.renderTextBatch(poseStack, mc, path.getClosedSet(), PathingScreen.tick);
+            }
+
+            if (renderFindNearestBlock && pos1 != null) {
+                PathingScreen.tickSlider.setMaxValue(32);
+                BlockPos pos = pos1;
+                BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+                int sX = pos.getX();
+                int sY = pos.getY();
+                int sZ = pos.getZ();
+                int searchRange = PathingScreen.tick;
+                int verticalSearchRange = 1;
+                int maxDistance = 2 * searchRange + verticalSearchRange;
+                int currentTry = 0;
+                for (int dist = 0; dist <= maxDistance; dist++) {
+                    int maxDistY = Math.min(verticalSearchRange, dist);
+                    for (int distY = -maxDistY; distY <= maxDistY; distY++) {
+                        int remaining = dist - Math.abs(distY);
+                        int maxDistX = Math.min(searchRange, remaining);
+                        for (int distX = -maxDistX; distX <= maxDistX; distX++) {
+                            int distZ = remaining - Math.abs(distX);
+                            if (distZ > searchRange) {
+                                continue;
+                            }
+                            if (distX * distX + distY * distY + distZ * distZ > searchRange * searchRange) {
+                                continue;
+                            }
+                            currentTry++;
+                            cursor.set(sX + distX, sY + distY, sZ + distZ);
+                            LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES),  new AABB(cursor), 1, currentTry == PathingScreen.tick ? 1 : 0, 0, 0.5f);
+
+                            cursor.set(sX + distX, sY + distY, sZ - distZ);
+                            LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES),  new AABB(cursor), 1, currentTry == PathingScreen.tick ? 1 : 0, 0, 0.5f);
+                        }
+                    }
+                }
             }
 
             if (renderSweep) {
