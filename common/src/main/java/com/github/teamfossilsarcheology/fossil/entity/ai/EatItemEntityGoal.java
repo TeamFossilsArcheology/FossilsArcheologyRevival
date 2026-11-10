@@ -30,11 +30,6 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
         super(entity, 1, 16);
     }
 
-    @Override
-    protected boolean isStillValidBlock() {
-        return true;
-    }
-
     /**
      * @implNote Will return a much shorter tick amount if the entity ate an item last execution. This way multiple different itemstacks close to each
      * other can be eaten more quickly.

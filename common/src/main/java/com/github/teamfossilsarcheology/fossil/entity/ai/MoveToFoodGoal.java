@@ -28,7 +28,7 @@ public abstract class MoveToFoodGoal extends CacheMoveToBlockGoal {
         }
         if (entity.isDeadlyHungry()) {
             nextStartTick = 0;
-            clearTicks = Math.min(clearTicks / 4, 1);
+            clearTicks = Math.max(clearTicks / 4 - 4, 0);
         }
         if (entity.getLastHurtByMob() != null) {
             //This should prevent mobs from eating dropped meat during combat
@@ -45,14 +45,7 @@ public abstract class MoveToFoodGoal extends CacheMoveToBlockGoal {
         if (entity.getHunger() >= entity.getMaxHunger()) {
             return false;
         }
-        if (!isStillValidBlock()) {
-            return false;
-        }
         return super.canContinueToUse();
-    }
-
-    protected boolean isStillValidBlock() {
-        return entity.level.getBlockState(getMoveToTarget()).is(targetBlock);
     }
 
     @Override
