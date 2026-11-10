@@ -208,7 +208,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     }
 
     public boolean shouldRecalculatePath() {
-        return tryTicks % 40 == 0;
+        return tryTicks > 0 && tryTicks % 40 == 0;
     }
 
     protected boolean checkReachedTarget() {
