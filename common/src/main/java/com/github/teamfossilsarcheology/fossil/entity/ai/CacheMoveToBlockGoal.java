@@ -50,9 +50,8 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     /**
      * Block to move to
      */
-    protected BlockPos targetPos = BlockPos.ZERO;
+    private BlockPos targetPos = BlockPos.ZERO;
     protected Block targetBlock = Blocks.AIR;
-    protected int verticalSearchStart;
     protected boolean reachedTarget;
     protected Path path;
     private BlockPos lastStuckPos;
@@ -65,7 +64,6 @@ public abstract class CacheMoveToBlockGoal extends Goal {
         this.entity = entity;
         this.speedModifier = speedModifier;
         this.searchRange = searchRange;
-        this.verticalSearchStart = 0;
         this.verticalSearchRange = verticalSearchRange;
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
     }
@@ -108,7 +106,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      */
     @Override
     public boolean canContinueToUse() {
-        return tryTicks >= -STAY_TICKS && tryTicks < GIVE_UP_TICKS && isValidTarget(entity.level, targetPos);
+        return tryTicks >= -STAY_TICKS && tryTicks < GIVE_UP_TICKS && isValidTarget(entity.level, getMoveToTarget());
     }
 
     @Override
@@ -217,12 +215,12 @@ public abstract class CacheMoveToBlockGoal extends Goal {
         //double horizontal = Vec3.atBottomCenterOf(targetPos).subtract(entity.position()).horizontalDistanceSqr();
         //double vertical = Mth.square(targetPos.getY() - entity.getY());
         //return horizontal < Mth.square(acceptedDistance()) && vertical < Mth.square(entity.getBbHeight() + 0.1);
-        double distX = targetPos.getX() + 0.5 - entity.getX();
-        double distZ = targetPos.getZ() + 0.5 - entity.getZ();
+        double distX = getMoveToTarget().getX() + 0.5 - entity.getX();
+        double distZ = getMoveToTarget().getZ() + 0.5 - entity.getZ();
         if (Mth.square(distX) + Mth.square(distZ) > Mth.square(acceptedDistance())) {
             return false;
         }
-        double distY = targetPos.getY() - entity.getY();
+        double distY = getMoveToTarget().getY() - entity.getY();
         return Mth.square(distY) < Mth.square(entity.getBbHeight() + 0.1);
     }
 

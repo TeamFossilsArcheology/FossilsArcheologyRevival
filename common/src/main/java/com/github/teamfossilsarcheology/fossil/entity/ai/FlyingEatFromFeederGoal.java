@@ -24,7 +24,7 @@ public class FlyingEatFromFeederGoal extends EatFromFeederGoal {
     @Override
     protected void moveMobToBlock() {
         if (path.getNodeCount() >= 16 || path.getEndNode() == null || path.getEndNode().distanceTo(getMoveToTarget()) > 1) {
-            ((PrehistoricFlying)entity).moveTo(Vec3.atCenterOf(targetPos).add(0, 1, 0), true, true);
+            ((PrehistoricFlying)entity).moveTo(Vec3.atCenterOf(getMoveToTarget()).add(0, 1, 0), true, true);
         } else {
             super.moveMobToBlock();
         }
