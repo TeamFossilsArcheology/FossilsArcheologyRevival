@@ -31,7 +31,7 @@ public abstract class ShortBerryBushBlock extends BushBlock implements BerryBush
     private final VoxelShape shape;
     private final PrehistoricPlantInfo info;
 
-    public ShortBerryBushBlock(VoxelShape shape, PrehistoricPlantInfo info) {
+    protected ShortBerryBushBlock(VoxelShape shape, PrehistoricPlantInfo info) {
         super(BlockBehaviour.Properties.of(Material.PLANT).noCollission().randomTicks().sound(SoundType.SWEET_BERRY_BUSH));
         this.shape = shape;
         this.info = info;

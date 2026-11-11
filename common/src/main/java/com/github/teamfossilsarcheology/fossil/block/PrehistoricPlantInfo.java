@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.block.custom_blocks.CrataegusBush
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.EphedraBushBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VacciniumBushBlock;
+import com.github.teamfossilsarcheology.fossil.item.BerryItem;
 import com.github.teamfossilsarcheology.fossil.item.FlowerSeedsItem;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.item.ModTabs;
@@ -84,15 +85,15 @@ public enum PrehistoricPlantInfo {
         for (PrehistoricPlantInfo info : PrehistoricPlantInfo.values()) {
             if (info == CRATAEGUS) {
                 info.plantBlock = ModBlocks.registerBlock(info.resourceName, () -> new CrataegusBushBlock(info));
-                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
+                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new BerryItem(info.plantBlock.get(), new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
                 info.registerPlantSeed(info.resourceName);
             } else if (info == EPHEDRA) {
                 info.plantBlock = ModBlocks.registerBlock(info.resourceName, () -> new EphedraBushBlock(info.shape,  info));
-                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
+                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new BerryItem(info.plantBlock.get(), new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
                 info.registerPlantSeed(info.resourceName);
             } else if (info == VACCINIUM) {
                 info.plantBlock = ModBlocks.registerBlock(info.resourceName, () -> new VacciniumBushBlock(info.shape,  info));
-                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
+                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new BerryItem(info.plantBlock.get(), new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
                 info.registerPlantSeed(info.resourceName);
             } else if (info.size == Size.SINGLE) {
                 info.plantBlock = ModBlocks.registerShortFlower(info.resourceName, info.shape);
