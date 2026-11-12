@@ -5341,6 +5341,74 @@
 				}
 			}
 		},
+		"animation.acrocanthosaurus.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"lowerBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*10", 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*15", "head_delta_y*5"]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*10", "head_delta_y*-5"]
+					}
+				},
+				"rightUpperArm": {
+					"rotation": {
+						"vector": ["-head_delta_y*10", 0, 0]
+					}
+				},
+				"rightLowerArm": {
+					"rotation": {
+						"vector": ["-head_delta_y*-10", 0, 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", "tail_delta_y*-2.5"]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", "tail_delta_y*-2.5"]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", "tail_delta_y*-2.5"]
+					}
+				},
+				"tail4": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", "tail_delta_y*-2.5"]
+					}
+				},
+				"leftThigh": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					},
+					"position": {
+						"vector": [0, 0, 0]
+					}
+				},
+				"rightThigh": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				}
+			}
+		},
 		"animation.acrocanthosaurus.run": {
 			"loop": true,
 			"animation_length": 1.25,
@@ -7486,6 +7554,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.93": {
+					"effect": "step"
 				}
 			}
 		},
@@ -13193,7 +13269,7 @@
 			"bones": {
 				"acrocanthosaurus": {
 					"position": {
-						"vector": [0, 0, "50-query.anim_time*16*0.8"]
+						"vector": [0, 0, "50-query.anim_time*16*0.9"]
 					}
 				}
 			}
