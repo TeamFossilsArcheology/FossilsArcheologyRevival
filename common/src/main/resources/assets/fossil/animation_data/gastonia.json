@@ -1,10 +1,10 @@
 {
   "animations": {
-    "animation.gastonia.walk": {
-      "blocks_per_second": 0.4
-    },
     "animation.gastonia.run": {
       "blocks_per_second": 1.25
+    },
+    "animation.gastonia.walk": {
+      "blocks_per_second": 0.4
     }
   }
 }

@@ -1,10 +1,10 @@
 {
   "animations": {
-    "animation.tyrannosaurus.walk": {
-      "blocks_per_second": 1.2
-    },
     "animation.tyrannosaurus.run": {
       "blocks_per_second": 4.5
+    },
+    "animation.tyrannosaurus.walk": {
+      "blocks_per_second": 1.2
     }
   }
 }

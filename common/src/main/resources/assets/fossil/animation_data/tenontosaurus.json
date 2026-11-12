@@ -1,10 +1,10 @@
 {
   "animations": {
-    "animation.tenontosaurus.walk": {
-      "blocks_per_second": 1.15
-    },
     "animation.tenontosaurus.run": {
       "blocks_per_second": 2.3
+    },
+    "animation.tenontosaurus.walk": {
+      "blocks_per_second": 1.15
     }
   }
 }

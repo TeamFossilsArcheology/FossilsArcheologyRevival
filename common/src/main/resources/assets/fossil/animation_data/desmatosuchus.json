@@ -1,10 +1,10 @@
 {
   "animations": {
-    "animation.desmatosuchus.walk": {
-      "blocks_per_second": 0.65
-    },
     "animation.desmatosuchus.run": {
       "blocks_per_second": 1.8
+    },
+    "animation.desmatosuchus.walk": {
+      "blocks_per_second": 0.65
     }
   }
 }
