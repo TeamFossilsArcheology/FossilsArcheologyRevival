@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
+import com.github.teamfossilsarcheology.fossil.entity.Poster;
 import com.github.teamfossilsarcheology.fossil.entity.data.EntityDataLoader;
 import com.github.teamfossilsarcheology.fossil.item.*;
 import com.github.teamfossilsarcheology.fossil.tags.ModEntityTypeTags;
@@ -132,6 +133,7 @@ public enum PrehistoricEntityInfo implements EntityInfo {
     public Item cookedFoodItem;
     public Item spawnEggItem;
     public Item bucketItem;
+    public Item posterItem;
 
     PrehistoricEntityInfo(@NotNull RegistrySupplier<? extends EntityType<? extends Mob>> entity, PrehistoricMobType mobType, TimePeriod timePeriod, int backgroundEggColor, int highlightEggColor) {
         this(entity, mobType, timePeriod, backgroundEggColor, highlightEggColor, EnumSet.noneOf(InfoFlag.class));
@@ -179,6 +181,9 @@ public enum PrehistoricEntityInfo implements EntityInfo {
             if (info.bucketable) {
                 registerItem("bucket_item", info, properties -> new ArchitecturyMobBucketItem(info.entitySupplier, () -> Fluids.WATER, () -> SoundEvents.BUCKET_EMPTY_FISH, new Item.Properties().stacksTo(1).tab(ModTabs.FA_MOB_ITEM_TAB)),
                         item -> info.bucketItem = item);
+            }
+            if (Poster.Variant.byName().containsKey(info.name())) {
+                registerItem("poster", info, properties -> new PosterItem(Poster.Variant.byName().get(info.name())), item -> info.posterItem = item);
             }
         }
     }

@@ -1,9 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.client.renderer.RendererFabricFix;
 import com.github.teamfossilsarcheology.fossil.entity.Poster;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.EntityInfo;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Matrix3f;
@@ -22,12 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class PosterRenderer extends EntityRenderer<Poster> implements RendererFabricFix {
-    public static final Map<EntityInfo, ResourceLocation> TEXTURES = new HashMap<>();
-    private static final ResourceLocation BACK_TEXTURE = FossilMod.location("textures/entity/poster_back.png");
 
     public PosterRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -57,17 +50,17 @@ public class PosterRenderer extends EntityRenderer<Poster> implements RendererFa
     public void render(Poster entity, float entityYaw, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         poseStack.mulPose(Vector3f.YP.rotationDegrees(180.0f - entityYaw));
-        Poster.Variant variant = entity.getVariant();
         poseStack.scale(0.0625f, 0.0625f, 0.0625f);
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityCutout(getTextureLocation(entity)));
-        renderPoster(poseStack, vertexConsumer,  entity, variant.sizeX, variant.sizeY, true);
-        vertexConsumer = buffer.getBuffer(RenderType.entityCutout(BACK_TEXTURE));
-        renderPoster(poseStack, vertexConsumer,  entity, variant.sizeX, variant.sizeY, false);
+        renderPoster(poseStack, vertexConsumer, entity, Poster.WIDTH, Poster.HEIGHT, true);
+        //Render back
+        vertexConsumer = buffer.getBuffer(RenderType.entityCutout(Poster.Variant.BLANK.textureLocation));
+        renderPoster(poseStack, vertexConsumer, entity, Poster.WIDTH, Poster.HEIGHT, false);
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, buffer, packedLight);
     }
 
-    private void renderPoster(PoseStack poseStack, VertexConsumer vertexConsumer,  Poster entity, int width, int height, boolean front) {
+    private void renderPoster(PoseStack poseStack, VertexConsumer vertexConsumer, Poster entity, int width, int height, boolean front) {
         PoseStack.Pose pose = poseStack.last();
         Matrix4f matrix4f = pose.pose();
         Matrix3f matrix3f = pose.normal();
@@ -111,7 +104,7 @@ public class PosterRenderer extends EntityRenderer<Poster> implements RendererFa
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(Poster entity) {
-        return TEXTURES.computeIfAbsent(entity.getVariant().info, info -> FossilMod.location("textures/entity/poster_" + info.name().toLowerCase() + ".png"));
+        return entity.getVariant().textureLocation;
     }
 
     @Override

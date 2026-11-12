@@ -15,8 +15,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 
 public class PosterItem extends Item {
-    public PosterItem(Properties properties) {
-        super(properties);
+    private final Poster.Variant variant;
+
+    public PosterItem(Poster.Variant variant) {
+        super(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB));
+        this.variant = variant;
     }
 
     @Override
@@ -30,13 +33,13 @@ public class PosterItem extends Item {
             return InteractionResult.FAIL;
         }
         Level level = context.getLevel();
-        Poster poster = new Poster(level, placePos, direction);
+        Poster poster = new Poster(variant, level, placePos, direction);
         CompoundTag compoundTag = itemStack.getTag();
         if (compoundTag != null) {
             EntityType.updateCustomEntityTag(level, player, poster, compoundTag);
         }
         //All posters are 64x32 therefore try a few more position so the player doesn't have to find that one spot
-        Direction[] toTest = new Direction[] {direction.getClockWise(), direction.getCounterClockWise(), Direction.UP, Direction.DOWN};
+        Direction[] toTest = new Direction[]{direction.getClockWise(), direction.getCounterClockWise(), Direction.UP, Direction.DOWN};
         boolean valid = false;
         for (int i = 0; i < toTest.length + 1; i++) {
             if (poster.survives()) {

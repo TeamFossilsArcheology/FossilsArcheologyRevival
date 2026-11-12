@@ -75,6 +75,9 @@ public class ModItemProvider extends ItemModelProvider {
             if (info.bucketItem != null) {
                 customItem(info.bucketItem.getRegistryName(), "bucket");
             }
+            if (info.posterItem != null) {
+                customItem(info.posterItem.getRegistryName(), "poster");
+            }
         }
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             if (info.dnaItem != null) {
@@ -162,7 +165,8 @@ public class ModItemProvider extends ItemModelProvider {
         paleoItem(ModItems.AQUATIC_SCARAB_GEM.get());
         equipmentItem(ModItems.SKULL_STICK.get());
         archeoItem(ModItems.STONE_TABLET.get());
-        basicItem(ModItems.POSTER.get());
+        customItem(ModItems.BLANK_POSTER.get(), "poster");
+        customItem(ModItems.FAILURESAURUS_POSTER.get(), "poster");
         paleoItem(ModItems.TAR_BUCKET.get());
         paleoItem(ModItems.TAR_DROP.get());
         handheld(ModItems.WHIP.get());

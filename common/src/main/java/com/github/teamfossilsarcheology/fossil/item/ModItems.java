@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.item;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
+import com.github.teamfossilsarcheology.fossil.entity.Poster;
 import com.github.teamfossilsarcheology.fossil.entity.ToyBase;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
@@ -50,7 +51,8 @@ public class ModItems {
 
     public static final RegistrySupplier<Item> RELIC_SCRAP = ITEMS.register("relic_scrap",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
-    public static final RegistrySupplier<Item> POSTER = ITEMS.register("poster", () -> new PosterItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> BLANK_POSTER = ITEMS.register("poster", () -> new PosterItem(Poster.Variant.BLANK));
+    public static final RegistrySupplier<Item> FAILURESAURUS_POSTER = ITEMS.register("poster_failuresaurus", () -> new PosterItem(Poster.Variant.FAILURESAURUS));
     public static final RegistrySupplier<Item> STONE_TABLET = ITEMS.register("stone_tablet",
             () -> new StoneTabletItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> SKULL_STICK = ITEMS.register("skull_stick",
