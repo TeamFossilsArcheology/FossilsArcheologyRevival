@@ -75,7 +75,8 @@ public class LandTravel {
             acceleration *= turnMod;
         }
 
-        Vec3 newVelocity = new Vec3(0, 0, ridingSystem.getPrevVelocity().z + acceleration);
+        Vec3 prev = ridingSystem.getPrevVelocity();
+        Vec3 newVelocity = new Vec3(0, prev.y, prev.z + acceleration);
         if (!slowDownTargetVelocity) {
             //TODO: Use turnmod end = 0.9 for walking and 0.95 for sprinting. Or maybe subtract constant value instead. Or scale slowdown based on speed
             newVelocity = newVelocity.multiply(0, 1, turnMod);

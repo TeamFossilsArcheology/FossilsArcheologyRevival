@@ -129,6 +129,7 @@ public class ClientRidingSystem {
 
     public Vec3 tickJump(Vec3 vec3) {
         if (playerJumpPendingScale > 0) {
+            //TODO: Rework. Maybe increase with running speed
             double newYMovement = playerJumpPendingScale * dino.getFullJumpStrength() + dino.getJumpBoostPower();
             if (dino.isOnGround()) {
                 vec3 = new Vec3(vec3.x, newYMovement, vec3.z);
