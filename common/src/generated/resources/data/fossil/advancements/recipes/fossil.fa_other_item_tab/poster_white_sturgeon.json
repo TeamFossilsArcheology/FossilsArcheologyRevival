@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:poster_white_sturgeon"
+    ]
+  },
+  "criteria": {
+    "has_dna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:white_sturgeon_dna"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:poster_white_sturgeon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_dna",
+      "has_the_recipe"
+    ]
+  ]
+}

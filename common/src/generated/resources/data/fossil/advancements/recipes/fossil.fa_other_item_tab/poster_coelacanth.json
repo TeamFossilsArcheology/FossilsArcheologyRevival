@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:poster_coelacanth"
+    ]
+  },
+  "criteria": {
+    "has_dna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:coelacanth_dna"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:poster_coelacanth"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_dna",
+      "has_the_recipe"
+    ]
+  ]
+}

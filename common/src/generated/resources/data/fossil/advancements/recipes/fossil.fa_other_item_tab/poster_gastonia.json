@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:poster_gastonia"
+    ]
+  },
+  "criteria": {
+    "has_dna": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:gastonia_dna"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:poster_gastonia"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_dna",
+      "has_the_recipe"
+    ]
+  ]
+}
