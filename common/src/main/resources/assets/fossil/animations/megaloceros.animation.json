@@ -36,7 +36,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -164,7 +164,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -317,7 +317,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -577,11 +577,6 @@
 						"vector": [0, 0, 1]
 					}
 				},
-				"head_base": {
-					"rotation": {
-						"vector": ["10+math.sin(query.anim_time*720+60)*2", 0, 0]
-					}
-				},
 				"front_leg_l1": {
 					"rotation": {
 						"vector": ["30.0292+math.sin(query.anim_time*720)*2", -3.53821, 6.12088]
@@ -603,7 +598,7 @@
 						"vector": ["math.sin(query.anim_time*1440/12-60)*3", "math.sin(query.anim_time*360/12+30)*10", "math.sin(query.anim_time*720/12-70)*-3"]
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"vector": ["math.sin(query.anim_time*720/12-60)*-3", "math.sin(query.anim_time*360/12-30)*5", "math.sin(query.anim_time*720/12)*3"]
 					}
@@ -645,7 +640,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -702,7 +697,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -811,7 +806,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -1005,7 +1000,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"vector": ["15+math.sin(query.anim_time*360-60)*-5", 0, "math.sin(query.anim_time*360+30)*-5"]
 					},
@@ -1271,7 +1266,7 @@
 						"vector": [9.98821, 7.85451, -8.49361]
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"vector": [-71.78734, 8.00004, -9.2963]
 					}
@@ -1404,7 +1399,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -1468,7 +1463,7 @@
 						"vector": ["-20+math.sin(query.anim_time*360)*3", "math.sin(query.anim_time*180+60)*-3", "math.sin(query.anim_time*90)*-3"]
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"vector": ["-7.5+math.sin(query.anim_time*360-60)*-3", 0, 0]
 					}
@@ -1674,7 +1669,7 @@
 						}
 					}
 				},
-				"head_base": {
+				"head": {
 					"rotation": {
 						"0.0": {
 							"vector": [0, 0, 0.31]
