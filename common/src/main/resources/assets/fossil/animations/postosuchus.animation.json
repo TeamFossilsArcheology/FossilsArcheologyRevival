@@ -1338,6 +1338,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0833": {
+					"effect": "step"
+				},
+				"0.3333": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.postosuchus.sit": {
@@ -1987,6 +1995,14 @@
 					"rotation": {
 						"vector": ["math.sin(query.anim_time*720/1.6667+120)*2", "math.sin(query.anim_time*360/1.6667+90)*-7", "math.sin(query.anim_time*360/1.6667)*2"]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.1667": {
+					"effect": "step"
+				},
+				"1.0": {
+					"effect": "step"
 				}
 			}
 		},

@@ -1155,6 +1155,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.5": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.megaloceros.sleep": {
@@ -1814,6 +1822,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.55": {
+					"effect": "step"
+				},
+				"1.4": {
+					"effect": "step"
 				}
 			}
 		}

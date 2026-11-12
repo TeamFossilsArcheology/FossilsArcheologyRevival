@@ -1161,6 +1161,14 @@
 						"vector": [0, -1, 0]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.2": {
+					"effect": "step"
+				},
+				"0.6": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.dryosaurus.sit": {
@@ -2172,6 +2180,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"1.0": {
+					"effect": "step"
 				}
 			}
 		}

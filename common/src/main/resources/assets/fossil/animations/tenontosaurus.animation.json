@@ -6320,6 +6320,14 @@
 						"vector": [1, 1, 1]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.tenontosaurus.sit": {
@@ -9868,6 +9876,14 @@
 					"scale": {
 						"vector": [1, 1, 1]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
 				}
 			}
 		},

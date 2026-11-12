@@ -2437,6 +2437,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.kelenken.sit": {
@@ -3205,6 +3213,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"1.0": {
+					"effect": "step"
 				}
 			}
 		}

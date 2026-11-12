@@ -1151,6 +1151,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.5": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.dimetrodon.sleep/sit": {

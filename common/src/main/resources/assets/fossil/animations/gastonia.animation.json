@@ -4562,6 +4562,14 @@
 						"vector": [1, 1, 1]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"1.0": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.gastonia.sit": {
@@ -11147,6 +11155,14 @@
 					"scale": {
 						"vector": [1, 1, 1]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"1.25": {
+					"effect": "step"
 				}
 			}
 		},

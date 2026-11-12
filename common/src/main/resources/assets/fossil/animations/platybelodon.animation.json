@@ -870,6 +870,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.5": {
+					"effect": "step"
+				},
+				"1.25": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.platybelodon.sleep": {
@@ -1372,6 +1380,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"1.0": {
+					"effect": "step"
+				},
+				"2.5": {
+					"effect": "step"
 				}
 			}
 		}

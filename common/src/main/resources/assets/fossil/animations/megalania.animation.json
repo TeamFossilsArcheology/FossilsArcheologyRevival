@@ -1198,6 +1198,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.55": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.megalania.sleep": {
@@ -2826,6 +2834,14 @@
 							"vector": [0, 0.2, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.5": {
+					"effect": "step"
+				},
+				"1.25": {
+					"effect": "step"
 				}
 			}
 		}

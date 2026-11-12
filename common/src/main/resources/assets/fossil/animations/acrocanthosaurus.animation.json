@@ -10521,6 +10521,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"1.25": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.acrocanthosaurus.!walk_with_shake": {

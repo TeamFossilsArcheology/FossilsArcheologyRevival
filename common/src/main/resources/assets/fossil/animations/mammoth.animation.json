@@ -1145,6 +1145,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.5": {
+					"effect": "step"
+				},
+				"1.125": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.mammoth.rest/sleep": {
@@ -1768,6 +1776,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"1.0": {
+					"effect": "step"
+				},
+				"2.5": {
+					"effect": "step"
 				}
 			}
 		}

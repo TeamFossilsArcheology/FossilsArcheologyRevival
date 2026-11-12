@@ -1687,6 +1687,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.1667": {
+					"effect": "step"
+				},
+				"0.6667": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.triceratops.sit": {
@@ -2700,6 +2708,14 @@
 					"position": {
 						"vector": [0, -1, 0]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.375": {
+					"effect": "step"
+				},
+				"1.375": {
+					"effect": "step"
 				}
 			}
 		},

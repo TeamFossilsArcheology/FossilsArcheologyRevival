@@ -754,6 +754,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.5833": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.edaphosaurus.sleep/sit": {
@@ -1671,6 +1679,14 @@
 							"vector": [0, 0.2, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"1.0": {
+					"effect": "step"
 				}
 			}
 		}

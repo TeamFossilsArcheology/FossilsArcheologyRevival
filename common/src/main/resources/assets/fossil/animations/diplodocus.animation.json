@@ -3294,6 +3294,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.4167": {
+					"effect": "step"
+				},
+				"1.5": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.diplodocus.sit": {
@@ -6307,6 +6315,14 @@
 							"vector": [5, -10, 5]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.625": {
+					"effect": "step"
+				},
+				"2.3333": {
+					"effect": "step"
 				}
 			}
 		}

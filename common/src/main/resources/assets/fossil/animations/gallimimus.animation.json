@@ -1226,6 +1226,12 @@
 					}
 				},
 				"head_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [72.48, 0, 0]
+					},
 					"position": {
 						"0.0": {
 							"vector": [0, 0, 0]
@@ -1988,6 +1994,14 @@
 							"vector": [1.33, -2.57, -1.03]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.1667": {
+					"effect": "step"
+				},
+				"0.5": {
+					"effect": "step"
 				}
 			}
 		},
@@ -3091,6 +3105,14 @@
 							"vector": [10, 0, 4.33]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
 				}
 			}
 		}

@@ -5259,6 +5259,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.17": {
+					"effect": "step"
+				},
+				"0.57": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.desmatosuchus.sit": {
@@ -8116,6 +8124,14 @@
 							"vector": [0, -0.083, -0.138]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.61": {
+					"effect": "step"
+				},
+				"1.5": {
+					"effect": "step"
 				}
 			}
 		},

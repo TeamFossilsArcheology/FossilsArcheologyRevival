@@ -1177,6 +1177,19 @@
 							"vector": [-22.5, -7.5, 0]
 						}
 					}
+				},
+				"bone": {
+					"position": {
+						"vector": [0, -1, 0]
+					}
+				}
+			},
+			"sound_effects": {
+				"0.1667": {
+					"effect": "step"
+				},
+				"0.5": {
+					"effect": "step"
 				}
 			}
 		},
@@ -2183,6 +2196,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
 				}
 			}
 		}

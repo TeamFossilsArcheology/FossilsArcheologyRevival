@@ -16116,6 +16116,11 @@
 						"vector": [1, 1, 1]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.74": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.sauropelta.sit": {
@@ -20586,6 +20591,14 @@
 					"scale": {
 						"vector": [1, 1, 1]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.83": {
+					"effect": "step"
 				}
 			}
 		},

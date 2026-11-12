@@ -10968,6 +10968,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.92": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.tyrannosaurus.sit": {
@@ -14173,6 +14181,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"1.0": {
+					"effect": "step"
+				},
+				"2.0": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.tyrannosaurus.!walk_with_shake": {
@@ -16920,26 +16936,6 @@
 						"2.08": {
 							"vector": [0, -0.753, 0.429]
 						}
-					}
-				}
-			}
-		},
-		"animation.tyrannosaurus.walkspeeddemo": {
-			"loop": true,
-			"bones": {
-				"tyrannosaurus": {
-					"position": {
-						"vector": [0, 0, "50-query.anim_time*16*1.2"]
-					}
-				}
-			}
-		},
-		"animation.tyrannosaurus.runspeeddemo": {
-			"loop": true,
-			"bones": {
-				"tyrannosaurus": {
-					"position": {
-						"vector": [0, 0, "100-query.anim_time*16*4.5"]
 					}
 				}
 			}

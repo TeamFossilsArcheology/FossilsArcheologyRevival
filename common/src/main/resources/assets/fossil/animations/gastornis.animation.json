@@ -1972,7 +1972,7 @@
 						"vector": ["-3+math.cos(query.anim_time * 1440 / 2 - 60) * -1", 0, 0]
 					}
 				},
-				"head1": {
+				"head": {
 					"rotation": {
 						"vector": ["6+math.cos(query.anim_time * 1440 / 2 - 60) * -6", 0, 0]
 					}
@@ -2412,6 +2412,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.gastornis.sit": {
@@ -2750,7 +2758,7 @@
 			"loop": true,
 			"animation_length": 2,
 			"bones": {
-				"head1": {
+				"head": {
 					"rotation": {
 						"vector": ["math.sin(query.anim_time*360+90)*-10", "math.sin(query.anim_time*180)*5", 0]
 					},
@@ -3180,6 +3188,14 @@
 							"vector": [0, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.3333": {
+					"effect": "step"
+				},
+				"1.25": {
+					"effect": "step"
 				}
 			}
 		}

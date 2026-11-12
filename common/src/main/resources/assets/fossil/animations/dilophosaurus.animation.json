@@ -2749,6 +2749,14 @@
 						"vector": ["math.sin(query.anim_time*720/0.75-120)*-5", "math.sin(query.anim_time*360/0.75+100)*-10", "math.sin(query.anim_time*360/0.75+100)*-3"]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.15": {
+					"effect": "step"
+				},
+				"0.55": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.dilophosaurus.sit_1": {
@@ -4028,6 +4036,14 @@
 					"rotation": {
 						"vector": ["math.sin(query.anim_time*360-120)*-5", "math.sin(query.anim_time*180+90)*-7.5", "math.sin(query.anim_time*180+90)*-3"]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"1.0": {
+					"effect": "step"
 				}
 			}
 		}

@@ -1119,7 +1119,9 @@
 						}
 					},
 					"position": {
-						"0.125": {"vector": [0, 0, 0]},
+						"0.125": {
+							"vector": [0, 0, 0]
+						},
 						"0.3333": {
 							"vector": [0, 1.5, 0]
 						},
@@ -1168,7 +1170,9 @@
 						}
 					},
 					"position": {
-						"0.625": {"vector": [0, 0, 0]},
+						"0.625": {
+							"vector": [0, 0, 0]
+						},
 						"0.7083": {
 							"vector": [0, "math.sin(query.anim_time*720/0.25)*-0.05", 0]
 						},
@@ -1369,6 +1373,14 @@
 					"rotation": {
 						"vector": ["-10+math.sin(query.anim_time*360+30)*-7.5", 0, 0]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
 				}
 			}
 		},
@@ -2312,6 +2324,14 @@
 					"rotation": {
 						"vector": ["math.sin(query.anim_time*360-30)*-5", "math.sin(query.anim_time*180-30)*-7.5", 0]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.375": {
+					"effect": "step"
+				},
+				"1.4167": {
+					"effect": "step"
 				}
 			}
 		},

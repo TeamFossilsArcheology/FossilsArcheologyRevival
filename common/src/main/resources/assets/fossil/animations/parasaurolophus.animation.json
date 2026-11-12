@@ -1550,6 +1550,14 @@
 						"vector": ["-47.7822-math.cos(query.anim_time*90*4*2-90)*12", 3.44695, -5.17462]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.25": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.parasaurolophus.sit": {
@@ -3959,6 +3967,14 @@
 							"vector": [-41.38, 0, 0]
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.75": {
+					"effect": "step"
+				},
+				"2.0": {
+					"effect": "step"
 				}
 			}
 		}

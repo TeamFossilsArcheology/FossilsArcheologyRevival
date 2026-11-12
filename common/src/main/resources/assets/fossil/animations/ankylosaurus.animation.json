@@ -3837,6 +3837,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0833": {
+					"effect": "step"
+				},
+				"0.625": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.ankylosaurus.sit": {
@@ -5747,8 +5755,15 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.3333": {
+					"effect": "step"
+				},
+				"1.3333": {
+					"effect": "step"
+				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }
