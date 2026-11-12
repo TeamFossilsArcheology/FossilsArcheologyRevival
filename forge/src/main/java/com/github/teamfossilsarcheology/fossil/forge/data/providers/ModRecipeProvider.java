@@ -356,7 +356,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 if (type.embryoItem != null) {
                     analyzed(type.embryoItem).addOutput(type.dnaItem, 100).save(consumer);
                 }*/
+                if (info.posterItem != null && info.dnaItem != null) {
+                    ShapelessRecipeBuilder.shapeless(info.posterItem).requires(BLANK_POSTER.get()).requires(info.dnaItem).unlockedBy("has_dna",
+                            RecipeProvider.has(info.dnaItem)).save(consumer);
+                }
             }
+            ShapelessRecipeBuilder.shapeless(FAILURESAURUS_POSTER.get()).requires(BLANK_POSTER.get()).requires(FAILURESAURUS_FLESH.get()).unlockedBy("has_dna",
+                    RecipeProvider.has(FAILURESAURUS_FLESH.get())).save(consumer);
+            ShapedRecipeBuilder.shaped(BLANK_POSTER.get()).define('R', Items.RED_DYE).define('G', Items.GREEN_DYE).define('B', Items.BLUE_DYE)
+                    .define('C', Items.CLAY_BALL).define('L', Items.LEATHER)
+                    .pattern("CLC")
+                    .pattern("RGB")
+                    .pattern("CLC")
+                    .unlockedBy("has_clay", RecipeProvider.has(Items.CLAY_BALL)).save(consumer);
             for (VanillaEntityInfo info : values()) {
                 failuresaurusFlesh.addOutput(info.dnaItem, failuresaurusDNAChance);
             }
