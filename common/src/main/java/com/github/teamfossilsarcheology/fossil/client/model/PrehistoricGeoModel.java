@@ -4,7 +4,6 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming.Mosasaurus;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.client.Minecraft;
@@ -52,14 +51,13 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
 
         if (animatable.data().riding().canBeRidden() && animatable.isVehicle()) {
             ClientRidingSystem ridingSystem = animatable.ridingSystem;
-            final float maxRotation = 45;
+            float maxRotation = 45;
             float delta = -Util.clampedMap(ridingSystem.getHeadRotationDelta(partial), maxRotation, 1);
             molangParser.setValue("head_delta_y", () -> delta);
-            float deltaTail = -Util.clampedMap(ridingSystem.getTailRotationDelta(partial), maxRotation, 1);
+            //TODO: Because tail rotations are delayed the maxRotation is never actually reached. For now just lowered it slightly
+            float deltaTail = -Util.clampedMap(ridingSystem.getTailRotationDelta(partial), maxRotation - 5, 1);
             molangParser.setValue("tail_delta_y", () -> deltaTail);
-            if (animatable instanceof Mosasaurus) {
-                molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
-            }
+            molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
         }
         super.setCustomAnimations(animatable, instanceId, animationEvent);
     }

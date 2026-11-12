@@ -1470,6 +1470,41 @@
 				}
 			}
 		},
+		"animation.liopleurodon.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"pitch_root": {
+					"rotation": {
+						"vector": ["-rider_rot_x", 0, 0]
+					}
+				},
+				"Tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				},
+				"Tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-20", 0]
+					}
+				},
+				"tailFinLower": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*-20", 0]
+					}
+				},
+				"Neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*20", 0]
+					}
+				},
+				"Head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*15", 0]
+					}
+				}
+			}
+		},
 		"animation.liopleurodon.swim": {
 			"loop": true,
 			"animation_length": 3.75,
@@ -1837,6 +1872,5 @@
 				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

@@ -840,6 +840,61 @@
 				}
 			}
 		},
+		"animation.ceratosaurus.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*10", 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*15", "head_delta_y*5"]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", "head_delta_y*-5"]
+					}
+				},
+				"leftUpperArm": {
+					"rotation": {
+						"vector": ["-head_delta_y*5", 0, 0]
+					}
+				},
+				"leftLowerArm": {
+					"rotation": {
+						"vector": ["-head_delta_y*-5", 0, 0]
+					}
+				},
+				"rightUpperArm": {
+					"rotation": {
+						"vector": ["-head_delta_y*5", 0, 0]
+					}
+				},
+				"rightLowerArm": {
+					"rotation": {
+						"vector": ["-head_delta_y*-5", 0, 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				}
+			}
+		},
 		"animation.ceratosaurus.run": {
 			"loop": true,
 			"animation_length": 0.75,

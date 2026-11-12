@@ -2247,6 +2247,46 @@
 				}
 			}
 		},
+		"animation.sarcosuchus.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"pitch_root": {
+					"rotation": {
+						"vector": ["-rider_rot_x", 0, 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*25", 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-5", 0]
+					}
+				},
+				"tail4": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				}
+			}
+		},
 		"animation.sarcosuchus.run": {
 			"loop": true,
 			"animation_length": 0.6667,

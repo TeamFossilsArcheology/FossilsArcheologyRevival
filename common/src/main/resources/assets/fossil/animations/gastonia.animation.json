@@ -1360,6 +1360,44 @@
 				}
 			}
 		},
+		"animation.gastonia.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*15", "head_delta_y*5"]
+					},
+					"position": {
+						"vector": ["-head_delta_y", 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", "head_delta_y*-5"]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*-15", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				}
+			}
+		},
 		"animation.gastonia.run": {
 			"loop": true,
 			"animation_length": 1.5,
@@ -4649,10 +4687,9 @@
 					}
 				},
 				"lowerBody_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
+					"rotation": {
+						"vector": [0, 0, 0.01]
 					},
-					"rotation": [0, 0, 0.01],
 					"position": {
 						"vector": [0, 3.4, 1]
 					},
@@ -4661,9 +4698,6 @@
 					}
 				},
 				"tail1_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
 					"rotation": {
 						"vector": [-13, 0, 0]
 					},
@@ -4801,9 +4835,6 @@
 					}
 				},
 				"lowerBody_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
 					"rotation": {
 						"vector": [0, 0, 0]
 					},
@@ -4815,9 +4846,6 @@
 					}
 				},
 				"tail1_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
 					"rotation": {
 						"vector": [-13, 0, 0]
 					},

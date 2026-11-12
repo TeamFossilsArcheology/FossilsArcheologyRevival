@@ -2584,6 +2584,56 @@
 				}
 			}
 		},
+		"animation.diplodocus.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-5", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-5", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-5", 0]
+					}
+				},
+				"tail4": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-5", 0]
+					}
+				},
+				"tail5": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-5", 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck1": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck2": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck3": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				}
+			}
+		},
 		"animation.diplodocus.run": {
 			"loop": true,
 			"animation_length": 2.25,

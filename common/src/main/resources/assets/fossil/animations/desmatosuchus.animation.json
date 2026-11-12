@@ -3562,6 +3562,36 @@
 				}
 			}
 		},
+		"animation.desmatosuchus.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"upperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*15", "head_delta_y*5"]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", "head_delta_y*-5"]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				}
+			}
+		},
 		"animation.desmatosuchus.run": {
 			"loop": true,
 			"animation_length": 0.83,

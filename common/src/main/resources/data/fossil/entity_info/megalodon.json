@@ -21,7 +21,7 @@
   },
   "riding": {
     "canBeRidden": true,
-    "moveCamera": false
+    "moveCamera": true
   },
   "adultAgeDays": 13,
   "teenAgeDays": 7,

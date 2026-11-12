@@ -21,7 +21,7 @@
     "knockBackResistanceMax": 1.0
   },
   "riding": {
-    "canBeRidden": true,
+    "canBeRidden": false,
     "moveCamera": false
   },
   "adultAgeDays": 10,

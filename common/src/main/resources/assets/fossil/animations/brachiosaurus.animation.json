@@ -2660,6 +2660,46 @@
 				}
 			}
 		},
+		"animation.brachiosaurus.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"UpperBody": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*5", 0]
+					}
+				},
+				"Neck1": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*7.5", 0]
+					}
+				},
+				"Neck2": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*7.5", 0]
+					}
+				},
+				"Neck3": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*7.5", 0]
+					}
+				},
+				"Tail": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"Tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"Tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				}
+			}
+		},
 		"animation.brachiosaurus.sit": {
 			"loop": true,
 			"animation_length": 12,

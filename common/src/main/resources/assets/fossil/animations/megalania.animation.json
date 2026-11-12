@@ -653,6 +653,41 @@
 				}
 			}
 		},
+		"animation.megalania.ride_rotation": {
+			"loop": true,
+			"bones": {
+				"chest1": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*17.5", 0]
+					}
+				},
+				"neck1": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*20", 0]
+					}
+				},
+				"Head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*10", "head_delta_y*2"]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-10", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "-tail_delta_y*-15", 0]
+					}
+				}
+			}
+		},
 		"animation.megalania.run": {
 			"loop": true,
 			"animation_length": 1.05,

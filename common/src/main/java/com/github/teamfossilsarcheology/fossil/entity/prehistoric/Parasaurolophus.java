@@ -125,6 +125,9 @@ public class Parasaurolophus extends Prehistoric {
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        if (data().riding().canBeRidden()) {
+            data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
+        }
         registerEatController(data);
     }
 
