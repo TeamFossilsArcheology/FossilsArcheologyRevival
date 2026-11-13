@@ -28,9 +28,10 @@ public class FossilBlock extends Block {
         List<ItemStack> items = new ArrayList<>();
         int idx = builder.getLevel().random.nextInt(PrehistoricEntityInfo.entitiesWithBones().size());
         PrehistoricEntityInfo info = PrehistoricEntityInfo.entitiesWithBones().get(idx);
-        builder = builder
-                .withDynamicDrop(ModItemTags.SKULL_BONES.location(), (a, c) -> c.accept(new ItemStack(info.skullBoneItem)))
-                .withDynamicDrop(ModItemTags.UNIQUE_BONES.location(), (a, c) -> c.accept(new ItemStack(info.uniqueBoneItem)));
+        builder = builder.withDynamicDrop(ModItemTags.UNIQUE_BONES.location(), (a, c) -> c.accept(new ItemStack(info.uniqueBoneItem)));
+        if (info.skullBoneItem != null) {
+            builder = builder.withDynamicDrop(ModItemTags.SKULL_BONES.location(), (a, c) -> c.accept(new ItemStack(info.skullBoneItem)));
+        }
         Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments( builder.getParameter(LootContextParams.TOOL));
         int count = 1;
         int fortune = enchantments.getOrDefault(Enchantments.BLOCK_FORTUNE, 0);

@@ -26,7 +26,7 @@ public class ModEntityLootTables extends EntityLoot {
     @Override
     protected void addTables() {
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
-            if (info.hasBones()) {
+            if (info.hasBones() && info.skullBoneItem != null) {
                 add(FossilMod.location("entities/" + info.resourceName), defaultLoot(info));
             } else if (info.uniqueBoneItem != null) {
                 var meat = LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(info.foodItem)

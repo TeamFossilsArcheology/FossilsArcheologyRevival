@@ -154,9 +154,9 @@ public enum PrehistoricEntityInfo implements EntityInfo {
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             ModItems.ITEMS.register(info.resourceName + "_dna", () -> new DNAItem(info)).listen(item -> info.dnaItem = item);
             if (info.hasBones()) {
-                DinoBoneItem.registerItem("bone_skull", info, item -> info.skullBoneItem = item);
-                DinoBoneItem.registerItem("bone_unique", info, item -> info.uniqueBoneItem = item);
-            } else if (info == MEGALODON) {
+                if (info != MEGALODON && info != HYBODUS) {
+                    DinoBoneItem.registerItem("bone_skull", info, item -> info.skullBoneItem = item);
+                }
                 DinoBoneItem.registerItem("bone_unique", info, item -> info.uniqueBoneItem = item);
             }
             if (info.mobType == FISH || info.mobType == DINOSAUR_FISH) {
@@ -264,7 +264,7 @@ public enum PrehistoricEntityInfo implements EntityInfo {
     }
 
     public boolean hasBones() {
-        return timePeriod != CURRENT && mobType != FISH && mobType != ARTHROPOD && this != MEGALODON && this != AQUILOLAMNA && this != HYBODUS;
+        return timePeriod != CURRENT && mobType != FISH && mobType != ARTHROPOD && this != AQUILOLAMNA;
     }
 
     public boolean isViviparousAquatic() {

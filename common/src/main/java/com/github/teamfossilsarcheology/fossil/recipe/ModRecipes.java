@@ -49,15 +49,19 @@ public class ModRecipes {
     }
 
     public static void initRecipes() {
-        for (PrehistoricEntityInfo info : PrehistoricEntityInfo.entitiesWithBones()) {
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.skullBoneItem)
-                    .addOutput(Items.BONE_MEAL, 25)
-                    .addOutput(Items.BONE, 30)
-                    .addOutput(info.dnaItem, 45));
-            registerAnalyzer(new AnalyzerRecipe.Builder(info.uniqueBoneItem)
-                    .addOutput(Items.BONE_MEAL, 25)
-                    .addOutput(Items.BONE, 30)
-                    .addOutput(info.dnaItem, 45));
+        for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
+            if (info.skullBoneItem != null) {
+                registerAnalyzer(new AnalyzerRecipe.Builder(info.skullBoneItem)
+                        .addOutput(Items.BONE_MEAL, 25)
+                        .addOutput(Items.BONE, 30)
+                        .addOutput(info.dnaItem, 45));
+            }
+            if (info.uniqueBoneItem != null) {
+                registerAnalyzer(new AnalyzerRecipe.Builder(info.uniqueBoneItem)
+                        .addOutput(Items.BONE_MEAL, 25)
+                        .addOutput(Items.BONE, 30)
+                        .addOutput(info.dnaItem, 45));
+            }
         }
         registerAnalyzer(new AnalyzerRecipe.Builder(PrehistoricEntityInfo.MEGALODON.uniqueBoneItem)
                 .addOutput(Items.BONE_MEAL, 30)
