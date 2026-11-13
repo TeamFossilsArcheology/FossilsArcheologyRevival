@@ -2,7 +2,6 @@ package com.github.teamfossilsarcheology.fossil.forge.mixin;
 
 import com.github.teamfossilsarcheology.fossil.client.model.PrehistoricAnimatableModel;
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationProcessorOverride;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import org.apache.commons.lang3.tuple.Pair;
@@ -43,7 +42,7 @@ public abstract class AnimationProcessorMixin<T extends IAnimatable> {
     @Inject(method = "tickAnimation", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/core/manager/AnimationData;getAnimationControllers()Ljava/util/Map;"))
     private void tickAdditiveAnimations(IAnimatable entity, int uniqueID, double seekTime, AnimationEvent<T> event, MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci,
                                        @Local AnimationData manager, @Local(name = "modelTracker") Map<String, DirtyTracker> modelTracker, @Local(name = "boneSnapshots") Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
-        if (entity instanceof PrehistoricAnimatable<?>) {
+        if (animatedModel instanceof PrehistoricAnimatableModel<?>) {
             AnimationProcessorOverride.tickAdditiveAnimations(seekTime, event, reloadAnimations, modelRendererList, parser, crashWhenCantFindBone, manager, modelTracker, boneSnapshots);
         }
     }

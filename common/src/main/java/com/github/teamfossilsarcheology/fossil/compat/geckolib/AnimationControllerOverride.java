@@ -50,26 +50,26 @@ public class AnimationControllerOverride {
             assert boneSnapshot != null : "Bone snapshot was null";
             BoneAnimationQueue boneAnimationQueue = boneAnimationQueues.get(boneName);
 
-            boneAnimationQueue.positionXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.positionOffsetX - initialSnapshot.positionOffsetX, 0));
-            boneAnimationQueue.positionYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.positionOffsetY - initialSnapshot.positionOffsetY, 0));
-            boneAnimationQueue.positionZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.positionOffsetZ - initialSnapshot.positionOffsetZ, 0));
-
             boneAnimationQueue.rotationXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
                     boneSnapshot.rotationValueX - initialSnapshot.rotationValueX, 0));
             boneAnimationQueue.rotationYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
                     boneSnapshot.rotationValueY - initialSnapshot.rotationValueY, 0));
             boneAnimationQueue.rotationZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.rotationValueY - initialSnapshot.rotationValueY, 0));
+                    boneSnapshot.rotationValueZ - initialSnapshot.rotationValueZ, 0));
+
+            boneAnimationQueue.positionXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
+                    boneSnapshot.positionOffsetX, 0));
+            boneAnimationQueue.positionYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
+                    boneSnapshot.positionOffsetY, 0));
+            boneAnimationQueue.positionZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
+                    boneSnapshot.positionOffsetZ, 0));
 
             boneAnimationQueue.scaleXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.scaleValueX - initialSnapshot.scaleValueX, 1));
-            boneAnimationQueue.scaleXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.scaleValueY - initialSnapshot.scaleValueY, 1));
-            boneAnimationQueue.scaleXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.scaleValueZ - initialSnapshot.scaleValueZ, 1));
+                    boneSnapshot.scaleValueX, 1));
+            boneAnimationQueue.scaleYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
+                    boneSnapshot.scaleValueY, 1));
+            boneAnimationQueue.scaleZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
+                    boneSnapshot.scaleValueZ, 1));
         }
     }
 
