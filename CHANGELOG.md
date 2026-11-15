@@ -5,8 +5,8 @@
 
 Both of these changes will not be reversible when downgrading
 
-### Added
-#### Mobs
+## Added
+### Mobs
 - Added 7 new mesozoic creatures
   - Acrocanthosaurus
   - Desmatosuchus
@@ -33,7 +33,7 @@ Both of these changes will not be reversible when downgrading
   - Trilobite variants
   - Tyrannosaurus
 
-#### Items
+### Items
 - Added new prehistoric posters for 33 mobs
 - Added Scarab Armor
   - Stats: Durability between diamond and netherite. Otherwise, slightly weaker than diamond 
@@ -44,7 +44,7 @@ Both of these changes will not be reversible when downgrading
   - Capable of piercing the hide of an apex creature (see Mechanics)
 - whip removal (not yet done)
 
-#### Mechanics
+### Mechanics
 #### Riding
 - The riding system has been fully reworked
 - Bigger mobs now have a larger turning radius and take longer to accelerate
@@ -64,53 +64,54 @@ Both of these changes will not be reversible when downgrading
   - When not flying the mob will enter a gliding state. This works similar to elytra flying
   - The fly down and fly up keybindings have been removed
 - Fixed some visual glitches
-##### Scarab gear
+#### Scarab gear
 - Apex mobs now block projectiles not from shot a Scarab Bow or that have low piercing
   - The same is true for Triceratops and Pachyrhinosaurus if they are shot from the front
 - The max level of enchantments on Scarab Gear has been increased by 1
   - This can be achieved naturally through the enchanting table (but only if the math works out. Enchantment math is weird so no guarantees) 
   - or by combining 2 items in the anvil.
 
-#### Textures
+### Textures
 - All mobs with sleeping textures will now periodically blink
 - Added 6 new mystery variants
 
-#### Misc
+### Misc
 - Added new advancements that should help introduce some of the new features
 - Added an icon in the dinopedia for mobs that can be ridden
 - Added properly placed sound effects when a mob is walking or flying
 - The displayed skeleton of the fossil entity can now be changed by right-clicking it with the unique bone of a mob
 
-### Changed
+## Changed
 
-#### Blocks
+### Blocks
 - Some Sifter recipes no longer produce sand
 - Some analyzer recipes for vanilla items have reduced drop rates of dna
 
-#### Items
+### Items
 - All bones except for the skull and unique bone have been removed. **All removed bone items will be turned into regular bones**
 - The unique bone can now be used to change the skeleton displayed by a fossil entity
 - Most spawn eggs have new colors matching the colors of the F&A dino eggs
 - Lowered the piercing level of javelins. From 16 across all tiers to 1, 2, 4, 6, 8, 16
 
-#### Mobs
+### Mobs
 - Aquilolamna is now a passive feeder
 - Halved the damage taken from grab attacks
 - Changed the eye height and swim height of most mobs
 - Mobs now have an improved algorithm for finding food blocks
 - Mobs that are too hungry can no longer be ridden
+- The White Sturgeon and Beluga Sturgeon can spawn in different sizes
 
-#### Animations
+### Animations
 - Eating animations can now play on top of other animations like walking
 - Fixed multiple issues with animation transitions and additive animations. These should now run smoother
 - The walking animation speed of a ridden mob is now properly lined up with its movement speed
 
-#### Misc
+### Misc
 - Various changes to bounding box sizes
 - It is no longer possible to place blocks in the Anu Lair before defeating Anu
 - Almost all texture and sound files have been optimized with [PackSquash](https://github.com/ComunidadAylas/PackSquash) and as a result the file size has been reduced from 29MB to 20MB
 
-### Fixed
+## Fixed
 - Berry items not placing their bush
 - Fixed some blocks having incorrect particles
 - Blocks without a BlockItem will no longer show up as air in the dinopedia
@@ -135,7 +136,7 @@ Both of these changes will not be reversible when downgrading
 - The player can no longer fall while dismounting from a large mob
 - Outdated player configs now properly update their outdated values
 
-### Internal/datapack/resourcepack
+## Internal/datapack/resourcepack
 - Sleeping textures have been cropped to the size of the head cube
 - Each mob is now expected to have only one cube in its `head` (or `eyes`) bone (otherwise don't use cropped sleeping textures)
 - Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and the other renames the sturgeon
@@ -150,5 +151,5 @@ Both of these changes will not be reversible when downgrading
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
 
-### Mod Compatibility
+## Mod Compatibility
 - Farmers delight compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored

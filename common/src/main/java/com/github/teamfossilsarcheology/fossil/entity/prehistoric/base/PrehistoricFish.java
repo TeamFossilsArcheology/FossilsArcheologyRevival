@@ -38,6 +38,7 @@ import java.util.Random;
 public abstract class PrehistoricFish extends AbstractFish implements PrehistoricAnimatable<PrehistoricFish>, PrehistoricDebug {
     public static final EntityDataAccessor<CompoundTag> DEBUG = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Boolean> BABY = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.FLOAT);
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
     private final ResourceLocation animationLocation;
     private final AnimationLogic<PrehistoricFish> animationLogic = new AnimationLogic<>(this);
@@ -69,6 +70,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         tag.putBoolean("disableMoveAI", false);
         tag.putBoolean("disableLookAI", false);
         entityData.define(DEBUG, tag);
+        entityData.define(SCALE, 1f);
     }
 
     @NotNull
@@ -129,6 +131,15 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     public void setAge(int age) {
         this.age = age;
         entityData.set(BABY, age < 0);
+    }
+
+    @Override
+    public float getScale() {
+        return entityData.get(SCALE) * super.getScale();
+    }
+
+    public void setScale(float scale) {
+        entityData.set(SCALE, scale);
     }
 
     @Override
@@ -204,7 +215,12 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         } else {
             setAge(0);
         }
+        setScale(calculateRandomScale());
         return super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
+    }
+
+    protected float calculateRandomScale() {
+        return 1;
     }
 
     @Override
