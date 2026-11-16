@@ -95,7 +95,7 @@ public class ModEntities {
     public static final RegistrySupplier<EntityType<Sauropelta>> SAUROPELTA = registerDino("sauropelta", Sauropelta::new, 1.3f, 1.5f);
     public static final RegistrySupplier<EntityType<ShovelnoseSturgeon>> SHOVELNOSE_STURGEON = registerFish("shovelnose_sturgeon", ShovelnoseSturgeon::new, 1.4f, 0.5f);
     public static final RegistrySupplier<EntityType<Smilodon>> SMILODON = registerDino("smilodon", Smilodon::new, 1.2f, 1.4f);
-    public static final RegistrySupplier<EntityType<Spinosaurus>> SPINOSAURUS = registerDino("spinosaurus", Spinosaurus::new, 1.1f, 1.3f);
+    public static final RegistrySupplier<EntityType<Spinosaurus>> SPINOSAURUS = registerDino("spinosaurus", Spinosaurus::new, 1.3f, 1.5f);
     public static final RegistrySupplier<EntityType<Stegosaurus>> STEGOSAURUS = registerDino("stegosaurus", Stegosaurus::new, 1.4f, 1.8f);
     public static final RegistrySupplier<EntityType<Tenontosaurus>> TENONTOSAURUS = registerDino("tenontosaurus", Tenontosaurus::new, 0.9f, 1.25f);
     public static final RegistrySupplier<EntityType<Therizinosaurus>> THERIZINOSAURUS = registerDino("therizinosaurus", Therizinosaurus::new, 1.1f, 1.5f);

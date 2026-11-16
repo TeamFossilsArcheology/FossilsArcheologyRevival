@@ -49,7 +49,7 @@
     }
 
     function findDemoValue(name) {
-        let demo = Animation.all.find(a => a.name.toLowerCase() === name + "speeddemo");
+        let demo = Animation.all.find(a => a.name.toLowerCase().includes(name + "speeddemo"));
         if (typeof demo === "undefined") {
             return;
         }
@@ -164,7 +164,7 @@
         icon: 'fa-cubes',
         description: 'Export additional animation information for F&A mobs',
         tags: ["Minecraft: Java Edition"],
-        version: '1.0.0',
+        version: '1.0.1',
         variant: 'desktop',
     
         onload() {
