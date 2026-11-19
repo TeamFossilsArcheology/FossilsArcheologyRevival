@@ -45,6 +45,11 @@ public abstract class FAEnergyStorage extends EnergyStorage implements CommonEne
     }
 
     @Override
+    public void insertEnergy(int maxInsert) {
+        receiveEnergy(maxInsert, false);
+    }
+
+    @Override
     public void extractEnergy(int maxExtract) {
         extractEnergy(maxExtract, false);
     }

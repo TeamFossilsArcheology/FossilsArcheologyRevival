@@ -15,16 +15,58 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class MachineContainerBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, Container {
+    public static final int LIT_TIME = 0;
+    public static final int LIT_DURATION = 1;
+    public static final int COOKING_PROGRESS = 2;
+    public static final int COOKING_TOTAL_TIME = 3;
     protected int litTime; //fuel goes from x to 0
     protected int litDuration; //fuel x
     protected int cookingProgress; //item goes from 0 to x
     protected int cookingTotalTime; //item x
+    private final ContainerData dataAccess = new ContainerData() {
+
+        @Override
+        public int get(int index) {
+            switch (index) {
+                case LIT_TIME -> {
+                    return litTime;
+                }
+                case LIT_DURATION -> {
+                    return litDuration;
+                }
+                case COOKING_PROGRESS -> {
+                    return cookingProgress;
+                }
+                case COOKING_TOTAL_TIME -> {
+                    return cookingTotalTime;
+                }
+            }
+            return 0;
+        }
+
+        @Override
+        public void set(int index, int value) {
+            switch (index) {
+                case LIT_TIME -> litTime = value;
+                case LIT_DURATION -> litDuration = value;
+                case COOKING_PROGRESS -> cookingProgress = value;
+                case COOKING_TOTAL_TIME -> cookingTotalTime = value;
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return 4;
+        }
+    };
 
     protected MachineContainerBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
         super(blockEntityType, blockPos, blockState);
     }
 
-    public abstract ContainerData getDataAccess();
+    public ContainerData getDataAccess() {
+        return dataAccess;
+    }
 
     @Override
     public void load(CompoundTag tag) {

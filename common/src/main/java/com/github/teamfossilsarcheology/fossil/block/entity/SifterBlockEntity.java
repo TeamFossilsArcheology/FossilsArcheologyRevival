@@ -12,7 +12,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -21,33 +20,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class SifterBlockEntity extends MachineContainerBlockEntity {
-
     private static final int[] SLOTS_FOR_UP = new int[]{0}; //Input
     private static final int[] SLOTS_FOR_DOWN = new int[]{1, 2, 3, 4, 5}; //Output
-    private final ContainerData dataAccess = new ContainerData() {
-
-        @Override
-        public int get(int index) {
-            switch (index) {
-                case 0 -> {
-                    return cookingProgress;
-                }
-            }
-            return 0;
-        }
-
-        @Override
-        public void set(int index, int value) {
-            switch (index) {
-                case 0 -> cookingProgress = value;
-            }
-        }
-
-        @Override
-        public int getCount() {
-            return 1;
-        }
-    };
     protected NonNullList<ItemStack> items = NonNullList.withSize(6, ItemStack.EMPTY);
 
     public SifterBlockEntity(BlockPos blockPos, BlockState blockState) {
@@ -56,11 +30,6 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
 
     public static BlockEntity get(BlockPos pos, BlockState state) {
         return new SifterBlockEntity(pos, state);
-    }
-
-    @Override
-    public ContainerData getDataAccess() {
-        return dataAccess;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SifterBlockEntity blockEntity) {
@@ -156,7 +125,7 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
 
     @Override
     protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
-        return new SifterMenu(containerId, inventory, this, dataAccess);
+        return new SifterMenu(containerId, inventory, this, getDataAccess());
     }
 
     @Override

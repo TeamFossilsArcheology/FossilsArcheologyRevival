@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.inventory;
 
+import com.github.teamfossilsarcheology.fossil.block.entity.CultureVatBlockEntity;
 import com.github.teamfossilsarcheology.fossil.recipe.CultureVatRecipe;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
@@ -129,19 +130,28 @@ public class CultureVatMenu extends AbstractContainerMenu {
     }
 
     public int getFuelTime() {
-        return containerData.get(0);
-    }
-
-    public int getTotalFuelTime() {
-        return containerData.get(1);
-    }
-
-    public int getCultivationTime() {
-        return containerData.get(2);
+        return containerData.get(CultureVatBlockEntity.LIT_TIME);
     }
 
     public int getStoredEnergy() {
-        return containerData.get(3);
+        return containerData.get(CultureVatBlockEntity.ENERGY_STORAGE);
+    }
+
+    public int getLitProgress(int guiSize) {
+        int i = containerData.get(CultureVatBlockEntity.LIT_DURATION);
+        if (i == 0) {
+            i = 1;
+        }
+        return containerData.get(CultureVatBlockEntity.LIT_TIME) * guiSize / i;
+    }
+
+    public int getBurnProgress(int guiSize) {
+        int i = containerData.get(CultureVatBlockEntity.COOKING_PROGRESS);
+        int j = containerData.get(CultureVatBlockEntity.COOKING_TOTAL_TIME);
+        if (j == 0 || i == 0) {
+            return 0;
+        }
+        return i * guiSize / j;
     }
 
     @Override

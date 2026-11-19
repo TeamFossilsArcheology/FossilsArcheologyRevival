@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.inventory;
 
+import com.github.teamfossilsarcheology.fossil.block.entity.SifterBlockEntity;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -39,7 +40,7 @@ public class SifterMenu extends AbstractContainerMenu {
     }
 
     public int getSiftProgress() {
-        return containerData.get(0);
+        return containerData.get(SifterBlockEntity.COOKING_PROGRESS);
     }
 
     @Override

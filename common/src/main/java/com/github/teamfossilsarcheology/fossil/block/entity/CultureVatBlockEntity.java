@@ -19,7 +19,6 @@ import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,41 +30,6 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     private static final int[] SLOTS_FOR_UP = new int[]{CultureVatMenu.INPUT_SLOT_ID}; //Input
     private static final int[] SLOTS_FOR_SIDES = new int[]{CultureVatMenu.INPUT_SLOT_ID, CultureVatMenu.FUEL_SLOT_ID}; //Input, Fuel
     private static final int[] SLOTS_FOR_DOWN = new int[]{CultureVatMenu.OUTPUT_SLOT_ID}; //Output
-    private final ContainerData dataAccess = new ContainerData() {
-
-        @Override
-        public int get(int index) {
-            switch (index) {
-                case 0 -> {
-                    return litTime;
-                }
-                case 1 -> {
-                    return litDuration;
-                }
-                case 2 -> {
-                    return cookingProgress;
-                }
-                case 3 -> {
-                    return energyStorage.getEnergy();
-                }
-            }
-            return 0;
-        }
-
-        @Override
-        public void set(int index, int value) {
-            switch (index) {
-                case 0 -> litTime = value;
-                case 1 -> litDuration = value;
-                case 2 -> cookingProgress = value;
-            }
-        }
-
-        @Override
-        public int getCount() {
-            return 4;
-        }
-    };
     protected NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
     private ItemStack fuel = ItemStack.EMPTY;
 
@@ -75,11 +39,6 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
 
     public static int getItemFuelTime(ItemStack stack) {
         return ModRecipes.getCultureVatFuelValue(stack.getItem());
-    }
-
-    @Override
-    public ContainerData getDataAccess() {
-        return dataAccess;
     }
 
     @Override
@@ -143,7 +102,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
             energyStorage.extractEnergy(FossilConfig.getInt(FossilConfig.MACHINE_ENERGY_USAGE));
         }
         if (litTime == 0 && cookingProgress > 0 || litTime > 0 && cookingProgress > 0 && !canProcess(fuel)) {
-            cookingProgress = Mth.clamp(cookingProgress - 2, 0, CultureVatMenu.CULTIVATION_DURATION);
+            cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
         }
 
         if (wasFueled != litTime > 0) {
@@ -235,7 +194,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
 
     @Override
     protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
-        return new CultureVatMenu(containerId, inventory, this, dataAccess);
+        return new CultureVatMenu(containerId, inventory, this, getDataAccess());
     }
 
     @Override

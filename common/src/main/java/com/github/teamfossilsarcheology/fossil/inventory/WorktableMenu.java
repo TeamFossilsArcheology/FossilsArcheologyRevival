@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.inventory;
 
+import com.github.teamfossilsarcheology.fossil.block.entity.WorktableBlockEntity;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
 import net.minecraft.world.Container;
@@ -43,8 +44,8 @@ public class WorktableMenu extends AbstractContainerMenu {
     }
 
     public int getBurnProgress() {
-        int i = containerData.get(2);
-        int j = containerData.get(3);
+        int i = containerData.get(WorktableBlockEntity.COOKING_PROGRESS);
+        int j = containerData.get(WorktableBlockEntity.COOKING_TOTAL_TIME);
         if (j == 0 || i == 0) {
             return 0;
         }
@@ -52,15 +53,15 @@ public class WorktableMenu extends AbstractContainerMenu {
     }
 
     public boolean isLit() {
-        return containerData.get(0) > 0;
+        return containerData.get(WorktableBlockEntity.LIT_TIME) > 0;
     }
 
     public int getLitProgress() {
-        int i = containerData.get(1);
+        int i = containerData.get(WorktableBlockEntity.LIT_DURATION);
         if (i == 0) {
             i = 200;
         }
-        return containerData.get(0) * 14 / i;
+        return containerData.get(WorktableBlockEntity.LIT_TIME) * 14 / i;
     }
 
     @Override

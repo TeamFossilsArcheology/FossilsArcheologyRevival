@@ -14,7 +14,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,43 +24,11 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
 
     private static final int[] SLOTS_FOR_UP = new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8}; //Input
     private static final int[] SLOTS_FOR_DOWN = new int[]{9, 10, 11, 12}; //Output
-    private final ContainerData dataAccess = new ContainerData() {
-
-        @Override
-        public int get(int index) {
-            switch (index) {
-                case 0 -> {
-                    return cookingProgress;
-                }
-                case 1 -> {
-                    return energyStorage.getEnergy();
-                }
-            }
-            return 0;
-        }
-
-        @Override
-        public void set(int index, int value) {
-            switch (index) {
-                case 0 -> cookingProgress = value;
-            }
-        }
-
-        @Override
-        public int getCount() {
-            return 2;
-        }
-    };
     protected NonNullList<ItemStack> items = NonNullList.withSize(13, ItemStack.EMPTY);
     private int rawIndex = -1;
 
     public AnalyzerBlockEntity(BlockPos blockPos, BlockState blockState) {
         super(ModBlockEntities.ANALYZER.get(), blockPos, blockState);
-    }
-
-    @Override
-    public ContainerData getDataAccess() {
-        return dataAccess;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AnalyzerBlockEntity blockEntity) {
@@ -174,7 +141,7 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
 
     @Override
     protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
-        return new AnalyzerMenu(containerId, inventory, this, dataAccess);
+        return new AnalyzerMenu(containerId, inventory, this, getDataAccess());
     }
 
     @Override
