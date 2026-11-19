@@ -48,7 +48,10 @@ public class ForgeModEvents {
         if (Version.debugEnabled()) {
             event.register(HopperTests.class);
             event.register(MiscTests.class);
-            event.register(RecipeTests.class);
+            event.register(AnalyzerTests.class);
+            event.register(CultureVatTests.class);
+            event.register(SifterTests.class);
+            event.register(WorktableTests.class);
         }
     }
 
