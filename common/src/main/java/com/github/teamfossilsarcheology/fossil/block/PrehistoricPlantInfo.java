@@ -134,12 +134,20 @@ public enum PrehistoricPlantInfo {
         return plantBlock.get();
     }
 
+    public RegistrySupplier<? extends BushBlock> getPlantBlockSupplier() {
+        return plantBlock;
+    }
+
     public Item getFossilizedPlantSeedItem() {
         return fossilizedPlantSeedItem.get();
     }
 
     public FlowerSeedsItem getPlantSeedItem() {
         return plantSeedItem.get();
+    }
+
+    public RegistrySupplier<FlowerSeedsItem> getPlantSeedItemSupplier() {
+        return plantSeedItem;
     }
 
     public int berryAge() {

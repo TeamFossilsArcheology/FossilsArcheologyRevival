@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import dev.architectury.injectables.annotations.ExpectPlatform;
+import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.world.level.ItemLike;
 import org.apache.commons.lang3.NotImplementedException;
 
@@ -13,35 +14,39 @@ public class ComposterRegistry {
         float small = 0.3f;
         float medium = 0.5f;
         float big = 0.65F;
-        add(ModBlocks.CALAMITES_LEAVES.get(), small);
-        add(ModBlocks.CORDAITES_LEAVES.get(), small);
-        add(ModBlocks.MUTANT_TREE_LEAVES.get(), small);
-        add(ModBlocks.PALM_LEAVES.get(), small);
-        add(ModBlocks.SIGILLARIA_LEAVES.get(), small);
-        add(ModBlocks.TEMPSKYA_LEAF.get(), 0.5f);
-        add(ModBlocks.CALAMITES_SAPLING.get(), small);
-        add(ModBlocks.CORDAITES_SAPLING.get(), small);
-        add(ModBlocks.MUTANT_TREE_SAPLING.get(), small);
-        add(ModBlocks.PALM_SAPLING.get(), small);
-        add(ModBlocks.SIGILLARIA_SAPLING.get(), small);
-        add(ModBlocks.TEMPSKYA_SAPLING.get(), small);
+        addDelayed(ModBlocks.CALAMITES_LEAVES, small);
+        addDelayed(ModBlocks.CORDAITES_LEAVES, small);
+        addDelayed(ModBlocks.MUTANT_TREE_LEAVES, small);
+        addDelayed(ModBlocks.PALM_LEAVES, small);
+        addDelayed(ModBlocks.SIGILLARIA_LEAVES, small);
+        addDelayed(ModBlocks.TEMPSKYA_LEAF, 0.5f);
+        addDelayed(ModBlocks.CALAMITES_SAPLING, small);
+        addDelayed(ModBlocks.CORDAITES_SAPLING, small);
+        addDelayed(ModBlocks.MUTANT_TREE_SAPLING, small);
+        addDelayed(ModBlocks.PALM_SAPLING, small);
+        addDelayed(ModBlocks.SIGILLARIA_SAPLING, small);
+        addDelayed(ModBlocks.TEMPSKYA_SAPLING, small);
         for (PrehistoricPlantInfo value : PrehistoricPlantInfo.values()) {
-            if (value.getPlantSeedItem() != null) {
-                add(value.getPlantSeedItem(), small);
+            if (value.getPlantSeedItemSupplier() != null) {
+                addDelayed(value.getPlantSeedItemSupplier(), small);
             }
-            if (value.berryItem() != null && value.berryItem().isPresent()) {
-                add(value.berryItem().get(), small);
+            if (value.berryItem() != null) {
+                addDelayed(value.berryItem(), small);
             }
             switch (value.size) {
-                case SINGLE, SINGLE_GROWABLE, SINGLE_BERRY -> add(value.getPlantBlock().asItem(), medium);
-                case DOUBLE, DOUBLE_GROWABLE, DOUBLE_BERRY, FOUR -> add(value.getPlantBlock().asItem(), big);
+                case SINGLE, SINGLE_GROWABLE, SINGLE_BERRY -> addDelayed(value.getPlantBlockSupplier(), medium);
+                case DOUBLE, DOUBLE_GROWABLE, DOUBLE_BERRY, FOUR -> addDelayed(value.getPlantBlockSupplier(), big);
             }
-            if (value.getPlantBlock() != null) {
-                add(value.getPlantBlock().asItem(), medium);
+            if (value.getPlantBlockSupplier() != null) {
+                addDelayed(value.getPlantBlockSupplier(), medium);
             }
         }
-        add(ModItems.FERN_SEED.get(), small);
-        add(ModBlocks.FERNS.get(), small);
+        addDelayed(ModItems.FERN_SEED, small);
+        addDelayed(ModBlocks.FERNS, small);
+    }
+
+    private static void addDelayed(RegistrySupplier<? extends ItemLike> supplier, float value) {
+        supplier.listen(item -> add(item, value));
     }
 
     @ExpectPlatform
