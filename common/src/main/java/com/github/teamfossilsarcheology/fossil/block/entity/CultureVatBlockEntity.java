@@ -65,7 +65,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         if (FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY) && energyStorage.getEnergy() <= 0) {
             if (cookingProgress > 0) {
-                cookingProgress = Mth.clamp(cookingProgress - 2, 0, CultureVatMenu.CULTIVATION_DURATION);
+                cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
             }
             return;
         }
@@ -80,6 +80,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
         if (canProcess() && (litTime == 0 || (litTime > 0 && !canProcess(fuel)))) {
             ItemStack fuelStack = items.get(CultureVatMenu.FUEL_SLOT_ID);
             litDuration = litTime = getItemFuelTime(fuelStack);
+            cookingTotalTime = timeToSmelt(items.get(CultureVatMenu.INPUT_SLOT_ID), fuelStack);
             fuel = fuelStack.copy();
             if (litTime > 0) {
                 dirty = true;
@@ -92,7 +93,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
 
         if (litTime > 0 && canProcess(fuel)) {
             cookingProgress++;
-            if (cookingProgress >= CultureVatMenu.CULTIVATION_DURATION) {
+            if (cookingProgress >= cookingTotalTime) {
                 cookingProgress = 0;
                 createItem();
                 dirty = true;
@@ -180,6 +181,14 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
             }
             this.items.get(CultureVatMenu.INPUT_SLOT_ID).shrink(1);
         }
+    }
+
+    public int timeToSmelt(ItemStack input, ItemStack fuel) {
+        var recipe = ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
+        if (recipe != null) {
+            return recipe.getDuration();
+        }
+        return CultureVatMenu.CULTIVATION_DURATION;
     }
 
     @Override
