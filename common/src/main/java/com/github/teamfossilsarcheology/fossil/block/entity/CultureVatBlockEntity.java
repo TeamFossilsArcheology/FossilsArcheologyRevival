@@ -93,6 +93,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
 
         if (litTime > 0 && canProcess(fuel)) {
             cookingProgress++;
+            cookingTotalTime = timeToSmelt(items.get(CultureVatMenu.INPUT_SLOT_ID), fuel);
             if (cookingProgress >= cookingTotalTime) {
                 cookingProgress = 0;
                 createItem();

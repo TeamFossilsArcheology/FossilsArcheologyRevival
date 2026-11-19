@@ -105,6 +105,7 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
 
         if (litTime > 0 && canProcess(fuel)) {
             cookingProgress++;
+            cookingTotalTime = timeToSmelt(items.get(WorktableMenu.INPUT_SLOT_ID), fuel);
             if (cookingProgress >= cookingTotalTime) {
                 cookingProgress = 0;
                 createItem();
