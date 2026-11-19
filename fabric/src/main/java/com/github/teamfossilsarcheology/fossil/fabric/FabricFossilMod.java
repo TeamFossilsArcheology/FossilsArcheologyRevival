@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.fabric;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
+import com.github.teamfossilsarcheology.fossil.block.custom_blocks.ComposterRegistry;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.capabilities.fabric.ModCapabilitiesImpl;
 import com.github.teamfossilsarcheology.fossil.config.fabric.FossilConfigImpl;
@@ -59,6 +60,7 @@ public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityC
         ModPlacedFeatures.register();
         FabricModBiomes.register();
         ModRegistries.register();
+        ComposterRegistry.register();
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> FossilMod.syncData(player));
         ModBlockEntities.ANALYZER.listen(blockEntityType -> {
             EnergyStorage.SIDED.registerForBlockEntity((blockEntity, direction) -> (EnergyStorage) blockEntity.getEnergyStorage(), blockEntityType);

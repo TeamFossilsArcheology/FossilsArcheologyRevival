@@ -47,7 +47,7 @@ public enum PrehistoricPlantInfo {
     ZAMITES(Size.DOUBLE, Block.box(3, 0, 3, 13, 32, 13));
 
     private static List<PrehistoricPlantInfo> seedsCache;
-    private final Size size;
+    public final Size size;
     private final String resourceName;
     private final VoxelShape shape;
     private PrehistoricPlantInfo tallPlant;
@@ -154,7 +154,7 @@ public enum PrehistoricPlantInfo {
         return berryItem;
     }
 
-    enum Size {
+    public enum Size {
         SINGLE, DOUBLE, SINGLE_GROWABLE, DOUBLE_GROWABLE, FOUR, SINGLE_BERRY, DOUBLE_BERRY;
     }
 }
