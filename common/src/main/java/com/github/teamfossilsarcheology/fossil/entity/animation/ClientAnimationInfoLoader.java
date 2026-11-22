@@ -1,11 +1,13 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.compat.geckolib.JsonKeyFrameUtilsOverride;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMaps;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.resources.ResourceLocation;
@@ -13,6 +15,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import software.bernie.geckolib3.core.builder.Animation;
+import software.bernie.geckolib3.core.easing.EasingType;
 import software.bernie.geckolib3.core.keyframe.BoneAnimation;
 import software.bernie.geckolib3.core.keyframe.KeyFrame;
 import software.bernie.geckolib3.core.keyframe.VectorKeyFrameList;
@@ -127,7 +130,18 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
     }
 
     private List<KeyFrame<IValue>> reverseKeyFrames(List<KeyFrame<IValue>> list) {
-        return reverseList(list).stream().map(f -> new KeyFrame<>(f.getLength(), f.getEndValue(), f.getStartValue(), f.easingType, f.easingArgs)).toList();
+        return reverseList(list).stream().map(f -> new KeyFrame<>(f.getLength(), f.getEndValue(), f.getStartValue(), f.easingType, reverseEasingArgs(f))).toList();
+    }
+
+    /**
+     * Catmullrom frames store [p0, p3] as easing args. Reversing the segment swaps their roles. Returns a new list because the forward animation still uses the original one
+     * @see JsonKeyFrameUtilsOverride
+     */
+    private List<Double> reverseEasingArgs(KeyFrame<IValue> keyFrame) {
+        if (keyFrame.easingType != EasingType.CUSTOM || keyFrame.easingArgs == null || keyFrame.easingArgs.size() < 2) {
+            return keyFrame.easingArgs;
+        }
+        return DoubleArrayList.of(keyFrame.easingArgs.get(1), keyFrame.easingArgs.get(0));
     }
 
     private <T> List<T> reverseList(List<T> list) {
