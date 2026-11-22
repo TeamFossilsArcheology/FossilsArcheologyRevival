@@ -20,8 +20,10 @@ Both of these changes will not be reversible when downgrading
   - Longnose Gar (River)
   - Shovelnose Sturgeon (River)
   - Renamed Sturgeon to White Sturgeon
-- Reworked model and animations for 3 mobs
+  - Beluga and White Sturgeon now spawn in various sizes
+- Reworked model and animations for 4 mobs
   - Mosasaurus
+  - Spinosaurus
   - Triceratops
   - Tyrannosaurus
 - Added new sounds for these mobs:
@@ -86,6 +88,7 @@ Both of these changes will not be reversible when downgrading
 ### Blocks
 - Some Sifter recipes no longer produce sand
 - Some analyzer recipes for vanilla items have reduced drop rates of dna
+- Analyzer, Culture Vat and Sifter now have a duration field in its recipes like the Worktable. It can be used to override the default "cooking" duration
 
 ### Items
 - All bones except for the skull and unique bone have been removed. **All removed bone items will be turned into regular bones**
@@ -102,8 +105,10 @@ Both of these changes will not be reversible when downgrading
 - The White Sturgeon and Beluga Sturgeon can spawn in different sizes
 
 ### Animations
+- Added support for Catmull-Rom/Smooth easing in animations. GeckoLib only added this in version 4 so until now the 1.18.2 version only ran "limited" animations
 - Eating animations can now play on top of other animations like walking
 - Fixed multiple issues with animation transitions and additive animations. These should now run smoother
+- Fixed animations sometimes not looping
 - The walking animation speed of a ridden mob is now properly lined up with its movement speed
 
 ### Misc
@@ -116,6 +121,8 @@ Both of these changes will not be reversible when downgrading
 - Fixed some blocks having incorrect particles
 - Blocks without a BlockItem will no longer show up as air in the dinopedia
 - Wood logs now have the #logs_that_burn data tag
+- Plant blocks can now be added to the Composter
+- Worktable "cooking" duration now changes correctly on recipe change
 - Tar slimes now actually spawn from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
 - Villagers in our tent structures no longer spawn with fixed trades and poi sites
 - Fossil entities now properly sync their correct model and age on load
