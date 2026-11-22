@@ -69,13 +69,15 @@ public abstract class WithFuelRecipeBuilder implements RecipeBuilder {
         private final Ingredient fuel;
         private final ItemLike output;
         private final int duration;
+        private final int defaultDuration;
 
-        protected Result(ResourceLocation recipeLocation, Ingredient input, Ingredient fuel, ItemLike output, int duration) {
+        protected Result(ResourceLocation recipeLocation, Ingredient input, Ingredient fuel, ItemLike output, int duration, int defaultDuration) {
             this.recipeLocation = recipeLocation;
             this.input = input;
             this.fuel = fuel;
             this.output = output;
             this.duration = duration;
+            this.defaultDuration = defaultDuration;
         }
 
         @Override
@@ -83,7 +85,9 @@ public abstract class WithFuelRecipeBuilder implements RecipeBuilder {
             json.add("input", input.toJson());
             json.add("fuel", fuel.toJson());
             json.addProperty("result", Registry.ITEM.getKey(output.asItem()).toString());
-            json.addProperty("duration", duration);
+            if (duration != defaultDuration) {
+                json.addProperty("duration", duration);
+            }
         }
 
         @Override

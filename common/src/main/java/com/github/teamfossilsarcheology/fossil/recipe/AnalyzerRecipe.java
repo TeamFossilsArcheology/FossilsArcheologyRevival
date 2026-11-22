@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.inventory.AnalyzerMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -14,8 +15,8 @@ import java.util.TreeMap;
 
 public class AnalyzerRecipe extends MultiOutputAndSlotsRecipe {
 
-    public AnalyzerRecipe(ResourceLocation resourceLocation, Ingredient input, NavigableMap<Double, ItemStack> weightedOutputs) {
-        super(resourceLocation, input, weightedOutputs);
+    public AnalyzerRecipe(ResourceLocation resourceLocation, Ingredient input, NavigableMap<Double, ItemStack> weightedOutputs, int duration) {
+        super(resourceLocation, input, weightedOutputs, duration);
     }
 
     @Override
@@ -39,7 +40,7 @@ public class AnalyzerRecipe extends MultiOutputAndSlotsRecipe {
         public static final AnalyzerRecipe.Serializer INSTANCE = new AnalyzerRecipe.Serializer(AnalyzerRecipe::new);
 
         public Serializer(Constructor<AnalyzerRecipe> constructor) {
-            super(constructor);
+            super(constructor, AnalyzerMenu.DEFAULT_DURATION);
         }
     }
 
@@ -48,6 +49,7 @@ public class AnalyzerRecipe extends MultiOutputAndSlotsRecipe {
         public final ItemLike item;
         private final NavigableMap<Double, ItemStack> map = new TreeMap<>();
         private double total;
+        private int duration = AnalyzerMenu.DEFAULT_DURATION;
 
         public Builder(ItemLike item) {
             this.item = item;
@@ -59,8 +61,13 @@ public class AnalyzerRecipe extends MultiOutputAndSlotsRecipe {
             return this;
         }
 
+        public Builder duration(int duration) {
+            this.duration = duration;
+            return this;
+        }
+
         public AnalyzerRecipe build() {
-            return new AnalyzerRecipe(FossilMod.location(item.toString()), Ingredient.of(item), map);
+            return new AnalyzerRecipe(FossilMod.location(item.toString()), Ingredient.of(item), map, duration);
         }
     }
 }

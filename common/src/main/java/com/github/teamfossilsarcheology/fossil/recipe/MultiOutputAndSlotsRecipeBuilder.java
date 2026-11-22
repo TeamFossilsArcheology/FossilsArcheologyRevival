@@ -25,19 +25,22 @@ public abstract class MultiOutputAndSlotsRecipeBuilder<T extends MultiOutputAndS
     protected final ItemLike itemInput;
     protected final TagKey<Item> tagInput;
     protected final NavigableMap<ItemHolder, Double> weightedOutputs = new TreeMap<>();
+    protected final int duration;
     protected double total;
     protected double nothingWeight;
 
-    protected MultiOutputAndSlotsRecipeBuilder(String modId, ItemLike itemInput) {
+    protected MultiOutputAndSlotsRecipeBuilder(String modId, ItemLike itemInput, int duration) {
         this.modId = modId;
         this.itemInput = itemInput;
         this.tagInput = null;
+        this.duration = duration;
     }
 
-    protected MultiOutputAndSlotsRecipeBuilder(String modId, TagKey<Item> tagInput) {
+    protected MultiOutputAndSlotsRecipeBuilder(String modId, TagKey<Item> tagInput, int duration) {
         this.modId = modId;
         this.itemInput = null;
         this.tagInput = tagInput;
+        this.duration = duration;
     }
 
     public T addOutput(ItemLike itemLike, double weight) {
@@ -99,13 +102,17 @@ public abstract class MultiOutputAndSlotsRecipeBuilder<T extends MultiOutputAndS
         private final NavigableMap<ItemHolder, Double> weightedOutputs;
         private final double total;
         private final double nothingWeight;
+        private final int duration;
+        private final int defaultDuration;
 
-        protected Result(ResourceLocation recipeLocation, Ingredient ingredient, NavigableMap<ItemHolder, Double> weightedOutputs, double total, double nothingWeight) {
+        protected Result(ResourceLocation recipeLocation, Ingredient ingredient, NavigableMap<ItemHolder, Double> weightedOutputs, double total, double nothingWeight, int duration, int defaultDuration) {
             this.recipeLocation = recipeLocation;
             this.ingredient = ingredient;
             this.weightedOutputs = weightedOutputs;
             this.total = total;
             this.nothingWeight = nothingWeight;
+            this.duration = duration;
+            this.defaultDuration = defaultDuration;
         }
 
         @Override
@@ -126,6 +133,9 @@ public abstract class MultiOutputAndSlotsRecipeBuilder<T extends MultiOutputAndS
             json.add("outputs", outputs);
             if (nothingWeight > 0) {
                 json.addProperty("total", total + nothingWeight);
+            }
+            if (duration != defaultDuration) {
+                json.addProperty("duration", duration);
             }
         }
 

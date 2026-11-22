@@ -105,9 +105,11 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
 
     public static class WithFuelRecipeSerializer<T extends WithFuelRecipe> extends AbstractRecipeSerializer<T> {
         protected final Constructor<T> constructor;
+        protected final int defaultDuration;
 
-        protected WithFuelRecipeSerializer(Constructor<T> constructor) {
+        protected WithFuelRecipeSerializer(Constructor<T> constructor, int defaultDuration) {
             this.constructor = constructor;
+            this.defaultDuration = defaultDuration;
         }
 
         @Override
@@ -119,7 +121,7 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
             String result = GsonHelper.getAsString(serializedRecipe, "result");
             ItemStack output = new ItemStack(
                     Registry.ITEM.getOptional(new ResourceLocation(result)).orElseThrow(() -> new IllegalStateException("Item: " + result + " does not exist")));
-            int duration = GsonHelper.getAsInt(serializedRecipe, "duration", 300);
+            int duration = GsonHelper.getAsInt(serializedRecipe, "duration", defaultDuration);
             return constructor.construct(recipeId, input, fuel, output, duration);
         }
 
@@ -128,7 +130,7 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
             Ingredient input = Ingredient.fromNetwork(buffer);
             Ingredient fuel = Ingredient.fromNetwork(buffer);
             ItemStack output = buffer.readItem();
-            int duration = buffer.readInt();
+            int duration = buffer.readVarInt();
             return constructor.construct(recipeId, input, fuel, output, duration);
         }
 
@@ -137,7 +139,7 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
             recipe.input.toNetwork(buffer);
             recipe.fuel.toNetwork(buffer);
             buffer.writeItem(recipe.result);
-            buffer.writeInt(recipe.duration);
+            buffer.writeVarInt(recipe.duration);
         }
 
         @FunctionalInterface

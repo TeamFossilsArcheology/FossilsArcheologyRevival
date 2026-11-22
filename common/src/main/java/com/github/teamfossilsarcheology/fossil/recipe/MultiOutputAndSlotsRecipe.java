@@ -27,11 +27,13 @@ public abstract class MultiOutputAndSlotsRecipe implements Recipe<Container> {
     private final ResourceLocation id;
     protected final Ingredient input;
     private final NavigableMap<Double, ItemStack> weightedOutputs;
+    private final int duration;
 
-    protected MultiOutputAndSlotsRecipe(ResourceLocation resourceLocation, Ingredient input, NavigableMap<Double, ItemStack> weightedOutputs) {
+    protected MultiOutputAndSlotsRecipe(ResourceLocation resourceLocation, Ingredient input, NavigableMap<Double, ItemStack> weightedOutputs, int duration) {
         this.id = resourceLocation;
         this.input = input;
         this.weightedOutputs = weightedOutputs;
+        this.duration = duration;
     }
 
     @Override
@@ -47,6 +49,10 @@ public abstract class MultiOutputAndSlotsRecipe implements Recipe<Container> {
 
     public NavigableMap<Double, ItemStack> getWeightedOutputs() {
         return weightedOutputs;
+    }
+
+    public int getDuration() {
+        return duration;
     }
 
     @Override
@@ -95,9 +101,11 @@ public abstract class MultiOutputAndSlotsRecipe implements Recipe<Container> {
 
     public static class Serializer<T extends MultiOutputAndSlotsRecipe> extends AbstractRecipeSerializer<T> {
         protected final Constructor<T> constructor;
+        protected final int defaultDuration;
 
-        protected Serializer(Constructor<T> constructor) {
+        protected Serializer(Constructor<T> constructor, int defaultDuration) {
             this.constructor = constructor;
+            this.defaultDuration = defaultDuration;
         }
 
         private static NavigableMap<Double, ItemStack> weightedItemsFromJson(JsonArray outputsArray) {
@@ -126,7 +134,8 @@ public abstract class MultiOutputAndSlotsRecipe implements Recipe<Container> {
             } else if (total < sumOfWeights) {
                 FossilMod.LOGGER.warn("Recipe {} has total smaller than sum of weights {} < {}", recipeId, total, sumOfWeights);
             }
-            return constructor.construct(recipeId, input, outputs);
+            int duration = GsonHelper.getAsInt(json, "duration", defaultDuration);
+            return constructor.construct(recipeId, input, outputs, duration);
         }
 
         @Override
@@ -137,7 +146,8 @@ public abstract class MultiOutputAndSlotsRecipe implements Recipe<Container> {
             for (int i = 0; i < outputSize; i++) {
                 outputs.put(buffer.readDouble(), buffer.readItem());
             }
-            return constructor.construct(recipeId, input, outputs);
+            int duration = buffer.readVarInt();
+            return constructor.construct(recipeId, input, outputs, duration);
         }
 
         @Override
@@ -148,11 +158,12 @@ public abstract class MultiOutputAndSlotsRecipe implements Recipe<Container> {
                 buffer.writeDouble(output.getKey());
                 buffer.writeItem(output.getValue());
             }
+            buffer.writeVarInt(recipe.duration);
         }
 
         @FunctionalInterface
         public interface Constructor<R> {
-            R construct(ResourceLocation recipeId, Ingredient input, NavigableMap<Double, ItemStack> outputs);
+            R construct(ResourceLocation recipeId, Ingredient input, NavigableMap<Double, ItemStack> outputs, int duration);
         }
     }
 }

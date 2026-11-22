@@ -2,7 +2,6 @@ package com.github.teamfossilsarcheology.fossil.forge.tests;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.entity.AnalyzerBlockEntity;
-import com.github.teamfossilsarcheology.fossil.inventory.AnalyzerMenu;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -40,10 +39,11 @@ public class AnalyzerTests extends MachineTests {
     public static void analyzerInput(GameTestHelper helper) {
         AnalyzerBlockEntity be = analyzer(helper);
         Item inputItem = inputItem();
-        be.setItem(0, new ItemStack(inputItem));
+        be.setItem(INPUT_SLOT_IDS[0], new ItemStack(inputItem));
         helper.assertContainerContains(MACHINE_POS, inputItem);
+        int smeltTime = be.timeToSmelt(new ItemStack(inputItem));
         helper.runAtTickTime(1, () -> {
-            be.getDataAccess().set(COOKING_PROGRESS, AnalyzerMenu.ANALYZE_DURATION - 1);
+            be.getDataAccess().set(COOKING_PROGRESS, smeltTime - 1);
             helper.assertContainerContains(MACHINE_POS, inputItem);
         });
         helper.runAtTickTime(2, () -> helper.succeedIf(() -> assertContainerDoesNotContain(helper, MACHINE_POS, inputItem)));
@@ -61,7 +61,7 @@ public class AnalyzerTests extends MachineTests {
             if (dataAccess.get(COOKING_PROGRESS) != 0) {
                 throw new GameTestAssertException("CookingProgress should be 0 but is " + dataAccess.get(COOKING_PROGRESS));
             }
-            be.setItem(0, new ItemStack(inputItem));
+            be.setItem(INPUT_SLOT_IDS[0], new ItemStack(inputItem));
         });
         helper.runAtTickTime(1, () -> {
             if (dataAccess.get(COOKING_PROGRESS) != 1) {
@@ -83,8 +83,8 @@ public class AnalyzerTests extends MachineTests {
             var recipe = list.get(i);
             Item inputItem = recipe.getInput().getItems()[0].getItem();
             long startTick = i * 3L;
-            helper.runAtTickTime(startTick, () -> be.setItem(0, new ItemStack(inputItem)));
-            int smeltTime = AnalyzerMenu.ANALYZE_DURATION;
+            helper.runAtTickTime(startTick, () -> be.setItem(INPUT_SLOT_IDS[0], new ItemStack(inputItem)));
+            int smeltTime = be.timeToSmelt(new ItemStack(inputItem));
             helper.runAtTickTime(startTick + 1, () -> dataAccess.set(COOKING_PROGRESS, smeltTime - 1));
             helper.runAtTickTime(startTick + 2, () -> {
                 if (recipe.getWeightedOutputs().values().stream().anyMatch(ItemStack::isEmpty)) {

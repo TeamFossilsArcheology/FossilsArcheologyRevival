@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
+import com.github.teamfossilsarcheology.fossil.inventory.CultureVatMenu;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -13,7 +14,7 @@ import java.util.function.Consumer;
 
 public class CultureVatRecipeBuilder extends WithFuelRecipeBuilder {
     public CultureVatRecipeBuilder(String modId, ItemLike itemInput, ItemLike itemOutput) {
-        this(modId, itemInput, ModItems.BIO_GOO.get(), itemOutput, 6000);
+        this(modId, itemInput, ModItems.BIO_GOO.get(), itemOutput, CultureVatMenu.DEFAULT_DURATION);
     }
 
     public CultureVatRecipeBuilder(String modId, ItemLike itemInput, ItemLike itemFuel, ItemLike itemOutput, int duration) {
@@ -33,7 +34,7 @@ public class CultureVatRecipeBuilder extends WithFuelRecipeBuilder {
     public static class Result extends WithFuelRecipeBuilder.Result {
 
         public Result(ResourceLocation recipeLocation, Ingredient input, Ingredient fuel, ItemLike output, int duration) {
-            super(recipeLocation, input, fuel, output, duration);
+            super(recipeLocation, input, fuel, output, duration, CultureVatMenu.DEFAULT_DURATION);
         }
 
         @Override

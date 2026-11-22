@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
+import com.github.teamfossilsarcheology.fossil.inventory.SifterMenu;
 import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
@@ -15,17 +16,24 @@ import java.util.NavigableMap;
 import java.util.function.Consumer;
 
 public class SifterRecipeBuilder extends MultiOutputAndSlotsRecipeBuilder<SifterRecipeBuilder> {
+    public SifterRecipeBuilder(String modId, ItemLike itemInput, int duration) {
+        super(modId, itemInput, duration);
+    }
     public SifterRecipeBuilder(String modId, ItemLike itemInput) {
-        super(modId, itemInput);
+        this(modId, itemInput, SifterMenu.DEFAULT_DURATION);
+    }
+
+    public SifterRecipeBuilder(String modId, TagKey<Item> tagInput, int duration) {
+        super(modId, tagInput, duration);
     }
 
     public SifterRecipeBuilder(String modId, TagKey<Item> tagInput) {
-        super(modId, tagInput);
+        this(modId, tagInput, SifterMenu.DEFAULT_DURATION);
     }
 
     @Override
     public void save(Consumer<FinishedRecipe> consumer, @NotNull ResourceLocation recipeId) {
-        consumer.accept(new Result(recipeId, itemInput != null ? Ingredient.of(itemInput) : Ingredient.of(tagInput), weightedOutputs, total, nothingWeight));
+        consumer.accept(new Result(recipeId, itemInput != null ? Ingredient.of(itemInput) : Ingredient.of(tagInput), weightedOutputs, total, nothingWeight, duration));
     }
 
     @Override
@@ -40,8 +48,8 @@ public class SifterRecipeBuilder extends MultiOutputAndSlotsRecipeBuilder<Sifter
 
     public static class Result extends MultiOutputAndSlotsRecipeBuilder.Result {
 
-        public Result(ResourceLocation recipeLocation, Ingredient input, NavigableMap<ItemHolder, Double> weightedOutputs, double total, double nothingWeight) {
-            super(recipeLocation, input, weightedOutputs, total, nothingWeight);
+        public Result(ResourceLocation recipeLocation, Ingredient input, NavigableMap<ItemHolder, Double> weightedOutputs, double total, double nothingWeight, int duration) {
+            super(recipeLocation, input, weightedOutputs, total, nothingWeight, duration, SifterMenu.DEFAULT_DURATION);
         }
 
         @Override

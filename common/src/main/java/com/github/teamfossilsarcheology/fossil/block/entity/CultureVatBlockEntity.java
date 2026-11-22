@@ -8,6 +8,7 @@ import com.github.teamfossilsarcheology.fossil.recipe.CultureVatRecipe;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
+import com.github.teamfossilsarcheology.fossil.util.Version;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -187,9 +188,9 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     public int timeToSmelt(ItemStack input, ItemStack fuel) {
         var recipe = ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
         if (recipe != null) {
-            return recipe.getDuration();
+            return Version.debugEnabled() ? 100 : recipe.getDuration();
         }
-        return CultureVatMenu.CULTIVATION_DURATION;
+        return Version.debugEnabled() ? 100 : CultureVatMenu.DEFAULT_DURATION;
     }
 
     @Override

@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class SifterBlockEntity extends MachineContainerBlockEntity {
-    private static final int[] SLOTS_FOR_UP = new int[]{0}; //Input
+    private static final int[] SLOTS_FOR_UP = new int[]{SifterMenu.INPUT_SLOT_ID}; //Input
     private static final int[] SLOTS_FOR_DOWN = new int[]{1, 2, 3, 4, 5}; //Output
     protected NonNullList<ItemStack> items = NonNullList.withSize(6, ItemStack.EMPTY);
 
@@ -42,13 +42,14 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
 
         if (canProcess()) {
             cookingProgress++;
-            if (cookingProgress >= SifterMenu.SIFTER_DURATION) {
+            cookingTotalTime = timeToSmelt(items.get(SifterMenu.INPUT_SLOT_ID));
+            if (cookingProgress >= cookingTotalTime) {
                 cookingProgress = 0;
                 createItem();
                 dirty = true;
             }
         } else {
-            cookingProgress = Mth.clamp(cookingProgress - 2, 0, SifterMenu.SIFTER_DURATION);
+            cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
         }
 
         if (wasProcessing != cookingProgress > 0) {
@@ -62,16 +63,24 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
         }
     }
 
+    public int timeToSmelt(ItemStack input) {
+        var recipe = ModRecipes.getSifterRecipeForItem(new SimpleContainer(input), level);
+        if (recipe != null) {
+            return recipe.getDuration();
+        }
+        return SifterMenu.DEFAULT_DURATION;
+    }
+
 
     public boolean isSiftable(ItemStack stack) {
         return ModRecipes.getSifterRecipeForItem(new SimpleContainer(stack), level) != null;
     }
 
     protected boolean canProcess() {
-        ItemStack itemStack = items.get(0);
+        ItemStack itemStack = items.get(SifterMenu.INPUT_SLOT_ID);
         if (!itemStack.isEmpty()) {
             if (isSiftable(itemStack)) {
-                for (int outputIndex = 5; outputIndex > 0; outputIndex--) {
+                for (int outputIndex = 5; outputIndex > SifterMenu.INPUT_SLOT_ID; outputIndex--) {
                     if (items.get(outputIndex).isEmpty()) {
                         return true;
                     }
@@ -84,28 +93,28 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
 
     protected void createItem() {
         if (canProcess()) {
-            ItemStack result = ModRecipes.getSifterRecipeForItem(new SimpleContainer(items.get(0)), level)
+            ItemStack result = ModRecipes.getSifterRecipeForItem(new SimpleContainer(items.get(SifterMenu.INPUT_SLOT_ID)), level)
                     .assemble(this).copy();
-            for (int slot = 1; slot <= 5; slot++) {
+            for (int slot = SifterMenu.INPUT_SLOT_ID + 1; slot <= 5; slot++) {
                 ItemStack stackInSlot = items.get(slot);
                 if (stackInSlot.sameItem(result) && stackInSlot.getCount() + result.getCount() < 64) {
                     stackInSlot.grow(result.getCount());
-                    if (items.get(0).getCount() > 1) {
-                        items.get(0).shrink(1);
+                    if (items.get(SifterMenu.INPUT_SLOT_ID).getCount() > 1) {
+                        items.get(SifterMenu.INPUT_SLOT_ID).shrink(1);
                     } else {
-                        items.set(0, ItemStack.EMPTY);
+                        items.set(SifterMenu.INPUT_SLOT_ID, ItemStack.EMPTY);
                     }
                     return;
                 }
             }
-            for (int slot = 1; slot <= 5; slot++) {
+            for (int slot = SifterMenu.INPUT_SLOT_ID + 1; slot <= 5; slot++) {
                 ItemStack stackInSlot = items.get(slot);
                 if (stackInSlot.isEmpty()) {
                     items.set(slot, result);
-                    if (items.get(0).getCount() > 1) {
-                        items.get(0).shrink(1);
+                    if (items.get(SifterMenu.INPUT_SLOT_ID).getCount() > 1) {
+                        items.get(SifterMenu.INPUT_SLOT_ID).shrink(1);
                     } else {
-                        items.set(0, ItemStack.EMPTY);
+                        items.set(SifterMenu.INPUT_SLOT_ID, ItemStack.EMPTY);
                     }
                     return;
                 }
@@ -139,7 +148,7 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
 
     @Override
     public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
-        return slot == 0 && isSiftable(stack);
+        return slot == SifterMenu.INPUT_SLOT_ID && isSiftable(stack);
     }
 
     @Override

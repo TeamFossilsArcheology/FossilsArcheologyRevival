@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class AnalyzerMenu extends AbstractContainerMenu {
-    public static final int ANALYZE_DURATION = 200;
+    public static final int DEFAULT_DURATION = 200;
 
     private final Container container;
     private final ContainerData containerData;
@@ -85,8 +85,13 @@ public class AnalyzerMenu extends AbstractContainerMenu {
         return itemStack;
     }
 
-    public int getAnalyzeProgress() {
-        return containerData.get(AnalyzerBlockEntity.COOKING_PROGRESS);
+    public int getAnalyzeProgress(int guiSize) {
+        int i = containerData.get(AnalyzerBlockEntity.COOKING_PROGRESS);
+        int j = containerData.get(AnalyzerBlockEntity.COOKING_TOTAL_TIME);
+        if (j == 0 || i == 0) {
+            return 0;
+        }
+        return i * guiSize / j;
     }
 
     public int getStoredEnergy() {

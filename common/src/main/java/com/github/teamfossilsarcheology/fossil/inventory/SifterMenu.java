@@ -11,13 +11,14 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class SifterMenu extends AbstractContainerMenu {
-    public static final int SIFTER_DURATION = 200;
+    public static final int INPUT_SLOT_ID = 0;
+    public static final int DEFAULT_DURATION = 200;
 
     private final Container container;
     private final ContainerData containerData;
 
     public SifterMenu(int id, Inventory playerInventory) {
-        this(id, playerInventory, new SimpleContainer(6), new SimpleContainerData(3));
+        this(id, playerInventory, new SimpleContainer(6), new SimpleContainerData(4));
     }
 
     public SifterMenu(int id, Inventory playerInventory, Container container, ContainerData containerData) {
@@ -39,8 +40,13 @@ public class SifterMenu extends AbstractContainerMenu {
         addDataSlots(containerData);
     }
 
-    public int getSiftProgress() {
-        return containerData.get(SifterBlockEntity.COOKING_PROGRESS);
+    public int getSiftProgress(int guiSize) {
+        int i = containerData.get(SifterBlockEntity.COOKING_PROGRESS);
+        int j = containerData.get(SifterBlockEntity.COOKING_TOTAL_TIME);
+        if (j == 0 || i == 0) {
+            return 0;
+        }
+        return i * guiSize / j;
     }
 
     @Override

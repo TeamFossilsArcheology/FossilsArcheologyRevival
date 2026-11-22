@@ -23,7 +23,6 @@ import static com.github.teamfossilsarcheology.fossil.block.entity.MachineContai
 @PrefixGameTestTemplate(value = false)
 @GameTestHolder(FossilMod.MOD_ID)
 public class SifterTests extends MachineTests {
-    private static final int INPUT_SLOT_ID = 0;
     private static final int[] OUTPUT_SLOT_IDS = new int[]{1, 2, 3, 4, 5};
 
     private static Item inputItem() {
@@ -37,10 +36,11 @@ public class SifterTests extends MachineTests {
     public static void sifterInput(GameTestHelper helper) {
         SifterBlockEntity be = sifter(helper);
         Item inputItem = inputItem();
-        be.setItem(0, new ItemStack(inputItem));
+        be.setItem(SifterMenu.INPUT_SLOT_ID, new ItemStack(inputItem));
         helper.assertContainerContains(MACHINE_POS, inputItem);
+        int smeltTime = be.timeToSmelt(new ItemStack(inputItem));
         helper.runAtTickTime(1, () -> {
-            be.getDataAccess().set(COOKING_PROGRESS, SifterMenu.SIFTER_DURATION - 1);
+            be.getDataAccess().set(COOKING_PROGRESS, smeltTime - 1);
             helper.assertContainerContains(MACHINE_POS, inputItem);
         });
         helper.runAtTickTime(2, () -> helper.succeedIf(() -> assertContainerDoesNotContain(helper, MACHINE_POS, inputItem)));
@@ -58,7 +58,7 @@ public class SifterTests extends MachineTests {
             if (dataAccess.get(COOKING_PROGRESS) != 0) {
                 throw new GameTestAssertException("CookingProgress should be 0 but is " + dataAccess.get(COOKING_PROGRESS));
             }
-            be.setItem(0, new ItemStack(inputItem));
+            be.setItem(SifterMenu.INPUT_SLOT_ID, new ItemStack(inputItem));
         });
         helper.runAtTickTime(1, () -> {
             if (dataAccess.get(COOKING_PROGRESS) != 1) {
@@ -80,8 +80,9 @@ public class SifterTests extends MachineTests {
             var recipe = list.get(i);
             Item inputItem = recipe.getInput().getItems()[0].getItem();
             long startTick = i * 3L;
-            helper.runAtTickTime(startTick, () -> be.setItem(0, new ItemStack(inputItem)));
-            helper.runAtTickTime(startTick + 1, () -> dataAccess.set(COOKING_PROGRESS, SifterMenu.SIFTER_DURATION - 1));
+            int smeltTime = be.timeToSmelt(new ItemStack(inputItem));
+            helper.runAtTickTime(startTick, () -> be.setItem(SifterMenu.INPUT_SLOT_ID, new ItemStack(inputItem)));
+            helper.runAtTickTime(startTick + 1, () -> dataAccess.set(COOKING_PROGRESS, smeltTime - 1));
             helper.runAtTickTime(startTick + 2, () -> {
                 if (recipe.getWeightedOutputs().values().stream().anyMatch(ItemStack::isEmpty)) {
                     FossilMod.LOGGER.warn("Sifter recipe {} has air in its results. This could be an error", recipe.getId());
@@ -100,10 +101,10 @@ public class SifterTests extends MachineTests {
     @GameTest(batch = "sifter", template = "sifter", timeoutTicks = 5)
     public static void sifterSlotsForFace(GameTestHelper helper) {
         SifterBlockEntity be = sifter(helper);
-        check(Arrays.equals(be.getSlotsForFace(Direction.UP), new int[]{INPUT_SLOT_ID}), "Top should only expose the input slot");
+        check(Arrays.equals(be.getSlotsForFace(Direction.UP), new int[]{SifterMenu.INPUT_SLOT_ID}), "Top should only expose the input slot");
         check(Arrays.equals(be.getSlotsForFace(Direction.DOWN), OUTPUT_SLOT_IDS), "Bottom should only expose the output slots");
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            check(Arrays.equals(be.getSlotsForFace(direction), new int[]{INPUT_SLOT_ID}), "Side " + direction + " should only expose the input slots");
+            check(Arrays.equals(be.getSlotsForFace(direction), new int[]{SifterMenu.INPUT_SLOT_ID}), "Side " + direction + " should only expose the input slots");
         }
         helper.succeed();
     }
@@ -116,9 +117,9 @@ public class SifterTests extends MachineTests {
         for (int outputSlotId : OUTPUT_SLOT_IDS) {
             check(!be.canPlaceItem(outputSlotId, input), "Output slot " + outputSlotId + " should reject all items");
         }
-        check(!be.canPlaceItem(INPUT_SLOT_ID, any), "Input slot should reject all items without a recipe");
+        check(!be.canPlaceItem(SifterMenu.INPUT_SLOT_ID, any), "Input slot should reject all items without a recipe");
 
-        check(be.canPlaceItem(INPUT_SLOT_ID, input), "Input slot should accept all items with a recipe");
+        check(be.canPlaceItem(SifterMenu.INPUT_SLOT_ID, input), "Input slot should accept all items with a recipe");
         helper.succeed();
     }
 
@@ -131,7 +132,7 @@ public class SifterTests extends MachineTests {
             for (int outputSlotId : OUTPUT_SLOT_IDS) {
                 check(!be.canPlaceItemThroughFace(outputSlotId, any, direction), "Output slot " + outputSlotId + " should not accept items from side: " + direction);
             }
-            check(be.canPlaceItemThroughFace(INPUT_SLOT_ID, input, direction), "Input slot should accept items from side: " + direction);
+            check(be.canPlaceItemThroughFace(SifterMenu.INPUT_SLOT_ID, input, direction), "Input slot should accept items from side: " + direction);
         }
         helper.succeed();
     }
@@ -148,7 +149,7 @@ public class SifterTests extends MachineTests {
             }
         }
         for (Direction direction : Direction.values()) {
-            check(!be.canTakeItemThroughFace(INPUT_SLOT_ID, any, direction), "Should not be able to take from input slot from side: " + direction);
+            check(!be.canTakeItemThroughFace(SifterMenu.INPUT_SLOT_ID, any, direction), "Should not be able to take from input slot from side: " + direction);
         }
         helper.succeed();
     }

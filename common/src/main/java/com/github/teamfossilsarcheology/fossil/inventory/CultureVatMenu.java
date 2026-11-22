@@ -4,7 +4,6 @@ import com.github.teamfossilsarcheology.fossil.block.entity.CultureVatBlockEntit
 import com.github.teamfossilsarcheology.fossil.recipe.CultureVatRecipe;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
-import com.github.teamfossilsarcheology.fossil.util.Version;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,7 +20,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
     public static final int INPUT_SLOT_ID = 0;
     public static final int FUEL_SLOT_ID = 1;
     public static final int OUTPUT_SLOT_ID = 2;
-    public static final int CULTIVATION_DURATION = Version.debugEnabled() ? 100 : 6000;
+    public static final int DEFAULT_DURATION = 6000;
 
     private final Container container;
     private final ContainerData containerData;

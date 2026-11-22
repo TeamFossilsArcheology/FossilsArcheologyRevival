@@ -38,7 +38,7 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
     public void serverTick(Level level, BlockPos pos, BlockState state) {
         if (FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY) && energyStorage.getEnergy() <= 0) {
             if (cookingProgress > 0) {
-                cookingProgress = Mth.clamp(cookingProgress - 2, 0, AnalyzerMenu.ANALYZE_DURATION);
+                cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
             }
             return;
         }
@@ -47,7 +47,8 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
 
         if (canProcess()) {
             cookingProgress++;
-            if (cookingProgress >= AnalyzerMenu.ANALYZE_DURATION) {
+            cookingTotalTime = timeToSmelt(items.get(rawIndex));
+            if (cookingProgress >= cookingTotalTime) {
                 cookingProgress = 0;
                 createItem();
                 dirty = true;
@@ -56,7 +57,7 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
                 energyStorage.extractEnergy(FossilConfig.getInt(FossilConfig.MACHINE_ENERGY_USAGE));
             }
         } else {
-            cookingProgress = Mth.clamp(cookingProgress - 2, 0, AnalyzerMenu.ANALYZE_DURATION);
+            cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
         }
 
         if (wasProcessing != cookingProgress > 0) {
@@ -127,6 +128,14 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
                 }
             }
         }
+    }
+
+    public int timeToSmelt(ItemStack input) {
+        var recipe = ModRecipes.getAnalyzerRecipeForItem(new SimpleContainer(input), level);
+        if (recipe != null) {
+            return recipe.getDuration();
+        }
+        return AnalyzerMenu.DEFAULT_DURATION;
     }
 
     @Override
