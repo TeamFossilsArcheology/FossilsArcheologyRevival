@@ -110,7 +110,7 @@ public class JsonKeyFrameUtilsOverride {
         for (int i = 0; i < frames.size(); i++) {
             KeyFrame<IValue> frame = frames.get(i);
             if (frame.easingType == EasingType.CUSTOM) {
-                IValue p0 = i == 0 ? frame.getStartValue() : frames.get(i - 1).getEndValue();
+                IValue p0 = i < 2 ? frame.getStartValue() : frames.get(i - 2).getEndValue();
                 IValue p3 = i + 1 >= frames.size() ? frame.getEndValue() : frames.get(i + 1).getEndValue();
                 KeyFrame<IValue> newKeyFrame = new KeyFrame<>(frame.getLength(), frame.getStartValue(), frame.getEndValue(),
                         frame.easingType, ObjectArrayList.of(p0.get(), p3.get()));
