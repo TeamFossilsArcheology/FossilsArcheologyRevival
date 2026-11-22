@@ -265,7 +265,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
 
         controller.transitionLengthTicks = next.transitionLength;
         controller.markNeedsReload();
-        controller.setAnimation(new AnimationBuilder().addAnimation(next.animationName, next.loop ? LOOP : null));
+        controller.setAnimation(new AnimationBuilder().addAnimation(next.animationName, next.loop ? LOOP : PLAY_ONCE));
         return true;
     }
 
