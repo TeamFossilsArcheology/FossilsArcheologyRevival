@@ -19,6 +19,10 @@
       "loop": true,
       "animation_length": 3.75
     },
+    "quetzalcoatlus.eat_air": {
+      "loop": true,
+      "animation_length": 3.75
+    },
     "quetzalcoatlus.fly": {
       "loop": true,
       "animation_length": 1.4286

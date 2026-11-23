@@ -41,7 +41,6 @@ import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -310,14 +309,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         if (isFallFlying()) {
             passenger.setXRot(Math.max(passenger.getXRot(), GlideTravel.MIN_PITCH));
         }
-    }
-
-    @Override
-    public boolean eatItem(ItemStack stack) {
-        if (isFlying() || isTakingOff()) {
-            return false;
-        }
-        return super.eatItem(stack);
     }
 
     @Nullable

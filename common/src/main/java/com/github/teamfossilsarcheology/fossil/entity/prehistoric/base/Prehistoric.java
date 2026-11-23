@@ -1232,7 +1232,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             moodSystem.increaseMood(5);
             feed(FoodMappings.getFoodAmount(stack.getItem(), data().diet()));
             stack.shrink(1);
-            animationLogic.triggerAnimation(AnimationLogic.IDLE_CTRL, getAnimation(AnimationCategory.EAT), AnimationCategory.EAT);
+            animationLogic.triggerAnimation(AnimationLogic.EAT_CTRL, nextEatingAnimation(), AnimationCategory.EAT);
             return true;
         }
         return false;
