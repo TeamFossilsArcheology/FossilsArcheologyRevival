@@ -1815,6 +1815,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.25": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.falcarius.walk": {
@@ -2203,6 +2211,14 @@
 					"rotation": {
 						"vector": ["math.sin(query.anim_time*720/1.5+120)*3", "math.sin(query.anim_time*360/1.5+90)*-6", "math.sin(query.anim_time*360/1.5)*1"]
 					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "step"
+				},
+				"0.75": {
+					"effect": "step"
 				}
 			}
 		},
