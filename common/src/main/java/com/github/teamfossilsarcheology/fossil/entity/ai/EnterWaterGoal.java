@@ -18,7 +18,6 @@ import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Pr
 public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends MoveToBlockGoal {
     protected final T dino;
     private final int searchRange;
-    private BlockPos shelterPos;
 
     public EnterWaterGoal(T dino, float speedModifier) {
         this(dino, 20, speedModifier);
@@ -47,11 +46,6 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Move
     }
 
     @Override
-    public void start() {
-        dino.getNavigation().moveTo(shelterPos.getX(), shelterPos.getY(), shelterPos.getZ(), speedModifier);
-    }
-
-    @Override
     protected boolean findNearestBlock() {
         Random random = dino.getRandom();
         Level level = dino.level;
@@ -61,7 +55,7 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Move
         for (int i = 0; i < 10; i++) {
             mutable.set(original).move(random.nextInt(searchRange) - searchRange / 2, random.nextInt(6) - 3, random.nextInt(searchRange) - searchRange / 2);
             if (level.getFluidState(mutable).is(FluidTags.WATER)) {
-                shelterPos = mutable.immutable();
+                blockPos = mutable.below().immutable();
                 return true;
             }
         }

@@ -20,7 +20,6 @@ import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Pr
  */
 public class LeaveWaterGoal<T extends Prehistoric & SwimmingAnimal> extends MoveToBlockGoal {
     private final T dino;
-    private BlockPos shelterPos;
 
     public LeaveWaterGoal(T dino, double speedModifier) {
         super(dino, speedModifier, 0);
@@ -44,11 +43,6 @@ public class LeaveWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Move
     }
 
     @Override
-    public void start() {
-        dino.getNavigation().moveTo(shelterPos.getX(), shelterPos.getY(), shelterPos.getZ(), speedModifier);
-    }
-
-    @Override
     protected boolean findNearestBlock() {
         Random random = dino.getRandom();
         Level level = dino.level;
@@ -58,14 +52,13 @@ public class LeaveWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Move
         for (int i = 0; i < 10; i++) {
             mutable.set(original).move(random.nextInt(20) - 10, 1 + random.nextInt(6), random.nextInt(20) - 10);
             if (level.getBlockState(mutable).isFaceSturdy(level, mutable, Direction.UP) && level.getBlockState(mutable.move(0, 1, 0)).isAir()) {
-                //shelterPos = the air block due to the move
-                shelterPos = mutable.immutable();
+                blockPos = mutable.below().immutable();
                 return true;
             }
         }
         Vec3 land = LandRandomPos.getPos(dino, 10, 7);
         if (land != null) {
-            shelterPos = new BlockPos(land);
+            blockPos = new BlockPos(land).below();
             return true;
         }
         return false;
