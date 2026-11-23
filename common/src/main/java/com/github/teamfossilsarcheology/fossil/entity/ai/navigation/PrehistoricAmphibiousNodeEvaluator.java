@@ -135,11 +135,19 @@ public class PrehistoricAmphibiousNodeEvaluator extends WalkNodeEvaluator {
     }
 
     protected boolean isNodeValid(@Nullable Node node) {
-        return node != null && !node.closed && getBlockPathType(level, node.x, node.y, node.z) != BlockPathTypes.BLOCKED;
+        return node != null && !node.closed && isPassable(node);
     }
 
     protected boolean isDiagonalNodeValid(@Nullable Node diagonal, @Nullable Node node1, @Nullable Node node2) {
-        return isNodeValid(diagonal) && node1 != null && node1.costMalus >= 0 && node2 != null && node2.costMalus >= 0;
+        return isNodeValid(diagonal) && node1 != null && node1.costMalus >= 0 && isPassable(node1)
+                && node2 != null && node2.costMalus >= 0 && isPassable(node2);
+    }
+
+    /**
+     * Checks the whole area the mob would occupy at this node instead of a single block. Otherwise, large mobs get stuck
+     */
+    private boolean isPassable(Node node) {
+        return getCachedBlockType(mob, node.x, node.y, node.z) != BlockPathTypes.BLOCKED;
     }
 
     protected boolean isVerticalDiagonalNodeValid(@Nullable Node diagonal, @Nullable Node node1, @Nullable Node node2) {
