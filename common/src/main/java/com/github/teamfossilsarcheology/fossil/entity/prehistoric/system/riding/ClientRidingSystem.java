@@ -21,6 +21,7 @@ public class ClientRidingSystem {
     private final Vec3Deadzone deadzone = new Vec3Deadzone();
     private Vec3 prevVelocity = Vec3.ZERO;
     private Vec3 prevPos = Vec3.ZERO;
+    private float diveBoost;
     private int sprintTriggerTime;
     private boolean sprinting;
     private boolean prevForward;
@@ -177,6 +178,14 @@ public class ClientRidingSystem {
 
     public void setPrevVelocity(Vec3 prevVelocity) {
         this.prevVelocity = prevVelocity;
+    }
+
+    public float getDiveBoost() {
+        return diveBoost;
+    }
+
+    public void setDiveBoost(float diveBoost) {
+        this.diveBoost = diveBoost;
     }
 
     public Vec3 getPrevPos() {

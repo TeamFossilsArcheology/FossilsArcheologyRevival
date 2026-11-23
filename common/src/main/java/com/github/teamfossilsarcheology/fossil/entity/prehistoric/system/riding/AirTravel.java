@@ -35,6 +35,12 @@ public class AirTravel {
     private static final float BRAKE_DRAG = 0.15f;
     private static final float BRAKE_RAMP_UP = 0.25f;
     private static final float BRAKE_RAMP_DOWN = 0.1f;
+    /** Speed multiplier while diving */
+    private static final float DIVE_BOOST = 2;
+    /** How fast the dive boost builds up per tick while diving (0-1) */
+    private static final float DIVE_BOOST_RAMP_UP = 0.1f;
+    /** How fast the dive boost decays per tick after the dive is over (0-1) */
+    private static final float DIVE_BOOST_RAMP_DOWN = 0.01f;
 
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
@@ -81,7 +87,7 @@ public class AirTravel {
             braking = !pullUp && groundDistance(dino, BRAKE_RELEASE_DISTANCE) < BRAKE_RELEASE_DISTANCE;
         }
         dino.setBraking(braking);
-        float target = braking ? 1 : 0;
+        float target = braking ? 1f : 0f;
         float factor = Mth.approach(dino.getBrakeDegree(), target, braking ? BRAKE_RAMP_UP : BRAKE_RAMP_DOWN);
         dino.setBrakeDegree(factor);
         return factor;
@@ -152,10 +158,10 @@ public class AirTravel {
         Vec3 look = Vec3.directionFromRotation(targetXRot, dino.getYRot());
         if (look.y < -0.75 && direction != 0 && brake <= 0) {
             dino.setDiving(true);
-            speed *= 2;
         } else if (look.y > -0.5 || direction == 0 || brake > 0) {
             dino.setDiving(false);
         }
+        speed *= Mth.lerp(updateDiveBoost(dino, ridingSystem), 1, DIVE_BOOST);
         double acceleration = direction * speed / accelerationTicks;
         double zVelocity = ridingSystem.getPrevVelocity().z + acceleration;
         float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(dino.getYRot(), targetYRot) - maxTurn);
@@ -185,6 +191,14 @@ public class AirTravel {
             velocity = 0;
         }
         return velocity;
+    }
+
+    public static float updateDiveBoost(PrehistoricFlying dino, ClientRidingSystem ridingSystem) {
+        float diveBoost = dino.isDiving()
+                ? Mth.approach(ridingSystem.getDiveBoost(), 1, DIVE_BOOST_RAMP_UP)
+                : Mth.approach(ridingSystem.getDiveBoost(), 0, DIVE_BOOST_RAMP_DOWN);
+        ridingSystem.setDiveBoost(diveBoost);
+        return diveBoost;
     }
 
     public static double groundDistance(PrehistoricFlying dino, double maxDistance) {

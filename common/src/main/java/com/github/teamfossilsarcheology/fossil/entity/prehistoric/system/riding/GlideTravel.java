@@ -15,19 +15,27 @@ public class GlideTravel {
     private static final float PITCH_SPEED = 10f;
     private static final float MAX_YAW = 60f;
     private static final float YAW_SPEED = 9f;
+    /** Vanilla elytra uses 0.99 */
+    private static final double HORIZONTAL_DRAG = 0.99;
+    /** Fraction of the horizontal speed kept each tick at full dive boost (during and shortly after a dive) */
+    private static final double HORIZONTAL_DRAG_DIVE = 0.999;
+    /** Vanilla elytra uses 0.98 */
+    private static final double VERTICAL_DRAG = 0.98;
 
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         float targetXRot = ridingSystem.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
         float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
-        float brake = AirTravel.calculateBrakeFactor(dino, ridingSystem, 0);
+        float brake = AirTravel.calculateBrakeFactor(dino, ridingSystem, rider.getXRot());
         float visualTargetXRot = AirTravel.calculateBrakePitch(rider.getXRot(), brake);
         float maxTurn = dino.getMaxTurnDistancePerTick();
         rotateVehicle(dino, ridingSystem, visualTargetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDeltaGlide(dino, ridingSystem, targetXRot, brake);
-            dino.setDeltaMovement(targetMoveDelta.multiply(0.99, 0.98, 0.99));
+            //Less drag during and after a dive so the momentum carries over
+            double horizontalDrag = Mth.lerp(AirTravel.updateDiveBoost(dino, ridingSystem), HORIZONTAL_DRAG, HORIZONTAL_DRAG_DIVE);
+            dino.setDeltaMovement(targetMoveDelta.multiply(horizontalDrag, VERTICAL_DRAG, horizontalDrag));
             ridingSystem.setPrevPos(dino.position());
             dino.move(MoverType.SELF, dino.getDeltaMovement());
         } else if (rider instanceof Player) {

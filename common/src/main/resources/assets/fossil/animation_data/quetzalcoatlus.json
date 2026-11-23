@@ -1,9 +1,9 @@
 {
   "animations": {
-    "run": {
+    "quetzalcoatlus.run": {
       "blocks_per_second": 2.5
     },
-    "walk": {
+    "quetzalcoatlus.walk": {
       "blocks_per_second": 0.5
     }
   }
