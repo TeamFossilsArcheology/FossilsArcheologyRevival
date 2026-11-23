@@ -13,9 +13,6 @@
         0.42
       ]
     },
-    "animation.tyrannosaurus.call": {
-      "animation_length": 3.26
-    },
     "animation.tyrannosaurus.eat": {
       "animation_length": 2.47
     },
@@ -27,16 +24,20 @@
       "loop": true,
       "animation_length": 8
     },
+    "animation.tyrannosaurus.ride_rotation": {
+      "loop": true
+    },
     "animation.tyrannosaurus.run": {
       "loop": true,
       "animation_length": 1.25
     },
     "animation.tyrannosaurus.sit": {
-      "loop": true
+      "loop": true,
+      "animation_length": 16
     },
     "animation.tyrannosaurus.sleep": {
       "loop": true,
-      "animation_length": 6
+      "animation_length": 0.7917
     },
     "animation.tyrannosaurus.swim": {
       "loop": true

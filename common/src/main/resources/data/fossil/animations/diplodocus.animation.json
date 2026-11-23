@@ -7,19 +7,15 @@
         0.92
       ]
     },
-    "animation.diplodocus.drink": {
-      "animation_length": 30.875
-    },
     "animation.diplodocus.eat": {
       "animation_length": 6.8333
-    },
-    "animation.diplodocus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.diplodocus.idle": {
       "loop": true,
       "animation_length": 12
+    },
+    "animation.diplodocus.ride_rotation": {
+      "loop": true
     },
     "animation.diplodocus.run": {
       "loop": true,
@@ -28,9 +24,6 @@
     "animation.diplodocus.sit": {
       "loop": true,
       "animation_length": 12
-    },
-    "animation.diplodocus.speak": {
-      "animation_length": 2
     },
     "animation.diplodocus.sleep": {
       "loop": true,
@@ -44,6 +37,5 @@
       "loop": true,
       "animation_length": 3.75
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

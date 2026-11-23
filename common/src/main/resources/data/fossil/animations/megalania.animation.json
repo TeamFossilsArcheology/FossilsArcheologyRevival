@@ -13,29 +13,22 @@
         0.33
       ]
     },
-    "animation.megalania.drink": {
-      "animation_length": 4.125
-    },
     "animation.megalania.eat": {
       "animation_length": 1.5
-    },
-    "animation.megalania.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.megalania.idle": {
       "loop": true,
       "animation_length": 8
     },
+    "animation.megalania.ride_rotation": {
+      "loop": true
+    },
     "animation.megalania.run": {
       "loop": true,
-      "animation_length": 1.0417
+      "animation_length": 1.05
     },
     "animation.megalania.sleep": {
       "loop": true,
-      "animation_length": 3
-    },
-    "animation.megalania.speak": {
       "animation_length": 3
     },
     "animation.megalania.swim": {
@@ -48,7 +41,10 @@
     "animation.megalania.walk": {
       "loop": true,
       "animation_length": 1.5
+    },
+    "animation.megalania.!walk": {
+      "loop": true,
+      "animation_length": 1.5
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

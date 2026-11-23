@@ -7,15 +7,8 @@
         0.46
       ]
     },
-    "animation.mammoth.drink": {
-      "animation_length": 4
-    },
     "animation.mammoth.eat": {
       "animation_length": 4
-    },
-    "animation.mammoth.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.mammoth.idle_1_90": {
       "loop": true,
@@ -25,6 +18,9 @@
       "loop": true,
       "animation_length": 4
     },
+    "animation.mammoth.ride_rotation": {
+      "loop": true
+    },
     "animation.mammoth.run": {
       "loop": true,
       "animation_length": 1.4167
@@ -32,9 +28,6 @@
     "animation.mammoth.rest/sleep": {
       "loop": true,
       "animation_length": 3.125
-    },
-    "animation.mammoth.speak": {
-      "animation_length": 2
     },
     "animation.mammoth.swim": {
       "loop": true,
@@ -44,6 +37,5 @@
       "loop": true,
       "animation_length": 3.3333
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

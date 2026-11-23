@@ -1,18 +1,6 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.sarcosuchus.new": {
-      "loop": true
-    },
-    "animation.sarcosuchus.new2": {
-      "loop": true
-    },
-    "animation.sarcosuchus.new3": {
-      "animation_length": 1.875
-    },
-    "animation.sarcosuchus.new4": {
-      "animation_length": 4.5417
-    },
     "animation.sarcosuchus.attack": {
       "animation_length": 0.7813,
       "action_delay": [
@@ -22,9 +10,6 @@
     "animation.sarcosuchus.eat": {
       "animation_length": 3.3
     },
-    "animation.sarcosuchus.!eat_long": {
-      "animation_length": 8.3333
-    },
     "animation.sarcosuchus.idle": {
       "loop": true,
       "animation_length": 6
@@ -32,6 +17,9 @@
     "animation.sarcosuchus.idle_water": {
       "loop": true,
       "animation_length": 3.3333
+    },
+    "animation.sarcosuchus.ride_rotation": {
+      "loop": true
     },
     "animation.sarcosuchus.run": {
       "loop": true,
@@ -49,6 +37,5 @@
       "loop": true,
       "animation_length": 2.8571
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

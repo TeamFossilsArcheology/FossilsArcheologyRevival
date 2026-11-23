@@ -7,15 +7,8 @@
         0.58
       ]
     },
-    "animation.citipati.call": {
-      "animation_length": 1.25
-    },
     "animation.citipati.eat": {
       "animation_length": 3.0417
-    },
-    "animation.citipati.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.citipati.idle": {
       "loop": true,
@@ -29,9 +22,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.citipati.speak": {
-      "animation_length": 2
-    },
     "animation.citipati.swim": {
       "loop": true,
       "animation_length": 4
@@ -40,6 +30,5 @@
       "loop": true,
       "animation_length": 1.3333
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

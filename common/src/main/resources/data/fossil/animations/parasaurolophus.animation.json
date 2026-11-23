@@ -14,6 +14,9 @@
       "loop": true,
       "animation_length": 8
     },
+    "animation.parasaurolophus.ride_rotation": {
+      "loop": true
+    },
     "animation.parasaurolophus.run": {
       "loop": true,
       "animation_length": 1
@@ -45,6 +48,5 @@
       "loop": true,
       "animation_length": 2.6667
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

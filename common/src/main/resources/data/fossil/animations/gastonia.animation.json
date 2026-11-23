@@ -7,16 +7,15 @@
         0.67
       ]
     },
-    "animation.gastonia.call": {
-      "loop": true,
-      "animation_length": 2.25
-    },
     "animation.gastonia.eat": {
       "animation_length": 4.9167
     },
     "animation.gastonia.idle": {
       "loop": true,
       "animation_length": 12
+    },
+    "animation.gastonia.ride_rotation": {
+      "loop": true
     },
     "animation.gastonia.run": {
       "loop": true,

@@ -7,15 +7,15 @@
         0.79
       ]
     },
-    "animation.tenontosaurus.call": {
-      "animation_length": 3.09
-    },
     "animation.tenontosaurus.eat": {
       "animation_length": 2.75
     },
     "animation.tenontosaurus.idle": {
       "loop": true,
       "animation_length": 4.6667
+    },
+    "animation.tenontosaurus.ride_rotation": {
+      "loop": true
     },
     "animation.tenontosaurus.run": {
       "loop": true,

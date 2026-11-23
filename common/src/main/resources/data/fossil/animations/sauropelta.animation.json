@@ -21,15 +21,15 @@
       ],
       "uses_attack_box": true
     },
-    "animation.sauropelta.call": {
-      "animation_length": 0.7917
-    },
     "animation.sauropelta.eat": {
       "animation_length": 3
     },
     "animation.sauropelta.idle": {
       "loop": true,
       "animation_length": 4.5
+    },
+    "animation.sauropelta.ride_rotation": {
+      "loop": true
     },
     "animation.sauropelta.run": {
       "loop": true,

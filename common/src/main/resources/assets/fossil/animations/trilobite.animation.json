@@ -1,12 +1,9 @@
 {
 	"format_version": "1.8.0",
 	"animations": {
-		"placeholder": {
-			"loop": true
-		},
 		"eat": {
 			"loop": true,
-			"animation_length": 5.8333,
+			"animation_length": 2.7083,
 			"bones": {
 				"body": {
 					"rotation": {
@@ -46,13 +43,7 @@
 							},
 							"lerp_mode": "catmullrom"
 						},
-						"5.0": {
-							"post": {
-								"vector": [0, 0, 0]
-							},
-							"lerp_mode": "catmullrom"
-						},
-						"5.8333": {
+						"2.7083": {
 							"post": {
 								"vector": [0, 0, 0]
 							},
@@ -96,19 +87,41 @@
 							},
 							"lerp_mode": "catmullrom"
 						},
-						"5.0": {
-							"post": {
-								"vector": [0, 0, -2]
-							},
-							"lerp_mode": "catmullrom"
-						},
-						"5.8333": {
+						"2.7083": {
 							"post": {
 								"vector": [0, 0, 0]
 							},
 							"lerp_mode": "catmullrom"
 						}
 					}
+				}
+			},
+			"sound_effects": {
+				"0.625": {
+					"effect": "eat"
+				},
+				"0.9722": {
+					"effect": "eat"
+				},
+				"1.3194": {
+					"effect": "eat"
+				},
+				"1.6667": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"0.625": {
+					"effect": "eat"
+				},
+				"0.9722": {
+					"effect": "eat"
+				},
+				"1.3194": {
+					"effect": "eat"
+				},
+				"1.6667": {
+					"effect": "eat"
 				}
 			}
 		},
@@ -268,6 +281,5 @@
 				}
 			}
 		}
-	},
-	"geckolib_format_version": 2
+	}
 }

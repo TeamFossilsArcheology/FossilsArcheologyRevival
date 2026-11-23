@@ -1,43 +1,50 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "attack": {
-      "animation_length": 0.8242,
-      "action_delay": [
-        0.27
-      ]
+    "quetzalcoatlus.attack": {
+      "animation_length": 0.8242
     },
-    "eat": {
-      "loop": true,
-      "animation_length": 3.75
-    },
-    "fly": {
+    "quetzalcoatlus.brake": {
       "loop": true,
       "animation_length": 1.4286
     },
-    "dive": {
+    "quetzalcoatlus.eat": {
+      "loop": true,
+      "animation_length": 3.8
+    },
+    "quetzalcoatlus.dive": {
       "loop": true,
       "animation_length": 1.4286
     },
-    "pose": {
-      "loop": true
+    "quetzalcoatlus.fly": {
+      "loop": true,
+      "animation_length": 1.4286
     },
-    "idle": {
+    "quetzalcoatlus.glide": {
+      "loop": true,
+      "animation_length": 1.4405
+    },
+    "quetzalcoatlus.idle": {
       "loop": true,
       "animation_length": 6.6667
     },
-    "run": {
+    "quetzalcoatlus.run": {
       "loop": true,
       "animation_length": 1
     },
-    "sleep": {
+    "quetzalcoatlus.ride_rotation": {
+      "loop": true
+    },
+    "quetzalcoatlus.ride_rotation_air": {
+      "loop": true
+    },
+    "quetzalcoatlus.sleep": {
       "loop": true,
       "animation_length": 6.6667
     },
-    "walk": {
+    "quetzalcoatlus.walk": {
       "loop": true,
       "animation_length": 2.9583
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

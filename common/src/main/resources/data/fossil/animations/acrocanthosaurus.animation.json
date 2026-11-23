@@ -13,9 +13,6 @@
         0.4
       ]
     },
-    "animation.acrocanthosaurus.call": {
-      "animation_length": 2.25
-    },
     "animation.acrocanthosaurus.eat": {
       "animation_length": 2.47
     },
@@ -27,12 +24,16 @@
       "loop": true,
       "animation_length": 8
     },
+    "animation.acrocanthosaurus.ride_rotation": {
+      "loop": true
+    },
     "animation.acrocanthosaurus.run": {
       "loop": true,
       "animation_length": 1.25
     },
     "animation.acrocanthosaurus.sit": {
-      "loop": true
+      "loop": true,
+      "animation_length": 16
     },
     "animation.acrocanthosaurus.sleep": {
       "loop": true,

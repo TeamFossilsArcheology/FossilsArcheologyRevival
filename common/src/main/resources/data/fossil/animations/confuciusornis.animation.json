@@ -8,25 +8,9 @@
         0.21
       ]
     },
-    "animation.confuciusornis.call": {
-      "loop": true,
-      "animation_length": 1.2917
-    },
-    "animation.confuciusornis.drink": {
-      "loop": true,
-      "animation_length": 2.0417
-    },
     "animation.confuciusornis.eat": {
       "loop": true,
       "animation_length": 1.5
-    },
-    "animation.confuciusornis.extra": {
-      "loop": true,
-      "animation_length": 2
-    },
-    "animation.confuciusornis.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.confuciusornis.fly": {
       "loop": true,
@@ -52,6 +36,5 @@
       "loop": true,
       "animation_length": 1.4167
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

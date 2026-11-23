@@ -10,10 +10,6 @@
     "animation.edaphosaurus.eat": {
       "animation_length": 1.5
     },
-    "animation.edaphosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
-    },
     "animation.edaphosaurus.idle": {
       "loop": true,
       "animation_length": 8
@@ -26,9 +22,6 @@
       "loop": true,
       "animation_length": 3.0417
     },
-    "animation.edaphosaurus.speak": {
-      "animation_length": 2.3333
-    },
     "animation.edaphosaurus.swim": {
       "loop": true,
       "animation_length": 3.3
@@ -37,6 +30,5 @@
       "loop": true,
       "animation_length": 2.1667
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

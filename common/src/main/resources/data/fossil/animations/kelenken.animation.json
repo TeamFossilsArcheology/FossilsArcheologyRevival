@@ -7,19 +7,8 @@
         0.38
       ]
     },
-    "animation.kelenken.drink": {
-      "animation_length": 3
-    },
     "animation.kelenken.eat": {
       "animation_length": 4.4583
-    },
-    "animation.kelenken.jump/fall_1": {
-      "loop": true,
-      "animation_length": 2
-    },
-    "animation.kelenken.jump/fall_2": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.kelenken.idle_1": {
       "loop": true,
@@ -28,6 +17,9 @@
     "animation.kelenken.idle_2": {
       "loop": true,
       "animation_length": 4.6
+    },
+    "animation.kelenken.ride_rotation": {
+      "loop": true
     },
     "animation.kelenken.run": {
       "loop": true,
@@ -41,9 +33,6 @@
       "loop": true,
       "animation_length": 24.0833
     },
-    "animation.kelenken.speak": {
-      "animation_length": 1
-    },
     "animation.kelenken.swim": {
       "loop": true,
       "animation_length": 2
@@ -52,6 +41,5 @@
       "loop": true,
       "animation_length": 2
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

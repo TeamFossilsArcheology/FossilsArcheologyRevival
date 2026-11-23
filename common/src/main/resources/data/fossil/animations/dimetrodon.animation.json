@@ -7,9 +7,6 @@
         0.33
       ]
     },
-    "animation.dimetrodon.drink": {
-      "animation_length": 4.4583
-    },
     "animation.dimetrodon.eat": {
       "animation_length": 1.5
     },
@@ -25,9 +22,6 @@
       "loop": true,
       "animation_length": 3
     },
-    "animation.dimetrodon.speak": {
-      "animation_length": 2.3333
-    },
     "animation.dimetrodon.swim": {
       "loop": true,
       "animation_length": 3.3333
@@ -36,6 +30,5 @@
       "loop": true,
       "animation_length": 1.5
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

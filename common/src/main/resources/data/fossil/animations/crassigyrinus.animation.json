@@ -22,12 +22,12 @@
       "loop": true,
       "animation_length": 4
     },
-    "animation.crassigyrinus.leaveground": {
-      "animation_length": 1
-    },
     "animation.crassigyrinus.jump/fall": {
       "loop": true,
       "animation_length": 2
+    },
+    "animation.crassigyrinus.leaveground": {
+      "animation_length": 1
     },
     "animation.crassigyrinus.sleep/sit": {
       "loop": true,
@@ -37,6 +37,5 @@
       "loop": true,
       "animation_length": 1
     }
-  },
-  "geckolib_format_version": 2
+  }
 }
