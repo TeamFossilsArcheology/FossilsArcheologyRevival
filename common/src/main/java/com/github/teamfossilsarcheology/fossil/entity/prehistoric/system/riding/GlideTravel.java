@@ -22,7 +22,7 @@ public class GlideTravel {
     /** Vanilla elytra uses 0.98 */
     private static final double VERTICAL_DRAG = 0.98;
 
-
+    //TODO: Implement a speed bost with spacebar?
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         float targetXRot = ridingSystem.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
         float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();

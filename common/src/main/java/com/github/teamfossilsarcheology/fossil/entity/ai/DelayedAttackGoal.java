@@ -79,7 +79,6 @@ public class DelayedAttackGoal<T extends Prehistoric> extends Goal {
         }
         LivingEntity target = mob.getTarget();
         if (target == null || !target.isAlive() || mob.getCurrentOrder() == OrderType.STAY) {
-            System.out.println("Cant continue attacking because: " + (target == null));
             return false;
         }
         if (!followingTargetEvenIfNotSeen) {

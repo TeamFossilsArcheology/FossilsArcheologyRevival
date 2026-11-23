@@ -14,9 +14,12 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * This goal just tries to land the mob near a feeder. Afterward {@link FlyingEatFromFeederGoal} will do the rest
+ * This goal just tries to land the mob near a feeder. Afterward {@link FlyingEatFromFeederGoal} will do the rest.
+ * <p>
+ * It keeps running until the mob has landed (or gave up) so that lower priority goals like {@link FlyingWanderGoal} can't override the landing target in the meantime.
  */
 public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
+    private static final int LANDING_GIVE_UP_TICKS = 600;
     protected final PrehistoricFlying dino;
     private final int chunkRadius;
     private Vec3 landingPos;
@@ -55,6 +58,12 @@ public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
 
     @Override
     public void tick() {
+        tryTicks++;
+        if (tryTicks > LANDING_GIVE_UP_TICKS) {
+            avoidCache.add(getMoveToTarget().asLong());
+        } else if (!dino.getMoveControl().hasWanted() && dino.getRandom().nextInt(20) == 0) {
+            moveMobToBlock();
+        }
     }
 
     @Override
@@ -63,10 +72,11 @@ public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
         //chunkRadius of 2 is 25 chunks. Should not be too slow
         Optional<BlockPos> target = ChunkPos.rangeClosed(new ChunkPos(mobPos), chunkRadius)
                 .flatMap(chunkPos -> dino.level.getChunk(chunkPos.x, chunkPos.z).getBlockEntities().entrySet().stream())
-                .filter(entry -> isValidTarget(entry.getKey(), entry.getValue()))
+                .filter(entry -> isValidTarget(entry.getKey(), entry.getValue()) && Util.canSeeFood(dino, entry.getKey()))
                 .map(Map.Entry::getKey)
                 .min(Comparator.comparingInt(pos -> pos.distManhattan(mobPos)));
         if (target.isPresent()) {
+            setTargetPos(target.get());
             landingPos = findFreeLandingPos(target.get());
             return true;
         }
@@ -75,7 +85,7 @@ public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
 
     private Vec3 findFreeLandingPos(BlockPos target) {
         //TODO: find free landing pos
-        return Vec3.atCenterOf(target).add(0, 1, 0);
+        return Vec3.atBottomCenterOf(target.above());
     }
 
     @Override
@@ -87,6 +97,6 @@ public class FlyingLandNearFoodGoal extends MoveToFoodGoal {
         if (avoidCache.contains(pos.asLong())) {
             return false;
         }
-        return blockEntity instanceof FeederBlockEntity feeder && !feeder.isEmpty(entity.data().diet()) && Util.canSeeFood(dino, pos);
+        return blockEntity instanceof FeederBlockEntity feeder && !feeder.isEmpty(entity.data().diet());
     }
 }
