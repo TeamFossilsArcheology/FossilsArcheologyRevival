@@ -63,6 +63,7 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                     if (horDist > 0.1 && mob.getDeltaMovement().horizontalDistanceSqr() < 0.04) {
                         mob.setDeltaMovement(mob.getDeltaMovement().add(x / horDist * 0.05, 0, z / horDist * 0.05));
                     }
+                    mob.setXRot(0);
                 }
             }
         } else if (operation == MoveControl.Operation.JUMPING) {
@@ -71,6 +72,7 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                 operation = MoveControl.Operation.WAIT;
             }
         } else {
+            mob.setXRot(Mth.approach(mob.getXRot(), 0, 5));
             mob.setSpeed(0);
             mob.setXxa(0);
             mob.setYya(0);

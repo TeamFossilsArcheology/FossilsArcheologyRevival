@@ -200,6 +200,8 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
                     switchNavigator(false);
                 } else if (!isLandNavigator && !inWater && isOnGround()) {
                     switchNavigator(true);
+                    //Reset the swimming pitch, otherwise the mob is still pitched up when it enters the water again
+                    setXRot(0);
                 }
             } else if (isLandNavigator) {
                 switchNavigator(false);
