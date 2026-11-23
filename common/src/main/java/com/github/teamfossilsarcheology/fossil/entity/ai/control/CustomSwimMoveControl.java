@@ -53,9 +53,15 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                     float l = Mth.sin(mob.getXRot() * Mth.DEG_TO_RAD);
                     mob.zza = k * i;
                     mob.yya = -l * i;
-                    if (mob.isAmphibious() && mob.level.getFluidState(new BlockPos(wantedX, wantedY, wantedZ)).isEmpty()) {
+                    if (mob.isAmphibious() && mob.horizontalCollision && mob.level.getFluidState(new BlockPos(wantedX, wantedY, wantedZ)).isEmpty()) {
                         mob.getJumpControl().jump();
                         operation = MoveControl.Operation.JUMPING;
+                    }
+                } else if (mob.isAmphibious() && !mob.isOnGround()) {
+                    //Mob just left the water. Keep pushing it towards the target so that it lands on the shore instead of falling back into the water
+                    double horDist = Math.sqrt(horizontalDist);
+                    if (horDist > 0.1 && mob.getDeltaMovement().horizontalDistanceSqr() < 0.04) {
+                        mob.setDeltaMovement(mob.getDeltaMovement().add(x / horDist * 0.05, 0, z / horDist * 0.05));
                     }
                 }
             }

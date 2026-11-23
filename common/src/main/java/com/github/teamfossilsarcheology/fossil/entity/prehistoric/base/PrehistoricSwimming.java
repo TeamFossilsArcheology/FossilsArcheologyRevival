@@ -336,8 +336,14 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         LivingEntity rider = (LivingEntity) getControllingPassenger();
         if (rider == null || !canBeControlledByRider()) {
             if (isEffectiveAi() && isInWater()) {
+                double oldY = getY();
                 moveRelative(getSpeed(), travelVector);
                 move(MoverType.SELF, getDeltaMovement());
+                Vec3 movement = getDeltaMovement();
+                if (isAmphibious() && horizontalCollision && isFree(movement.x, movement.y + 0.6 - getY() + oldY, movement.z)) {
+                    //Copy of vanilla. Allows the mob to climb out of the water if the shore is low enough. Not sure if other stuff is also needed
+                    setDeltaMovement(movement.x, 0.3, movement.z);
+                }
                 setDeltaMovement(getDeltaMovement().scale(0.9));
                 if (!isNoGravity() && level.getFluidState(blockPosition().below()).is(FluidTags.WATER)) {
                     setDeltaMovement(getDeltaMovement().add(0.0, -0.005, 0.0));
