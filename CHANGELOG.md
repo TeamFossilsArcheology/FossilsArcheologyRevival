@@ -75,6 +75,7 @@ Both of these changes will not be reversible when downgrading
 
 ### Textures
 - All mobs with sleeping textures will now periodically blink
+- Added new texture for feathered Ceratosaurus
 - Added 6 new mystery variants
 
 ### Misc
