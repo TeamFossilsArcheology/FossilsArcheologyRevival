@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
+import com.github.teamfossilsarcheology.fossil.compat.geckolib.EmptyAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
@@ -44,6 +45,18 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
 
     public AnimationLogic(T entity) {
         this.entity = entity;
+    }
+
+    /**
+     * Transitions the controller into an empty animation instead of stopping it. A stopped controller instantly drops its
+     * contribution to the bones, while this fades it out over the controller's transition length.
+     *
+     * @return {@link PlayState#CONTINUE}, so it can be returned from a predicate in place of {@link PlayState#STOP}
+     * @see com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationControllerOverride
+     */
+    public static PlayState fadeOut(AnimationController<?> controller) {
+        controller.setAnimation(new AnimationBuilder().addAnimation(EmptyAnimation.NAME, LOOP));
+        return PlayState.CONTINUE;
     }
 
     /**
@@ -207,7 +220,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     }
 
     public PlayState waterPredicate(AnimationEvent<PrehistoricSwimming> event) {
-        if (isBlocked()) return PlayState.STOP;
+        if (isBlocked()) return fadeOut(event.getController());
         AnimationController<PrehistoricSwimming> controller = event.getController();
         if (tryNextAnimation(controller)) {
             return PlayState.CONTINUE;
@@ -420,7 +433,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     }
 
     public PlayState landPredicate(AnimationEvent<Prehistoric> event) {
-        if (isBlocked()) return PlayState.STOP;
+        if (isBlocked()) return fadeOut(event.getController());
         AnimationController<Prehistoric> controller = event.getController();
         if (tryNextAnimation(controller)) {
             return PlayState.CONTINUE;
@@ -464,7 +477,8 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         if (!isAnimationDone(controller.getName())) {
             return PlayState.CONTINUE;
         }
-        return PlayState.STOP;
+        controller.transitionLengthTicks = 5;
+        return fadeOut(controller);
     }
 
     public PlayState attackPredicate(AnimationEvent<Prehistoric> event) {
@@ -493,8 +507,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             controller.setAnimation(new AnimationBuilder().addAnimation(newAnimation.get().animationName()));
             return PlayState.CONTINUE;
         } else {
-            event.getController().markNeedsReload();
-            return PlayState.STOP;
+            return fadeOut(controller);
         }
     }
 
@@ -580,7 +593,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 return PlayState.CONTINUE;
             }
         }
-        return PlayState.STOP;
+        return fadeOut(event.getController());
     }
 
     public record ActiveAnimationInfo(String animationName, double endTick, AnimationCategory category,

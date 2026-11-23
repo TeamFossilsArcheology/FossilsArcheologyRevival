@@ -32,6 +32,7 @@ import static software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes
 import static software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes.PLAY_ONCE;
 
 public class Spinosaurus extends PrehistoricSwimming {
+    //TODO: Dont forget to remove if these arent in the new model
     public static final String GRAB = "animation.spinosaurus.grab";
     public static final String IDLE = "animation.spinosaurus.idle";
     public static final String IDLE_WATER = "animation.spinosaurus.idle_water";
@@ -117,7 +118,7 @@ public class Spinosaurus extends PrehistoricSwimming {
         }
 
         public PlayState spinoPredicate(AnimationEvent<PrehistoricSwimming> event) {
-            if (isBlocked()) return PlayState.STOP;
+            if (isBlocked()) return fadeOut(event.getController());
             AnimationController<PrehistoricSwimming> controller = event.getController();
             if (tryNextAnimation(controller)) {
                 return PlayState.CONTINUE;

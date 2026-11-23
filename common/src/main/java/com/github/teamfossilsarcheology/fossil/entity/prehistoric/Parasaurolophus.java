@@ -176,7 +176,7 @@ public class Parasaurolophus extends Prehistoric {
         }
 
         public PlayState paraPredicate(AnimationEvent<Parasaurolophus> event) {
-            if (isBlocked()) return PlayState.STOP;
+            if (isBlocked()) return fadeOut(event.getController());
             AnimationController<Parasaurolophus> controller = event.getController();
             if (tryNextAnimation(controller)) {
                 return PlayState.CONTINUE;
