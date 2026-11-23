@@ -15,7 +15,7 @@ public abstract class PrehistoricAnimatableModel<T extends Mob & PrehistoricAnim
     @Override
     public Animation getAnimation(String name, IAnimatable animatable) {
         if (EmptyAnimation.NAME.equals(name)) {
-            return EmptyAnimation.create();
+            return EmptyAnimation.ANIMATION;
         }
         return super.getAnimation(name, animatable);
     }

@@ -55,7 +55,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * @see com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationControllerOverride
      */
     public static PlayState fadeOut(AnimationController<?> controller) {
-        controller.setAnimation(new AnimationBuilder().addAnimation(EmptyAnimation.NAME, LOOP));
+        controller.setAnimation(EmptyAnimation.BUILDER);
         return PlayState.CONTINUE;
     }
 

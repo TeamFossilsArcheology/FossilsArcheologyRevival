@@ -1,8 +1,11 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
 import software.bernie.geckolib3.core.builder.Animation;
+import software.bernie.geckolib3.core.builder.AnimationBuilder;
 
-import java.util.ArrayList;
+import java.util.List;
+
+import static software.bernie.geckolib3.core.builder.ILoopType.EDefaultLoopTypes.LOOP;
 
 /**
  * An animation without any bones that is available in every animation file. Used to fade out a controller instead of stopping it, because a stopped controller
@@ -12,18 +15,15 @@ import java.util.ArrayList;
  */
 public final class EmptyAnimation {
     public static final String NAME = "fossil:empty";
+    public static final Animation ANIMATION = new Animation();
+    public static final AnimationBuilder BUILDER = new AnimationBuilder().addAnimation(NAME, LOOP);
 
-    private EmptyAnimation() {
+    static {
+        ANIMATION.animationName = NAME;
+        ANIMATION.animationLength = 20;
+        ANIMATION.boneAnimations = List.of();
     }
 
-    /**
-     * Returns a new instance each time because GeckoLib modifies the returned animation (e.g. {@link Animation#loop})
-     */
-    public static Animation create() {
-        Animation animation = new Animation();
-        animation.animationName = NAME;
-        animation.animationLength = 20;
-        animation.boneAnimations = new ArrayList<>();
-        return animation;
+    private EmptyAnimation() {
     }
 }
