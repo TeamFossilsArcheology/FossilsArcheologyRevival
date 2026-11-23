@@ -41,15 +41,12 @@ public abstract class AnimationControllerMixin<T extends IAnimatable> {
     @Final
     private HashMap<String, BoneAnimationQueue> boneAnimationQueues;
 
-    @Shadow
-    public boolean isJustStarting;
-
     @Inject(method = "process", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/core/controller/AnimationController;setAnimTime(Lsoftware/bernie/geckolib3/core/molang/MolangParser;D)V"))
     private void tickAdditiveAnimations(double tick, AnimationEvent<T> event, List<IBone> modelRendererList, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshotCollection,
                                         MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci,
                                         @Local(name = "adjustedTick") double adjustedTick) {
         if (event.getAnimatable() instanceof PrehistoricAnimatable<?>) {
-            AnimationControllerOverride.addPreviousBonesToTransition(modelRendererList, currentAnimation, boneSnapshots, adjustedTick, adjustedTick == 0 || isJustStarting, boneSnapshotCollection, transitionLengthTicks, boneAnimationQueues);
+            AnimationControllerOverride.addPreviousBonesToTransition(modelRendererList, currentAnimation, boneSnapshots, adjustedTick, transitionLengthTicks, boneAnimationQueues);
         }
     }
 

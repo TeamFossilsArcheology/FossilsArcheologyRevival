@@ -94,6 +94,11 @@ public class AnimationProcessorOverride {
                     bone.setRotationY(lerpRotY + (firstRot ? initialSnapshot.rotationValueY : bone.getRotationY()));
                     bone.setRotationZ(lerpRotZ + (firstRot ? initialSnapshot.rotationValueZ : bone.getRotationZ()));
                     firstRot = false;
+                } else {
+                    //FA: This controller doesnt contribute to this bone. Reset so that a later transition doesn't start from an old value
+                    transitionSnapshot.rotationValueX = initialSnapshot.rotationValueX;
+                    transitionSnapshot.rotationValueY = initialSnapshot.rotationValueY;
+                    transitionSnapshot.rotationValueZ = initialSnapshot.rotationValueZ;
                 }
 
                 // If there's any position points for this bone
@@ -105,6 +110,10 @@ public class AnimationProcessorOverride {
                     bone.setPositionY(transitionSnapshot.positionOffsetY + (firstPos ? 0 : bone.getPositionY()));
                     bone.setPositionZ(transitionSnapshot.positionOffsetZ + (firstPos ? 0 : bone.getPositionZ()));
                     firstPos = false;
+                } else {
+                    transitionSnapshot.positionOffsetX = 0;
+                    transitionSnapshot.positionOffsetY = 0;
+                    transitionSnapshot.positionOffsetZ = 0;
                 }
 
                 // If there's any scale points for this bone
@@ -116,6 +125,10 @@ public class AnimationProcessorOverride {
                     bone.setScaleY(transitionSnapshot.scaleValueY * (firstScale ? 1 : bone.getScaleY()));
                     bone.setScaleZ(transitionSnapshot.scaleValueZ * (firstScale ? 1 : bone.getScaleZ()));
                     firstScale = false;
+                } else {
+                    transitionSnapshot.scaleValueX = 1;
+                    transitionSnapshot.scaleValueY = 1;
+                    transitionSnapshot.scaleValueZ = 1;
                 }
             }
             if (!firstRot) {

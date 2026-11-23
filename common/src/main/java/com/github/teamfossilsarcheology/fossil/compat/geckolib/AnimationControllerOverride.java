@@ -1,17 +1,17 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
-import org.apache.commons.lang3.tuple.Pair;
 import software.bernie.geckolib3.core.builder.Animation;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.keyframe.AnimationPoint;
-import software.bernie.geckolib3.core.keyframe.BoneAnimation;
 import software.bernie.geckolib3.core.keyframe.BoneAnimationQueue;
 import software.bernie.geckolib3.core.molang.MolangParser;
 import software.bernie.geckolib3.core.processor.IBone;
 import software.bernie.geckolib3.core.snapshot.BoneSnapshot;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class AnimationControllerOverride {
@@ -19,57 +19,44 @@ public class AnimationControllerOverride {
     /**
      * Adds transition logic to {@link software.bernie.geckolib3.core.controller.AnimationController#process(double, AnimationEvent, List, Map, MolangParser, boolean) AnimationController#process}
      * with the goal of adding a transition animation for bones that have no animation points in the new animation.
+     * <p>
+     * Only runs during the transition period. The snapshots in {@code boneSnapshots} only contain what this controller added
+     * when the transition started (see {@link #saveSnapshotPerController}), so the transition fades out this controller's part only.
      */
     public static void addPreviousBonesToTransition(List<IBone> modelRendererList, Animation currentAnimation, Map<String, BoneSnapshot> boneSnapshots,
-                                                    double adjustedTick, boolean firstTick, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshotCollection,
-                                                    double transitionLengthTicks, Map<String, BoneAnimationQueue> boneAnimationQueues) {
-        //TODO: Does this run too often? It should only run during the transition period of the current animation. Might also need the transitionSnapshot change. Test with custom entity
-        Set<String> previousBones = new HashSet<>(boneSnapshots.keySet());
+                                                    double adjustedTick, double transitionLengthTicks, Map<String, BoneAnimationQueue> boneAnimationQueues) {
         Set<String> newBones = currentAnimation.boneAnimations.stream().map(boneAnimation -> boneAnimation.boneName).collect(Collectors.toSet());
-        previousBones.removeAll(newBones);
-        if (firstTick) {
-            for (String previousBone : previousBones) {
-                boneSnapshots.put(previousBone, new BoneSnapshot(boneSnapshotCollection.get(previousBone).getRight()));
+        for (IBone bone : modelRendererList) {
+            String boneName = bone.getName();
+            if (newBones.contains(boneName)) {
+                continue;
             }
-        }
-        for (String boneName : previousBones) {
-            //Current snapshot
+            //This controllers contribution at the start of the transition
             BoneSnapshot boneSnapshot = boneSnapshots.get(boneName);
-            Optional<IBone> first = Optional.empty();
-            for (IBone bone : modelRendererList) {
-                if (bone.getName().equals(boneName)) {
-                    first = Optional.of(bone);
-                    break;
-                }
-            }
-            if (first.isEmpty()) {
+            BoneAnimationQueue boneAnimationQueue = boneAnimationQueues.get(boneName);
+            if (boneSnapshot == null || boneAnimationQueue == null) {
                 continue;
             }
             //Model snapshot
-            BoneSnapshot initialSnapshot = first.get().getInitialSnapshot();
-            assert boneSnapshot != null : "Bone snapshot was null";
-            BoneAnimationQueue boneAnimationQueue = boneAnimationQueues.get(boneName);
-
-            boneAnimationQueue.rotationXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.rotationValueX - initialSnapshot.rotationValueX, 0));
-            boneAnimationQueue.rotationYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.rotationValueY - initialSnapshot.rotationValueY, 0));
-            boneAnimationQueue.rotationZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.rotationValueZ - initialSnapshot.rotationValueZ, 0));
-
-            boneAnimationQueue.positionXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.positionOffsetX, 0));
-            boneAnimationQueue.positionYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.positionOffsetY, 0));
-            boneAnimationQueue.positionZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.positionOffsetZ, 0));
-
-            boneAnimationQueue.scaleXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.scaleValueX, 1));
-            boneAnimationQueue.scaleYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.scaleValueY, 1));
-            boneAnimationQueue.scaleZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks,
-                    boneSnapshot.scaleValueZ, 1));
+            BoneSnapshot initialSnapshot = bone.getInitialSnapshot();
+            double rotX = boneSnapshot.rotationValueX - initialSnapshot.rotationValueX;
+            double rotY = boneSnapshot.rotationValueY - initialSnapshot.rotationValueY;
+            double rotZ = boneSnapshot.rotationValueZ - initialSnapshot.rotationValueZ;
+            if (rotX != 0 || rotY != 0 || rotZ != 0) {
+                boneAnimationQueue.rotationXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, rotX, 0));
+                boneAnimationQueue.rotationYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, rotY, 0));
+                boneAnimationQueue.rotationZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, rotZ, 0));
+            }
+            if (boneSnapshot.positionOffsetX != 0 || boneSnapshot.positionOffsetY != 0 || boneSnapshot.positionOffsetZ != 0) {
+                boneAnimationQueue.positionXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, boneSnapshot.positionOffsetX, 0));
+                boneAnimationQueue.positionYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, boneSnapshot.positionOffsetY, 0));
+                boneAnimationQueue.positionZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, boneSnapshot.positionOffsetZ, 0));
+            }
+            if (boneSnapshot.scaleValueX != 1 || boneSnapshot.scaleValueY != 1 || boneSnapshot.scaleValueZ != 1) {
+                boneAnimationQueue.scaleXQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, boneSnapshot.scaleValueX, 1));
+                boneAnimationQueue.scaleYQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, boneSnapshot.scaleValueY, 1));
+                boneAnimationQueue.scaleZQueue().add(new AnimationPoint(null, adjustedTick, transitionLengthTicks, boneSnapshot.scaleValueZ, 1));
+            }
         }
     }
 
@@ -77,14 +64,14 @@ public class AnimationControllerOverride {
      * Modifies which snapshots get saved during transition. Previously it would save the full bone snapshot (animation value + initial snapshot(for rotations))
      * so that the controller could transition from (snapshot - initial) to anim start value.
      * <p>
-     * But with additive animations we instead save only the part that the given controller contributed so that only that parts gets transitioned
+     * But with additive animations we instead save only the part that the given controller contributed so that only that parts gets transitioned.
+     * Snapshots are saved for all bones (not just the ones in the new animation) so that {@link #addPreviousBonesToTransition} can fade out
+     * bones that the previous animation of this controller moved but the new one doesn't.
      */
     public static void saveSnapshotPerController(Animation animation, PausableAnimationController<?> pause, Map<String, BoneSnapshot> boneSnapshots) {
         if (animation != null && animation.boneAnimations != null) {
-            for (BoneAnimation boneAnimation : animation.boneAnimations) {
-                if (pause.getTransitionSnapshot().containsKey(boneAnimation.boneName)) {
-                    boneSnapshots.put(boneAnimation.boneName, new BoneSnapshot(pause.getTransitionSnapshot().get(boneAnimation.boneName)));
-                }
+            for (Map.Entry<String, BoneSnapshot> entry : pause.getTransitionSnapshot().entrySet()) {
+                boneSnapshots.put(entry.getKey(), new BoneSnapshot(entry.getValue()));
             }
         }
     }
