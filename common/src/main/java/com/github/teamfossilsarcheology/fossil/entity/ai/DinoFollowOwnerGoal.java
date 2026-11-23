@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
+import net.minecraft.world.phys.AABB;
 
 import java.util.EnumSet;
 
@@ -126,8 +127,9 @@ public class DinoFollowOwnerGoal extends Goal {
         Level level = dino.getLevel();
         NodeEvaluator nodeEvaluator = dino.getNavigation().getNodeEvaluator();
         BlockPathTypes type = nodeEvaluator.getBlockPathType(level, teleportPos.getX(), teleportPos.getY(), teleportPos.getZ());
+        AABB targetBox = dino.getBoundingBox().move(teleportPos.getX() + 0.5 - dino.getX(), teleportPos.getY() - dino.getY(), teleportPos.getZ() + 0.5 - dino.getZ());
         if (type == BlockPathTypes.WATER && dino.getPathfindingMalus(type) == 0) {
-            return level.noCollision(dino, dino.getBoundingBox().move(teleportPos.subtract(dino.blockPosition())));
+            return level.noCollision(dino, targetBox);
         }
         if (type != BlockPathTypes.WALKABLE) {
             return false;
@@ -135,7 +137,7 @@ public class DinoFollowOwnerGoal extends Goal {
         if (!canFly && level.getBlockState(teleportPos).getBlock() instanceof LeavesBlock) {
             return false;
         }
-        return level.noCollision(dino, dino.getBoundingBox().move(teleportPos.subtract(dino.blockPosition())));
+        return level.noCollision(dino, targetBox);
     }
 
     private int randomIntInclusive(int min, int max) {

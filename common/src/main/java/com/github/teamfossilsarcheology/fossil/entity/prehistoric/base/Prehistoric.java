@@ -161,6 +161,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     private final EntityHitboxData<Prehistoric> hitboxData = EntityHitboxDataFactory.create(this);
     public double swimSpeed;
     private boolean useLowerFluidJumpThreshold;
+    /** Set after loading saved dimensions. The real dimensions will be applied (with collision checks) after the first tick */
+    private boolean pendingDimensionRefresh;
     protected final Map<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> allVariants = new HashMap<>();
 
     protected Prehistoric(EntityType<? extends Prehistoric> entityType, Level level, ResourceLocation animationLocation) {
@@ -186,7 +188,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     @Override
-    public EntityHitboxData<Prehistoric> getEntityHitboxData() {
+    public @NotNull EntityHitboxData<Prehistoric> getEntityHitboxData() {
         return hitboxData;
     }
 
@@ -296,12 +298,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                     prevClimbDirection = entityData.get(CLIMBING_DIR);
                 }
             } else if (DIMENSION_VER.equals(key)) {
-                CompoundTag tag = entityData.get(DIMENSION_VER);
-                if (tag.contains("Width", Tag.TAG_FLOAT) && tag.contains("Height", Tag.TAG_FLOAT)) {
-                    dimensions = EntityDimensions.fixed(tag.getFloat("Width"), tag.getFloat("Height"));
-                    eyeHeight = getEyeHeight(getPose(), dimensions);
-
-                }
+                //Uses the synced dimensions
+                refreshDimensions();
             }
         } else if (DATA_CUSTOM_NAME.equals(key)) {
             for (VariantCondition.WithVariant<NameTagCondition> pair : variantsByCondition(NameTagCondition.class)) {
@@ -325,6 +323,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         buf.writeInt(getAge());
         buf.writeFloat(getXRot());
         buf.writeUtf(getVariantId());
+        buf.writeFloat(dimensions.width);
+        buf.writeFloat(dimensions.height);
         instructionSystem.saveAdditionalSpawnData(buf);
     }
 
@@ -333,6 +333,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         setAgeInTicks(buf.readInt());
         setXRot(buf.readFloat());
         setVariantId(buf.readUtf());
+        setFixedDimensions(buf.readFloat(), buf.readFloat());
         refreshTexturePath();
         instructionSystem.loadAdditionalSpawnData(buf);
     }
@@ -352,6 +353,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         compound.putFloat("YHeadRot", yHeadRot);
         compound.putBoolean("AgingDisabled", isAgingDisabled());
         compound.putByte("Gender", (byte) getGender().ordinal());
+        compound.putFloat("Width", dimensions.width);
+        compound.putFloat("Height", dimensions.height);
         ListTag saved = new ListTag();
         for (Map.Entry<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> entry : allVariants.entrySet()) {
             //Save condition
@@ -366,11 +369,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         aiSystems.forEach(system -> system.load(compound));
-        int savedAge = compound.getInt("Age");
-        //When the mob was saved the position + bb were still calculated with savedAge - savedAge % GROW_UP_INTERVAL
-        //However on world load the mob calls refreshDimensions and if we were to use savedAge here the bb  would be
-        // ever so slightly offset and potentially inside a block and the mob would ignore collision for that block
-        setAgeInTicks(savedAge - savedAge % GROW_UP_INTERVAL);
+        //The exact saved bounding box will be restored in load()
+        setAgeInTicks(compound.getInt("Age"));
         setMatingCooldown(compound.getInt("MatingCooldown"));
         setHunger(compound.getInt("Hunger"));
         setFleeing(compound.getBoolean("Fleeing"));
@@ -380,8 +380,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (compound.contains("CurrentOrder", Tag.TAG_BYTE)) {
             setCurrentOrder(OrderType.values()[compound.getByte("CurrentOrder")]);
         }
-        yBodyRot = compound.getInt("YBodyRot");
-        yHeadRot = compound.getInt("YHeadRot");
+        yBodyRot = compound.getFloat("YBodyRot");
+        yHeadRot = compound.getFloat("YHeadRot");
         setAgingDisabled(compound.getBoolean("AgingDisabled"));
         if (compound.contains("Gender", Tag.TAG_STRING)) {
             //Stored in mobs pre-1.9.4.2
@@ -422,6 +422,31 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             }
         }
         VariantRegistry.getHighestPriority(allVariants).ifPresent(variant -> setVariantId(variant.getVariantId()));
+        if (!level.isClientSide && compound.contains("Width", Tag.TAG_FLOAT) && compound.contains("Height", Tag.TAG_FLOAT)) {
+            //Collision checks are not possible while loading. Restore the exact bounding box the mob was saved with
+            //and let the normal growth logic in refreshDimensions handle the rest after the first tick
+            setFixedDimensions(compound.getFloat("Width"), compound.getFloat("Height"));
+            pendingDimensionRefresh = true;
+        }
+    }
+
+    private void setFixedDimensions(float width, float height) {
+        if (width <= 0 || height <= 0) {
+            return;
+        }
+        dimensions = EntityDimensions.fixed(width, height);
+        eyeHeight = getEyeHeight(getPose(), dimensions);
+        reapplyPosition();
+        syncDimensions();
+    }
+
+    private void syncDimensions() {
+        if (!level.isClientSide) {
+            CompoundTag tag = new CompoundTag();
+            tag.putFloat("Width", dimensions.width);
+            tag.putFloat("Height", dimensions.height);
+            entityData.set(DIMENSION_VER, tag);
+        }
     }
 
     @Override
@@ -429,6 +454,13 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         EntityDimensions oldDimensions = dimensions;
         Pose pose = getPose();
         EntityDimensions newDimensions = getDimensions(pose);
+        if (level.isClientSide) {
+            //The server decides the dimensions because the client can't do the collision checks
+            CompoundTag tag = entityData.get(DIMENSION_VER);
+            if (tag.contains("Width", Tag.TAG_FLOAT) && tag.contains("Height", Tag.TAG_FLOAT)) {
+                newDimensions = EntityDimensions.fixed(tag.getFloat("Width"), tag.getFloat("Height"));
+            }
+        }
         dimensions = newDimensions;
         eyeHeight = getEyeHeight(pose, newDimensions);
         reapplyPosition();
@@ -445,13 +477,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 //This should prevent mobs from phasing through blocks while growing up
                 dimensions = oldDimensions;
                 eyeHeight = getEyeHeight(pose, oldDimensions);
-                CompoundTag tag = new CompoundTag();
-                tag.putFloat("Width", dimensions.width);
-                tag.putFloat("Height", dimensions.height);
-                entityData.set(DIMENSION_VER, tag);
                 reapplyPosition();
             }
         }
+        syncDimensions();
         for (MultiPart<?> part : getEntityHitboxData().getCustomParts()) {
             part.getEntity().refreshDimensions();
         }
@@ -611,13 +640,13 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
             do {
                 double h = level.getBlockFloorHeight(mutableBlockPos);
-                if ((double) mutableBlockPos.getY() + h > g) {
+                if (mutableBlockPos.getY() + h > g) {
                     break;
                 }
 
                 if (DismountHelper.isBlockFloorValid(h)) {
                     AABB aABB = passenger.getLocalBoundsForPose(pose);
-                    Vec3 vec3 = new Vec3(d, (double) mutableBlockPos.getY() + h, f);
+                    Vec3 vec3 = new Vec3(d, mutableBlockPos.getY() + h, f);
                     if (DismountHelper.canDismountTo(level, passenger, aABB.move(vec3))) {
                         passenger.setPose(pose);
                         return vec3;
@@ -625,7 +654,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 }
 
                 mutableBlockPos.move(Direction.UP);
-            } while (!((double) mutableBlockPos.getY() < g));
+            } while (mutableBlockPos.getY() >= g);
         }
 
         return null;
@@ -817,6 +846,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 climbTick = Math.max(0, climbTick - 1);
             }
         } else {
+            if (pendingDimensionRefresh && !firstTick) {
+                //Grow from the saved dimensions to the current ones. This will run the collision checks
+                pendingDimensionRefresh = false;
+                refreshDimensions();
+            }
             if (!isAgingDisabled() && canAgeUpNaturally()) {
                 setAgeInTicks(getAge() + 1);
             }

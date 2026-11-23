@@ -138,6 +138,11 @@ public class MeganeuraAttachSystem extends AISystem {
      * Finishes the approach. Syncs the attached state to the client
      */
     public void startAttaching() {
+        if (!mob.level.noCollision(mob, mob.getBoundingBox().move(targetLocation.x - mob.getX(), 0, targetLocation.z - mob.getZ()))) {
+            //setPos ignores collisions. Abort instead of moving the mob into a block
+            stopAttaching();
+            return;
+        }
         attachCooldown = 150;
         attachTicks = 0;
         tryTicks = 0;

@@ -278,7 +278,7 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
     }
 
     public boolean usesAttachHitBox() {
-        return attachSystem == null || attachSystem.getAttachmentFace().getAxis().isHorizontal();
+        return attachSystem != null && attachSystem.getAttachmentFace().getAxis().isHorizontal();
     }
 
     @Override
