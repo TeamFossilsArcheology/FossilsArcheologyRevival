@@ -137,7 +137,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             return false;
         }
         //Check if the mob can reach it
-        if (path.getNodeCount() < 16 && path.getEndNode().distanceTo(getMoveToTarget()) > acceptedDistance()) {
+        if (path.getNodeCount() < 16 && !isInReach(path.getEndNode().x + 0.5, path.getEndNode().y, path.getEndNode().z + 0.5)) {
             avoidCache.add(getMoveToTarget().asLong());
             return false;
         }
@@ -221,16 +221,31 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     }
 
     protected boolean checkReachedTarget() {
-        //double horizontal = Vec3.atBottomCenterOf(targetPos).subtract(entity.position()).horizontalDistanceSqr();
-        //double vertical = Mth.square(targetPos.getY() - entity.getY());
-        //return horizontal < Mth.square(acceptedDistance()) && vertical < Mth.square(entity.getBbHeight() + 0.1);
-        double distX = getMoveToTarget().getX() + 0.5 - entity.getX();
-        double distZ = getMoveToTarget().getZ() + 0.5 - entity.getZ();
-        if (Mth.square(distX) + Mth.square(distZ) > Mth.square(acceptedDistance())) {
+        return isInReach(entity.getX(), entity.getY(), entity.getZ());
+    }
+
+    /**
+     * Distances are measured to the edges of the target block instead of its center. The entity reaches the block if its head reaches it or if its hitbox is at most one block away from it.
+     * This is necessary because the hitbox of small mobs and medium-sized mobs might otherwise never get close enough (they only move on whole blocks)
+     * <p>
+     * Vertically the entity reaches the block if the gap between its hitbox and the block is less than a block. This allows small mobs to eat
+     * from blocks that are slightly above them or that they are standing on.
+     *
+     * @param x the x coordinate of the center of the entity
+     * @param y the y coordinate of the feet of the entity
+     * @param z the z coordinate of the center of the entity
+     */
+    protected boolean isInReach(double x, double y, double z) {
+        BlockPos target = getMoveToTarget();
+        double distX = Math.max(0, Math.abs(target.getX() + 0.5 - x) - 0.5);
+        double distZ = Math.max(0, Math.abs(target.getZ() + 0.5 - z) - 0.5);
+        double reach = Math.max(acceptedDistance() - 0.5, entity.getBbWidth() / 2 + 1);
+        if (Mth.square(distX) + Mth.square(distZ) > Mth.square(reach)) {
             return false;
         }
-        double distY = getMoveToTarget().getY() - entity.getY();
-        return Mth.square(distY) < Mth.square(entity.getBbHeight() + 0.1);
+        double gapBelow = target.getY() - (y + entity.getBbHeight());
+        double gapAbove = y - (target.getY() + 1);
+        return Math.max(gapBelow, gapAbove) < 1;
     }
 
     protected boolean isReachedTarget() {
