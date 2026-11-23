@@ -46,7 +46,7 @@
     },
     "animation.dodo.walk": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 0.84
     }
   }
 }

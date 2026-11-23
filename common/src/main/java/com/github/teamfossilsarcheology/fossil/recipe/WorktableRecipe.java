@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
+import com.github.teamfossilsarcheology.fossil.inventory.WorktableMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -39,7 +40,7 @@ public class WorktableRecipe extends WithFuelRecipe {
         public static final Serializer INSTANCE = new Serializer(WorktableRecipe::new);
 
         public Serializer(Constructor<WorktableRecipe> constructor) {
-            super(constructor);
+            super(constructor, WorktableMenu.DEFAULT_DURATION);
         }
     }
 }

@@ -110,6 +110,7 @@ Both of these changes will not be reversible when downgrading
 - Fixed multiple issues with animation transitions and additive animations. These should now run smoother
 - Fixed animations sometimes not looping
 - The walking animation speed of a ridden mob is now properly lined up with its movement speed
+- Dodo has a new walk animation
 
 ### Misc
 - Various changes to bounding box sizes

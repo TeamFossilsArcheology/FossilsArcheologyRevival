@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
+import com.github.teamfossilsarcheology.fossil.inventory.CultureVatMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -33,7 +34,7 @@ public class CultureVatRecipe extends WithFuelRecipe {
         public static final Serializer INSTANCE = new Serializer(CultureVatRecipe::new);
 
         public Serializer(Constructor<CultureVatRecipe> constructor) {
-            super(constructor);
+            super(constructor, CultureVatMenu.DEFAULT_DURATION);
         }
     }
 }
