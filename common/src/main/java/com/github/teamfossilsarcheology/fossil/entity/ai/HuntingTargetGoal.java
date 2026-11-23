@@ -2,13 +2,18 @@ package com.github.teamfossilsarcheology.fossil.entity.ai;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming.Trilobite;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappings;
+import it.unimi.dsi.fastutil.ints.Int2LongMap;
+import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -20,9 +25,14 @@ import java.util.EnumSet;
  */
 public class HuntingTargetGoal extends TargetGoal {
     private static final int DEFAULT_RANDOM_INTERVAL = 10;
+    private static final int GIVE_UP_TICKS = 200;
+    private static final int IGNORE_MOB_TICKS = 1200;
     private final int randomInterval = reducedTickDelay(DEFAULT_RANDOM_INTERVAL);
     private final Prehistoric dino;
     private final TargetingConditions huntTargetConditions = TargetingConditions.forCombat().selector(this::canTarget);
+    private final Int2LongMap ignoredTargets = new Int2LongOpenHashMap();
+    private double closestDistSqr;
+    private long lastProgressTime;
     @Nullable
     private LivingEntity target;
 
@@ -36,6 +46,8 @@ public class HuntingTargetGoal extends TargetGoal {
     public void start() {
         mob.setTarget(target);
         dino.moodSystem.setToyTarget(null);
+        closestDistSqr = Double.MAX_VALUE;
+        lastProgressTime = mob.level.getGameTime();
         super.start();
     }
 
@@ -51,10 +63,37 @@ public class HuntingTargetGoal extends TargetGoal {
             return false;
         }
         if (dino.isHungry() && !dino.isBaby()) {
+            long time = mob.level.getGameTime();
+            ignoredTargets.int2LongEntrySet().removeIf(entry -> entry.getLongValue() < time);
             target = findHuntingTarget();
+            if (target != null && !canPathTo(target)) {
+                //Otherwise the attack goal would keep trying to reach it and block lower priority goals like eating from feeders
+                ignoreTarget(target);
+                target = null;
+            }
             return target != null;
         }
         return false;
+    }
+
+    private boolean canPathTo(LivingEntity target) {
+        Path path = mob.getNavigation().createPath(target, Mth.ceil(mob.getBbWidth() / 2) + 1);
+        return path != null && path.canReach();
+    }
+
+    private void ignoreTarget(LivingEntity target) {
+        ignoredTargets.put(target.getId(), mob.level.getGameTime() + IGNORE_MOB_TICKS);
+    }
+
+    private boolean isMakingProgress(LivingEntity target) {
+        long time = mob.level.getGameTime();
+        double distSqr = mob.distanceToSqr(target);
+        if (distSqr < closestDistSqr - 1 || Util.canReachPrey(dino, target) || mob.hasPassenger(target)) {
+            closestDistSqr = Math.min(closestDistSqr, distSqr);
+            lastProgressTime = time;
+            return true;
+        }
+        return time - lastProgressTime <= GIVE_UP_TICKS;
     }
 
     private boolean canTargetHumanoid(LivingEntity entity) {
@@ -81,14 +120,22 @@ public class HuntingTargetGoal extends TargetGoal {
         if (!super.canContinueToUse()) {
             return false;
         }
-        if (mob.getTarget() instanceof Player player) {
-            return !player.isCreative() && canTargetPlayer(player);
+        LivingEntity currentTarget = mob.getTarget();
+        if (currentTarget instanceof Player player && (player.isCreative() || !canTargetPlayer(player))) {
+            return false;
+        }
+        if (currentTarget != null && !isMakingProgress(currentTarget)) {
+            ignoreTarget(currentTarget);
+            return false;
         }
         return true;
     }
 
     private boolean canTarget(LivingEntity target) {
         if (dino.aiResponseType() == PrehistoricEntityInfoAI.Response.SCARED) {
+            return false;
+        }
+        if (ignoredTargets.containsKey(target.getId())) {
             return false;
         }
         if (target instanceof Player player) {
