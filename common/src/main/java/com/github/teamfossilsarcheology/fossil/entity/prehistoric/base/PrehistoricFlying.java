@@ -7,10 +7,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomFlightBod
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomFlightLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomFlightMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.FlightPathNavigation;
-import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategory;
-import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
-import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
-import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
+import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.FlyingSleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.AirTravel;
@@ -61,7 +58,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     protected int flyingTicks = 0;
     private int groundTicks = 0;
-    private long takeOffStartTick = 0;
+    private long liftOffTick = 0;
     private boolean usingStuckNavigation;
     public float prevPitch;
     public float currentPitch;
@@ -234,6 +231,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         }
         if (!level.isClientSide) {
             if (isTakingOff() && isTakeOffAnimationDone()) {
+                //TODO: Consider cancelling takeoff in some situations
                 finishTakeOff();
             }
             if (getNavigation() instanceof FlyingPathNavigation flyingPathNavigation) {
@@ -374,8 +372,10 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     public void startTakeOff() {
         entityData.set(TAKING_OFF, true);
-        takeOffStartTick = level.getGameTime();
-        getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, nextTakeOffAnimation(), AnimationCategory.NONE);
+        AnimationInfo anim = nextTakeOffAnimation();
+        int flyDelay = anim instanceof ServerAnimationInfo info ? info.actionDelay : 0;
+        liftOffTick = level.getGameTime() + flyDelay;
+        getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, anim, AnimationCategory.NONE);
     }
 
     /**
@@ -383,7 +383,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
      */
     public void finishTakeOff() {
         entityData.set(TAKING_OFF, false);
-        takeOffStartTick = -1;
+        liftOffTick = -1;
         setFlying(true);
         if (getMoveControl() instanceof CustomFlightMoveControl control) {
             control.setOperation(Operation.MOVE_TO);
@@ -395,12 +395,11 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
      */
     public void cancelTakeOff() {
         entityData.set(TAKING_OFF, false);
-        takeOffStartTick = -1;
+        liftOffTick = -1;
     }
 
     public boolean isTakeOffAnimationDone() {
-        double flyDelay = getAnimationLogic().getActionDelay(AnimationLogic.IDLE_CTRL);
-        return level.getGameTime() > flyDelay + takeOffStartTick;
+        return level.getGameTime() >= liftOffTick;
     }
 
     public void onReachAirTarget(BlockPos target) {

@@ -66,7 +66,7 @@ public class ServerAnimationInfoLoader extends AnimationInfoLoader<ServerAnimati
             for (Map.Entry<String, JsonElement> entry : root.entrySet()) {
                 JsonObject animationObj = entry.getValue().getAsJsonObject();
                 double animationLength = animationObj.has("animation_length") ? GsonHelper.getAsDouble(animationObj, "animation_length") * 20d : -1;
-                double actionDelay = animationObj.has("action_delay") ? animationObj.get("action_delay").getAsDouble() * 20d : 0;
+                int actionDelay = animationObj.has("action_delay") ? (int) Math.ceil(animationObj.get("action_delay").getAsDouble() * 20d) : 0;
                 boolean usesAttackBox = animationObj.has("uses_attack_box") && GsonHelper.getAsBoolean(animationObj, "uses_attack_box");
                 ILoopType loopType = ILoopType.fromJson(animationObj.get("loop"));
                 Animation animation = new Animation();

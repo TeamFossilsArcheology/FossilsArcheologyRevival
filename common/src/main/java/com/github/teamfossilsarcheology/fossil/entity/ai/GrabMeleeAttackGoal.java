@@ -84,7 +84,7 @@ public class GrabMeleeAttackGoal extends DelayedAttackGoal<PrehistoricSwimming> 
                 attackType = ATTACK;
                 ServerAnimationInfo animationInfo = mob.startAttack();
                 attackEndTick = (long) (currentTime + animationInfo.animation.animationLength);
-                attackDamageTick = Math.min((long) (currentTime + animationInfo.actionDelay), attackEndTick);
+                attackDamageTick = Math.min(currentTime + animationInfo.actionDelay, attackEndTick);
             } else {
                 attackType = GRAB;
                 mob.destroyBoat(enemy);

@@ -82,12 +82,18 @@ public class InstructionSystem extends AISystem {
                 if (flying.isUsingStuckNavigation()) {
                     return !flying.getNavigation().isDone();
                 }
-                return flying.getMoveControl().hasWanted();
+                return flying.isTakingOff() || flying.getMoveControl().hasWanted();
             }
             return true;
         } else if (current instanceof Instruction.FlyLand flyLand) {
             if (mob instanceof PrehistoricFlying flying) {
-                return flying.isFlying();
+                if (flying.isFlying()) {
+                    return true;
+                }
+                if (delayTick == 0) {
+                    delayTick = mob.level.getGameTime() + 25;
+                }
+                return delayTick >= mob.level.getGameTime();
             }
         } else if (current instanceof Instruction.TeleportTo teleportTo) {
             if (endTick < mob.level.getGameTime()) {

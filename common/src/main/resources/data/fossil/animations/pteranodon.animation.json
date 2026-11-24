@@ -45,7 +45,7 @@
     "animation.pteranodon.takeoff": {
       "animation_length": 1.5,
       "action_delay": [
-        1
+        0.5
       ]
     },
     "animation.pteranodon.walk": {

@@ -87,7 +87,7 @@ public class AttackSystem extends AISystem {
                 ServerAnimationInfo attackAnim = (ServerAnimationInfo) mob.nextAttackAnimation();
                 mob.getAnimationLogic().triggerAnimation(AnimationLogic.ATTACK_CTRL, attackAnim, AnimationCategory.ATTACK);
                 attackEndTick = (long) (currentTime + attackAnim.animation.animationLength);
-                attackDamageTick = Math.min((long) (currentTime + attackAnim.actionDelay), attackEndTick);
+                attackDamageTick = Math.min(currentTime + attackAnim.actionDelay, attackEndTick);
             }
         }
     }

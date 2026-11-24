@@ -84,6 +84,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     public void triggerAnimation(String controller, AnimationInfo animationInfo, AnimationCategory category) {
         if (animationInfo != null && !entity.level.isClientSide) {
             ActiveAnimationInfo activeAnimationInfo = new Builder(animationInfo.animation, entity.level.getGameTime(), category).forced().transitionLength(5).loop(false).build();
+            putActiveAnimation(controller, activeAnimationInfo);
             TargetingConditions conditions = TargetingConditions.forNonCombat().ignoreLineOfSight().range(30);
             var players = ((ServerLevel) entity.level).getPlayers(serverPlayer -> conditions.test(serverPlayer, entity));
             MessageHandler.SYNC_CHANNEL.sendToPlayers(players, new S2CSyncActiveAnimationMessage(entity, controller, activeAnimationInfo));
@@ -208,7 +209,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * The action delay of an animation is defined server side by the {@link AnimationInfoLoader} and represents a
      * delay from the start of the animation until an action should be played
      */
-    public double getActionDelay(String controller) {
+    public int getActionDelay(String controller) {
         if (activeAnimations.containsKey(controller)) {
             ActiveAnimationInfo activeAnimation = activeAnimations.get(controller);
             Map<String, ServerAnimationInfo> animationData = entity.getServerAnimationInfos();
