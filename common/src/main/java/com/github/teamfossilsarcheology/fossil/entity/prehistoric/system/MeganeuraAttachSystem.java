@@ -131,7 +131,7 @@ public class MeganeuraAttachSystem extends AISystem {
         targetBlockPos = attachBlockPos;
         targetFace = attachFace;
         targetLocation = attachLocation;
-        tryTicks = 0;
+        tryTicks = 1;
     }
 
     /**
