@@ -138,7 +138,11 @@ public class LaserPointerItem extends Item {
             if (tag != null && tag.hasUUID(TAG_LASER_ENTITY_UUID)) {
                 Entity entity = ((ServerLevel) level).getEntity(tag.getUUID(TAG_LASER_ENTITY_UUID));
                 if (entity instanceof LaserPointEntity laserPoint) {
-                    laserPoint.updatePosition(hitPos.x(), hitPos.y(), hitPos.z());
+                    if (hit.getType() == HitResult.Type.BLOCK) {
+                        laserPoint.updatePosition(hitPos, hit.getDirection());
+                    } else {
+                        laserPoint.markNoHit();
+                    }
                 }
             }
         } else if (hit.getType() == HitResult.Type.BLOCK) {
