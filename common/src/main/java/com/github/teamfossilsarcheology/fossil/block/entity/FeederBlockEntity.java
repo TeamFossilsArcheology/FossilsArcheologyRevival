@@ -21,6 +21,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -83,7 +84,7 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
         }
         if (dirty) {
             state = state.setValue(FeederBlock.HERB, blockEntity.foodStored.get(PLANT) > 0).setValue(FeederBlock.CARN, blockEntity.foodStored.get(MEAT) > 0 || blockEntity.foodStored.get(FISH) > 0);
-            level.setBlock(pos, state, 3);
+            level.setBlock(pos, state, Block.UPDATE_ALL);
             setChanged(level, pos, state);
         }
     }

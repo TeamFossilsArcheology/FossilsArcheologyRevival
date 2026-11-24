@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -55,7 +56,7 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
         if (wasProcessing != cookingProgress > 0) {
             dirty = true;
             state = state.setValue(SifterBlock.ACTIVE, cookingProgress > 0);
-            level.setBlock(pos, state, 3);
+            level.setBlock(pos, state, Block.UPDATE_ALL);
         }
 
         if (dirty) {

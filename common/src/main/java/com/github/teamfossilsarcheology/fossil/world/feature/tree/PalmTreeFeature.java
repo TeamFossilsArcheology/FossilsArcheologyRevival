@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.world.feature.tree;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -23,7 +24,7 @@ public class PalmTreeFeature extends CustomTreeFeature {
         BlockState leaves = ModBlocks.PALM_LEAVES.get().defaultBlockState();
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            level.setBlock(pos.above(i), log, Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
         }
 
         int y = treeHeight - 16;

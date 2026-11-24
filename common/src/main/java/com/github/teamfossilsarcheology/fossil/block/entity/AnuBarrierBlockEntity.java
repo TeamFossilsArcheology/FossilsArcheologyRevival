@@ -9,6 +9,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -142,13 +143,13 @@ public class AnuBarrierBlockEntity extends BlockEntity {
         }
         state = STATE_GROWING;
         barrierTimer = 0;
-        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 18);
+        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     public void disable() {
         state = STATE_SHRINKING;
         destroyBarrier(getBlockPos(), getBlockState());
-        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 18);
+        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     public int getState() {
