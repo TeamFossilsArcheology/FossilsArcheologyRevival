@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:village",
+  "type": "fossil:configurable_structure",
   "biomes": [
     "minecraft:plains",
     "minecraft:savanna",
