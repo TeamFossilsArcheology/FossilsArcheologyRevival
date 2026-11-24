@@ -2,11 +2,6 @@
   "multipart": [
     {
       "apply": {
-        "model": "fossil:block/small_chain_fence_post_ends"
-      }
-    },
-    {
-      "apply": {
         "model": "fossil:block/small_chain_fence_post"
       },
       "when": {
