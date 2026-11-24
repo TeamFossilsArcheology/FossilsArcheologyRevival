@@ -5,11 +5,11 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 plugins {
-    id("architectury-plugin") version "3.4-SNAPSHOT"
-    id("dev.architectury.loom") version "1.7-SNAPSHOT" apply false
-    id("com.github.johnrengelman.shadow") version "7.1.2" apply false
-    id("com.modrinth.minotaur") version "2.+" apply false
-    id("net.darkhax.curseforgegradle") version "1.1.25" apply false
+    alias(libs.plugins.architectury)
+    alias(libs.plugins.loom) apply false
+    alias(libs.plugins.shadow) apply false
+    alias(libs.plugins.minotaur) apply false
+    alias(libs.plugins.curseforgegradle) apply false
     java
 }
 
@@ -42,6 +42,14 @@ subprojects {
 
     dependencies {
         "minecraft"("com.mojang:minecraft:$minecraftVersion")
+    }
+}
+
+// Every "*-min" version in libs.versions.toml, keyed in camelCase (geckolib-fabric-min -> geckolibFabricMin)
+val minDependencyVersions: Map<String, String> = extensions.getByType<VersionCatalogsExtension>().named("libs").let { catalog ->
+    catalog.versionAliases.filter { it.endsWith(".min") }.associate { alias ->
+        val key = alias.split('.', '-', '_').mapIndexed { i, part -> if (i == 0) part else part.replaceFirstChar(Char::uppercase) }.joinToString("")
+        key to catalog.findVersion(alias).get().requiredVersion
     }
 }
 
@@ -102,7 +110,7 @@ allprojects {
             "minecraftVersion" to minecraftVersion, "minecraftVersionRange" to minecraftVersionRange,
             "modId" to modId, "modName" to modName, "modLicense" to modLicense, "modVersion" to modVersion,
             "modDescription" to modDescription, "modAuthors" to modAuthors, "fabricModAuthors" to modAuthors.split(", ").map { "\"" + it + "\"" }
-        )
+        ) + minDependencyVersions
 
         processResources {
             inputs.properties(props)

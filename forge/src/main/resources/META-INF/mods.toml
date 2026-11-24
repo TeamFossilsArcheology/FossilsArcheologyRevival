@@ -18,7 +18,7 @@ description = "${modDescription}"
 [[dependencies.${modId}]]
 modId = "forge"
 mandatory = true
-versionRange = "[40.2.3,)"
+versionRange = "[${forgeMin},)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -32,41 +32,41 @@ side = "BOTH"
 [[dependencies.${modId}]]
 modId = "architectury"
 mandatory = true
-versionRange = "[4.12.94,)"
+versionRange = "[${architecturyForgeMin},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${modId}]]
 modId = "geckolib3"
 mandatory = true
-versionRange = "[3.0.55,)"
+versionRange = "[${geckolibForgeMin},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${modId}]]
 modId = "roughlyenoughitems"
 mandatory = false
-versionRange = "[8.3.495,)"
+versionRange = "[${reiMin},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${modId}]]
 modId = "terrablender"
 mandatory = true
-versionRange = "[1.2.0,)"
+versionRange = "[${terrablenderMin},)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${modId}]]
 modId = "morehitboxes"
 mandatory = true
-versionRange = "[1.9.2,)"
+versionRange = "[${morehitboxesMin},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${modId}]]
 modId = "carryon"
 mandatory = false
-versionRange = "[1.17.2.15,)"
+versionRange = "[${carryonMin},)"
 ordering = "NONE"
 side = "BOTH"
 

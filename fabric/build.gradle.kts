@@ -36,24 +36,12 @@ configurations {
 
 val minecraftVersion: String by rootProject
 val modVersion: String by rootProject
-val fabricLoaderVersion: String by rootProject
-val fabricApiVersion: String by project
-val architecturyVersion: String by rootProject
 val archivesBaseName: String by rootProject
-val parchmentDate: String by rootProject
-val reiVersion: String by rootProject
-val jeiVersion: String by rootProject
-val moreHitboxesVersion: String by rootProject
-val terraBlenderVersion: String by rootProject
-val cardinalComponentsVersion: String by project
-val energyVersion: String by project
-val midnightConfigVersion: String by project
-val geckoLibVersion: String by project
 
 dependencies {
     "mappings"(loom.layered {
         officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${minecraftVersion}:$parchmentDate@zip")
+        parchment("org.parchmentmc.data:parchment-$minecraftVersion:${libs.versions.parchment.get()}@zip")
 
         addLayer(object : MappingsSpec<MappingLayer> {
             val getClasses = MappingTreeView::class.java.getDeclaredMethod("getClasses")
@@ -91,29 +79,27 @@ dependencies {
     })
 
     //Required
-    modImplementation("net.fabricmc:fabric-loader:${fabricLoaderVersion}")
-    modApi("net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}+${minecraftVersion}")
-    modApi("dev.architectury:architectury-fabric:${architecturyVersion}")
-    modApi("teamreborn:energy:${energyVersion}")
-    include("teamreborn:energy:${energyVersion}")
-    modImplementation("maven.modrinth:Wd844r7Q:1.18.2-02")//Structurized Reborn
-    include("maven.modrinth:Wd844r7Q:1.18.2-02")//Structurized Reborn
-    modImplementation("software.bernie.geckolib:geckolib-fabric-1.18:${geckoLibVersion}")
-    modImplementation("com.github.glitchfiend:TerraBlender-fabric:${minecraftVersion}-${terraBlenderVersion}")
-    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cardinalComponentsVersion}")
-    modImplementation("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinalComponentsVersion}")
-    include("dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cardinalComponentsVersion}")
-    include("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinalComponentsVersion}")
-    modImplementation("maven.modrinth:midnightlib:${midnightConfigVersion}")
-    include("maven.modrinth:midnightlib:${midnightConfigVersion}")
-    modImplementation("com.github.darkpred.morehitboxes:morehitboxes-fabric-${minecraftVersion}:${moreHitboxesVersion}")
+    modImplementation(libs.fabric.loader)
+    modApi(libs.fabric.api)
+    modApi(libs.architectury.fabric)
+    modApi(libs.energy)
+    include(libs.energy)
+    modImplementation(libs.structurized.reborn)
+    include(libs.structurized.reborn)
+    modImplementation(libs.geckolib.fabric)
+    modImplementation(libs.terrablender.fabric)
+    modImplementation(libs.bundles.cardinal.components)
+    include(libs.bundles.cardinal.components)
+    modImplementation(libs.midnightlib)
+    include(libs.midnightlib)
+    modImplementation(libs.morehitboxes.fabric)
 
     //Optional
-    modCompileOnly("maven.modrinth:jade:MSJGBHIo")
-    modRuntimeOnly("maven.modrinth:jade:MSJGBHIo")
-    modImplementation("me.shedaniel:RoughlyEnoughItems-fabric:${reiVersion}")
-    modCompileOnly("mezz.jei:jei-$minecraftVersion-fabric-api:${jeiVersion}")
-    //modRuntimeOnly("mezz.jei:jei-$minecraftVersion-fabric:${jeiVersion}")
+    modCompileOnly(libs.jade.fabric)
+    modRuntimeOnly(libs.jade.fabric)
+    modImplementation(libs.rei.fabric)
+    modCompileOnly(libs.jei.fabric.api)
+    modRuntimeOnly(libs.jei.fabric)
 
     //Dev only
     /*

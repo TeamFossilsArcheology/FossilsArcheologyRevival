@@ -44,15 +44,15 @@
   "depends": {
     "fabric": "*",
     "minecraft": ">=${minecraftVersion}",
-    "architectury": ">=4.9.83",
-    "geckolib3": ">=3.0.62",
-    "terrablender": ">=1.2.0",
-    "cardinal-components-base": ">=4.1.4",
-    "morehitboxes": ">=1.9.2"
+    "architectury": ">=${architecturyFabricMin}",
+    "geckolib3": ">=${geckolibFabricMin}",
+    "terrablender": ">=${terrablenderMin}",
+    "cardinal-components-base": ">=${cardinalComponentsMin}",
+    "morehitboxes": ">=${morehitboxesMin}"
   },
   "suggests": {
     "cloth_config": ">=6.3.81",
-    "roughlyenoughitems": ">=8.3.495",
+    "roughlyenoughitems": ">=${reiMin}",
     "oceansdelight": ">=1.0.0",
     "ends_delight": ">=1.2.1",
     "farmersrespite": ">=1.0.0",

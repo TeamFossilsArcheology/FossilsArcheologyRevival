@@ -26,57 +26,46 @@ configurations {
 val modId: String by rootProject
 val minecraftVersion: String by rootProject
 val modVersion: String by rootProject
-val forgeVersion: String by project
-val architecturyVersion: String by rootProject
 val archivesBaseName: String by rootProject
-val parchmentDate: String by rootProject
-val reiVersion: String by rootProject
-val jeiVersion: String by rootProject
-val moreHitboxesVersion: String by rootProject
-val terraBlenderVersion: String by rootProject
-val geckoLibVersion: String by project
-val carryOnVersion: String by project
-val alexsMobsVersion: String by project
-val createVersion: String by project
-val flywheelVersion: String by project
-val registrateVersion: String by project
 
 dependencies {
     "mappings"(loom.layered {
         officialMojangMappings() {
             nameSyntheticMembers = true
         }
-        parchment("org.parchmentmc.data:parchment-${minecraftVersion}:$parchmentDate@zip")
+        parchment("org.parchmentmc.data:parchment-$minecraftVersion:${libs.versions.parchment.get()}@zip")
     })
 
     //Required
-    forge("net.minecraftforge:forge:${minecraftVersion}-${forgeVersion}")
-    modApi("dev.architectury:architectury-forge:${architecturyVersion}")
+    forge(libs.forge)
+    modApi(libs.architectury.forge)
 
     common(project(path = ":common", configuration = "namedElements")) { isTransitive = false }
     shadowCommon(project(path = ":common", configuration = "transformProductionForge")) { isTransitive = false }
 
-    modImplementation("software.bernie.geckolib:geckolib-forge-1.18:${geckoLibVersion}")
-    modImplementation("com.github.glitchfiend:TerraBlender-forge:${minecraftVersion}-${terraBlenderVersion}")
-    modImplementation("com.github.darkpred.morehitboxes:morehitboxes-forge-${minecraftVersion}:${moreHitboxesVersion}")
+    modImplementation(libs.geckolib.forge)
+    modImplementation(libs.terrablender.forge)
+    modImplementation(libs.morehitboxes.forge)
 
-    annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1")?.let { compileOnly(it) }
-    include("io.github.llamalad7:mixinextras-forge:0.4.1")?.let { implementation(it) }
+    compileOnly(libs.mixinextras.common)
+    annotationProcessor(libs.mixinextras.common)
+    implementation(libs.mixinextras.forge)
+    include(libs.mixinextras.forge)
 
     //Optional
-    modImplementation("maven.modrinth:jade:L2um3gq1")
-    modCompileOnly("me.shedaniel:RoughlyEnoughItems-forge:${reiVersion}")
-    modRuntimeOnly("me.shedaniel:RoughlyEnoughItems-forge:${reiVersion}")
-    modCompileOnly("mezz.jei:jei-$minecraftVersion-forge-api:${jeiVersion}")
-    //modRuntimeOnly("mezz.jei:jei-$minecraftVersion-forge:${jeiVersion}")
-    modCompileOnly("maven.modrinth:carry-on:$carryOnVersion")
+    modImplementation(libs.jade.forge)
+    modCompileOnly(libs.rei.forge)
+    modRuntimeOnly(libs.rei.forge)
+    modCompileOnly(libs.jei.forge.api)
+    modRuntimeOnly(libs.jei.forge)
+    modCompileOnly(libs.carryon)
 
-    modCompileOnly("maven.modrinth:alexs-mobs:$alexsMobsVersion")
-    modCompileOnly("curse.maven:radium-570017:3707226")
+    modCompileOnly(libs.alexsmobs)
+    modCompileOnly(libs.radium)
 
-    modImplementation("com.simibubi.create:create-${minecraftVersion}:${createVersion}:slim") { isTransitive = false }
-    modImplementation("com.jozufozu.flywheel:flywheel-forge-${minecraftVersion}:${flywheelVersion}")
-    modImplementation("com.tterrag.registrate:Registrate:${registrateVersion}")
+    modImplementation(variantOf(libs.create) { classifier("slim") }) { isTransitive = false }
+    modImplementation(libs.flywheel)
+    modImplementation(libs.registrate)
 
     //modRuntimeOnly("curse.maven:configured-457570:4462832")
     //modRuntimeOnly("curse.maven:cyanide-541676:3811793")
