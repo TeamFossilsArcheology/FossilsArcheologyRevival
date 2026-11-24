@@ -3,7 +3,7 @@
     "activity": "DIURNAL",
     "attacking": "BASIC",
     "climbing": "NONE",
-    "moving": "AQUATIC",
+    "moving": "SEMI_AQUATIC",
     "response": "WATER_AGGRESSIVE",
     "taming": "FEEDING"
   },
