@@ -35,6 +35,8 @@ public class AirTravel {
     private static final float BRAKE_DRAG = 0.15f;
     private static final float BRAKE_RAMP_UP = 0.25f;
     private static final float BRAKE_RAMP_DOWN = 0.1f;
+    /** The minimum distance to the ground for a dive to start. Prevents diving right after take-off */
+    private static final float DIVE_MIN_DISTANCE = BRAKE_MIN_DISTANCE;
     /** Speed multiplier while diving */
     private static final float DIVE_BOOST = 2;
     /** How fast the dive boost builds up per tick while diving (0-1) */
@@ -75,9 +77,10 @@ public class AirTravel {
             double speed = vel.length();
             double descent = -vel.y;
 
-            if (descent >= BRAKE_MIN_DESCENT_SPEED || speed > Mth.EPSILON) {
+            if (descent >= BRAKE_MIN_DESCENT_SPEED && speed > Mth.EPSILON) {
                 double steepness = descent / speed;
                 if (steepness > 0.15) {
+                    //TODO: More lookahead and less min because right now it starts too early during a slow descend
                     double brakeStart = BRAKE_MIN_DISTANCE + descent * BRAKE_LOOKAHEAD;
                     braking = groundDistance(dino, brakeStart) < brakeStart;
                 }
@@ -156,7 +159,7 @@ public class AirTravel {
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 2 : 2);
         Vec3 look = Vec3.directionFromRotation(targetXRot, dino.getYRot());
-        if (look.y < -0.75 && direction != 0 && brake <= 0) {
+        if (look.y < -0.75 && direction != 0 && brake <= 0 && !dino.isDiving() && groundDistance(dino, DIVE_MIN_DISTANCE) >= DIVE_MIN_DISTANCE) {
             dino.setDiving(true);
         } else if (look.y > -0.5 || direction == 0 || brake > 0) {
             dino.setDiving(false);
@@ -202,9 +205,11 @@ public class AirTravel {
     }
 
     public static double groundDistance(PrehistoricFlying dino, double maxDistance) {
-        Vec3 start = dino.position();
-        Vec3 end = start.add(0, -maxDistance, 0);
+        //With Prehistoric#getBoundingBoxYOffset the bounding box can differ from
+        double legHeight = Math.max(0, dino.getBoundingBox().minY - dino.getY());
+        Vec3 start = new Vec3(dino.getX(), dino.getY() + legHeight, dino.getZ());
+        Vec3 end = start.add(0, -maxDistance - legHeight, 0);
         HitResult hit = dino.level.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, dino));
-        return hit.getType() == HitResult.Type.MISS ? Double.MAX_VALUE : start.y - hit.getLocation().y;
+        return hit.getType() == HitResult.Type.MISS ? Double.MAX_VALUE : Math.max(0, start.y - hit.getLocation().y - legHeight);
     }
 }

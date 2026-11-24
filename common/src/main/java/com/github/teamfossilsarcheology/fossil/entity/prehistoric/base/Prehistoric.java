@@ -465,14 +465,16 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         eyeHeight = getEyeHeight(pose, newDimensions);
         reapplyPosition();
         if (!level.isClientSide && !firstTick && !noPhysics && (newDimensions.width > oldDimensions.width || newDimensions.height > oldDimensions.height)) {
-            Vec3 vec3 = position().add(0.0, oldDimensions.height / 2.0, 0.0);
+            //Search around the center of the new box so that a changed bounding box offset doesn't move the mob
+            float yOffset = getBoundingBoxYOffset(pose);
+            Vec3 vec3 = position().add(0.0, yOffset + newDimensions.height / 2.0, 0.0);
             double wDiff = Math.max(0.0, newDimensions.width - oldDimensions.width) + 1.0E-6;
             double hDiff = Math.max(0.0, newDimensions.height - oldDimensions.height) + 1.0E-6;
             VoxelShape voxelShape = Shapes.create(AABB.ofSize(vec3, wDiff, hDiff, wDiff));
             //Quite slow for very large mobs and borderline unusable if wDiff and hDiff are also very large (0 -> max)
             var opt = level.findFreePosition(this, voxelShape, vec3, newDimensions.width, newDimensions.height, newDimensions.width);
             if (opt.isPresent()) {
-                setPos(opt.get().add(0.0, (-newDimensions.height) / 2.0, 0.0));
+                setPos(opt.get().add(0.0, (-newDimensions.height) / 2.0 - yOffset, 0.0));
             } else {
                 //This should prevent mobs from phasing through blocks while growing up
                 dimensions = oldDimensions;
@@ -489,6 +491,17 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     public @NotNull EntityDimensions getDimensions(Pose poseIn) {
         return getType().getDimensions().scale(getScale());
+    }
+
+    public float getBoundingBoxYOffset(Pose pose) {
+        return 0;
+    }
+
+    @Override
+    protected @NotNull AABB makeBoundingBox() {
+        AABB box = super.makeBoundingBox();
+        float yOffset = getBoundingBoxYOffset(getPose());
+        return yOffset == 0 ? box : box.move(0, yOffset, 0);
     }
 
     protected Pose getTargetPose() {

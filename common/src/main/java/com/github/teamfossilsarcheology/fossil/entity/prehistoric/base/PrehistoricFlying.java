@@ -144,7 +144,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     }
 
     protected Pose getTargetPose() {
-        return isFlying() ? Pose.FALL_FLYING : super.getTargetPose();
+        return isFlying() || isFallFlying() ? Pose.FALL_FLYING : super.getTargetPose();
     }
 
     @Override
@@ -473,6 +473,11 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             return flyingTicks % flyingLoopDuration() == 0;
         }
         return false;
+    }
+
+    @Override
+    public boolean canSpawnSprintParticle() {
+        return !isFlying() && !isFallFlying() && super.canSpawnSprintParticle();
     }
 
     @Override

@@ -131,31 +131,6 @@
 			"loop": true,
 			"animation_length": 1.4286,
 			"bones": {
-				"root": {
-					"rotation": {
-						"0.0": {
-							"post": {
-								"vector": [22.5, 0, 0]
-							},
-							"lerp_mode": "catmullrom"
-						},
-						"0.75": {
-							"post": {
-								"vector": [20, 0, 0]
-							},
-							"lerp_mode": "catmullrom"
-						},
-						"1.4286": {
-							"post": {
-								"vector": [22.5, 0, 0]
-							},
-							"lerp_mode": "catmullrom"
-						}
-					},
-					"position": {
-						"vector": [0, -20, 0]
-					}
-				},
 				"tail": {
 					"rotation": {
 						"0.0": {
@@ -671,6 +646,28 @@
 						"vector": [1.4, 0.3, 1.4]
 					}
 				},
+				"pitch_root": {
+					"rotation": {
+						"0.0": {
+							"post": {
+								"vector": [22.5, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.75": {
+							"post": {
+								"vector": [20, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.4286": {
+							"post": {
+								"vector": [22.5, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
 				"head1_hitbox": {
 					"relative_to": {
 						"rotation": "entity"
@@ -697,11 +694,8 @@
 			"animation_length": 1.4286,
 			"bones": {
 				"root": {
-					"rotation": {
-						"vector": [22.5, 0, 0]
-					},
 					"position": {
-						"vector": ["-0.1+math.sin(query.anim_time*4000/4)* 0.1", "-20+math.sin(query.anim_time*8000/4)*0.1", "0+math.sin(query.anim_time*8000/4)*0.1"]
+						"vector": ["-0.1+math.sin(query.anim_time*4000/4)* 0.1", "math.sin(query.anim_time*8000/4)*0.1", "math.sin(query.anim_time*8000/4)*0.1"]
 					}
 				},
 				"tail": {
@@ -791,6 +785,35 @@
 				"feetL": {
 					"rotation": {
 						"vector": [72.5, 0, 0]
+					}
+				},
+				"pitch_root": {
+					"rotation": {
+						"vector": [22.5, 0, 0]
+					}
+				},
+				"head1_hitbox": {
+					"rotation": {
+						"vector": [54.4, 0, 0]
+					},
+					"position": {
+						"vector": [0, 14, 0]
+					}
+				},
+				"body_hitbox": {
+					"position": {
+						"vector": [0, 21, -3]
+					},
+					"scale": {
+						"vector": [1, 0.8, 1]
+					}
+				},
+				"head_hitbox": {
+					"rotation": {
+						"vector": [26.44, 0, 0]
+					},
+					"position": {
+						"vector": [0, 20, 7]
 					}
 				}
 			}
@@ -1821,14 +1844,6 @@
 			"loop": true,
 			"animation_length": 1.4286,
 			"bones": {
-				"root": {
-					"rotation": {
-						"vector": [22.5, 0, 0]
-					},
-					"position": {
-						"vector": [0, -20, 0]
-					}
-				},
 				"tail": {
 					"rotation": {
 						"0.0": {
@@ -2489,13 +2504,12 @@
 						"vector": ["3 + math.cos(query.anim_time * 1900 / 8 - 30) * 1", 0, 0]
 					}
 				},
-				"body_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
+				"pitch_root": {
 					"rotation": {
-						"vector": [0, 0, 0]
-					},
+						"vector": [22.5, 0, 0]
+					}
+				},
+				"body_hitbox": {
 					"position": {
 						"vector": [0, 19, 6]
 					},
@@ -2516,6 +2530,14 @@
 					"scale": {
 						"vector": [1, 0.5, 1]
 					}
+				},
+				"head_hitbox": {
+					"rotation": {
+						"vector": [26.44, 0, 0]
+					},
+					"position": {
+						"vector": [0, 11, 2]
+					}
 				}
 			},
 			"sound_effects": {
@@ -2528,14 +2550,6 @@
 			"loop": true,
 			"animation_length": 1.4405,
 			"bones": {
-				"root": {
-					"rotation": {
-						"vector": [22.5, 0, 0]
-					},
-					"position": {
-						"vector": [0, -20, 0]
-					}
-				},
 				"tail": {
 					"rotation": {
 						"0.0": {
@@ -3045,6 +3059,11 @@
 					},
 					"scale": {
 						"vector": [1.4, 0.3, 1.4]
+					}
+				},
+				"pitch_root": {
+					"rotation": {
+						"vector": [22.5, 0, 0]
 					}
 				},
 				"head1_hitbox": {

@@ -13,7 +13,7 @@
 			"bones": [
 				{
 					"name": "pitch_root",
-					"pivot": [0, 0, 0]
+					"pivot": [0, 24, 0]
 				},
 				{
 					"name": "root",
@@ -150,7 +150,7 @@
 				{
 					"name": "head_hitbox",
 					"parent": "neck2",
-					"pivot": [0, 56.58148, -18.58889],
+					"pivot": [0, 48.58148, -15.58889],
 					"cubes": []
 				},
 				{
