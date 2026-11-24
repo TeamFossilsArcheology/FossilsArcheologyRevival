@@ -6,6 +6,5 @@
   "fuel": {
     "item": "fossil:relic_scrap"
   },
-  "result": "fossil:wooden_javelin",
-  "duration": 300
+  "result": "fossil:wooden_javelin"
 }

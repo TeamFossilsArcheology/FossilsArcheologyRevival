@@ -6,6 +6,5 @@
   "fuel": {
     "item": "fossil:bio_goo"
   },
-  "result": "fossil:egg_item_tropical_fish",
-  "duration": 6000
+  "result": "fossil:egg_item_tropical_fish"
 }

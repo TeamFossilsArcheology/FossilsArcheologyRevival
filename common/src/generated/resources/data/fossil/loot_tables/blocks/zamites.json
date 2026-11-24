@@ -7,19 +7,67 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "fossil:zamites",
-              "properties": {
-                "half": "lower"
-              }
-            }
-          ],
           "name": "fossil:zamites"
         }
       ],
       "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "fossil:zamites",
+          "properties": {
+            "half": "lower"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:zamites"
+              ],
+              "state": {
+                "half": "upper"
+              }
+            }
+          },
+          "offsetY": 1
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fossil:zamites"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "fossil:zamites",
+          "properties": {
+            "half": "upper"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:zamites"
+              ],
+              "state": {
+                "half": "lower"
+              }
+            }
+          },
+          "offsetY": -1
+        },
         {
           "condition": "minecraft:survives_explosion"
         }

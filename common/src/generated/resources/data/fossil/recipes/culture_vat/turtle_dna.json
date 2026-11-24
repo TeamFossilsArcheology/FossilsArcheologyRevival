@@ -6,6 +6,5 @@
   "fuel": {
     "item": "fossil:bio_goo"
   },
-  "result": "minecraft:turtle_egg",
-  "duration": 6000
+  "result": "minecraft:turtle_egg"
 }

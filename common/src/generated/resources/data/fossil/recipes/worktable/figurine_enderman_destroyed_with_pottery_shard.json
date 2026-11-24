@@ -6,6 +6,5 @@
   "fuel": {
     "item": "fossil:pottery_shard"
   },
-  "result": "fossil:figurine_enderman_restored",
-  "duration": 300
+  "result": "fossil:figurine_enderman_restored"
 }
