@@ -28,9 +28,9 @@ import org.jetbrains.annotations.Nullable;
 
 public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
 
-    private static final int[] SLOTS_FOR_UP = new int[]{CultureVatMenu.INPUT_SLOT_ID}; //Input
-    private static final int[] SLOTS_FOR_SIDES = new int[]{CultureVatMenu.INPUT_SLOT_ID, CultureVatMenu.FUEL_SLOT_ID}; //Input, Fuel
-    private static final int[] SLOTS_FOR_DOWN = new int[]{CultureVatMenu.OUTPUT_SLOT_ID}; //Output
+    private static final int[] SLOTS_FOR_UP = {CultureVatMenu.INPUT_SLOT_ID}; //Input
+    private static final int[] SLOTS_FOR_SIDES = {CultureVatMenu.INPUT_SLOT_ID, CultureVatMenu.FUEL_SLOT_ID}; //Input, Fuel
+    private static final int[] SLOTS_FOR_DOWN = {CultureVatMenu.OUTPUT_SLOT_ID}; //Output
     protected NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
     private ItemStack fuel = ItemStack.EMPTY;
 

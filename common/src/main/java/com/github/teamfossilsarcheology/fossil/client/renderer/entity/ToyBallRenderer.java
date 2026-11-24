@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 public class ToyBallRenderer extends ToyBaseRenderer<ToyBall> {
 
     public ToyBallRenderer(EntityRendererProvider.Context context) {
-        super(context, new ToyBallModel(), 0.3f);
+        super(context, new ToyBallModel(context.bakeLayer(ToyBallModel.LAYER)), 0.3f);
     }
 
     @Override

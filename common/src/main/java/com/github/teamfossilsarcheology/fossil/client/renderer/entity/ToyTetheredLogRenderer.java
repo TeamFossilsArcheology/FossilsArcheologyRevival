@@ -13,7 +13,7 @@ public class ToyTetheredLogRenderer extends ToyBaseRenderer<ToyTetheredLog> {
 
 
     public ToyTetheredLogRenderer(EntityRendererProvider.Context context) {
-        super(context, new ToyTetheredLogModel(), 0.4f);
+        super(context, new ToyTetheredLogModel(context.bakeLayer(ToyTetheredLogModel.LAYER)), 0.4f);
     }
 
     @Override

@@ -10,6 +10,8 @@ import com.github.teamfossilsarcheology.fossil.client.gui.debug.DebugScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.PathingScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.*;
 import com.github.teamfossilsarcheology.fossil.client.gui.filters.CreativeTabFilters;
+import com.github.teamfossilsarcheology.fossil.client.model.*;
+import com.github.teamfossilsarcheology.fossil.client.model.block.SarcophagusModel;
 import com.github.teamfossilsarcheology.fossil.client.particle.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.blockentity.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.*;
@@ -31,6 +33,7 @@ import dev.architectury.event.events.common.EntityEvent;
 import dev.architectury.event.events.common.InteractionEvent;
 import dev.architectury.registry.ReloadListenerRegistry;
 import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
+import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
 import dev.architectury.registry.client.particle.ParticleProviderRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
@@ -96,6 +99,7 @@ public class ClientInit {
             ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, OptionalTextureLoader.INSTANCE);
         }
         registerEntityRenderers();
+        registerEntityModelLayers();
         ParticleProviderRegistry.register(ModParticles.VOLCANO_VENT_ASH, VolcanoVentAshParticle.Provider::new);
         ParticleProviderRegistry.register(ModParticles.VOLCANO_VENT_ASH_EMITTER, new VolcanoVentAshEmitterParticle.Provider());
         ParticleProviderRegistry.register(ModParticles.BUBBLE, BubbleParticle.Provider::new);
@@ -281,6 +285,25 @@ public class ClientInit {
         EntityRendererRegistry.register(ModEntities.ANCIENT_LIGHTNING_BOLT, LightningBoltRenderer::new);
         EntityRendererRegistry.register(ModEntities.FRIENDLY_PIGLIN, FriendlyPiglinRenderer::new);
         EntityRendererRegistry.register(ModEntities.SKELETON, SkeletonRenderer::new);
+    }
+
+    private static void registerEntityModelLayers() {
+        EntityModelLayerRegistry.register(AnuBossModel.LAYER, AnuBossModel::createBodyLayer);
+        EntityModelLayerRegistry.register(AnuDeadModel.LAYER, AnuDeadModel::createBodyLayer);
+        EntityModelLayerRegistry.register(AnuTotemModel.LAYER, AnuTotemModel::createBodyLayer);
+        EntityModelLayerRegistry.register(AnubiteModel.LAYER, AnubiteModel::createBodyLayer);
+        EntityModelLayerRegistry.register(DinosaurEggModel.LAYER, DinosaurEggModel::createBodyLayer);
+        EntityModelLayerRegistry.register(FriendlyPiglinModel.LAYER, FriendlyPiglinModel::createBodyLayer);
+        EntityModelLayerRegistry.register(QuaggaModel.LAYER, QuaggaModel::createBodyLayer);
+        EntityModelLayerRegistry.register(SentryPiglinModel.LAYER, SentryPiglinModel::createBodyLayer);
+        EntityModelLayerRegistry.register(ToyBallModel.LAYER, ToyBallModel::createBodyLayer);
+        EntityModelLayerRegistry.register(ToyScratchingPostModel.LAYER, ToyScratchingPostModel::createBodyLayer);
+        EntityModelLayerRegistry.register(ToyTetheredLogModel.LAYER, ToyTetheredLogModel::createBodyLayer);
+
+        EntityModelLayerRegistry.register(AncientChestRenderer.LAYER, AncientChestRenderer::createBodyLayer);
+        EntityModelLayerRegistry.register(EmbryoGenericModel.LAYER, EmbryoGenericModel::createBodyLayer);
+        EntityModelLayerRegistry.register(EmbryoPlantModel.LAYER, EmbryoPlantModel::createBodyLayer);
+        EntityModelLayerRegistry.register(SarcophagusModel.LAYER, SarcophagusModel::createBodyLayer);
     }
 
     private static <T extends Prehistoric> void registerTrilobite(RegistrySupplier<EntityType<T>> type) {

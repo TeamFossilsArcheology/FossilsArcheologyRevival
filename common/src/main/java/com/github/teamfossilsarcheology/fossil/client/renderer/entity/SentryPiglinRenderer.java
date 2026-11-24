@@ -17,7 +17,7 @@ public class SentryPiglinRenderer extends HumanoidMobRenderer<SentryPiglin, Sent
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/sentry_piglin.png");
 
     public SentryPiglinRenderer(EntityRendererProvider.Context context) {
-        super(context, new SentryPiglinModel(), 0.5f);
+        super(context, new SentryPiglinModel(context.bakeLayer(SentryPiglinModel.LAYER)), 0.5f);
         this.addLayer(new HumanoidArmorLayer<>(this, new HumanoidModel<>(context.bakeLayer(ModelLayers.PIGLIN_BRUTE_INNER_ARMOR)),
                 new HumanoidModel<>(context.bakeLayer(ModelLayers.PIGLIN_BRUTE_OUTER_ARMOR))));
     }

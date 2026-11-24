@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 public class ToyScratchingPostRenderer extends ToyBaseRenderer<ToyScratchingPost> {
 
     public ToyScratchingPostRenderer(EntityRendererProvider.Context context) {
-        super(context, new ToyScratchingPostModel(), 0.4f);
+        super(context, new ToyScratchingPostModel(context.bakeLayer(ToyScratchingPostModel.LAYER)), 0.4f);
     }
 
     @Override

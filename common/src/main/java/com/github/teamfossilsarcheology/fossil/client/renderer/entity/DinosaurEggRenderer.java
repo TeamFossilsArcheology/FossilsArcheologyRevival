@@ -25,7 +25,7 @@ public class DinosaurEggRenderer extends LivingEntityRenderer<DinosaurEgg, Dinos
     private static final ResourceLocation GOLDEN_EGG = FossilMod.location("textures/entity/egg/golden.png");
 
     public DinosaurEggRenderer(EntityRendererProvider.Context context) {
-        super(context, new DinosaurEggModel(), 0.25f);
+        super(context, new DinosaurEggModel(context.bakeLayer(DinosaurEggModel.LAYER)), 0.25f);
     }
 
     @Override

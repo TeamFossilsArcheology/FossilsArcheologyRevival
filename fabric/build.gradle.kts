@@ -99,7 +99,7 @@ dependencies {
     modRuntimeOnly(libs.jade.fabric)
     modImplementation(libs.rei.fabric)
     modCompileOnly(libs.jei.fabric.api)
-    modRuntimeOnly(libs.jei.fabric)
+    //modRuntimeOnly(libs.jei.fabric)
 
     //Dev only
     /*

@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -13,6 +14,7 @@ import net.minecraft.util.Mth;
  * Model displayed in an active culture vat
  */
 public class EmbryoGenericModel {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("embryo_generic"), "main");
     public static final ResourceLocation TEXTURE_GENERIC = FossilMod.location("textures/block/machine/embryo_generic.png");
     public static final ResourceLocation TEXTURE_LIMBLESS = FossilMod.location("textures/block/machine/embryo_limbless.png");
     public static final ResourceLocation TEXTURE_INSECT = FossilMod.location("textures/block/machine/embryo_insect.png");

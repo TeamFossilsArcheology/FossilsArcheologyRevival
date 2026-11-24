@@ -22,7 +22,7 @@ public class AnuTotemRenderer extends MobRenderer<AnuTotem, AnuTotemModel> imple
     private static final float HALF_SQRT_3 = (float) (Math.sqrt(3.0) / 2.0);
 
     public AnuTotemRenderer(EntityRendererProvider.Context context) {
-        super(context, new AnuTotemModel(), 0.5f);
+        super(context, new AnuTotemModel(context.bakeLayer(AnuTotemModel.LAYER)), 0.5f);
         addLayer(new AnuTotemOverlayRenderer(this));
     }
 

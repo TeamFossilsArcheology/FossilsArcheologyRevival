@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Vector3f;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -15,12 +16,17 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 
 public class ToyBallModel extends EntityModel<ToyBall> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("toy_ball"), "main");
 
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/toy/ball_white.png");
 
-    private final ModelPart model = createBodyLayer().bakeRoot();
+    private final ModelPart model;
     private float rotationX;
     private float[] rgb;
+
+    public ToyBallModel(ModelPart root) {
+        model = root;
+    }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();
