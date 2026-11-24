@@ -12,12 +12,27 @@ import net.minecraft.world.phys.AABB;
 import java.util.List;
 
 public class DinoHurtByTargetGoal extends HurtByTargetGoal {
+    private static final int GIVE_UP_TICKS = 200;
+    private static final int PLAYER_GIVE_UP_TICKS = 400;
+    private final TargetProgressTracker progressTracker;
+
     public DinoHurtByTargetGoal(Prehistoric dino) {
         super(dino);
+        progressTracker = new TargetProgressTracker(dino, GIVE_UP_TICKS, PLAYER_GIVE_UP_TICKS);
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        if (!super.canContinueToUse()) {
+            return false;
+        }
+        LivingEntity target = mob.getTarget();
+        return target == null || progressTracker.isMakingProgress(target);
     }
 
     @Override
     public void start() {
+        progressTracker.reset();
         if (((Prehistoric) mob).aiResponseType() == PrehistoricEntityInfoAI.Response.SCARED) {
             alertOthers();
             stop();

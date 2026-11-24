@@ -2,7 +2,6 @@ package com.github.teamfossilsarcheology.fossil.entity.ai;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming.Trilobite;
-import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappings;
 import it.unimi.dsi.fastutil.ints.Int2LongMap;
 import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
@@ -26,19 +25,20 @@ import java.util.EnumSet;
 public class HuntingTargetGoal extends TargetGoal {
     private static final int DEFAULT_RANDOM_INTERVAL = 10;
     private static final int GIVE_UP_TICKS = 200;
+    private static final int PLAYER_GIVE_UP_TICKS = 400;
     private static final int IGNORE_MOB_TICKS = 1200;
     private final int randomInterval = reducedTickDelay(DEFAULT_RANDOM_INTERVAL);
     private final Prehistoric dino;
     private final TargetingConditions huntTargetConditions = TargetingConditions.forCombat().selector(this::canTarget);
     private final Int2LongMap ignoredTargets = new Int2LongOpenHashMap();
-    private double closestDistSqr;
-    private long lastProgressTime;
+    private final TargetProgressTracker progressTracker;
     @Nullable
     private LivingEntity target;
 
     public HuntingTargetGoal(Prehistoric prehistoric) {
         super(prehistoric, true, true);
         this.dino = prehistoric;
+        this.progressTracker = new TargetProgressTracker(prehistoric, GIVE_UP_TICKS, PLAYER_GIVE_UP_TICKS);
         this.setFlags(EnumSet.of(Flag.TARGET));
     }
 
@@ -46,8 +46,7 @@ public class HuntingTargetGoal extends TargetGoal {
     public void start() {
         mob.setTarget(target);
         dino.moodSystem.setToyTarget(null);
-        closestDistSqr = Double.MAX_VALUE;
-        lastProgressTime = mob.level.getGameTime();
+        progressTracker.reset();
         super.start();
     }
 
@@ -85,17 +84,6 @@ public class HuntingTargetGoal extends TargetGoal {
         ignoredTargets.put(target.getId(), mob.level.getGameTime() + IGNORE_MOB_TICKS);
     }
 
-    private boolean isMakingProgress(LivingEntity target) {
-        long time = mob.level.getGameTime();
-        double distSqr = mob.distanceToSqr(target);
-        if (distSqr < closestDistSqr - 1 || Util.canReachPrey(dino, target) || mob.hasPassenger(target)) {
-            closestDistSqr = Math.min(closestDistSqr, distSqr);
-            lastProgressTime = time;
-            return true;
-        }
-        return time - lastProgressTime <= GIVE_UP_TICKS;
-    }
-
     private boolean canTargetHumanoid(LivingEntity entity) {
         if (dino.moodSystem.getMoodFace() == PrehistoricMoodType.HAPPY || dino.moodSystem.getMoodFace() == PrehistoricMoodType.CONTENT) {
             return false;
@@ -124,7 +112,7 @@ public class HuntingTargetGoal extends TargetGoal {
         if (currentTarget instanceof Player player && (player.isCreative() || !canTargetPlayer(player))) {
             return false;
         }
-        if (currentTarget != null && !isMakingProgress(currentTarget)) {
+        if (currentTarget != null && !progressTracker.isMakingProgress(currentTarget)) {
             ignoreTarget(currentTarget);
             return false;
         }
