@@ -9,12 +9,14 @@ import com.github.teamfossilsarcheology.fossil.recipe.WorktableRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -23,45 +25,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class WorktableBlockEntity extends MachineContainerBlockEntity {
-    private static final int[] SLOTS_FOR_UP = new int[]{WorktableMenu.INPUT_SLOT_ID}; //Input
-    private static final int[] SLOTS_FOR_SIDES = new int[]{WorktableMenu.INPUT_SLOT_ID, WorktableMenu.FUEL_SLOT_ID}; //Input, Fuel
-    private static final int[] SLOTS_FOR_DOWN = new int[]{WorktableMenu.OUTPUT_SLOT_ID}; //Output
-    private final ContainerData dataAccess = new ContainerData() {
-
-        @Override
-        public int get(int index) {
-            switch (index) {
-                case 0 -> {
-                    return litTime;
-                }
-                case 1 -> {
-                    return litDuration;
-                }
-                case 2 -> {
-                    return cookingProgress;
-                }
-                case 3 -> {
-                    return cookingTotalTime;
-                }
-            }
-            return 0;
-        }
-
-        @Override
-        public void set(int index, int value) {
-            switch (index) {
-                case 0 -> litTime = value;
-                case 1 -> litDuration = value;
-                case 2 -> cookingProgress = value;
-                case 3 -> cookingTotalTime = value;
-            }
-        }
-
-        @Override
-        public int getCount() {
-            return 4;
-        }
-    };
+    private static final int[] SLOTS_FOR_UP = {WorktableMenu.INPUT_SLOT_ID}; //Input
+    private static final int[] SLOTS_FOR_SIDES = {WorktableMenu.INPUT_SLOT_ID, WorktableMenu.FUEL_SLOT_ID}; //Input, Fuel
+    private static final int[] SLOTS_FOR_DOWN = {WorktableMenu.OUTPUT_SLOT_ID}; //Output
     protected NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
     private ItemStack fuel = ItemStack.EMPTY;
 
@@ -74,8 +40,20 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
     }
 
     @Override
-    public ContainerData getDataAccess() {
-        return dataAccess;
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        ListTag listTag = tag.getList("FuelItem", Tag.TAG_COMPOUND);
+        if (!listTag.isEmpty()) {
+            fuel = ItemStack.of(listTag.getCompound(0));
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ListTag listTag = new ListTag();
+        listTag.add(fuel.save(new CompoundTag()));
+        tag.put("FuelItem", listTag);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WorktableBlockEntity blockEntity) {
@@ -194,7 +172,7 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
 
     @Override
     protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
-        return new WorktableMenu(containerId, inventory, this, dataAccess);
+        return new WorktableMenu(containerId, inventory, this, getDataAccess());
     }
 
     @Override

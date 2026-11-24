@@ -17,7 +17,6 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.util.datafix.fixes.*;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
-import net.minecraft.util.datafix.schemas.V102;
 
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
@@ -40,16 +39,16 @@ public class ModDataFixers {
             ExecutorService executor = Executors.newSingleThreadExecutor(new ThreadFactoryBuilder().setNameFormat("Fossil Datafixer").setDaemon(true).setPriority(1).build());
             dataFixer = builder.build(executor);
         } catch (Exception e) {
-            FossilMod.LOGGER.warn("DataFix failed");
+            FossilMod.LOGGER.error("Failed to build DataFixer", e);
         }
     }
 
     public static <T extends JsonElement> Dynamic<T> injectDataFixers(DSL.TypeReference typeReference, Dynamic<T> dynamic) {
         if (dataFixer != null) {
             int modDataVersion = dynamic.get(DATA_KEY).asInt(0);
-            return dataFixer.update(typeReference, dynamic, modDataVersion, FossilMod.DATA_FIXER_VERSION).remove(DATA_KEY);
+            dynamic = dataFixer.update(typeReference, dynamic, modDataVersion, FossilMod.DATA_FIXER_VERSION);
         }
-        return dynamic;
+        return dynamic.remove(DATA_KEY);
     }
 
     public static CompoundTag injectDataFixers(DataFixTypes type, CompoundTag compoundTag) {
@@ -70,13 +69,13 @@ public class ModDataFixers {
 
     private static void addFixers(DataFixerBuilder builder, Schema baseScheme) {
         Schema schemaV0 = builder.addSchema(0, (integer, schema) -> new V0(0, baseScheme));
-        builder.addFixer(new AddNewChoices(schemaV0, "Add Analyzer", References.BLOCK_ENTITY));
+        builder.addFixer(new AddNewChoices(schemaV0, "Add Containers", References.BLOCK_ENTITY));
         Schema schemaV1 = builder.addSchema(1, SAME);
         builder.addFixer(new AddNewChoices(schemaV1, "Add Mobs", References.ENTITY));
         // Add namespace to some advancement criteria
         builder.addFixer(new AdvancementsCriteriaFix(schemaV1, false));
 
-        Schema schemaV2 = builder.addSchema(2, V102::new);
+        Schema schemaV2 = builder.addSchema(2, SAME_NAMESPACED);
         // Maps old bones to minecraft:bone
         builder.addFixer(new ItemBoneFix(schemaV2, true));
         // Maps old sturgeon to white_sturgeon

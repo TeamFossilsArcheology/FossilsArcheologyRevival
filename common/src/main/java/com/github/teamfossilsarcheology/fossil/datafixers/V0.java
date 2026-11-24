@@ -22,6 +22,16 @@ public class V0 extends NamespacedSchema {
         schema.register(map, "fossil:" + name, () -> equipment(schema));
     }
 
+    private static void registerContainer(Schema schema, Map<String, Supplier<TypeTemplate>> map, String name) {
+        schema.register(map, "fossil:" + name, () -> DSL.optionalFields("Items", DSL.list(References.ITEM_STACK.in(schema))));
+    }
+
+    private static void registerContainerWithFuel(Schema schema, Map<String, Supplier<TypeTemplate>> map, String name) {
+        schema.register(map, "fossil:" + name, () -> DSL.optionalFields(
+                "Items", DSL.list(References.ITEM_STACK.in(schema)),
+                "FuelItem", DSL.list(References.ITEM_STACK.in(schema))));
+    }
+
     @Override
     public void registerTypes(Schema schema, Map<String, Supplier<TypeTemplate>> entityTypes, Map<String, Supplier<TypeTemplate>> blockEntityTypes) {
         super.registerTypes(schema, entityTypes, blockEntityTypes);
@@ -31,7 +41,11 @@ public class V0 extends NamespacedSchema {
     @Override
     public Map<String, Supplier<TypeTemplate>> registerBlockEntities(Schema schema) {
         Map<String, Supplier<TypeTemplate>> map = super.registerBlockEntities(schema);
-        schema.registerSimple(map, "fossil:analyzer");
+        registerContainer(schema, map, "analyzer");
+        registerContainer(schema, map, "feeder");
+        registerContainer(schema, map, "sifter");
+        registerContainerWithFuel(schema, map, "worktable");
+        registerContainerWithFuel(schema, map, "culture_vat");
         return map;
     }
 
