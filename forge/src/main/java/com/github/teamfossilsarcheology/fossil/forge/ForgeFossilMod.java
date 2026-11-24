@@ -10,12 +10,10 @@ import com.github.teamfossilsarcheology.fossil.config.forge.ForgeConfigFix;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.Coelacanth;
-import com.github.teamfossilsarcheology.fossil.food.FoodMappingsManager;
 import com.github.teamfossilsarcheology.fossil.forge.capabilities.mammal.IMammalCap;
 import com.github.teamfossilsarcheology.fossil.forge.client.ClientModEvents;
 import com.github.teamfossilsarcheology.fossil.forge.client.model.PlantModelLoader;
 import com.github.teamfossilsarcheology.fossil.forge.client.renderer.armor.ForgeAncientHelmetRenderer;
-import com.github.teamfossilsarcheology.fossil.forge.compat.alexsmobs.AlexsMobsCompat;
 import com.github.teamfossilsarcheology.fossil.forge.compat.carryon.CarryOnCompat;
 import com.github.teamfossilsarcheology.fossil.forge.world.biome.ForgeFossilRegion;
 import com.github.teamfossilsarcheology.fossil.item.forge.AncientHelmetItemImpl;
@@ -79,9 +77,6 @@ public class ForgeFossilMod {
 
     public void onCommon(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            if (ModList.get().isLoaded(ModConstants.ALEXS_MOBS)) {
-                FoodMappingsManager.INSTANCE.listen(AlexsMobsCompat::register);
-            }
             ModPlacementTypes.register();
             ModTriggers.register();
             ComposterRegistry.register();

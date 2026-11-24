@@ -60,7 +60,6 @@ dependencies {
     modRuntimeOnly(libs.jei.forge)
     modCompileOnly(libs.carryon)
 
-    modCompileOnly(libs.alexsmobs)
     modCompileOnly(libs.radium)
 
     modImplementation(variantOf(libs.create) { classifier("slim") }) { isTransitive = false }
