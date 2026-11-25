@@ -12,6 +12,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
@@ -137,7 +138,8 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             return false;
         }
         //Check if the mob can reach it
-        if (path.getNodeCount() < 16 && !isInReach(path.getEndNode().x + 0.5, path.getEndNode().y, path.getEndNode().z + 0.5)) {
+        Vec3 endPos = path.getEntityPosAtNode(entity, path.getNodeCount() - 1);
+        if (path.getNodeCount() < 16 && !isInReach(endPos.x, endPos.y, endPos.z)) {
             avoidCache.add(getMoveToTarget().asLong());
             return false;
         }

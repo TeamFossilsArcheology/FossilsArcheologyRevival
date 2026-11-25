@@ -41,7 +41,7 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
             }
             return vec.y;
         }
-        return  WalkNodeEvaluator.getFloorLevel(this.level, blockPos);
+        return WalkNodeEvaluator.getFloorLevel(this.level, blockPos);
     }
 
     @Override
@@ -79,8 +79,8 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
     @Override
     public void tick() {
         super.tick();
-        if (getTargetPos() != null) {
-            mob.getLookControl().setLookAt(getTargetPos().getX(), getTargetPos().getY() + mob.getEyeHeight(), getTargetPos().getZ());
+        if (!isDone() && getTargetPos() != null) {
+            mob.getLookControl().setLookAt(getTargetPos().getX() + 0.5, getTargetPos().getY() + mob.getEyeHeight(), getTargetPos().getZ() + 0.5);
         }
     }
 

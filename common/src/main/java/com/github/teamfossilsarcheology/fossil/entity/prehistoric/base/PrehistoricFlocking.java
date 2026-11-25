@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
 import com.github.teamfossilsarcheology.fossil.entity.ai.FlockBuildGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FlockWanderGoal;
+import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.NavUtil;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -79,9 +80,9 @@ public abstract class PrehistoricFlocking extends Prehistoric {
                 if (!getNavigation().isDone()) {
                     return;
                 }
-                vec = LandRandomPos.getPos(this, 5, 7);
+                vec = LandRandomPos.getPos(this, 5, 7, pos -> NavUtil.canFitAt(this, pos) ? getWalkTargetValue(pos) : Double.NEGATIVE_INFINITY);
             } else {
-                vec = LandRandomPos.getPos(groupLeader, 5, 7);
+                vec = LandRandomPos.getPos(groupLeader, 5, 7, pos -> NavUtil.canFitAt(this, pos) ? getWalkTargetValue(pos) : Double.NEGATIVE_INFINITY);
             }
             if (vec != null) {
                 getNavigation().moveTo(vec.x, vec.y, vec.z, speed);
