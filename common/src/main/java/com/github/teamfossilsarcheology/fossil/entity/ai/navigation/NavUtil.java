@@ -175,9 +175,12 @@ public class NavUtil {
             if (below == BlockPathTypes.WATER || below == BlockPathTypes.LAVA || below == BlockPathTypes.OPEN) {
                 return true;
             }
-            if (in == BlockPathTypes.DAMAGE_FIRE || in == BlockPathTypes.DANGER_FIRE || in == BlockPathTypes.DAMAGE_OTHER) {
+            //don't shortcut over one deep holes, the mob could drop into it and land on whatever is at the bottom
+            pos.set(x, minY - 1, z);
+            if (mob.level.getBlockState(pos).getCollisionShape(mob.level, pos).isEmpty()) {
                 return true;
             }
+            return in == BlockPathTypes.DAMAGE_FIRE || in == BlockPathTypes.DANGER_FIRE || in == BlockPathTypes.DAMAGE_OTHER;
         }
         return false;
     }
@@ -203,7 +206,12 @@ public class NavUtil {
 
     public static boolean atElevationChange(Entity mob, Path path) {
         final int curr = path.getNextNodeIndex();
-        final int end = Math.min(path.getNodeCount(), curr + Mth.ceil(mob.getBbWidth() * 0.5F) + 1);
+        // Only look 2 nodes ahead regardless of mob size.
+        // Previously used ceil(getBbWidth() * 0.5) + 1 which for large mobs like
+        // diplodocus meant 4-5 nodes ahead. This caused elevation changes to be
+        // detected too early, requiring the mob to be within getBbWidth()*0.75
+        // horizontally before advancing this would eventually cause issues
+        final int end = Math.min(path.getNodeCount(), curr + 2);
         final int currY = path.getNode(curr).y;
         for (int i = curr + 1; i < end; i++) {
             if (path.getNode(i).y != currY) {
