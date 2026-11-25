@@ -76,6 +76,9 @@ public abstract class PrehistoricFlocking extends Prehistoric {
         if (hasGroupLeader()) {
             Vec3 vec;
             if (distanceTo(groupLeader) < 7) {
+                if (!getNavigation().isDone()) {
+                    return;
+                }
                 vec = LandRandomPos.getPos(this, 5, 7);
             } else {
                 vec = LandRandomPos.getPos(groupLeader, 5, 7);
