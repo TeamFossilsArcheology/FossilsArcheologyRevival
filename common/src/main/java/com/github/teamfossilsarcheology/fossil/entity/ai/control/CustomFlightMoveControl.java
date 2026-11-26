@@ -49,6 +49,10 @@ public class CustomFlightMoveControl extends SmoothTurningMoveControl {
         }
     }
 
+    public boolean isLandingAtTarget() {
+        return shouldLandAtTarget;
+    }
+
     public void setOperation(Operation operation) {
         this.operation = operation;
     }

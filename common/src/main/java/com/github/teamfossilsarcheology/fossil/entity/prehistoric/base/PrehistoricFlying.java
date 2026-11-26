@@ -97,6 +97,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         matingGoal = new DinoMatingGoal(this, 1);
         goalSelector.addGoal(Util.IMMOBILE + 1, new DinoPanicGoal(this, 1.5));
         goalSelector.addGoal(Util.IMMOBILE + 2, new FloatGoal(this));
+        goalSelector.addGoal(Util.IMMOBILE + 3, new FlyingLeaveWaterGoal(this));
         if (aiAttackType() != PrehistoricEntityInfoAI.Attacking.NONE && aiAttackType() != PrehistoricEntityInfoAI.Attacking.JUMP) {
             goalSelector.addGoal(Util.ATTACK + 1, new DelayedAttackGoal<>(this, attributes().sprintMod(), false));
         }
@@ -105,6 +106,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         goalSelector.addGoal(Util.NEEDS + 1, new FlyingEatFromFeederGoal(this));
         goalSelector.addGoal(Util.NEEDS + 2, new FlyingEatItemEntityGoal(this));
         goalSelector.addGoal(Util.NEEDS + 3, new PlayGoal(this, 1));
+        goalSelector.addGoal(Util.NEEDS + 4, new FlyingExhaustedLandGoal(this));
         goalSelector.addGoal(Util.WANDER, new DinoFollowOwnerGoal(this, attributes().sprintMod(), 7, 2, false));
         goalSelector.addGoal(Util.WANDER + 1, new FlyingWanderGoal(this));
         goalSelector.addGoal(Util.WANDER + 1, new DinoWanderGoal(this, 1));
@@ -314,9 +316,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             } else {
                 groundTicks = 0;
             }
-            if (flyingTicks > getMaxExhaustion()) {
-                moveTo(Vec3.atCenterOf(findLandPosition(true)), true, true);
-            }
             if (isOnGround()) {
                 if (isDiving()) {
                     setDiving(false);
@@ -431,6 +430,10 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     private int getMaxExhaustion() {
         return 20 * 60 * 5;
+    }
+
+    public boolean isExhausted() {
+        return flyingTicks > getMaxExhaustion();
     }
 
     public void moveTo(Vec3 pos, boolean shouldLand, boolean shouldFly) {

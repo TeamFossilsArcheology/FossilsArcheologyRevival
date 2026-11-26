@@ -12,7 +12,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -33,6 +35,19 @@ public class Pteranodon extends PrehistoricFlying {
     }
 
     @Override
+    protected Pose getTargetPose() {
+        return Pose.SWIMMING;
+    }
+
+    @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SWIMMING) {
+            return super.getDimensions(poseIn).scale(1.4f, 0.5f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.PTERANODON;
     }
@@ -40,14 +55,6 @@ public class Pteranodon extends PrehistoricFlying {
     @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.3f : super.getGenderedScale();
-    }
-
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        if (isInWater() && !isFlying()) {
-            startTakeOff();
-        }
     }
 
     @Override

@@ -537,7 +537,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             return PlayState.CONTINUE;
         }
         controller.transitionLengthTicks = 5;
-        double animationSpeed = 1;
+        double animationSpeed = 1;//TODO: Takeoff in water starts too late
         if (!event.getAnimatable().isTakingOff()) {
             if (event.getAnimatable().isFlying()) {
                 if (event.getAnimatable().isDiving()) {
