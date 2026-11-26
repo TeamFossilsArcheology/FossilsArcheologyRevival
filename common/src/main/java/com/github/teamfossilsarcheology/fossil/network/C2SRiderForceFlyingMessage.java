@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 /**
  * @deprecated replaced by {@link C2SRidingActionMessage}
  */
-@Deprecated(forRemoval = true)
+@Deprecated(forRemoval = true, since = "10.0.0.0")
 public class C2SRiderForceFlyingMessage {
     private static final Component FLYING_DISABLED = new TranslatableComponent("entity.fossil.flying.disabled");
     private final int entityId;

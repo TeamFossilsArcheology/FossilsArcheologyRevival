@@ -79,6 +79,6 @@ public class FossilMod {
         MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncEntityInfoMessage(EntityDataLoader.INSTANCE.getEntities()));
         MessageHandler.SYNC_CHANNEL.sendToPlayer(player, FoodMappingsManager.INSTANCE.message());
         MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncEntityVariantsMessage(EntityVariantLoader.INSTANCE.getVariants()));
-        MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncConfigMessage());
+        MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncConfigMessage(player.server.isFlightAllowed()));
     }
 }

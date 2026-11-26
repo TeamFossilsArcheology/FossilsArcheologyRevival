@@ -16,6 +16,8 @@ import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -45,7 +47,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.core.manager.AnimationData;
@@ -55,6 +56,9 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private static final EntityDataAccessor<Boolean> TAKING_OFF = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> BRAKING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    public static final Component FLYING_DISABLED = new TranslatableComponent("entity.fossil.flying.disabled");
+    /** Whether the server allows flight, synced on join */
+    private static boolean clientFlightAllowed = true;
 
     protected int flyingTicks = 0;
     private int groundTicks = 0;
@@ -182,6 +186,27 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         setSharedFlag(7, fallFlying);
     }
 
+    private boolean isFlightAllowed() {
+        if (level.isClientSide) {
+            return clientFlightAllowed;
+        }
+        return level.getServer() == null || level.getServer().isFlightAllowed();
+    }
+
+    public static void setClientFlightAllowed(boolean flightAllowed) {
+        clientFlightAllowed = flightAllowed;
+    }
+
+    @Override
+    public boolean canBeRidden() {
+        return super.canBeRidden() && isFlightAllowed();
+    }
+
+    @Override
+    protected void onRidingDenied(Player player) {
+        player.displayClientMessage(FLYING_DISABLED, true);
+    }
+
     public void doStuckNavigation(Vec3 target) {
         switchNavigator(true);
         getNavigation().moveTo(target.x, target.y, target.z, 1);
@@ -230,6 +255,11 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             setDeltaMovement(getDeltaMovement().multiply(1, 0.6, 1));
         }
         if (!level.isClientSide) {
+            Player ridingPlayer = getRidingPlayer();
+            if (ridingPlayer != null && !canBeRidden()) {
+                ridingPlayer.stopRiding();
+                onRidingDenied(ridingPlayer);
+            }
             if (isTakingOff() && isTakeOffAnimationDone()) {
                 //TODO: Consider cancelling takeoff in some situations
                 finishTakeOff();

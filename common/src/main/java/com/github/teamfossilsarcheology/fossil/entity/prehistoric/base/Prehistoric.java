@@ -601,8 +601,14 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         return super.canBeLeashed(player) && isOwnedBy(player);
     }
 
-    public boolean canBeRiddenBy(Player player) {
-        return isOwnedBy(player) && data().riding().canBeRidden() && !isWeak();
+    public boolean canBeRidden() {
+        return data().riding().canBeRidden() && !isWeak();
+    }
+
+    /**
+     * Called on the server when the owner tries to ride this mob even though {@link #canBeRidden()} returned false
+     */
+    protected void onRidingDenied(Player player) {
     }
 
     @Nullable
@@ -1395,7 +1401,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
         } else if (stack.is(ModItems.WHIP.get()) && aiTameType() != Taming.NONE && isAdult()) {
-            if (canBeRiddenBy(player)) {
+            if (isOwnedBy(player) && canBeRidden()) {
                 if (getHunger() < getMaxHunger() * 0.25) {
                     player.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
                     level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
@@ -1407,6 +1413,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 } else if (getRidingPlayer() == player) {
                     addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 15, 0, false, false));
                     moodSystem.increaseMood(-5);
+                }
+            } else if (isOwnedBy(player) && data().riding().canBeRidden() && !canBeRidden()) {
+                if (!level.isClientSide) {
+                    onRidingDenied(player);
                 }
             } else if (FossilConfig.isEnabled(FossilConfig.WHIP_TO_TAME_DINO) && !isTame() && aiTameType() != Taming.AQUATIC_GEM && aiTameType() != Taming.GEM) {
                 if (!level.isClientSide) {

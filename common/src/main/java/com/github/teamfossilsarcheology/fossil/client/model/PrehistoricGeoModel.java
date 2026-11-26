@@ -40,16 +40,16 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
             if (root != null) {
                 molangParser.setValue("rider_rot_x", () -> -Mth.lerp(animationEvent.getPartialTick(), animatable.xRotO, animatable.getXRot()));
             }
-        } else if (animatable instanceof PrehistoricFlying flying && flying.isVehicle()) {
+        } else if (animatable instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
             IBone root = getAnimationProcessor().getBone("pitch_root");
-            if (root != null && animatable.getControllingPassenger() instanceof Player) {
+            if (root != null) {
                 //TODO: In 1.21.1 https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/loading/math/MolangQueries.java
                 molangParser.setValue("rider_rot_x", () -> Mth.lerp(partial, flying.prevPitch, flying.currentPitch));
                 molangParser.setValue("rider_rot_z", () -> Mth.lerp(partial, flying.prevYaw, flying.currentYaw));
             }
         }
 
-        if (animatable.data().riding().canBeRidden() && animatable.isVehicle()) {
+        if (animatable.getControllingPassenger() instanceof Player) {
             ClientRidingSystem ridingSystem = animatable.ridingSystem;
             float maxRotation = 45;
             float delta = -Util.clampedMap(ridingSystem.getHeadRotationDelta(partial), maxRotation, 1);
