@@ -66,14 +66,6 @@ public class Quetzalcoatlus extends PrehistoricFlying {
     }
 
     @Override
-    public void aiStep() {
-        super.aiStep();
-        if (isInWater() && !isFlying()) {
-            setFlying(true);
-        }
-    }
-
-    @Override
     public void move(MoverType type, Vec3 movement) {
         /*
         TLDR this whole set of changes is to make the quetz land before its body hits the ground. Its flying model is a lot less tall so on landing

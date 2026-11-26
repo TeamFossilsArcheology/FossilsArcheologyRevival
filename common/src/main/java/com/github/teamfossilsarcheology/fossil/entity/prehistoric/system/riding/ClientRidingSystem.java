@@ -27,6 +27,10 @@ public class ClientRidingSystem {
     private boolean prevForward;
     private float playerJumpPendingScale;
     private boolean unlockedCamera;
+    private boolean wasFlying;
+    /** True while a mob that started flying in water is still in the water */
+    private boolean takingOffFromWater;
+    private boolean requestedWaterLanding;
 
     public ClientRidingSystem(Prehistoric dino) {
         this.dino = dino;
@@ -64,6 +68,8 @@ public class ClientRidingSystem {
     private void tickTravel(LivingEntity rider) {
         if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC && dino.isInWater())) {
             AquaticWaterTravel.tick(dino, rider, this);
+        } else if (dino instanceof PrehistoricFlying flying && isLandingInWater(flying)) {
+            NonAquaticWaterTravel.tick(dino, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFlying()) {
             AirTravel.tick(flying, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFallFlying()) {
@@ -73,6 +79,31 @@ public class ClientRidingSystem {
         } else {
             LandTravel.tick(dino, rider, this);
         }
+    }
+
+    /**
+     * Mobs that can swim switch to swimming as soon as they fly into water. Make sure not to affect taking off
+     */
+    private boolean isLandingInWater(PrehistoricFlying flying) {
+        boolean isFlying = flying.isFlying();
+        if (isFlying && !wasFlying) {
+            takingOffFromWater = flying.isInWater();
+        }
+        if (!flying.isInWater()) {
+            takingOffFromWater = false;
+        }
+        if (!isFlying) {
+            requestedWaterLanding = false;
+        }
+        wasFlying = isFlying;
+        if (!isFlying || takingOffFromWater || !flying.isInWater() || !flying.canSwim()) {
+            return false;
+        }
+        if (!requestedWaterLanding && dino.isControlledByLocalInstance()) {
+            requestedWaterLanding = true;
+            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(dino.getId(), C2SRidingActionMessage.Action.STOP_FLYING));
+        }
+        return true;
     }
 
     private boolean hasToSwim() {

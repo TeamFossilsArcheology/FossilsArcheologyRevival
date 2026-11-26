@@ -2,12 +2,15 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -43,6 +46,7 @@ public class AirTravel {
     private static final float DIVE_BOOST_RAMP_UP = 0.1f;
     /** How fast the dive boost decays per tick after the dive is over (0-1) */
     private static final float DIVE_BOOST_RAMP_DOWN = 0.01f;
+    private static final float WATER_DRAG = 0.9f;
 
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
@@ -56,6 +60,7 @@ public class AirTravel {
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, targetXRot, targetYRot, maxTurn, brake);
+            targetMoveDelta = preventDiving(dino, targetMoveDelta);
             dino.setDeltaMovement(targetMoveDelta);
             ridingSystem.setPrevPos(dino.position());
             dino.move(MoverType.SELF, dino.getDeltaMovement());
@@ -63,6 +68,27 @@ public class AirTravel {
             dino.setDeltaMovement(Vec3.ZERO);
         }
         dino.calculateEntityAnimation(dino, true);
+    }
+
+    private static Vec3 preventDiving(PrehistoricFlying dino, Vec3 moveDelta) {
+        if (moveDelta.y >= 0) {
+            return moveDelta;
+        }
+        double bottom = Math.min(dino.getBoundingBox().minY, dino.getY());
+        Vec3 start = new Vec3(dino.getX(), bottom, dino.getZ());
+        BlockHitResult hit = dino.level.clip(new ClipContext(start, start.add(moveDelta), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, dino));
+        if (hit.getType() == HitResult.Type.MISS) {
+            return moveDelta;
+        }
+        FluidState fluid = dino.level.getFluidState(hit.getBlockPos());
+        if (fluid.isEmpty()) {
+            return moveDelta;
+        }
+        double surface = hit.getLocation().y;
+        //Mobs touching the water will switch to a different Travel class
+        double offset = dino.canSwim() && fluid.is(FluidTags.WATER) ? -0.1 : 0.01;
+        double maxDescent = Math.min(0, surface + offset - bottom);
+        return new Vec3(moveDelta.x, Math.max(moveDelta.y, maxDescent), moveDelta.z);
     }
 
     public static float calculateBrakeFactor(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float riderXRot) {
@@ -177,6 +203,9 @@ public class AirTravel {
                 zVelocity = Mth.lerp(BRAKE_DRAG, zVelocity, maxSpeed);
             }
         }
+        if (dino.isInWater()) {
+            zVelocity *= WATER_DRAG;
+        }
         //Remember velocity without rotation and y component
         ridingSystem.setPrevVelocity(new Vec3(0, 0, zVelocity));
         //Rotate velocity vector
@@ -205,7 +234,7 @@ public class AirTravel {
     }
 
     public static double groundDistance(PrehistoricFlying dino, double maxDistance) {
-        //With Prehistoric#getBoundingBoxYOffset the bounding box can differ from
+        //With Prehistoric#getBoundingBoxYOffset the bounding box can differ from the position
         double legHeight = Math.max(0, dino.getBoundingBox().minY - dino.getY());
         Vec3 start = new Vec3(dino.getX(), dino.getY() + legHeight, dino.getZ());
         Vec3 end = start.add(0, -maxDistance - legHeight, 0);

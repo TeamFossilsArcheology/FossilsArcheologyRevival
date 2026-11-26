@@ -62,6 +62,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     protected int flyingTicks = 0;
     private int groundTicks = 0;
+    private int riddenInWaterTicks;
     private long liftOffTick = 0;
     private boolean usingStuckNavigation;
     public float prevPitch;
@@ -221,6 +222,11 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         }
     }
 
+    public boolean canSwim() {
+        var animations = getAnimations();
+        return animations.get(AnimationCategory.SWIM) != animations.get(AnimationCategory.WALK);
+    }
+
     public boolean isUsingStuckNavigation() {
         return usingStuckNavigation;
     }
@@ -275,7 +281,15 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 groundTicks = 0;
                 flyingTicks = 0;
             }
-            if (flyingTicks > 80 && isOnGround()) {
+            if (ridingPlayer != null && isInWater() && !canSwim() && (isFlying() || getFluidHeight(FluidTags.WATER) > getFluidJumpThreshold())) {
+                riddenInWaterTicks++;
+                if (riddenInWaterTicks > 40) {
+                    ridingPlayer.stopRiding();
+                }
+            } else {
+                riddenInWaterTicks = 0;
+            }
+            if (flyingTicks > 80 && (isOnGround() || (isInWater() && canSwim()))) {
                 groundTicks++;
                 if (groundTicks > 80) {
                     setFlying(false);
@@ -296,6 +310,9 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 if (isBraking()) {
                     setBraking(false);
                 }
+            }
+            if (isInWater() && isFlying() && isVehicle() && flyingTicks > 40 && canSwim()) {
+                setFlying(false);
             }
         }
     }
