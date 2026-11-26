@@ -21,6 +21,7 @@ import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -36,6 +37,7 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.animal.FlyingAnimal;
@@ -65,6 +67,8 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private int riddenInWaterTicks;
     private long liftOffTick = 0;
     private boolean usingStuckNavigation;
+    private PathNavigation groundNavigation;
+    private FlightPathNavigation flightNavigation;
     public float prevPitch;
     public float currentPitch;
     public float prevYaw;
@@ -215,10 +219,23 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     public void switchNavigator(boolean fly) {
         usingStuckNavigation = fly;
+        if (groundNavigation == null) {
+            groundNavigation = navigation;
+        }
+        PathNavigation newNavigation;
         if (fly) {
-            navigation = new FlightPathNavigation(this, level);//TODO: Maybe use custom class that works better with our larger mobs
+            if (flightNavigation == null) {
+                //TODO: Maybe use custom class that works better with our larger mobs
+                flightNavigation = new FlightPathNavigation(this, level);
+                flightNavigation.setCanFloat(true);
+            }
+            newNavigation = flightNavigation;
         } else {
-            navigation = createNavigation(level);
+            newNavigation = groundNavigation;
+        }
+        if (newNavigation != navigation) {
+            navigation.stop();
+            navigation = newNavigation;
         }
     }
 
@@ -356,30 +373,60 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         }
     }
 
+    /**
+     * Searches for a position to land on. Mobs that cant swim may return {@code null}
+     */
     @Nullable
-    @Contract("true -> !null")
     public BlockPos findLandPosition(boolean force) {
-        Vec3 vec3 = LandRandomPos.getPos(this, 8, 15);
-        BlockPos.MutableBlockPos pos;
+        //Growing radius to find land if above smth like a lake
+        for (int range : new int[]{8, 16, 32}) {
+            BlockPos pos = findLandPosition(force, range);
+            if (pos != null) {
+                return pos;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private BlockPos findLandPosition(boolean force, int range) {
+        Vec3 vec3 = LandRandomPos.getPos(this, range, 15);
+        BlockPos.MutableBlockPos pos = null;
         if (vec3 == null) {
-            int x = blockPosition().getX() - 8 + random.nextInt(16);
-            int z = blockPosition().getZ() - 8 + random.nextInt(16);
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-            pos = new BlockPos.MutableBlockPos(x, y - 1, z);
+            if (!force) {
+                return null;
+            }
+            for (int i = 0; i < 10; i++) {
+                int x = blockPosition().getX() - range + random.nextInt(range * 2);
+                int z = blockPosition().getZ() - range + random.nextInt(range * 2);
+                int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+                BlockPos.MutableBlockPos possible = new BlockPos.MutableBlockPos(x, y - 1, z);
+                if (canLandOn(possible)) {
+                    pos = possible;
+                    break;
+                }
+            }
+            if (pos == null) {
+                return null;
+            }
         } else {
             pos = new BlockPos(vec3).mutable().move(Direction.DOWN);
         }
         if (force || GoalUtils.isSolid(this, pos)) {
-            BlockHitResult result = level.clip(new ClipContext(position(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+            BlockHitResult result = level.clip(new ClipContext(position(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this));
             if (result.getType() != HitResult.Type.MISS) {
                 pos = result.getBlockPos().relative(result.getDirection()).mutable();
                 while (level.isEmptyBlock(pos) && pos.getY() > level.getMinBuildHeight()) {
                     pos.move(0, -1, 0);
                 }
             }
-            return pos.immutable();
+            return canLandOn(pos) ? pos.immutable() : null;
         }
         return null;
+    }
+
+    public boolean canLandOn(BlockPos pos) {
+        return canSwim() || level.getFluidState(pos).isEmpty();
     }
 
     private int getMaxExhaustion() {

@@ -101,13 +101,20 @@ public class CustomFlightMoveControl extends SmoothTurningMoveControl {
                 double newX = Mth.approach((float) move.x, (float) targetXMove, 0.01f);
                 double newY = Mth.approach((float) move.y, (float) targetYMove, 0.01f);
                 double newZ = Mth.approach((float) move.z, (float) targetZMove, 0.01f);
+                if (mob.isInWater() && offset.y > 0) {
+                    //Water drag would otherwise make it almost impossible to take off from water
+                    newY = Math.max(newY, 0.15);
+                }
                 mob.setDeltaMovement(newX, newY, newZ);
             } else {
                 if (mob.isUsingStuckNavigation()) {
                     mob.switchNavigator(false);
                 }
                 if (shouldLandAtTarget) {
-                    if (!mob.level.isEmptyBlock(mob.blockPosition().below())) {
+                    BlockPos below = mob.blockPosition().below();
+                    if (!mob.canLandOn(below) || !mob.canLandOn(mob.blockPosition())) {
+                        operation = Operation.WAIT;
+                    } else if (!mob.level.isEmptyBlock(below)) {
                         mob.onReachAirTarget(new BlockPos(flyingWanted));//TODO: Maybe onReachGroundTarget?
                         mob.setFlying(false);
                         operation = Operation.WAIT;

@@ -92,11 +92,12 @@ public class FlyingSleepSystem extends SleepSystem {
     }
 
     private BlockPos findGroundTarget() {
-        if (!mob.level.isEmptyBlock(mob.blockPosition().below())) {
-            return mob.blockPosition().below();
+        BlockPos below = mob.blockPosition().below();
+        if (!mob.level.isEmptyBlock(below) && mob.canLandOn(below)) {
+            return below;
         }
-        if (!mob.level.isEmptyBlock(mob.blockPosition().below(2))) {
-            return mob.blockPosition().below(2);
+        if (mob.level.isEmptyBlock(below) && !mob.level.isEmptyBlock(below.below()) && mob.canLandOn(below.below())) {
+            return below.below();
         }
         BlockPos sleepPos = findTreePosition(16);
         if (sleepPos == null) {
