@@ -62,6 +62,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
@@ -110,6 +111,9 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.util.GeckoLibUtil;
 
+import java.time.LocalDate;
+import java.time.Month;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Consumer;
@@ -414,7 +418,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
         allVariants.remove(VariantRegistry.DATE);
         for (VariantCondition.WithVariant<DateCondition> pair : variantsByCondition(DateCondition.class)) {
-            if (pair.condition().test(random, ZonedDateTime.now(), false)) {
+            if (pair.condition().test(random, ZonedDateTime.now(ZoneId.systemDefault()), false)) {
                 setVariant(VariantRegistry.DATE, pair);
                 break;
             }
@@ -533,7 +537,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             }
         }
         for (VariantCondition.WithVariant<DateCondition> pair : variantsByCondition(DateCondition.class)) {
-            if (pair.condition().test(random, ZonedDateTime.now(), true)) {
+            if (pair.condition().test(random, ZonedDateTime.now(ZoneId.systemDefault()), true)) {
                 setVariant(VariantRegistry.DATE, pair);
                 break;
             }
@@ -761,6 +765,36 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
     }
 
+    public boolean hasToSwim() {
+        if (aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC) {
+            //Shouldn't be called by purely aquatic mobs but just to be sure
+            return true;
+        }
+        if (!isInWater()) {
+            return false;
+        }
+        int maxWaterHeightToStand = Math.max(0, Mth.floor(getEyeHeight() - 0.12));
+        if (isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0) {
+            return true;
+        } else {
+            BlockPos groundPos = null;
+            //Find ground
+            BlockPos.MutableBlockPos below = blockPosition().mutable();
+            for (int i = 0; i < maxWaterHeightToStand; i++) {
+                below.move(0, -1, 0);
+                if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
+                    groundPos = below;
+                    break;
+                }
+            }
+            //If water column above ground too high
+            if (groundPos == null || !level.getFluidState(groundPos.above(maxWaterHeightToStand)).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public double getFluidJumpThreshold() {
         if (useLowerFluidJumpThreshold) {
@@ -789,6 +823,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (isInWater() && horizontalCollision) {
             //Needed because the lower threshold prevents jumping out of water
             setUseLowerFluidJumpThreshold(true);
+        } else if (!isInWater()) {
+            setUseLowerFluidJumpThreshold(false);
         }
     }
 
@@ -1135,9 +1171,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             setTarget(null);
             return;
         }
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(new Date());
-        if (random.nextInt(100) == 0 || calendar.get(Calendar.MONTH) + 1 == 4 && calendar.get(Calendar.DATE) == 1) {
+        LocalDate today = LocalDate.now(ZoneId.systemDefault());
+        if (random.nextInt(100) == 0 || Month.APRIL.equals(today.getMonth()) && today.getDayOfMonth() == 1) {
             playSound(ModSounds.MUSIC_MATING.get(), 1, 1);
         }
         if (!level.isClientSide) {

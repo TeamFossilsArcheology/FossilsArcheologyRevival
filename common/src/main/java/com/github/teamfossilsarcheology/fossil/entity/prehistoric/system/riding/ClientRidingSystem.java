@@ -6,8 +6,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.BlockPos;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -74,7 +72,7 @@ public class ClientRidingSystem {
             AirTravel.tick(flying, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFallFlying()) {
             GlideTravel.tick(flying, rider, this);
-        } else if (hasToSwim()) {
+        } else if (dino.hasToSwim()) {
             NonAquaticWaterTravel.tick(dino, rider, this);
         } else {
             LandTravel.tick(dino, rider, this);
@@ -104,36 +102,6 @@ public class ClientRidingSystem {
             MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(dino.getId(), C2SRidingActionMessage.Action.STOP_FLYING));
         }
         return true;
-    }
-
-    private boolean hasToSwim() {
-        if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC) {
-            //Shouldn't be called by purely aquatic mobs but just to be sure
-            return true;
-        }
-        if (!dino.isInWater()) {
-            return false;
-        }
-        int maxWaterHeightToStand = Math.max(0, Mth.floor(dino.getEyeHeight() - 0.12));
-        if (dino.isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0) {
-            return true;
-        } else {
-            BlockPos groundPos = null;
-            //Find ground
-            BlockPos.MutableBlockPos below = dino.blockPosition().mutable();
-            for (int i = 0; i < maxWaterHeightToStand; i++) {
-                below.move(0, -1, 0);
-                if (!dino.level.getBlockState(below).getCollisionShape(dino.level, below).isEmpty()) {
-                    groundPos = below;
-                    break;
-                }
-            }
-            //If water column above ground too high
-            if (groundPos == null || !dino.level.getFluidState(groundPos.above(maxWaterHeightToStand)).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
     }
 
     public void positionRider(Entity passenger) {

@@ -46,6 +46,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -246,6 +247,13 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         return animations.get(AnimationCategory.SWIM) != animations.get(AnimationCategory.WALK);
     }
 
+    private boolean isCenterInWater() {
+        double bottom = getBoundingBox().minY;
+        BlockPos pos = new BlockPos(getX(), bottom, getZ());
+        FluidState fluid = level.getFluidState(pos);
+        return fluid.is(FluidTags.WATER) && pos.getY() + fluid.getHeight(level, pos) > bottom;
+    }
+
     public boolean isUsingStuckNavigation() {
         return usingStuckNavigation;
     }
@@ -300,7 +308,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 groundTicks = 0;
                 flyingTicks = 0;
             }
-            if (ridingPlayer != null && isInWater() && !canSwim() && (isFlying() || getFluidHeight(FluidTags.WATER) > getFluidJumpThreshold())) {
+            if (ridingPlayer != null && !canSwim() && isCenterInWater() && (isFlying() || hasToSwim())) {
                 riddenInWaterTicks++;
                 if (riddenInWaterTicks > 40) {
                     ridingPlayer.stopRiding();
