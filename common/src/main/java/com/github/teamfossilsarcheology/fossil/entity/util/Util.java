@@ -219,4 +219,45 @@ public class Util {
         }
         return Pair.of(dir, smallest);
     }
+
+    /**
+     * Looks for a small offset that lets the current (already grown) bounding box of the entity fit without colliding with blocks. The center may move by up
+     * to half the size difference in each direction, mirroring the search area of {@link Level#findFreePosition} without its cost for large entities.
+     *
+     * @return the offset to move by, or {@code null} if no free position was found
+     */
+    public static @Nullable Vec3 fastFindFreePosition(Entity entity, double wDiff, double hDiff) {
+        AABB box = entity.getBoundingBox();
+        if (isFreeOfBlocks(entity, box)) {
+            //Don't bother searching if it's an adult mob or everything is fine
+            return Vec3.ZERO;
+        }
+        //Number of steps depends on size difference. Only uncommon actions like chicken essence have a large difference and need more expensive checks
+        int steps = Mth.clamp(Mth.ceil(wDiff / 0.5), 1, 4);
+        double hStep = wDiff / 2 / steps;
+        double[] yOffsets = {0, hDiff / 2, -hDiff / 2};
+        Vec3 best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (double dy : yOffsets) {
+            for (int x = -steps; x <= steps; x++) {
+                for (int z = -steps; z <= steps; z++) {
+                    double dx = x * hStep;
+                    double dz = z * hStep;
+                    double dist = dx * dx + dy * dy + dz * dz;
+                    if (dist < bestDist && isFreeOfBlocks(entity, box.move(dx, dy, dz))) {
+                        best = new Vec3(dx, dy, dz);
+                        bestDist = dist;
+                    }
+                }
+            }
+            if (best != null) {
+                return best;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isFreeOfBlocks(Entity entity, AABB box) {
+        return entity.level.getWorldBorder().isWithinBounds(box) && !entity.level.getBlockCollisions(entity, box).iterator().hasNext();
+    }
 }

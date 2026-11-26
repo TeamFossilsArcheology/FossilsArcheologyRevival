@@ -102,8 +102,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.core.IAnimatable;
@@ -465,16 +463,14 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         eyeHeight = getEyeHeight(pose, newDimensions);
         reapplyPosition();
         if (!level.isClientSide && !firstTick && !noPhysics && (newDimensions.width > oldDimensions.width || newDimensions.height > oldDimensions.height)) {
-            //Search around the center of the new box so that a changed bounding box offset doesn't move the mob
-            float yOffset = getBoundingBoxYOffset(pose);
-            Vec3 vec3 = position().add(0.0, yOffset + newDimensions.height / 2.0, 0.0);
             double wDiff = Math.max(0.0, newDimensions.width - oldDimensions.width) + 1.0E-6;
             double hDiff = Math.max(0.0, newDimensions.height - oldDimensions.height) + 1.0E-6;
-            VoxelShape voxelShape = Shapes.create(AABB.ofSize(vec3, wDiff, hDiff, wDiff));
-            //Quite slow for very large mobs and borderline unusable if wDiff and hDiff are also very large (0 -> max)
-            var opt = level.findFreePosition(this, voxelShape, vec3, newDimensions.width, newDimensions.height, newDimensions.width);
-            if (opt.isPresent()) {
-                setPos(opt.get().add(0.0, (-newDimensions.height) / 2.0 - yOffset, 0.0));
+            //A lot more usable for large mobs. Previosuly it checked too many blocks
+            Vec3 offset = Util.fastFindFreePosition(this, wDiff, hDiff);
+            if (offset != null) {
+                if (offset != Vec3.ZERO) {
+                    setPos(position().add(offset));
+                }
             } else {
                 //This should prevent mobs from phasing through blocks while growing up
                 dimensions = oldDimensions;
