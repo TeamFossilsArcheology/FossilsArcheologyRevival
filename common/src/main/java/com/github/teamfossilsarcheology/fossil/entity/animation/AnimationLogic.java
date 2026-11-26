@@ -537,7 +537,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             return PlayState.CONTINUE;
         }
         controller.transitionLengthTicks = 5;
-        double animationSpeed = 1;//TODO: Takeoff in water starts too late
+        double animationSpeed = 1;
         if (!event.getAnimatable().isTakingOff()) {
             if (event.getAnimatable().isFlying()) {
                 if (event.getAnimatable().isDiving()) {
@@ -567,7 +567,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             } else if (entity.isInWater()) {
                 ActiveAnimationInfo info = addActiveAnimation(controller.getName(), AnimationCategory.SWIM, true);
                 if (info != null) {
-                    additionalLogic.put(info, entity::isOnGround);
+                    additionalLogic.put(info, () -> entity.isOnGround() || event.getAnimatable().isFlying() || event.getAnimatable().isTakingOff());
                 }
             } else if (event.isMoving()) {
                 //TODO: Flying mob might need different limit
