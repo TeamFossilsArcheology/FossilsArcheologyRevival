@@ -21,11 +21,6 @@ import java.util.EnumSet;
  * cleared after if it is full and a necessary amount of ticks has passed.
  */
 public abstract class CacheMoveToBlockGoal extends Goal {
-    /**
-     * How much distance the entity must have moved since the last time it was stuck for the {@link CacheMoveToBlockGoal#stuckTicks stuckTicks} to be
-     * reset
-     */
-    public static final int STUCK_DISTANCE = 2;
     protected static final int CLEAR_TICKS = 400;
     private static final int GIVE_UP_TICKS = 1200;
     private static final int STAY_TICKS = 1200;
@@ -37,6 +32,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      * Cache that contains all block positions that should be avoided. Set for O(1) lookups
      */
     protected final LongSet avoidCache = new LongOpenHashSet();
+    protected final StuckTracker stuckTracker;
     private final int verticalSearchRange;
     /**
      * Controls task execution delay
@@ -47,7 +43,6 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      * Controls cache clear delay and task execution delay
      */
     protected int clearTicks;
-    protected int stuckTicks;
     /**
      * Block to move to
      */
@@ -55,7 +50,6 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     protected Block targetBlock = Blocks.AIR;
     protected boolean reachedTarget;
     protected Path path;
-    private BlockPos lastStuckPos;
 
     protected CacheMoveToBlockGoal(Prehistoric entity, double speedModifier, int searchRange) {
         this(entity, speedModifier, searchRange, 1);
@@ -66,6 +60,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
         this.speedModifier = speedModifier;
         this.searchRange = searchRange;
         this.verticalSearchRange = verticalSearchRange;
+        this.stuckTracker = new StuckTracker(entity);
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
     }
 
@@ -121,8 +116,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     public void start() {
         moveMobToBlock();
         tryTicks = 0;
-        stuckTicks = 0;
-        lastStuckPos = null;
+        stuckTracker.reset();
         reachedTarget = false;
     }
 
@@ -189,7 +183,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             reachedTarget = true;
             entity.getNavigation().stop();
             --tryTicks;
-        } else if (stuckTicks > getStuckPatience()) {
+        } else if (stuckTracker.isStuck(getStuckPatience())) {
             reachedTarget = false;
             avoidCache.add(blockPos.asLong());
             tryTicks = GIVE_UP_TICKS;
@@ -201,21 +195,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
                 moveMobToBlock();
             }
         }
-        if ((!isReachedTarget() && entity.getNavigation().isDone()) || entity.getNavigation().isStuck()) {
-            /*
-            Stuck detection based on the following navigation behaviour:
-            If the navigation is done but hasn't reached the target, there is no complete path to the target.
-            If the navigation is stuck, the entity is stuck before reaching the end of the current path.
-            However, we can't reset stuckTicks everytime the above condition is false like we did in the initial commit because any moveTo() call in
-            moveMobToBlock() will set the navigation stuck variable to false.
-             */
-
-            if (lastStuckPos != null && !lastStuckPos.closerToCenterThan(entity.position(), STUCK_DISTANCE)) {
-                stuckTicks = 0;
-            }
-            stuckTicks++;
-            lastStuckPos = entity.blockPosition();
-        }
+        stuckTracker.tick(isReachedTarget());
     }
 
     public boolean shouldRecalculatePath() {
