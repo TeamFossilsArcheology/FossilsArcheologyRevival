@@ -42,11 +42,11 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.therizinosaurus.sleep_1": {
+    "animation.therizinosaurus.sleep_adult": {
       "loop": true,
       "animation_length": 12
     },
-    "animation.therizinosaurus.sleep_2": {
+    "animation.therizinosaurus.sleep_baby": {
       "loop": true,
       "animation_length": 12
     },

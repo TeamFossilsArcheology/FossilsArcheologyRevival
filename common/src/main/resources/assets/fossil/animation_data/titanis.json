@@ -1,7 +1,10 @@
 {
   "animations": {
+    "animation.titanis.!run_old": {
+      "blocks_per_second": 5
+    },
     "animation.titanis.run": {
-      "blocks_per_second": 4.0
+      "blocks_per_second": 5
     },
     "animation.titanis.walk": {
       "blocks_per_second": 1.6

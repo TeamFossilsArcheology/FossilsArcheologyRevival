@@ -3946,67 +3946,67 @@
 					"position": {
 						"0.0": {
 							"post": {
-								"vector": [0, -11, 0]
+								"vector": [0, -5, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.375": {
 							"post": {
-								"vector": [0, -11.11, 0]
+								"vector": [0, -5.11, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.5417": {
 							"post": {
-								"vector": [0, -11.18, 0]
+								"vector": [0, -5.18, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.7083": {
 							"post": {
-								"vector": [0, -11.27, 0]
+								"vector": [0, -5.27, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"1.0833": {
 							"post": {
-								"vector": [0, -11.42, 0]
+								"vector": [0, -5.42, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"1.25": {
 							"post": {
-								"vector": [0, -11.47, 0]
+								"vector": [0, -5.47, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"1.5": {
 							"post": {
-								"vector": [0, -11.5, 0]
+								"vector": [0, -5.5, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"1.7917": {
 							"post": {
-								"vector": [0, -11.46, 0]
+								"vector": [0, -5.46, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"2.0": {
 							"post": {
-								"vector": [0, -11.4, 0]
+								"vector": [0, -5.4, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"2.5": {
 							"post": {
-								"vector": [0, -11.16, 0]
+								"vector": [0, -5.16, 0]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"3.0": {
 							"post": {
-								"vector": [0, -11, 0]
+								"vector": [0, -5, 0]
 							},
 							"lerp_mode": "catmullrom"
 						}
@@ -4976,10 +4976,12 @@
 						}
 					}
 				},
-				"body": {
+				"pitch_root": {
 					"rotation": {
 						"vector": [32.5, 0, 0]
-					},
+					}
+				},
+				"body": {
 					"position": {
 						"0.0": {
 							"vector": [0, -5, 0]

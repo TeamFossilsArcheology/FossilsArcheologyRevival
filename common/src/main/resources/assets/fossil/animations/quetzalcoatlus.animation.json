@@ -792,34 +792,12 @@
 						"vector": [22.5, 0, 0]
 					}
 				},
-				"head1_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
-					"rotation": {
-						"vector": [54.4, 0, 0]
-					},
-					"position": {
-						"vector": [0, 14, 0]
-					}
-				},
 				"body_hitbox": {
 					"position": {
 						"vector": [0, 21, -3]
 					},
 					"scale": {
 						"vector": [1, 0.8, 1]
-					}
-				},
-				"head_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
-					"rotation": {
-						"vector": [26.44, 0, 0]
-					},
-					"position": {
-						"vector": [0, 20, 7]
 					}
 				}
 			}
@@ -2516,6 +2494,12 @@
 					}
 				},
 				"body_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [0, 0, 0]
+					},
 					"position": {
 						"vector": [0, 19, 6]
 					},
@@ -2535,17 +2519,6 @@
 					},
 					"scale": {
 						"vector": [1, 0.5, 1]
-					}
-				},
-				"head_hitbox": {
-					"relative_to": {
-						"rotation": "entity"
-					},
-					"rotation": {
-						"vector": [26.44, 0, 0]
-					},
-					"position": {
-						"vector": [0, 11, 2]
 					}
 				}
 			},

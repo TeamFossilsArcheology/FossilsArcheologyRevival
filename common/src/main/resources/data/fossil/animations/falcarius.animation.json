@@ -13,9 +13,6 @@
         0.52
       ]
     },
-    "animation.falcarius.call": {
-      "animation_length": 2
-    },
     "animation.falcarius.eat": {
       "animation_length": 3
     },

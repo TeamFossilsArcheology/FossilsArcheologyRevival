@@ -21,7 +21,7 @@
     },
     "animation.aquilolamna.swim": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.25
     }
   }
 }

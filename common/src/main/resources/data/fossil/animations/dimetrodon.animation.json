@@ -16,7 +16,7 @@
     },
     "animation.dimetrodon.run": {
       "loop": true,
-      "animation_length": 1
+      "animation_length": 0.85
     },
     "animation.dimetrodon.sleep/sit": {
       "loop": true,
@@ -28,7 +28,7 @@
     },
     "animation.dimetrodon.walk": {
       "loop": true,
-      "animation_length": 1.5
+      "animation_length": 1.24
     }
   }
 }

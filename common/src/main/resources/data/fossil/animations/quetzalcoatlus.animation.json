@@ -35,15 +35,15 @@
       "loop": true,
       "animation_length": 6.6667
     },
-    "quetzalcoatlus.run": {
-      "loop": true,
-      "animation_length": 1
-    },
     "quetzalcoatlus.ride_rotation": {
       "loop": true
     },
     "quetzalcoatlus.ride_rotation_air": {
       "loop": true
+    },
+    "quetzalcoatlus.run": {
+      "loop": true,
+      "animation_length": 1
     },
     "quetzalcoatlus.sleep": {
       "loop": true,

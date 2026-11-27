@@ -20,7 +20,7 @@
     },
     "animation.titanis.run": {
       "loop": true,
-      "animation_length": 0.9583
+      "animation_length": 1
     },
     "animation.titanis.sit": {
       "loop": true,
@@ -36,7 +36,7 @@
     },
     "animation.titanis.walk": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.67
     }
   }
 }

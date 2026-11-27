@@ -28,11 +28,11 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.pachyrhinosaurus.sleep_1": {
+    "animation.pachyrhinosaurus.sleep_adult": {
       "loop": true,
       "animation_length": 12
     },
-    "animation.pachyrhinosaurus.sleep_2": {
+    "animation.pachyrhinosaurus.sleep_baby": {
       "loop": true,
       "animation_length": 12
     },
