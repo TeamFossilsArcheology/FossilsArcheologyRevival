@@ -34,6 +34,12 @@ Both of these changes will not be reversible when downgrading
   - Spinosaurus
   - Trilobite variants
   - Tyrannosaurus
+- Many new particles that will help visualize the mobs' status. A clientside config option has been added to disable them
+  - Breathing puffs during sleep
+  - Stars for a knocked out apex mob
+  - Particles for increased/decreased mood
+  - Beached aquatic mobs drip water
+  - Mobs coming out of the water will drip water for a short time
 
 ### Items
 - Added new prehistoric posters for 33 mobs
@@ -99,41 +105,80 @@ Both of these changes will not be reversible when downgrading
 
 ### Mobs
 - Aquilolamna is now a passive feeder
+- Diplocaulus is now an amphibian and has a walking animation
 - Halved the damage taken from grab attacks
 - Changed the eye height and swim height of most mobs
 - Mobs now have an improved algorithm for finding food blocks
 - Mobs that are too hungry can no longer be ridden
 - The White Sturgeon and Beluga Sturgeon can spawn in different sizes
+- Improved the performance of larger mobs. Server lag due to crowded mobs should now be fixed
+- Flying mobs can now eat while flying
+- Flying mobs that can swim will no longer avoid water
+- Flying mobs that can't swim (Quetz) will now try to find land further away or else fly out of the current area
+- It is no longer possible to ride a flying mob if the server disables flight
+- Parts of the mob navigation has been reworked. This should fix the following bugs:
+  - Mobs moving into south-east corners over time
+  - Mobs getting stuck on fences
+  - Small mobs falling into holes
+- Made various changes to bounding box sizes and more conditional bounding boxes
+- Improved hitboxes for many mobs
 
 ### Animations
 - Added support for Catmull-Rom/Smooth easing in animations. GeckoLib only added this in version 4 so until now the 1.18.2 version only ran "limited" animations
 - Eating animations can now play on top of other animations like walking
 - Fixed multiple issues with animation transitions and additive animations. These should now run smoother
 - Fixed animations sometimes not looping
+- Some animations will now fade out instead of ending instantly which should help with additive animations
 - The walking animation speed of a ridden mob is now properly lined up with its movement speed
-- Dodo has a new walk animation
+- The following mobs have new animations
+  - Aquilolamna: swim
+  - Dimetrodon: run, walk
+  - Dodo: walk
+  - Psittacosaurus: walk
+  - Tiktaalik: swim, walk
+  - Titanis: run, walk
+- The sleep animations of Pachyrhinosaurus and Therizinosaurus are now sleep_adult and sleep_baby
 
 ### Misc
-- Various changes to bounding box sizes
 - It is no longer possible to place blocks in the Anu Lair before defeating Anu
 - Almost all texture and sound files have been optimized with [PackSquash](https://github.com/ComunidadAylas/PackSquash) and as a result the file size has been reduced from 29MB to 20MB
 
 ## Fixed
-- Berry items not placing their bush
+- Berry items can now place their bush
+- Fixed the loot tables for some plant blocks
 - Fixed some blocks having incorrect particles
 - Blocks without a BlockItem will no longer show up as air in the dinopedia
 - Wood logs now have the #logs_that_burn data tag
 - Plant blocks can now be added to the Composter
 - Worktable "cooking" duration now changes correctly on recipe change
+- Worktables now correctly save which fuel they're using
 - Tar slimes now actually spawn from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
 - Villagers in our tent structures no longer spawn with fixed trades and poi sites
+- Structures will no longer spawn in rivers
 - Fossil entities now properly sync their correct model and age on load
+- Mobs (including Meganeura) should no longer be able to glitch through walls (hopefully) (~~this is the third or fourth attempt~~)
+- Meganeura will no longer keep moving if their navigation fails
 - Apex mobs now correctly adjust their bounding box when knocked out
 - Mobs can no longer sit at the bottom of the ocean
 - Mobs will no longer play their swimming animation while actually standing in water
 - Mobs no longer look at the ground while moving (thanks Collinvht)
 - Quagga can now drop more than one meat or bone item
 - Mobs spawned with their spawn egg now have full food
+- Mobs will no longer get stuck when hunting an unreachable target
+- Mobs will no longer get stuck on incorrect targets. This should hopefully fix the bug where tamed mobs would not help the player
+- Mobs will no longer get stuck running to and from a feeder
+- Mobs will no longer get stuck when trying to reach an unreachable mating partner
+- Flying mobs will no longer get stuck trying to reach a feeder when flying
+- Amphibian mobs will no longer get stuck trying to leave the water
+- Amphibian mobs will no longer get stuck in an upright rotation
+- Fixed navigation issues with the LeaveWater and EnterWater goals
+- Fixed mobs moving into south-east corners over time (This will not fix the vanilla bug of mobs climbing to higher places. See https://www.curseforge.com/minecraft/mc-mods/stupid-cow-stop-climbing instead)
+- Fixed mobs getting stuck on fences
+- Fixed small mobs falling into holes
+- The swimming height of mobs will now properly reset
+- Fixed Deinonychus and Velociraptor being able to attach themselves to the laser point
+- Fixed flocking mobs not following the player if they had a nearby leader
+- Fixed animation issues when flying mobs were taking off from water
 - Fixed mobs being unable to follow a moving food item
 - Fixed food item entities not updating correctly after a mob ate from it
 - Fixed various issues in many goals
@@ -159,6 +204,10 @@ Both of these changes will not be reversible when downgrading
 - Inside the entity_info file of a mob the `canBeRidden` field has been moved to a `riding` block. 
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
+- Dependency management has been to Gradle catalog 
 
 ## Mod Compatibility
-- Farmers delight compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored
+- Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored
+  - The repo can be found here https://github.com/TeamFossilsArcheology/FossilsArcheologyCompat
+  - All Farmer's Delight addons
+  - Alex Mobs
