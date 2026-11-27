@@ -98,6 +98,9 @@ public class DinoMatingGoal extends Goal {
     @Override
     public void tick() {
         tryTicks++;
+        if (tryTicks % 40 == 1) {
+            male.level.broadcastEntityEvent(male, Prehistoric.MATING_PARTICLES);
+        }
         male.getLookControl().setLookAt(female, 10, male.getMaxHeadXRot());
         if (--timeToRecalcPath <= 0) {
             timeToRecalcPath = adjustedTickDelay(10);

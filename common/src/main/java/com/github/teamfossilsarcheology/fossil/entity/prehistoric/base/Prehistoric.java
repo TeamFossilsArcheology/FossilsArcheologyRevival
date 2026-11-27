@@ -1438,9 +1438,13 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                     if (getHunger() >= getMaxHunger() && isTame()) {
                         player.displayClientMessage(new TranslatableComponent("entity.fossil.situation.full", getName()), true);
                     }
-                    if (aiTameType() == Taming.FEEDING && !isTame() && random.nextInt(10) == 1) {
-                        tame(player);
-                        level.broadcastEntityEvent(this, TOTEM_PARTICLES);
+                    if (aiTameType() == Taming.FEEDING && !isTame()) {
+                        if (random.nextInt(10) == 1) {
+                            tame(player);
+                            level.broadcastEntityEvent(this, TOTEM_PARTICLES);
+                        } else {
+                            level.broadcastEntityEvent(this, TAMING_FAILED_PARTICLES);
+                        }
                     }
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
@@ -1470,6 +1474,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                         player.displayClientMessage(new TranslatableComponent("entity.fossil.prehistoric.tamed", info().displayName.get()), true);
                         moodSystem.increaseMood(-25);
                         tame(player);
+                    } else {
+                        level.broadcastEntityEvent(this, TAMING_FAILED_PARTICLES);
                     }
                 }
             }
@@ -1655,6 +1661,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public static final byte HAPPY_VILLAGER_PARTICLES = 65;
     public static final byte GROW_UP_PARTICLES = 66;
     public static final byte ANGRY_VILLAGER_PARTICLES = 67;
+    public static final byte MATING_PARTICLES = 68;
+    public static final byte PLAYING_PARTICLES = 69;
+    public static final byte TAMING_FAILED_PARTICLES = 70;
 
     @Override
     public void handleEntityEvent(byte id) {
@@ -1672,6 +1681,12 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             Util.spawnParticles(this, ParticleTypes.HAPPY_VILLAGER, getAgeInDays());
         } else if (id == ANGRY_VILLAGER_PARTICLES) {
             Util.spawnParticles(this, ParticleTypes.ANGRY_VILLAGER, 6);
+        } else if (id == MATING_PARTICLES) {
+            statusParticleSystem.spawnMatingParticles();
+        } else if (id == PLAYING_PARTICLES) {
+            statusParticleSystem.spawnPlayingParticles();
+        } else if (id == TAMING_FAILED_PARTICLES) {
+            statusParticleSystem.spawnTamingFailedParticles();
         } else {
             super.handleEntityEvent(id);
         }
