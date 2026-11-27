@@ -635,6 +635,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (isVehicle()) {
             return animStep;
         }
+        if (isSleeping() || sitSystem.isSitting() || isWeak()) {
+            return animStep;
+        }
         return super.tickHeadTurn(yRot, animStep);
     }
 
