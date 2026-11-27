@@ -2281,6 +2281,19 @@
 					"position": {
 						"vector": [-0.00002, 0.04472, 0.44971]
 					}
+				},
+				"head_hitbox": {
+					"position": {
+						"vector": [-1, 0, -7]
+					}
+				},
+				"body_hitbox": {
+					"position": {
+						"vector": [-2, 10, -1]
+					},
+					"scale": {
+						"vector": [1, 0.6, 1]
+					}
 				}
 			}
 		},
@@ -2414,6 +2427,59 @@
 					},
 					"position": {
 						"vector": [-0.00002, 0.04472, 0.44971]
+					}
+				},
+				"head_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [-48.99, 0, 0]
+					},
+					"position": {
+						"vector": [2, 5, -8]
+					},
+					"scale": {
+						"vector": [1, 0.5, 1]
+					}
+				},
+				"tail_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [-1.74, 0, 0]
+					},
+					"position": {
+						"vector": [3, 8, 0]
+					}
+				},
+				"body_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [2.52, 0, 0]
+					},
+					"position": {
+						"vector": [8, 18, -2]
+					},
+					"scale": {
+						"vector": [1, 0.5, 1]
+					}
+				},
+				"body2_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [2.52, 0, 0]
+					},
+					"position": {
+						"vector": [8, 19, -2]
+					},
+					"scale": {
+						"vector": [1, 0.6, 1]
 					}
 				}
 			}

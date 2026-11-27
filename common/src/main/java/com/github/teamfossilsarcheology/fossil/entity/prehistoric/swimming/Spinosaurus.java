@@ -56,6 +56,11 @@ public class Spinosaurus extends PrehistoricSwimming {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.SPINOSAURUS;
     }

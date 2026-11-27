@@ -26,6 +26,11 @@ public class Edaphosaurus extends Prehistoric {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.EDAPHOSAURUS;
     }

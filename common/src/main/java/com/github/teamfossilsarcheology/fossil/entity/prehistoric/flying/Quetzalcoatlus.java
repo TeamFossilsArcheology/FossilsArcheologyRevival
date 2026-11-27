@@ -44,7 +44,15 @@ public class Quetzalcoatlus extends PrehistoricFlying {
         if (poseIn == Pose.FALL_FLYING) {
             return super.getDimensions(poseIn).scale(1.8f, 0.2f);
         }
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1.8f, 0.3f);
+        }
         return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
     }
 
     @Override

@@ -13,7 +13,7 @@
 			"bones": [
 				{
 					"name": "pitch_root",
-					"pivot": [0, 23.4, 0]
+					"pivot": [0, 9.4, 0]
 				},
 				{
 					"name": "body",
@@ -192,6 +192,12 @@
 					]
 				},
 				{
+					"name": "tail_hitbox",
+					"parent": "tail1",
+					"pivot": [0, 1.71618, 25.10284],
+					"cubes": []
+				},
+				{
 					"name": "rider_pos",
 					"parent": "lowerBody",
 					"pivot": [0, 15.1, 0]
@@ -247,6 +253,18 @@
 					"cubes": [
 						{"origin": [3.74545, -1.97168, -18.33664], "size": [4, 2, 7], "pivot": [5.74545, -0.47168, -14.83664], "rotation": [-4.97994, -0.23361, -2.60796], "uv": [0, 26], "mirror": true}
 					]
+				},
+				{
+					"name": "body1_hitbox",
+					"parent": "body",
+					"pivot": [0, 0, 4],
+					"cubes": []
+				},
+				{
+					"name": "body2_hitbox",
+					"parent": "body",
+					"pivot": [0, 0, -7],
+					"cubes": []
 				}
 			]
 		}

@@ -28,6 +28,19 @@ public class Pachyrhinosaurus extends Prehistoric {
     }
 
     @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.6f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.PACHYRHINOSAURUS;
     }

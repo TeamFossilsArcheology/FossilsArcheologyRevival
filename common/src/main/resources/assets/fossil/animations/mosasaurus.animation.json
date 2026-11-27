@@ -742,7 +742,7 @@
 						"vector": ["1+math.sin(query.anim_time*60-50)*0.01", "1+math.sin(query.anim_time*60-50)*0.01", "1+math.sin(query.anim_time*60-50)*0.01"]
 					}
 				},
-				"neck_hitbox": {
+				"head_hitbox": {
 					"relative_to": {
 						"rotation": "entity"
 					},

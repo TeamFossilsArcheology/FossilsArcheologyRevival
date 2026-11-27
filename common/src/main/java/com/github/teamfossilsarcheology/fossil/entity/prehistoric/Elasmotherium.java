@@ -78,6 +78,19 @@ public class Elasmotherium extends Prehistoric implements PrehistoricShearable {
     }
 
     @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.7f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.ELASMOTHERIUM;
     }

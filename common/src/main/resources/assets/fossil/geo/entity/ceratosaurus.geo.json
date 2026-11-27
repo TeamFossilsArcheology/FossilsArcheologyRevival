@@ -108,6 +108,17 @@
 					]
 				},
 				{
+					"name": "eat_pos",
+					"parent": "head",
+					"pivot": [0, 14.6, -19.3]
+				},
+				{
+					"name": "head_hitbox",
+					"parent": "head",
+					"pivot": [0, 10.92601, -17.46835],
+					"cubes": []
+				},
+				{
 					"name": "neckSpines",
 					"parent": "neck",
 					"pivot": [0, 18.6, -5.3],
@@ -206,12 +217,23 @@
 					]
 				},
 				{
+					"name": "tail_hitbox",
+					"parent": "tail1",
+					"pivot": [0, 10.82569, 14.82125],
+					"cubes": []
+				},
+				{
 					"name": "bodySpines2",
 					"parent": "lowerBody",
 					"pivot": [0, 19, 0],
 					"cubes": [
 						{"origin": [-0.025, 19, 0], "size": [0.05, 1, 9], "uv": [35, 84]}
 					]
+				},
+				{
+					"name": "rider_pos",
+					"parent": "lowerBody",
+					"pivot": [0, 19, 0]
 				},
 				{
 					"name": "leftThigh",
@@ -266,6 +288,12 @@
 					"cubes": [
 						{"origin": [-4.8, 0.3, 4.4], "size": [3, 2, 5], "uv": [24, 64]}
 					]
+				},
+				{
+					"name": "body_hitbox",
+					"parent": "ceratosaurus",
+					"pivot": [0, 0, 0],
+					"cubes": []
 				}
 			]
 		}

@@ -2090,6 +2090,22 @@
 							"lerp_mode": "catmullrom"
 						}
 					}
+				},
+				"body1_hitbox": {
+					"position": {
+						"vector": [0, 11, 0]
+					},
+					"scale": {
+						"vector": [1, 0.7, 1]
+					}
+				},
+				"body2_hitbox": {
+					"position": {
+						"vector": [0, 11, 0]
+					},
+					"scale": {
+						"vector": [1, 0.7, 1]
+					}
 				}
 			}
 		},

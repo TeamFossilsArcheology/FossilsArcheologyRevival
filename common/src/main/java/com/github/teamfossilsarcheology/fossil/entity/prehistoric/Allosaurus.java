@@ -21,9 +21,14 @@ public class Allosaurus extends Prehistoric {
     @Override
     public @NotNull EntityDimensions getDimensions(Pose poseIn) {
         if (poseIn == Pose.SLEEPING) {
-            return super.getDimensions(poseIn).scale(1.3f, 0.5f);
+            return super.getDimensions(poseIn).scale(1.1f, 0.5f);
         }
         return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
     }
 
     @Override

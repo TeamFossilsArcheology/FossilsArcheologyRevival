@@ -435,7 +435,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             return;
         }
         dimensions = EntityDimensions.fixed(width, height);
-        eyeHeight = getEyeHeight(getPose(), dimensions);
+        eyeHeight = calculateEyeHeight(getPose(), dimensions);
         reapplyPosition();
         syncDimensions();
     }
@@ -462,7 +462,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             }
         }
         dimensions = newDimensions;
-        eyeHeight = getEyeHeight(pose, newDimensions);
+        eyeHeight = calculateEyeHeight(pose, newDimensions);
         reapplyPosition();
         if (!level.isClientSide && !firstTick && !noPhysics && (newDimensions.width > oldDimensions.width || newDimensions.height > oldDimensions.height)) {
             double wDiff = Math.max(0.0, newDimensions.width - oldDimensions.width) + 1.0E-6;
@@ -476,7 +476,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             } else {
                 //This should prevent mobs from phasing through blocks while growing up
                 dimensions = oldDimensions;
-                eyeHeight = getEyeHeight(pose, oldDimensions);
+                eyeHeight = calculateEyeHeight(pose, oldDimensions);
                 reapplyPosition();
             }
         }
@@ -489,6 +489,22 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     public @NotNull EntityDimensions getDimensions(Pose poseIn) {
         return getType().getDimensions().scale(getScale());
+    }
+
+    @Override
+    public float getEyeHeight(Pose pose) {
+        return calculateEyeHeight(pose, getDimensions(pose));
+    }
+
+    protected float calculateEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return pose == Pose.SLEEPING ? dimensions.height * getSleepEyeHeightFactor() : getStandingEyeHeight(pose, dimensions);
+    }
+
+    /**
+     * @return the eye height while sleeping as a fraction of the (sleeping) hitbox height
+     */
+    protected float getSleepEyeHeightFactor() {
+        return 0.2f;
     }
 
     public float getBoundingBoxYOffset(Pose pose) {

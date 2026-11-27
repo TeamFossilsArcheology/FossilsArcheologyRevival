@@ -1,11 +1,11 @@
 {
 	"elements": [
 		{
-			"name": "neck",
+			"name": "head",
 			"pos": [0, 2, 25],
 			"width": 16,
 			"height": 10,
-			"ref": "neck_hitbox"
+			"ref": "head_hitbox"
 		},
 		{
 			"name": "upperBody_cube",

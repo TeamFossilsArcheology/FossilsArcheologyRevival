@@ -28,6 +28,11 @@ public class Confuciusornis extends PrehistoricFlying {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.7f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.CONFUCIUSORNIS;
     }

@@ -301,6 +301,12 @@
 					"name": "rider_pos",
 					"parent": "body",
 					"pivot": [0, 23, -0.7]
+				},
+				{
+					"name": "body_hitbox",
+					"parent": "body",
+					"pivot": [0, 1.30805, 3.23146],
+					"cubes": []
 				}
 			]
 		}

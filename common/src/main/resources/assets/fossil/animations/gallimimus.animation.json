@@ -2287,6 +2287,14 @@
 					"rotation": {
 						"vector": ["10+math.sin(query.anim_time*720/12-90)*-3", "-35+math.sin(query.anim_time*1440/12-90)*-2.5", "math.sin(query.anim_time*1440/12-30)*-3"]
 					}
+				},
+				"body_hitbox": {
+					"position": {
+						"vector": [0, 13, 0]
+					},
+					"scale": {
+						"vector": [1, 0.5, 1]
+					}
 				}
 			}
 		},

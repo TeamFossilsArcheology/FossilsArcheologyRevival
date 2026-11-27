@@ -1918,7 +1918,7 @@
 				}
 			}
 		},
-		"animation.pachyrhinosaurus.sleep_1": {
+		"animation.pachyrhinosaurus.sleep_adult": {
 			"loop": true,
 			"animation_length": 12,
 			"bones": {
@@ -2065,6 +2065,20 @@
 				"root": {
 					"position": {
 						"vector": [0, -5, 0]
+					}
+				},
+				"body_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [-3, 0, 0]
+					},
+					"position": {
+						"vector": [0, 9, 0]
+					},
+					"scale": {
+						"vector": [1, 0.6, 1]
 					}
 				}
 			}
@@ -2217,7 +2231,7 @@
 						"vector": [-4, 0, 0]
 					},
 					"position": {
-						"vector": [-5, 7, 0]
+						"vector": [-5, 3, -1]
 					}
 				},
 				"tail_hitbox": {

@@ -4,7 +4,8 @@
 			"name": "body",
 			"pos": [0, 0, 0],
 			"width": 17.6,
-			"height": 20.8
+			"height": 20.8,
+			"ref": "body_hitbox"
 		},
 		{
 			"name": "head",

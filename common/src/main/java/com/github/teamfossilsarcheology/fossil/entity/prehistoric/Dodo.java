@@ -31,6 +31,11 @@ public class Dodo extends Prehistoric {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.7f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.DODO;
     }

@@ -35,6 +35,11 @@ public class Brachiosaurus extends Prehistoric {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.BRACHIOSAURUS;
     }

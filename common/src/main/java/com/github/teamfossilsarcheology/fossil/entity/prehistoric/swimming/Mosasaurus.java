@@ -36,6 +36,11 @@ public class Mosasaurus extends PrehistoricSwimming {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.3f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.MOSASAURUS;
     }

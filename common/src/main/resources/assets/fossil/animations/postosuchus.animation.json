@@ -494,7 +494,38 @@
 					"relative_to": {
 						"rotation": "entity"
 					},
-					"rotation": [0, 0, 0.01]
+					"rotation": {
+						"vector": [22, 0, 0]
+					},
+					"position": {
+						"0.0": {
+							"vector": [0, 0, -1]
+						},
+						"0.375": {
+							"vector": [0, 2, -2]
+						},
+						"1.5833": {
+							"vector": [0, 2, -2]
+						},
+						"1.7083": {
+							"vector": [0, 1, -1]
+						},
+						"1.875": {
+							"vector": [0, 0, 1]
+						},
+						"2.0833": {
+							"vector": [0, 0, 2]
+						},
+						"2.5": {
+							"vector": [0, 0, 1]
+						},
+						"2.7083": {
+							"vector": [0, 1, 0]
+						},
+						"3.0": {
+							"vector": [0, 0, -1]
+						}
+					}
 				}
 			}
 		},
@@ -1138,6 +1169,34 @@
 				"rightFoot": {
 					"rotation": {
 						"vector": [28, 0, 0]
+					}
+				},
+				"head_hitbox": {
+					"position": {
+						"vector": [-2, 5, 0]
+					},
+					"scale": {
+						"vector": [1, 0.6, 1]
+					}
+				},
+				"body2_hitbox": {
+					"scale": {
+						"vector": [1, 0.5, 1]
+					}
+				},
+				"body_hitbox": {
+					"scale": {
+						"vector": [1, 0.5, 1]
+					}
+				},
+				"tail_hitbox": {
+					"position": {
+						"vector": [-3, 4, 0]
+					}
+				},
+				"tail2_hitbox": {
+					"position": {
+						"vector": [-2, 3, 0]
 					}
 				}
 			}

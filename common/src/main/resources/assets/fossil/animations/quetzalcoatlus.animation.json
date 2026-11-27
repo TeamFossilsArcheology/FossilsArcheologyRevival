@@ -793,6 +793,9 @@
 					}
 				},
 				"head1_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
 					"rotation": {
 						"vector": [54.4, 0, 0]
 					},
@@ -809,6 +812,9 @@
 					}
 				},
 				"head_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
 					"rotation": {
 						"vector": [26.44, 0, 0]
 					},
@@ -2532,6 +2538,9 @@
 					}
 				},
 				"head_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
 					"rotation": {
 						"vector": [26.44, 0, 0]
 					},

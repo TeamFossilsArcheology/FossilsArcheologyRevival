@@ -3019,6 +3019,14 @@
 					"rotation": {
 						"vector": [20, 0, 0]
 					}
+				},
+				"body_hitbox": {
+					"position": {
+						"vector": [0, 7, 0]
+					},
+					"scale": {
+						"vector": [1, 0.7, 1]
+					}
 				}
 			}
 		},

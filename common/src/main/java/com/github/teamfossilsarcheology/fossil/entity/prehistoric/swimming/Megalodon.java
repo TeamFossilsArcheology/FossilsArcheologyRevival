@@ -41,6 +41,11 @@ public class Megalodon extends PrehistoricSwimming {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.9f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.MEGALODON;
     }

@@ -139,6 +139,12 @@
 					"pivot": [0, 9.16199, -14.93141]
 				},
 				{
+					"name": "head_hitbox",
+					"parent": "Head",
+					"pivot": [0, 8.0541, -14.60212],
+					"cubes": []
+				},
+				{
 					"name": "upperarmL",
 					"parent": "bodyUpper",
 					"pivot": [4, 5.9, -7],

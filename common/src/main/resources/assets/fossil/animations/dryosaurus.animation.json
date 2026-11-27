@@ -1049,6 +1049,11 @@
 					"rotation": {
 						"vector": [85, 0, 0]
 					}
+				},
+				"body_hitbox": {
+					"scale": {
+						"vector": [1, 0.6, 1]
+					}
 				}
 			}
 		},

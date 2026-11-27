@@ -1181,6 +1181,20 @@
 					"rotation": {
 						"vector": [85, 0, 0]
 					}
+				},
+				"body_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [0, 0, 0]
+					},
+					"position": {
+						"vector": [0, 11, 0]
+					},
+					"scale": {
+						"vector": [1, 0.5, 1]
+					}
 				}
 			}
 		},

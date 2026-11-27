@@ -73,6 +73,11 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.THERIZINOSAURUS;
     }

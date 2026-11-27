@@ -1687,6 +1687,14 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.1667": {
+					"effect": "step"
+				},
+				"0.6667": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.triceratops.sit": {
@@ -1973,6 +1981,34 @@
 				"root": {
 					"position": {
 						"vector": [0, -4, 0]
+					}
+				},
+				"lowerBody_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [-7, 0, 0]
+					},
+					"position": {
+						"vector": [0, 7, 0]
+					},
+					"scale": {
+						"vector": [1, 0.7, 1]
+					}
+				},
+				"head_hitbox": {
+					"relative_to": {
+						"rotation": "entity"
+					},
+					"rotation": {
+						"vector": [3, 0, 0]
+					},
+					"position": {
+						"vector": [1, 10, -6]
+					},
+					"scale": {
+						"vector": [1, 0.5, 1]
 					}
 				}
 			}
@@ -2701,6 +2737,14 @@
 						"vector": [0, -1, 0]
 					}
 				}
+			},
+			"sound_effects": {
+				"0.375": {
+					"effect": "step"
+				},
+				"1.375": {
+					"effect": "step"
+				}
 			}
 		},
 		"animation.triceratops.walkspeeddemo": {
@@ -2719,6 +2763,215 @@
 				"root": {
 					"position": {
 						"vector": [0, 0, "100-query.anim_time*16*2.3"]
+					}
+				}
+			}
+		},
+		"animation.triceratops.turn_left": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"lowerBody": {
+					"rotation": {
+						"vector": [0, -5, 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, -5, 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, -20, 5]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, -15, -5]
+					}
+				},
+				"leftUpperArm": {
+					"rotation": {
+						"vector": [0, 0, 5]
+					}
+				},
+				"leftLowerArm": {
+					"rotation": {
+						"vector": [0, 0, -2.5]
+					}
+				},
+				"leftHand": {
+					"rotation": {
+						"vector": [0, -2.5, 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, 10, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, 20, 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, 20, 0]
+					}
+				},
+				"leftThigh": {
+					"rotation": {
+						"vector": [0, 0, 5]
+					}
+				},
+				"leftLeg": {
+					"rotation": {
+						"vector": [0, 0, -2.5]
+					}
+				},
+				"leftFoot": {
+					"rotation": {
+						"vector": [0, -2.5, 0]
+					}
+				},
+				"rightUpperArm": {
+					"rotation": {
+						"vector": [0, 0, 2.5]
+					},
+					"position": {
+						"vector": [0, -0.15, 0]
+					}
+				},
+				"rightLowerArm": {
+					"rotation": {
+						"vector": [0, 0, 2.5]
+					}
+				},
+				"rightHand": {
+					"rotation": {
+						"vector": [0, -5, 0]
+					}
+				},
+				"rightThigh": {
+					"rotation": {
+						"vector": [0, 0, 5]
+					}
+				},
+				"rightLeg": {
+					"rotation": {
+						"vector": [0, 0, -2.5]
+					}
+				},
+				"rightFoot": {
+					"rotation": {
+						"vector": [0, -2.5, 0]
+					}
+				}
+			}
+		},
+		"animation.triceratops.turn_right": {
+			"loop": "hold_on_last_frame",
+			"bones": {
+				"lowerBody": {
+					"rotation": {
+						"vector": [0, 5, 0]
+					}
+				},
+				"upperBody": {
+					"rotation": {
+						"vector": [0, 5, 0]
+					}
+				},
+				"neck": {
+					"rotation": {
+						"vector": [0, 20, -5]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, 15, 5]
+					}
+				},
+				"leftUpperArm": {
+					"rotation": {
+						"vector": [0, 0, -5]
+					},
+					"position": {
+						"vector": [-2, -0.15, 0]
+					}
+				},
+				"leftLowerArm": {
+					"rotation": {
+						"vector": [0, 0, 2.5]
+					}
+				},
+				"leftHand": {
+					"rotation": {
+						"vector": [0, 2.5, 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, -10, 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, -20, 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, -20, 0]
+					}
+				},
+				"leftThigh": {
+					"rotation": {
+						"vector": [0, 0, -5]
+					}
+				},
+				"leftLeg": {
+					"rotation": {
+						"vector": [0, 0, 2.5]
+					}
+				},
+				"leftFoot": {
+					"rotation": {
+						"vector": [0, 2.5, 0]
+					}
+				},
+				"rightUpperArm": {
+					"rotation": {
+						"vector": [0, 0, -2.5]
+					},
+					"position": {
+						"vector": [-2, 0, 0]
+					}
+				},
+				"rightLowerArm": {
+					"rotation": {
+						"vector": [0, 0, -2.5]
+					}
+				},
+				"rightHand": {
+					"rotation": {
+						"vector": [0, 5, 0]
+					}
+				},
+				"rightThigh": {
+					"rotation": {
+						"vector": [0, 0, -5]
+					}
+				},
+				"rightLeg": {
+					"rotation": {
+						"vector": [0, 0, 2.5]
+					}
+				},
+				"rightFoot": {
+					"rotation": {
+						"vector": [0, 2.5, 0]
 					}
 				}
 			}

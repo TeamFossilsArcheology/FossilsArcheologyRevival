@@ -10721,16 +10721,6 @@
 						}
 					}
 				},
-				"lowerJaw": {
-					"scale": {
-						"0.0": {
-							"post": {
-								"vector": [1.3, 1, 1]
-							},
-							"lerp_mode": "catmullrom"
-						}
-					}
-				},
 				"leftUpperArm": {
 					"rotation": {
 						"0.0": {

@@ -15,11 +15,11 @@
 			"ref": "lowerBody_hitbox"
 		},
 		{
-			"name": "neck2",
+			"name": "head",
 			"pos": [0, 26, 25],
 			"width": 10,
 			"height": 8,
-			"ref": "neck2_hitbox"
+			"ref": "head_hitbox"
 		},
 		{
 			"name": "tail1",

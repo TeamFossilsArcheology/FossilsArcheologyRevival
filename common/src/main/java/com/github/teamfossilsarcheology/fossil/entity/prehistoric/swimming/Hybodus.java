@@ -26,9 +26,16 @@ public class Hybodus extends PrehistoricSwimmingBucketable {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.3f;
+    }
+
+    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return getBbHeight() * 0.45f;
-    }/*
+    }
+
+    /*
 
     @Nullable
     @Override

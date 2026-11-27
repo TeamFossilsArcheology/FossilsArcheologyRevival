@@ -169,7 +169,7 @@
 					]
 				},
 				{
-					"name": "neck_hitbox",
+					"name": "head_hitbox",
 					"parent": "neck",
 					"pivot": [0, 9.35394, -19.53178],
 					"cubes": []

@@ -4,7 +4,8 @@
 			"name": "body",
 			"pos": [0, 0, -1.75],
 			"width": 22.6,
-			"height": 23.8
+			"height": 23.8,
+			"ref": "body_hitbox"
 		},
 		{
 			"name": "head",
@@ -25,8 +26,8 @@
 			"pos": [0, 0, -41.65],
 			"width": 32,
 			"height": 24,
-			"is_attack_box": true,
-			"ref": "attack_hitbox"
+			"ref": "attack_hitbox",
+			"is_attack_box": true
 		},
 		{
 			"name": "rider_pos",

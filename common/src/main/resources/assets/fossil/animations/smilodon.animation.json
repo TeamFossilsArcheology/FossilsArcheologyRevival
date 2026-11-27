@@ -2233,6 +2233,16 @@
 					"position": {
 						"vector": [0, 0, 1]
 					}
+				},
+				"head_hitbox": {
+					"position": {
+						"vector": [-1, 1, -2]
+					}
+				},
+				"body_hitbox": {
+					"scale": {
+						"vector": [1, 0.6, 1]
+					}
 				}
 			}
 		},

@@ -49,6 +49,11 @@ public class Megalania extends Prehistoric {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return (isInWater() ? getBbHeight() * 0.7f : super.getStandingEyeHeight(pose, dimensions));
     }
