@@ -28,7 +28,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
     private final Level level;
 
     public CultureVatMenu(int id, Inventory playerInventory) {
-        this(id, playerInventory, new SimpleContainer(3), new SimpleContainerData(4));
+        this(id, playerInventory, new SimpleContainer(3), new SimpleContainerData(5));
     }
 
     public CultureVatMenu(int id, Inventory playerInventory, Container container, ContainerData containerData) {

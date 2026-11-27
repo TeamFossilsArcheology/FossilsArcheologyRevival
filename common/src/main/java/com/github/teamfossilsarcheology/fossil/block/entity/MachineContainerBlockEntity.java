@@ -22,6 +22,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+/**
+ * Base class for all machines that turn input items into output items over time. Handles the tick loop, the optional
+ * fuel slot, syncing via {@link ContainerData}, saving and the common container/sided inventory logic.
+ */
 public abstract class MachineContainerBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
     public static final int LIT_TIME = 0;
     public static final int LIT_DURATION = 1;
@@ -34,6 +38,7 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
     protected int litDuration; //fuel x
     protected int cookingProgress; //item goes from 0 to x
     protected int cookingTotalTime; //item x
+    /** Copy of the fuel item that is currently burning. Used by the machines where different recipes can have with different fuel */
     protected ItemStack fuel = ItemStack.EMPTY;
     private final ContainerData dataAccess = new ContainerData() {
         @Override
@@ -117,6 +122,11 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
         afterTick(level, pos, state);
     }
 
+    /**
+     * Ticks down the current fuel and consumes the next fuel item if needed
+     *
+     * @return {@code true} if a fuel item was consumed
+     */
     private boolean tickFuel() {
         if (!usesFuel() || !hasEnoughPower()) {
             return false;
@@ -152,12 +162,25 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
         return litTime > 0 && canProcess(fuel);
     }
 
+    /**
+     * @param fuel the fuel to check with. Always {@link ItemStack#EMPTY} if {@link #usesFuel()} is {@code false}
+     * @return whether the inputs and outputs currently allow processing an item
+     */
     protected abstract boolean canProcess(ItemStack fuel);
 
+    /**
+     * Consumes the input and adds the result to the output
+     */
     protected abstract void createItem();
 
+    /**
+     * @return the total time the current input needs to be processed
+     */
     protected abstract int getProcessingTime();
 
+    /**
+     * @return the slot of the fuel item or {@link #NO_FUEL_SLOT} if this machine does not use fuel
+     */
     protected int getFuelSlot() {
         return NO_FUEL_SLOT;
     }
@@ -174,6 +197,9 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
         return true;
     }
 
+    /**
+     * Called every tick the machine makes progress
+     */
     protected void consumePower() {
     }
 
@@ -209,6 +235,9 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
         return stack.sameItem(result) && stack.getCount() + result.getCount() <= stack.getMaxStackSize();
     }
 
+    /**
+     * @return {@code true} if the output slot is empty or the result can be fully added to it
+     */
     protected static boolean canOutputAccept(ItemStack output, ItemStack result) {
         return output.isEmpty() || canMerge(output, result);
     }
@@ -287,6 +316,9 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
         return ContainerHelper.takeItem(items, slot);
     }
 
+    /**
+     * Called if the slot now contains a different item or was emptied
+     */
     protected void onItemReplaced(int slot) {
     }
 

@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
@@ -69,14 +70,10 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
                 items.get(WorktableMenu.OUTPUT_SLOT_ID).grow(result.getCount());
             }
 
-            if (input.getItem().hasCraftingRemainingItem()) {
-                items.set(WorktableMenu.INPUT_SLOT_ID, new ItemStack(input.getItem().getCraftingRemainingItem()));
-            } else {
-                input.shrink(1);
-            }
-
-            if (input.getCount() <= 0) {
-                items.set(WorktableMenu.INPUT_SLOT_ID, ItemStack.EMPTY);
+            Item inputItem = input.getItem();
+            input.shrink(1);
+            if (input.isEmpty() && inputItem.hasCraftingRemainingItem()) {
+                items.set(WorktableMenu.INPUT_SLOT_ID, new ItemStack(inputItem.getCraftingRemainingItem()));
             }
         }
     }

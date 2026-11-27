@@ -17,7 +17,7 @@ public class AnalyzerMenu extends AbstractContainerMenu {
     private final ContainerData containerData;
 
     public AnalyzerMenu(int id, Inventory playerInventory) {
-        this(id, playerInventory, new SimpleContainer(13), new SimpleContainerData(4));
+        this(id, playerInventory, new SimpleContainer(13), new SimpleContainerData(5));
     }
 
     public AnalyzerMenu(int id, Inventory playerInventory, Container container, ContainerData containerData) {

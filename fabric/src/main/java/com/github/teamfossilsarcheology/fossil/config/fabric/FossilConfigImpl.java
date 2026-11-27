@@ -130,7 +130,7 @@ public class FossilConfigImpl extends MidnightConfig {
     public static int cultureVatFailChance = 10;
     @MidnightConfig.Entry
     public static boolean machinesRequireEnergy = false;
-    @MidnightConfig.Entry(min = 1, max = 1000000)
+    @MidnightConfig.Entry(min = 1, max = Short.MAX_VALUE)
     public static int machineMaxEnergy = 1000;
     @MidnightConfig.Entry(min = 1, max = 1000000)
     public static int machineTransferRate = 10;

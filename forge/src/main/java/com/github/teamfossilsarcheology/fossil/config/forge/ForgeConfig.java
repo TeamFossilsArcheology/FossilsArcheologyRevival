@@ -144,7 +144,7 @@ public class ForgeConfig {
         COMMON.builder.push("Machine Config");
         CULTURE_VAT_FAIL_CHANCE = COMMON.intEntry("Percentage chance that the Culture Vat will break", FossilConfig.CULTURE_VAT_FAIL_CHANCE, 10, 0, 100);
         MACHINES_REQUIRE_ENERGY = COMMON.boolEntry("True if machines require Energy to operate", FossilConfig.MACHINES_REQUIRE_ENERGY, false);
-        MACHINE_MAX_ENERGY = COMMON.intEntry("Max stored Energy machines can have", FossilConfig.MACHINE_MAX_ENERGY, 1000, 1, 1000000);
+        MACHINE_MAX_ENERGY = COMMON.intEntry("Max stored Energy machines can have", FossilConfig.MACHINE_MAX_ENERGY, 1000, 1, Short.MAX_VALUE);
         MACHINE_TRANSFER_RATE = COMMON.intEntry("Max Energy machines can transfer per tick", FossilConfig.MACHINE_TRANSFER_RATE, 10, 1, 1000000);
         MACHINE_ENERGY_USAGE = COMMON.intEntry("How much Energy machines consume per tick", FossilConfig.MACHINE_ENERGY_USAGE, 1, 1, 1000000);
         COMMON.builder.pop();

@@ -18,6 +18,7 @@ public class ForgeConfigFix {
     static {
         add(1, ForgeConfig.PERMAFROST_RARITY, 12, oldValue -> oldValue < 12);
         add(1, ForgeConfig.FOSSIL_ORE_RARITY, 13, oldValue -> oldValue < 13);
+        add(3, ForgeConfig.MACHINE_MAX_ENERGY, (int) Short.MAX_VALUE, oldValue -> oldValue > Short.MAX_VALUE);
     }
 
     private static <T> void add(int version, ForgeConfigSpec.ConfigValue<T> spec, T newValue, Predicate<T> predicate) {
