@@ -44,6 +44,11 @@ public class StatusParticleSystem extends AISystem {
     private static final int SNORT_MIN_LIFETIME = 6;
     private int lastMood;
 
+    //Wet
+    /** Ticks a mob keeps dripping after leaving the water */
+    private static final int WET_DURATION = 200;
+    private int wetTicks;
+
 
     public StatusParticleSystem(Prehistoric mob) {
         super(mob);
@@ -73,8 +78,13 @@ public class StatusParticleSystem extends AISystem {
             breathCooldown = -1;
         }
 
-        if (mob instanceof PrehistoricSwimming swimming && swimming.isBeached()) {
-            spawnOutOfWaterParticles();
+        if (mob.isInWater()) {
+            wetTicks = WET_DURATION;
+        } else if (mob instanceof PrehistoricSwimming swimming && swimming.isBeached()) {
+            spawnDripParticles(1);
+        } else if (wetTicks > 0) {
+            spawnDripParticles((float) wetTicks / WET_DURATION);
+            wetTicks--;
         }
         if (mob.isSleeping() || mob.isWeak()) {
             //The remaining particles only make sense if the mob is awake
@@ -110,7 +120,6 @@ public class StatusParticleSystem extends AISystem {
 
     private void spawnBreathParticles() {
         Vec3 forward = Vec3.directionFromRotation(0, mob.yBodyRot);
-        ;
         Vec3 snout = guessSnoutPosition(forward);
         float size = Mth.clamp(mob.getBbWidth(), 0.3f, 4);
         int count = Mth.clamp(Math.round(size * 2), 2, 6);
@@ -197,10 +206,10 @@ public class StatusParticleSystem extends AISystem {
     /**
      * Water dripping off the body
      */
-    private void spawnOutOfWaterParticles() {
+    private void spawnDripParticles(float multiplier) {
         AABB box = mob.getBoundingBox();
         //Larger mobs get more drops
-        float chance = Mth.clamp((float) (box.getXsize() * box.getZsize()) * 0.1f, 0.1f, 1);
+        float chance = Mth.clamp((float) (box.getXsize() * box.getZsize()) * 0.1f, 0.1f, 1) * multiplier;
         if (mob.getRandom().nextFloat() >= chance) {
             return;
         }
