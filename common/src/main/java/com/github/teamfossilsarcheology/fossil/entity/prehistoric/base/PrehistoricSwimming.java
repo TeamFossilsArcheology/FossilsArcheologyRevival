@@ -322,7 +322,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     public boolean isImmobile() {
-        return super.isImmobile() || (!isAmphibious() && isOnGround());
+        return super.isImmobile() || isBeached();
     }
 
     @Override
