@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system;
 
 import com.github.darkpred.morehitboxes.api.MultiPart;
 import com.github.teamfossilsarcheology.fossil.client.particle.ClientParticleHelper;
+import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMoodType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
@@ -54,6 +55,11 @@ public class StatusParticleSystem extends AISystem {
 
     @Override
     public void clientTick() {
+        if (!isEnabled()) {
+            breathCooldown = -1;
+            lastMood = mob.moodSystem.getMood();
+            return;
+        }
         if (mob.isInvisible() || !mob.isAlive() || mob.tickCount < 20) {
             breathCooldown = -1;
             return;
@@ -205,6 +211,9 @@ public class StatusParticleSystem extends AISystem {
     }
 
     public void spawnMatingParticles() {
+        if (!isEnabled()) {
+            return;
+        }
         Vec3 top = guessHeadTop();
         float size = getSize();
         int count = 1 + mob.getRandom().nextInt(2);
@@ -217,6 +226,9 @@ public class StatusParticleSystem extends AISystem {
      * Called from an entity event when the mob played with a toy
      */
     public void spawnPlayingParticles() {
+        if (!isEnabled()) {
+            return;
+        }
         Vec3 top = guessHeadTop();
         float size = getSize();
         int count = 4 + mob.getRandom().nextInt(3);
@@ -231,6 +243,9 @@ public class StatusParticleSystem extends AISystem {
      * Called from an entity event when a taming attempt failed. A short huff of smoke like wolves
      */
     public void spawnTamingFailedParticles() {
+        if (!isEnabled()) {
+            return;
+        }
         Vec3 top = guessHeadTop();
         float size = getSize();
         int count = Mth.clamp(Math.round(size * 3), 4, 10);
@@ -242,6 +257,13 @@ public class StatusParticleSystem extends AISystem {
 
     private float getSize() {
         return Mth.clamp(mob.getBbWidth(), 0.3f, 4);
+    }
+
+    /**
+     * Client config option only
+     */
+    private static boolean isEnabled() {
+        return FossilConfig.isEnabled(FossilConfig.STATUS_PARTICLES);
     }
 
     private double randomOffset(float size) {

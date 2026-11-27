@@ -1059,6 +1059,8 @@
   "fossil.midnightconfig.customMainMenu.tooltip": "True if the Custom Main Menu should be enabled",
   "fossil.midnightconfig.helmetOverlays": "Helmet Overlays",
   "fossil.midnightconfig.helmetOverlays.tooltip": "True if bone helmet and ancient helmet should render overlays like vanilla pumpkin",
+  "fossil.midnightconfig.statusParticles": "Status Particles",
+  "fossil.midnightconfig.statusParticles.tooltip": "True if mobs should show particles for their status like sleeping, mood or being knocked out",
   "fossil.midnightconfig.flyingTargetMaxHeight": "Flying Target Max Height",
   "fossil.midnightconfig.flyingTargetMaxHeight.tooltip": "Maximum height that flying creatures should be able to fly to",
   "fossil.midnightconfig.cultureVatFailChance": "Culture Vat Fail Chance",

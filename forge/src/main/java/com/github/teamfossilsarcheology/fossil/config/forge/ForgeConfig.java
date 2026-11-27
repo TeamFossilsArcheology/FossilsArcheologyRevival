@@ -68,6 +68,7 @@ public class ForgeConfig {
 
     public static final ForgeConfigSpec.BooleanValue CUSTOM_MAIN_MENU;
     public static final ForgeConfigSpec.BooleanValue HELMET_OVERLAYS;
+    public static final ForgeConfigSpec.BooleanValue STATUS_PARTICLES;
     public static final ForgeConfigSpec.IntValue CULTURE_VAT_FAIL_CHANCE;
     public static final ForgeConfigSpec.BooleanValue MACHINES_REQUIRE_ENERGY;
     public static final ForgeConfigSpec.IntValue MACHINE_MAX_ENERGY;
@@ -153,6 +154,7 @@ public class ForgeConfig {
 
         CUSTOM_MAIN_MENU = CLIENT.boolEntry("True if the Custom Main Menu should be enabled", FossilConfig.CUSTOM_MAIN_MENU, true);
         HELMET_OVERLAYS = CLIENT.boolEntry("True if skull helmet and ancient helmet should render overlays like vanilla pumpkin", FossilConfig.HELMET_OVERLAYS, true);
+        STATUS_PARTICLES = CLIENT.boolEntry("True if mobs should show particles for their status like sleeping, mood or being knocked out", FossilConfig.STATUS_PARTICLES, true);
         CLIENT_SPEC = CLIENT.builder.build();
     }
 

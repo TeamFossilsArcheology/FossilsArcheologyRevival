@@ -142,6 +142,8 @@ public class FossilConfigImpl extends MidnightConfig {
     public static boolean customMainMenu = true;
     @MidnightConfig.Entry
     public static boolean helmetOverlays = true;
+    @MidnightConfig.Entry
+    public static boolean statusParticles = true;
     @MidnightConfig.Entry(min = 1, max = 1000000)
     public static int fernTickRate = 2;
     @MidnightConfig.Entry(min = 1, max = FossilConfig.VERSION_VALUE)
