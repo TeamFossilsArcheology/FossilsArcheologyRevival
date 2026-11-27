@@ -1,9 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.block.entity;
 
 import com.github.teamfossilsarcheology.fossil.capabilities.ModCapabilities;
+import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -11,54 +11,48 @@ public abstract class EnergyContainerBlockEntity extends MachineContainerBlockEn
     public static final int ENERGY_STORAGE = 4;
     private static final String ENERGY_KEY = "Energy";
     protected final CommonEnergyStorage energyStorage = ModCapabilities.createEnergyStorage(this::setChanged);
-    private final ContainerData energyDataAccess = new ContainerData() {
 
-        @Override
-        public int get(int index) {
-            switch (index) {
-                case LIT_TIME -> {
-                    return litTime;
-                }
-                case LIT_DURATION -> {
-                    return litDuration;
-                }
-                case COOKING_PROGRESS -> {
-                    return cookingProgress;
-                }
-                case COOKING_TOTAL_TIME -> {
-                    return cookingTotalTime;
-                }
-                case ENERGY_STORAGE -> {
-                    return energyStorage.getEnergy();
-                }
-            }
-            return 0;
-        }
+    protected EnergyContainerBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState, int containerSize) {
+        super(blockEntityType, blockPos, blockState, containerSize);
+    }
 
-        @Override
-        public void set(int index, int value) {
-            switch (index) {
-                case LIT_TIME -> litTime = value;
-                case LIT_DURATION -> litDuration = value;
-                case COOKING_PROGRESS -> cookingProgress = value;
-                case COOKING_TOTAL_TIME -> cookingTotalTime = value;
-                case ENERGY_STORAGE -> energyStorage.setEnergy(value);
-            }
-        }
+    private static boolean requiresEnergy() {
+        return FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY);
+    }
 
-        @Override
-        public int getCount() {
-            return 5;
-        }
-    };
-
-    protected EnergyContainerBlockEntity(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
-        super(blockEntityType, blockPos, blockState);
+    private static int energyUsage() {
+        return FossilConfig.getInt(FossilConfig.MACHINE_ENERGY_USAGE);
     }
 
     @Override
-    public ContainerData getDataAccess() {
-        return energyDataAccess;
+    protected boolean hasEnoughPower() {
+        return !requiresEnergy() || energyStorage.getEnergy() >= energyUsage();
+    }
+
+    @Override
+    protected void consumePower() {
+        if (requiresEnergy()) {
+            energyStorage.extractEnergy(energyUsage());
+        }
+    }
+
+    @Override
+    protected int getDataValue(int index) {
+        return index == ENERGY_STORAGE ? energyStorage.getEnergy() : super.getDataValue(index);
+    }
+
+    @Override
+    protected void setDataValue(int index, int value) {
+        if (index == ENERGY_STORAGE) {
+            energyStorage.setEnergy(value);
+        } else {
+            super.setDataValue(index, value);
+        }
+    }
+
+    @Override
+    protected int getDataCount() {
+        return 5;
     }
 
     @Override

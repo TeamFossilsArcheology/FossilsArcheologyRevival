@@ -1,38 +1,27 @@
 package com.github.teamfossilsarcheology.fossil.block.entity;
 
-import com.github.teamfossilsarcheology.fossil.block.custom_blocks.CustomEntityBlock;
-import com.github.teamfossilsarcheology.fossil.block.custom_blocks.WorktableBlock;
 import com.github.teamfossilsarcheology.fossil.inventory.WorktableMenu;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
 import com.github.teamfossilsarcheology.fossil.recipe.WorktableRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class WorktableBlockEntity extends MachineContainerBlockEntity {
     private static final int[] SLOTS_FOR_UP = {WorktableMenu.INPUT_SLOT_ID}; //Input
     private static final int[] SLOTS_FOR_SIDES = {WorktableMenu.INPUT_SLOT_ID, WorktableMenu.FUEL_SLOT_ID}; //Input, Fuel
     private static final int[] SLOTS_FOR_DOWN = {WorktableMenu.OUTPUT_SLOT_ID}; //Output
-    protected NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
-    private ItemStack fuel = ItemStack.EMPTY;
 
     public WorktableBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntities.WORKTABLE.get(), blockPos, blockState);
+        super(ModBlockEntities.WORKTABLE.get(), blockPos, blockState, 3);
     }
 
     public static int getItemFuelTime(ItemStack stack) {
@@ -40,69 +29,13 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        ListTag listTag = tag.getList("FuelItem", Tag.TAG_COMPOUND);
-        if (!listTag.isEmpty()) {
-            fuel = ItemStack.of(listTag.getCompound(0));
-        }
+    protected int getFuelSlot() {
+        return WorktableMenu.FUEL_SLOT_ID;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        ListTag listTag = new ListTag();
-        listTag.add(fuel.save(new CompoundTag()));
-        tag.put("FuelItem", listTag);
-    }
-
-    public static void serverTick(Level level, BlockPos pos, BlockState state, WorktableBlockEntity blockEntity) {
-        blockEntity.serverTick(level, pos, state);
-    }
-
-    public void serverTick(Level level, BlockPos pos, BlockState state) {
-        boolean wasProcessing = cookingProgress > 0;
-        boolean dirty = false;
-        if (litTime > 0) {
-            --litTime;
-        }
-
-        if (canProcess() && (litTime == 0 || (litTime > 0 && !canProcess(fuel)))) {
-            ItemStack fuelStack = items.get(WorktableMenu.FUEL_SLOT_ID);
-            litDuration = litTime = getItemFuelTime(fuelStack);
-            cookingTotalTime = timeToSmelt(items.get(WorktableMenu.INPUT_SLOT_ID), fuelStack);
-            fuel = fuelStack.copy();
-            if (litTime > 0) {
-                dirty = true;
-                fuelStack.shrink(1);
-                if (fuelStack.isEmpty() && fuelStack.getItem().hasCraftingRemainingItem()) {
-                    items.set(WorktableMenu.FUEL_SLOT_ID, new ItemStack(fuelStack.getItem().getCraftingRemainingItem()));
-                }
-            }
-        }
-
-        if (litTime > 0 && canProcess(fuel)) {
-            cookingProgress++;
-            cookingTotalTime = timeToSmelt(items.get(WorktableMenu.INPUT_SLOT_ID), fuel);
-            if (cookingProgress >= cookingTotalTime) {
-                cookingProgress = 0;
-                createItem();
-                dirty = true;
-            }
-        }
-        if (litTime == 0 && cookingProgress > 0 || litTime > 0 && cookingProgress > 0 && !canProcess(fuel)) {
-            cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
-        }
-
-        if (wasProcessing != cookingProgress > 0) {
-            dirty = true;
-            state = state.setValue(WorktableBlock.ACTIVE, cookingProgress > 0);
-            level.setBlock(pos, state, 3);
-        }
-
-        if (dirty) {
-            setChanged(level, pos, state);
-        }
+    protected int getFuelTime(ItemStack fuel) {
+        return getItemFuelTime(fuel);
     }
 
     private ItemStack checkSmelt(ItemStack input, ItemStack fuel) {
@@ -113,21 +46,17 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
         return ItemStack.EMPTY;
     }
 
+    @Override
     protected boolean canProcess(ItemStack fuelStack) {
-        if (items.get(WorktableMenu.INPUT_SLOT_ID).isEmpty()) {
+        ItemStack input = items.get(WorktableMenu.INPUT_SLOT_ID);
+        if (input.isEmpty()) {
             return false;
-        } else {
-            ItemStack result = checkSmelt(items.get(WorktableMenu.INPUT_SLOT_ID), fuelStack);
-            return !result.isEmpty() && (items.get(WorktableMenu.OUTPUT_SLOT_ID).isEmpty() || items.get(
-                    WorktableMenu.OUTPUT_SLOT_ID).sameItem(result) && (items.get(WorktableMenu.OUTPUT_SLOT_ID).getCount() < 64 && items.get(WorktableMenu.OUTPUT_SLOT_ID).getCount() < items.get(WorktableMenu.OUTPUT_SLOT_ID).getMaxStackSize() || items.get(
-                    WorktableMenu.OUTPUT_SLOT_ID).getCount() < result.getMaxStackSize()));
         }
+        ItemStack result = checkSmelt(input, fuelStack);
+        return !result.isEmpty() && canOutputAccept(items.get(WorktableMenu.OUTPUT_SLOT_ID), result);
     }
 
-    protected boolean canProcess() {
-        return canProcess(items.get(WorktableMenu.FUEL_SLOT_ID));
-    }
-
+    @Override
     protected void createItem() {
         if (canProcess(fuel)) {
             ItemStack result = checkSmelt(items.get(WorktableMenu.INPUT_SLOT_ID), fuel);
@@ -154,15 +83,19 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
 
     public int timeToSmelt(ItemStack input, ItemStack fuel) {
         var recipe = ModRecipes.getWorktableRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
-        if (recipe != null) {
-            return recipe.getDuration();
-        }
-        return WorktableMenu.DEFAULT_DURATION;
+        return recipe != null ? recipe.getDuration() : WorktableMenu.DEFAULT_DURATION;
     }
 
     @Override
-    public @NotNull NonNullList<ItemStack> getItems() {
-        return items;
+    protected int getProcessingTime() {
+        return timeToSmelt(items.get(WorktableMenu.INPUT_SLOT_ID), fuel);
+    }
+
+    @Override
+    protected void onItemReplaced(int slot) {
+        if (slot == WorktableMenu.INPUT_SLOT_ID) {
+            resetProgress();
+        }
     }
 
     @Override
@@ -173,21 +106,6 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
     @Override
     protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
         return new WorktableMenu(containerId, inventory, this, getDataAccess());
-    }
-
-    @Override
-    public void setItem(int slot, ItemStack stack) {
-        ItemStack itemStack = items.get(slot);
-        boolean sameItem = (!stack.isEmpty() && stack.sameItem(itemStack) && ItemStack.tagMatches(stack, itemStack));
-        items.set(slot, stack);
-        if (stack.getCount() > getMaxStackSize()) {
-            stack.setCount(getMaxStackSize());
-        }
-        if (slot == WorktableMenu.INPUT_SLOT_ID && !sameItem) {
-            cookingProgress = 0;
-            level.setBlock(getBlockPos(), getBlockState().setValue(CustomEntityBlock.ACTIVE, false), 3);
-        }
-        setChanged();
     }
 
     @Override
@@ -204,15 +122,5 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
     @Override
     public int @NotNull [] getSlotsForFace(@NotNull Direction side) {
         return side == Direction.DOWN ? SLOTS_FOR_DOWN : (side == Direction.UP ? SLOTS_FOR_UP : SLOTS_FOR_SIDES);
-    }
-
-    @Override
-    public boolean canPlaceItemThroughFace(int slot, @NotNull ItemStack itemStack, @Nullable Direction direction) {
-        return canPlaceItem(slot, itemStack);
-    }
-
-    @Override
-    public boolean canTakeItemThroughFace(int slot, @NotNull ItemStack stack, @NotNull Direction direction) {
-        return direction != Direction.UP && slot == WorktableMenu.OUTPUT_SLOT_ID;
     }
 }

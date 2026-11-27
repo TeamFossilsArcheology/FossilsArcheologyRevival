@@ -11,31 +11,22 @@ import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
-
     private static final int[] SLOTS_FOR_UP = {CultureVatMenu.INPUT_SLOT_ID}; //Input
     private static final int[] SLOTS_FOR_SIDES = {CultureVatMenu.INPUT_SLOT_ID, CultureVatMenu.FUEL_SLOT_ID}; //Input, Fuel
     private static final int[] SLOTS_FOR_DOWN = {CultureVatMenu.OUTPUT_SLOT_ID}; //Output
-    protected NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
-    private ItemStack fuel = ItemStack.EMPTY;
 
     public CultureVatBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntities.CULTURE_VAT.get(), blockPos, blockState);
+        super(ModBlockEntities.CULTURE_VAT.get(), blockPos, blockState, 3);
     }
 
     public static int getItemFuelTime(ItemStack stack) {
@@ -43,87 +34,27 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        ListTag listTag = tag.getList("FuelItem", Tag.TAG_COMPOUND);
-        if (!listTag.isEmpty()) {
-            fuel = ItemStack.of(listTag.getCompound(0));
-        }
+    protected int getFuelSlot() {
+        return CultureVatMenu.FUEL_SLOT_ID;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        ListTag listTag = new ListTag();
-        listTag.add(fuel.save(new CompoundTag()));
-        tag.put("FuelItem", listTag);
+    protected int getFuelTime(ItemStack fuel) {
+        return getItemFuelTime(fuel);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, CultureVatBlockEntity blockEntity) {
-        blockEntity.serverTick(level, pos, state);
+    @Override
+    protected boolean isActive() {
+        return litTime > 0 && hasEnoughPower();
     }
 
-    public void serverTick(Level level, BlockPos pos, BlockState state) {
-        if (FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY) && energyStorage.getEnergy() <= 0) {
-            if (cookingProgress > 0) {
-                cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
-            }
-            return;
-        }
-        int prevCookingProgress = cookingProgress;
-        boolean wasFueled = litTime > 0;
-        boolean wasProcessing = cookingProgress > 0;
-        boolean dirty = false;
-        if (litTime > 0) {
-            --litTime;
-        }
+    @Override
+    protected BlockState getUpdatedBlockState(BlockState state) {
+        return super.getUpdatedBlockState(state).setValue(CultureVatBlock.EMBRYO, getDNAType());
+    }
 
-        if (canProcess() && (litTime == 0 || (litTime > 0 && !canProcess(fuel)))) {
-            ItemStack fuelStack = items.get(CultureVatMenu.FUEL_SLOT_ID);
-            litDuration = litTime = getItemFuelTime(fuelStack);
-            cookingTotalTime = timeToSmelt(items.get(CultureVatMenu.INPUT_SLOT_ID), fuelStack);
-            fuel = fuelStack.copy();
-            if (litTime > 0) {
-                dirty = true;
-                fuelStack.shrink(1);
-                if (fuelStack.isEmpty() && fuelStack.getItem().hasCraftingRemainingItem()) {
-                    items.set(CultureVatMenu.FUEL_SLOT_ID, new ItemStack(fuelStack.getItem().getCraftingRemainingItem()));
-                }
-            }
-        }
-
-        if (litTime > 0 && canProcess(fuel)) {
-            cookingProgress++;
-            cookingTotalTime = timeToSmelt(items.get(CultureVatMenu.INPUT_SLOT_ID), fuel);
-            if (cookingProgress >= cookingTotalTime) {
-                cookingProgress = 0;
-                createItem();
-                dirty = true;
-            }
-        }
-        if (prevCookingProgress != cookingProgress && FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY)) {
-            energyStorage.extractEnergy(FossilConfig.getInt(FossilConfig.MACHINE_ENERGY_USAGE));
-        }
-        if (litTime == 0 && cookingProgress > 0 || litTime > 0 && cookingProgress > 0 && !canProcess(fuel)) {
-            cookingProgress = Mth.clamp(cookingProgress - 2, 0, cookingTotalTime);
-        }
-
-        if (wasFueled != litTime > 0) {
-            dirty = true;
-            state = state.setValue(CultureVatBlock.ACTIVE, litTime > 0);
-            level.setBlock(pos, state, 3);
-        }
-
-        if (wasProcessing != cookingProgress > 0) {
-            dirty = true;
-            state = state.setValue(CultureVatBlock.EMBRYO, getDNAType());
-            level.setBlock(pos, state, 3);
-        }
-
-        if (dirty) {
-            setChanged(level, pos, state);
-        }
-
+    @Override
+    protected void afterTick(Level level, BlockPos pos, BlockState state) {
         if (cookingProgress == 3001 && level.getRandom().nextInt(100) < FossilConfig.getInt(FossilConfig.CULTURE_VAT_FAIL_CHANCE)) {
             ModBlocks.CULTURE_VAT.get().onFailedCultivation(level, pos);
         }
@@ -146,56 +77,56 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
         return CultureVatBlock.EmbryoType.GENERIC;
     }
 
-    private boolean isValidInput(ItemStack inputStack, ItemStack fuelStack) {
-        CultureVatRecipe recipe = ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(inputStack, fuelStack), level);
-        if (recipe != null) {
-            ItemStack output = items.get(CultureVatMenu.OUTPUT_SLOT_ID);
-            return output.isEmpty() || output.sameItem(recipe.getResultItem());
-        }
-        return false;
+    private CultureVatRecipe getRecipe(ItemStack input, ItemStack fuel) {
+        return ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
     }
 
+    @Override
     protected boolean canProcess(ItemStack fuelStack) {
-        if (FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY) && energyStorage.getEnergy() <= FossilConfig.getInt(FossilConfig.MACHINE_ENERGY_USAGE)) {
+        ItemStack inputStack = items.get(CultureVatMenu.INPUT_SLOT_ID);
+        if (inputStack.isEmpty() || fuelStack.isEmpty()) {
             return false;
         }
-        ItemStack inputStack = items.get(CultureVatMenu.INPUT_SLOT_ID);
-        if (!inputStack.isEmpty() && !fuelStack.isEmpty()) {
-            return isValidInput(inputStack, fuelStack);
+        CultureVatRecipe recipe = getRecipe(inputStack, fuelStack);
+        if (recipe == null) {
+            return false;
         }
-        return false;
+        return canOutputAccept(items.get(CultureVatMenu.OUTPUT_SLOT_ID), recipe.getResultItem());
     }
 
-    protected boolean canProcess() {
-        return canProcess(items.get(CultureVatMenu.FUEL_SLOT_ID));
-    }
-
+    @Override
     protected void createItem() {
         if (canProcess(fuel)) {
             ItemStack inputStack = items.get(CultureVatMenu.INPUT_SLOT_ID);
-            CultureVatRecipe recipe = ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(inputStack, fuel), level);
-            ItemStack result = recipe.getResultItem();
+            ItemStack result = getRecipe(inputStack, fuel).getResultItem();
             ItemStack output = items.get(CultureVatMenu.OUTPUT_SLOT_ID);
             if (output.isEmpty()) {
-                items.set(CultureVatMenu.OUTPUT_SLOT_ID, result);
+                items.set(CultureVatMenu.OUTPUT_SLOT_ID, result.copy());
             } else if (output.sameItem(result)) {
                 output.grow(result.getCount());
             }
-            this.items.get(CultureVatMenu.INPUT_SLOT_ID).shrink(1);
+            inputStack.shrink(1);
         }
     }
 
     public int timeToSmelt(ItemStack input, ItemStack fuel) {
-        var recipe = ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
-        if (recipe != null) {
-            return Version.debugEnabled() ? 100 : recipe.getDuration();
+        if (Version.debugEnabled()) {
+            return 100;
         }
-        return Version.debugEnabled() ? 100 : CultureVatMenu.DEFAULT_DURATION;
+        CultureVatRecipe recipe = getRecipe(input, fuel);
+        return recipe != null ? recipe.getDuration() : CultureVatMenu.DEFAULT_DURATION;
     }
 
     @Override
-    public @NotNull NonNullList<ItemStack> getItems() {
-        return items;
+    protected int getProcessingTime() {
+        return timeToSmelt(items.get(CultureVatMenu.INPUT_SLOT_ID), fuel);
+    }
+
+    @Override
+    protected void onItemReplaced(int slot) {
+        if (slot == CultureVatMenu.INPUT_SLOT_ID) {
+            resetProgress();
+        }
     }
 
     @Override
@@ -206,21 +137,6 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     @Override
     protected @NotNull AbstractContainerMenu createMenu(int containerId, @NotNull Inventory inventory) {
         return new CultureVatMenu(containerId, inventory, this, getDataAccess());
-    }
-
-    @Override
-    public void setItem(int slot, ItemStack stack) {
-        ItemStack current = items.get(slot);
-        boolean sameItems = !stack.isEmpty() && stack.sameItem(current) && ItemStack.tagMatches(stack, current);
-        items.set(slot, stack);
-        if (stack.getCount() > getMaxStackSize()) {
-            stack.setCount(getMaxStackSize());
-        }
-        if (slot == CultureVatMenu.INPUT_SLOT_ID && !sameItems) {
-            cookingProgress = 0;
-            level.setBlock(getBlockPos(), getBlockState().setValue(CultureVatBlock.EMBRYO, getDNAType()), 3);
-            setChanged();
-        }
     }
 
     @Override
@@ -237,15 +153,5 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     @Override
     public int @NotNull [] getSlotsForFace(@NotNull Direction side) {
         return side == Direction.DOWN ? SLOTS_FOR_DOWN : (side == Direction.UP ? SLOTS_FOR_UP : SLOTS_FOR_SIDES);
-    }
-
-    @Override
-    public boolean canPlaceItemThroughFace(int index, @NotNull ItemStack itemStack, @Nullable Direction direction) {
-        return this.canPlaceItem(index, itemStack);
-    }
-
-    @Override
-    public boolean canTakeItemThroughFace(int index, @NotNull ItemStack stack, @NotNull Direction direction) {
-        return direction != Direction.UP && index == CultureVatMenu.OUTPUT_SLOT_ID;
     }
 }
