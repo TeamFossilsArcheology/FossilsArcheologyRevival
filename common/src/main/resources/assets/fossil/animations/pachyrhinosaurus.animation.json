@@ -2083,7 +2083,7 @@
 				}
 			}
 		},
-		"animation.pachyrhinosaurus.sleep_2": {
+		"animation.pachyrhinosaurus.sleep_baby": {
 			"loop": true,
 			"animation_length": 12,
 			"bones": {
