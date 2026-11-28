@@ -6,12 +6,13 @@ import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.entry.EntryStack;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 public class WorktableDisplay extends WithFuelDisplay {
     public static final CategoryIdentifier<WorktableDisplay> ID = CategoryIdentifier.of(FossilMod.location("worktable"));
 
-    public WorktableDisplay(WorktableRecipe recipe) {
-        super(recipe);
+    public WorktableDisplay(WorktableRecipe recipe, RecipeManager recipeManager) {
+        super(recipe, recipeManager);
     }
 
     protected WorktableDisplay(EntryIngredient input, EntryIngredient fuel, EntryStack<?> output, ResourceLocation location) {

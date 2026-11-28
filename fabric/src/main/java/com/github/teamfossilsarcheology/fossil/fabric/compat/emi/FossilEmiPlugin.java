@@ -37,10 +37,10 @@ public class FossilEmiPlugin implements EmiPlugin {
 
         RecipeManager recipeManager = registry.getRecipeManager();
         for (WorktableRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.WORKTABLE_TYPE.get())) {
-            registry.addRecipe(new WorktableEmiRecipe(recipe));
+            registry.addRecipe(new WorktableEmiRecipe(recipe, recipeManager));
         }
         for (CultureVatRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.CULTURE_VAT_TYPE.get())) {
-            registry.addRecipe(new CultureVatEmiRecipe(recipe));
+            registry.addRecipe(new CultureVatEmiRecipe(recipe, recipeManager));
         }
         for (AnalyzerRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.ANALYZER_TYPE.get())) {
             registry.addRecipe(new AnalyzerEmiRecipe(recipe));
@@ -49,7 +49,11 @@ public class FossilEmiPlugin implements EmiPlugin {
             registry.addRecipe(new SifterEmiRecipe(recipe));
         }
 
-        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.ALL_BONES)
+        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.SKULL_BONES)
+                .addOutput(Items.BONE_MEAL, 30)
+                .addOutput(Items.BONE, 35)
+                .addOutput(ModItemTags.BONES_DNA, 35).build());
+        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.UNIQUE_BONES)
                 .addOutput(Items.BONE_MEAL, 30)
                 .addOutput(Items.BONE, 35)
                 .addOutput(ModItemTags.BONES_DNA, 35).build());

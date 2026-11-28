@@ -21,7 +21,6 @@ public class CultureVatMenu extends AbstractContainerMenu {
     public static final int FUEL_SLOT_ID = 1;
     public static final int OUTPUT_SLOT_ID = 2;
     public static final int DEFAULT_DURATION = 6000;
-    public static final int DEFAULT_FUEL_DURATION = 6000;
 
     private final Container container;
     private final ContainerData containerData;
@@ -46,7 +45,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
         addSlot(new Slot(container, FUEL_SLOT_ID, 80, 54) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return super.mayPlace(stack) && getItemFuelTime(stack) > 0;
+                return super.mayPlace(stack) && ModRecipes.isCultureVatFuel(level, stack);
             }
         });
         addSlot(new Slot(container, OUTPUT_SLOT_ID, 115, 21) {
@@ -64,10 +63,6 @@ public class CultureVatMenu extends AbstractContainerMenu {
             addSlot(new Slot(playerInventory, x, 8 + x * 18, 142));
         }
         addDataSlots(containerData);
-    }
-
-    public static int getItemFuelTime(ItemStack stack) {
-        return 40;
     }
 
     public boolean canPutStackInInput(ItemStack stack) {
@@ -102,7 +97,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
                     if (!moveItemStackTo(current, INPUT_SLOT_ID, INPUT_SLOT_ID + 1, false)) {
                         return ItemStack.EMPTY;
                     }
-                } else if (ModRecipes.isCultureVatFuel(current.getItem())) {
+                } else if (ModRecipes.isCultureVatFuel(player.level, current)) {
                     if (!moveItemStackTo(current, FUEL_SLOT_ID, FUEL_SLOT_ID + 1, false)) {
                         return ItemStack.EMPTY;
                     }

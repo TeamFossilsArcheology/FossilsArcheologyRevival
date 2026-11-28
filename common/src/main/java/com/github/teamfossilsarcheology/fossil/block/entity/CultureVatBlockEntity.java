@@ -29,10 +29,6 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
         super(ModBlockEntities.CULTURE_VAT.get(), blockPos, blockState, 3);
     }
 
-    public static int getItemFuelTime(ItemStack stack) {
-        return ModRecipes.getCultureVatFuelValue(stack.getItem());
-    }
-
     @Override
     protected int getFuelSlot() {
         return CultureVatMenu.FUEL_SLOT_ID;
@@ -40,7 +36,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
 
     @Override
     protected int getFuelTime(ItemStack fuel) {
-        return getItemFuelTime(fuel);
+        return ModRecipes.getCultureVatFuelDuration(level, fuel);
     }
 
     @Override
@@ -145,7 +141,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
             return false;
         }
         if (index == CultureVatMenu.FUEL_SLOT_ID) {
-            return ModRecipes.isCultureVatFuel(stack.getItem());
+            return ModRecipes.isCultureVatFuel(level, stack);
         }
         return ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(true, stack), level) != null;
     }

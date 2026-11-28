@@ -17,7 +17,6 @@ public class WorktableMenu extends AbstractContainerMenu {
     public static final int FUEL_SLOT_ID = 1;
     public static final int OUTPUT_SLOT_ID = 2;
     public static final int DEFAULT_DURATION = 300;
-    public static final int DEFAULT_FUEL_DURATION = 300;
 
     private final Container container;
     private final ContainerData containerData;
@@ -89,7 +88,7 @@ public class WorktableMenu extends AbstractContainerMenu {
                     if (!moveItemStackTo(current, INPUT_SLOT_ID, INPUT_SLOT_ID + 1, false)) {
                         return ItemStack.EMPTY;
                     }
-                } else if (ModRecipes.isWorktableFuel(current.getItem())) {
+                } else if (ModRecipes.isWorktableFuel(player.level, current)) {
                     if (!moveItemStackTo(current, FUEL_SLOT_ID, FUEL_SLOT_ID + 1, false)) {
                         return ItemStack.EMPTY;
                     }

@@ -25,10 +25,6 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
         super(ModBlockEntities.WORKTABLE.get(), blockPos, blockState, 3);
     }
 
-    public static int getItemFuelTime(ItemStack stack) {
-        return ModRecipes.getWorktableFuelValue(stack.getItem());
-    }
-
     @Override
     protected int getFuelSlot() {
         return WorktableMenu.FUEL_SLOT_ID;
@@ -36,7 +32,7 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
 
     @Override
     protected int getFuelTime(ItemStack fuel) {
-        return getItemFuelTime(fuel);
+        return ModRecipes.getWorktableFuelDuration(level, fuel);
     }
 
     private ItemStack checkSmelt(ItemStack input, ItemStack fuel) {
@@ -111,7 +107,7 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
             return false;
         }
         if (slot == WorktableMenu.FUEL_SLOT_ID) {
-            return ModRecipes.isWorktableFuel(stack.getItem());
+            return ModRecipes.isWorktableFuel(level, stack);
         }
         return ModRecipes.getWorktableRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(true, stack), getLevel()) != null;
     }

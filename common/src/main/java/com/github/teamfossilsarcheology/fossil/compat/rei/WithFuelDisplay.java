@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.compat.rei;
 
+import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
 import com.google.common.collect.Lists;
 import me.shedaniel.rei.api.common.display.Display;
@@ -11,6 +12,7 @@ import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.Collections;
 import java.util.List;
@@ -24,8 +26,8 @@ public abstract class WithFuelDisplay implements Display {
     protected final ResourceLocation location;
 
 
-    protected WithFuelDisplay(WithFuelRecipe recipe) {
-        this(EntryIngredients.ofIngredient(recipe.getInput()), EntryIngredients.ofIngredient(recipe.getFuel()),
+    protected WithFuelDisplay(WithFuelRecipe recipe, RecipeManager recipeManager) {
+        this(EntryIngredients.ofIngredient(recipe.getInput()), EntryIngredients.ofIngredient(ModRecipes.getDisplayFuel(recipeManager, recipe)),
                 EntryStacks.of(recipe.getResultItem()), recipe.getId());
     }
 

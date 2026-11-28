@@ -96,6 +96,7 @@ Both of these changes will not be reversible when downgrading
 - Some Sifter recipes no longer produce sand
 - Some analyzer recipes for vanilla items have reduced drop rates of dna
 - Analyzer, Culture Vat and Sifter now have a duration field in its recipes like the Worktable. It can be used to override the default "cooking" duration
+- Culture Vat recipes no longer have a `fuel` field and accept any Culture Vat fuel
 
 ### Items
 - All bones except for the skull and unique bone have been removed. **All removed bone items will be turned into regular bones**
@@ -205,9 +206,11 @@ Both of these changes will not be reversible when downgrading
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
 - Dependency management has been to Gradle catalog 
+- Culture Vat and Worktable fuels are now data driven with the new `fossil:culture_vat_fuel` and `fossil:worktable_fuel` recipe types (`fuel` ingredient and `duration` in ticks)
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored
   - The repo can be found here https://github.com/TeamFossilsArcheology/FossilsArcheologyCompat
   - All Farmer's Delight addons
   - Alex Mobs
+- Fixed other mods not being able to set dinos as babys using vanilla methods (For example Mob Control)

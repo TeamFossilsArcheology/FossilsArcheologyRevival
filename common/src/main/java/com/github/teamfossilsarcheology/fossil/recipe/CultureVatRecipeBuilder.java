@@ -1,7 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
 import com.github.teamfossilsarcheology.fossil.inventory.CultureVatMenu;
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import net.minecraft.core.Registry;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
@@ -14,16 +13,16 @@ import java.util.function.Consumer;
 
 public class CultureVatRecipeBuilder extends WithFuelRecipeBuilder {
     public CultureVatRecipeBuilder(String modId, ItemLike itemInput, ItemLike itemOutput) {
-        this(modId, itemInput, ModItems.BIO_GOO.get(), itemOutput, CultureVatMenu.DEFAULT_DURATION);
+        this(modId, itemInput, itemOutput, CultureVatMenu.DEFAULT_DURATION);
     }
 
-    public CultureVatRecipeBuilder(String modId, ItemLike itemInput, ItemLike itemFuel, ItemLike itemOutput, int duration) {
-        super(modId, itemInput, itemFuel, itemOutput, duration);
+    public CultureVatRecipeBuilder(String modId, ItemLike itemInput, ItemLike itemOutput, int duration) {
+        super(modId, itemInput, null, itemOutput, duration);
     }
 
     @Override
     public void save(Consumer<FinishedRecipe> consumer, @NotNull ResourceLocation recipeId) {
-        consumer.accept(new Result(recipeId, Ingredient.of(itemInput), Ingredient.of(itemFuel), itemOutput, duration));
+        consumer.accept(new Result(recipeId, Ingredient.of(itemInput), itemOutput, duration));
     }
 
     @Override
@@ -33,8 +32,8 @@ public class CultureVatRecipeBuilder extends WithFuelRecipeBuilder {
 
     public static class Result extends WithFuelRecipeBuilder.Result {
 
-        public Result(ResourceLocation recipeLocation, Ingredient input, Ingredient fuel, ItemLike output, int duration) {
-            super(recipeLocation, input, fuel, output, duration, CultureVatMenu.DEFAULT_DURATION);
+        public Result(ResourceLocation recipeLocation, Ingredient input, ItemLike output, int duration) {
+            super(recipeLocation, input, null, output, duration, CultureVatMenu.DEFAULT_DURATION);
         }
 
         @Override

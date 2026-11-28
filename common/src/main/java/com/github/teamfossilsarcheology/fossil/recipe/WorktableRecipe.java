@@ -20,6 +20,11 @@ public class WorktableRecipe extends WithFuelRecipe {
     }
 
     @Override
+    public RecipeType<MachineFuel> getFuelType() {
+        return ModRecipes.WORKTABLE_FUEL_TYPE.get();
+    }
+
+    @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
         return Serializer.INSTANCE;
     }
@@ -40,7 +45,7 @@ public class WorktableRecipe extends WithFuelRecipe {
         public static final Serializer INSTANCE = new Serializer(WorktableRecipe::new);
 
         public Serializer(Constructor<WorktableRecipe> constructor) {
-            super(constructor, WorktableMenu.DEFAULT_DURATION);
+            super(constructor, WorktableMenu.DEFAULT_DURATION, true);
         }
     }
 }

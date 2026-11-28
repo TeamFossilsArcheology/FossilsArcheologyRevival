@@ -13,6 +13,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
@@ -33,7 +34,7 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
 
     @Override
     public boolean matches(ContainerWithAnyFuel container, Level level) {
-        return input.test(container.getItem(0)) && (container.anyFuel || fuel.test(container.getItem(1)));
+        return input.test(container.getItem(0)) && (container.anyFuel || isFuel(container.getItem(1)));
     }
 
     @Override
@@ -75,7 +76,11 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
     }
 
     public boolean isFuel(ItemStack itemStack) {
-        return fuel.test(itemStack);
+        return acceptsAnyFuel() || fuel.test(itemStack);
+    }
+
+    public boolean acceptsAnyFuel() {
+        return fuel.isEmpty();
     }
 
     public Ingredient getInput() {
@@ -85,6 +90,8 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
     public Ingredient getFuel() {
         return fuel;
     }
+
+    public abstract RecipeType<MachineFuel> getFuelType();
 
     public int getDuration() {
         return duration;
@@ -106,18 +113,23 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
     public static class WithFuelRecipeSerializer<T extends WithFuelRecipe> extends AbstractRecipeSerializer<T> {
         protected final Constructor<T> constructor;
         protected final int defaultDuration;
+        protected final boolean hasFuelIngredient;
 
-        protected WithFuelRecipeSerializer(Constructor<T> constructor, int defaultDuration) {
+        protected WithFuelRecipeSerializer(Constructor<T> constructor, int defaultDuration, boolean hasFuelIngredient) {
             this.constructor = constructor;
             this.defaultDuration = defaultDuration;
+            this.hasFuelIngredient = hasFuelIngredient;
         }
 
         @Override
         public @NotNull T fromJson(ResourceLocation recipeId, JsonObject serializedRecipe) {
             JsonElement jsonElement = GsonHelper.getAsJsonObject(serializedRecipe, "input");
             Ingredient input = Ingredient.fromJson(jsonElement);
-            jsonElement = GsonHelper.getAsJsonObject(serializedRecipe, "fuel");
-            Ingredient fuel = Ingredient.fromJson(jsonElement);
+            Ingredient fuel = Ingredient.EMPTY;
+            if (hasFuelIngredient) {
+                jsonElement = GsonHelper.getAsJsonObject(serializedRecipe, "fuel");
+                fuel = Ingredient.fromJson(jsonElement);
+            }
             String result = GsonHelper.getAsString(serializedRecipe, "result");
             ItemStack output = new ItemStack(
                     Registry.ITEM.getOptional(new ResourceLocation(result)).orElseThrow(() -> new IllegalStateException("Item: " + result + " does not exist")));

@@ -14,6 +14,11 @@ public class CultureVatRecipe extends WithFuelRecipe {
     }
 
     @Override
+    public RecipeType<MachineFuel> getFuelType() {
+        return ModRecipes.CULTURE_VAT_FUEL_TYPE.get();
+    }
+
+    @Override
     public @NotNull RecipeSerializer<?> getSerializer() {
         return Serializer.INSTANCE;
     }
@@ -34,7 +39,7 @@ public class CultureVatRecipe extends WithFuelRecipe {
         public static final Serializer INSTANCE = new Serializer(CultureVatRecipe::new);
 
         public Serializer(Constructor<CultureVatRecipe> constructor) {
-            super(constructor, CultureVatMenu.DEFAULT_DURATION);
+            super(constructor, CultureVatMenu.DEFAULT_DURATION, false);
         }
     }
 }
