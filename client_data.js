@@ -27,7 +27,7 @@
         return false;
     }
 
-    const REGEX = /(?:query|q)\.anim_time\s*\*\s*([0-9]+)\s*\*\s*(-?\d*\.?\d+)/i;
+    const REGEX = /(?:query|q)\.anim_time\s*\*\s*([0-9]+)(?:\s*\*\s*(-?\d*\.?\d+))?/i;
 
     function readBlocksPerSecond(animation) {
         for (let animator of Object.values(animation.animators??{})) {
@@ -38,10 +38,7 @@
                 for (let point of keyframe.data_points??[]) {
                     let match = String(point.z).match(REGEX);
                     if (match) {
-                        if (match.length == 3) {
-                            return parseFloat(match[1] / 16) * Math.abs(parseFloat(match[2]));
-                        }
-                        return Math.abs(parseFloat(match[1]));
+                        return parseFloat(match[1]) / 16 * Math.abs(parseFloat(match[2] ?? '1'));
                     }
                 }
             }
@@ -160,11 +157,11 @@
     
     Plugin.register('client_data', {
         title: 'Client Data',
-        author: 'Catnip',
+        author: 'Fossils & Archeology Revival: Catnip',
         icon: 'fa-cubes',
         description: 'Export additional animation information for F&A mobs',
         tags: ["Minecraft: Java Edition"],
-        version: '1.0.1',
+        version: '1.0.2',
         variant: 'desktop',
     
         onload() {
