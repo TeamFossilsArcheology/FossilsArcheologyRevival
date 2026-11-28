@@ -83,15 +83,22 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         }, (button, poseStack, i, j) -> {
             debugScreen.renderTooltip(poseStack, new TextComponent("Starts Instruction without closing the debug menu"), i, j);
         }));
-        addWidget(new Button(220, 5, 100, 20, new TextComponent("Walk Builder"), button -> {
+        int y = 5;
+        addWidget(new Button(220, y, 100, 20, new TextComponent("Walk Builder"), button -> {
             positionMode = Instruction.Type.MOVE_TO;
             debugScreen.onClose();
             //TODO: Custom icons next to crosshair for walk/teleport
         }, (button, poseStack, i, j) -> {
             debugScreen.renderTooltip(poseStack, new TextComponent("Left click to place, Right click to cancel"), i, j);
         }));
+        addWidget(new Button(220, y += 25, 100, 20, new TextComponent("Sprint Builder"), button -> {
+            positionMode = Instruction.Type.SPRINT_TO;
+            debugScreen.onClose();
+        }, (button, poseStack, i, j) -> {
+            debugScreen.renderTooltip(poseStack, new TextComponent("Left click to place, Right click to cancel"), i, j);
+        }));
 
-        addWidget(new Button(220, 30, 100, 20, new TextComponent("Teleport Builder"), button -> {
+        addWidget(new Button(220, y += 25, 100, 20, new TextComponent("Teleport Builder"), button -> {
             positionMode = Instruction.Type.TELEPORT_TO;
             teleportRotation = 0;
             debugScreen.onClose();
@@ -99,7 +106,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
             debugScreen.renderTooltip(poseStack, new TextComponent("Left click to place, Right click to cancel, Mousewheel to rotate"), i, j);
         }));
         if (entity instanceof Meganeura) {
-            addWidget(new Button(220, 55, 100, 20, new TextComponent("Attach Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, new TextComponent("Attach Builder"), button -> {
                 positionMode = Instruction.Type.ATTACH_TO;
                 debugScreen.onClose();
             }));
@@ -111,17 +118,17 @@ public class InstructionTab extends DebugTab<Prehistoric> {
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         });
         if (entity instanceof PrehistoricFlying) {
-            addWidget(new Button(220, 55, 100, 20, new TextComponent("Fly Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, new TextComponent("Fly Builder"), button -> {
                 positionMode = Instruction.Type.FLY_TO;
                 debugScreen.onClose();
             }));
-            addWidget(new Button(220, 80, 100, 20, new TextComponent("Land Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, new TextComponent("Land Builder"), button -> {
                 positionMode = Instruction.Type.FLY_LAND;
                 debugScreen.onClose();
             }));
         }
         if (entity instanceof PrehistoricLeaping) {
-            addWidget(new Button(220, 55, 100, 20, new TextComponent("Leap Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, new TextComponent("Leap Builder"), button -> {
                 positionMode = Instruction.Type.LEAP_LAND;
                 debugScreen.onClose();
             }));
@@ -188,7 +195,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         if (activeEntity == null) return;
         BlockPos target = hitResult.getBlockPos().relative(hitResult.getDirection());
         if (positionMode == Instruction.Type.MOVE_TO) {
-            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.MoveTo(target));
+            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.WalkTo(target));
         } else if (positionMode == Instruction.Type.SPRINT_TO) {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.SprintTo(target));
         } else if (positionMode == Instruction.Type.FLY_LAND) {

@@ -73,8 +73,8 @@ public class InstructionSystem extends AISystem {
             parasaurolophus.setStanding(false);
         }
 
-        if (current instanceof Instruction.MoveTo moveTo) {
-            return tryUpdatePath(moveTo.target, 1);
+        if (current instanceof Instruction.WalkTo walkTo) {
+            return tryUpdatePath(walkTo.target, 1);
         } else if (current instanceof Instruction.SprintTo sprintTo) {
             return tryUpdatePath(sprintTo.target, mob.attributes().sprintMod());
         } else if (current instanceof Instruction.FlyTo flyTo) {
@@ -234,8 +234,8 @@ public class InstructionSystem extends AISystem {
         endTick = 0;
         delayTick = 0;
         Instruction current = instructions.get(index);
-        if (current instanceof Instruction.MoveTo moveTo) {
-            mob.getNavigation().moveTo(moveTo.target.getX(), moveTo.target.getY(), moveTo.target.getZ(), 1);
+        if (current instanceof Instruction.WalkTo walkTo) {
+            mob.getNavigation().moveTo(walkTo.target.getX(), walkTo.target.getY(), walkTo.target.getZ(), 1);
         } else if (current instanceof Instruction.SprintTo moveTo) {
             mob.getNavigation().moveTo(moveTo.target.getX(), moveTo.target.getY(), moveTo.target.getZ(), mob.attributes().sprintMod());
         } else if (current instanceof Instruction.FlyTo flyTo) {

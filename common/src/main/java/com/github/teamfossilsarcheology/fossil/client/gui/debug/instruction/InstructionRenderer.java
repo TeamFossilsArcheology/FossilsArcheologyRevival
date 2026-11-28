@@ -5,7 +5,6 @@ import com.github.teamfossilsarcheology.fossil.client.gui.debug.InstructionTab;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.PathingDebug;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.PathingRenderUtil;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.Pair;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
@@ -40,16 +39,7 @@ public class InstructionRenderer {
             BlockPos currentPos = InstructionTab.activeEntity.blockPosition();
             for (int i = 0; i < instructions.size(); i++) {
                 Instruction instruction = instructions.get(i);
-                if (instruction instanceof Instruction.MoveTo moveTo) {
-                    addPosition(poseStack, buffer, instruction, moveTo.target, Color.WHITE);
-                    currentPos = moveTo.target;
-                } else if (instruction instanceof Instruction.FlyTo flyTo) {
-                    addPosition(poseStack, buffer, instruction, flyTo.target, Color.WHITE);
-                    currentPos = flyTo.target;
-                } else if (instruction instanceof Instruction.FlyLand flyLand) {
-                    addPosition(poseStack, buffer, instruction, flyLand.target, Color.WHITE);
-                    currentPos = flyLand.target;
-                } else if (instruction instanceof Instruction.TeleportTo teleportTo) {
+                if (instruction instanceof Instruction.TeleportTo teleportTo) {
                     if (frustum.isVisible(new AABB(teleportTo.target))) {
                         addPosition(poseStack, buffer, instruction, teleportTo.target, Color.PINK);
                         InstructionRenderUtil.renderArrow(poseStack, Vec3.atBottomCenterOf(teleportTo.target).add(0, 1, 0), Color.ofRGBA(1, 1, 0, 0.5f), -(teleportTo.rotation - 180));
@@ -60,6 +50,9 @@ public class InstructionRenderer {
                     Vec3 pos = attachTo.location;
                     LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES), new AABB(pos.x - 0.05, pos.y, pos.z - 0.05, pos.x + 0.05, pos.y + 0.05, pos.z + 0.05), 1, 0, 1, 1);
                     currentPos = attachTo.target;
+                } else if (instruction instanceof Instruction.MoveTo moveTo) {
+                    addPosition(poseStack, buffer, instruction, moveTo.target, Color.WHITE);
+                    currentPos = moveTo.target;
                 } else if (instruction instanceof Instruction.LeapLand leapLand) {
                     addPosition(poseStack, buffer, instruction, new BlockPos(leapLand.location), Color.GREEN);
                     Vec3 pos = leapLand.locationAbove;
@@ -74,8 +67,6 @@ public class InstructionRenderer {
             InstructionRenderUtil.renderTextBatch(poseStack, mc, texts);
             if (InstructionTab.highlightInstruction instanceof Instruction.MoveTo moveTo) {
                 addPosition(poseStack, buffer, moveTo, moveTo.target, Color.RED);
-            } else if (InstructionTab.highlightInstruction instanceof Instruction.SprintTo sprintTo) {
-                addPosition(poseStack, buffer, sprintTo, sprintTo.target, Color.RED);
             }
             if (InstructionTab.activeEntity != null && frustum.isVisible(InstructionTab.activeEntity.getBoundingBoxForCulling())) {
                 Prehistoric entity = InstructionTab.activeEntity;
