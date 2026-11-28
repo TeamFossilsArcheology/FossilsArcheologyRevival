@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class WorktableBlockEntity extends MachineContainerBlockEntity {
     private static final int[] SLOTS_FOR_UP = {WorktableMenu.INPUT_SLOT_ID}; //Input
@@ -35,8 +36,13 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
         return ModRecipes.getWorktableFuelDuration(level, fuel);
     }
 
+    @Nullable
+    private WorktableRecipe getRecipe(ItemStack input, ItemStack fuel) {
+        return findRecipe(ModRecipes.WORKTABLE_TYPE.get(), new WithFuelRecipe.ContainerWithAnyFuel(input, fuel));
+    }
+
     private ItemStack checkSmelt(ItemStack input, ItemStack fuel) {
-        WorktableRecipe recipeWorktable = ModRecipes.getWorktableRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
+        WorktableRecipe recipeWorktable = getRecipe(input, fuel);
         if (recipeWorktable != null) {
             return recipeWorktable.getResultItem();
         }
@@ -75,7 +81,7 @@ public class WorktableBlockEntity extends MachineContainerBlockEntity {
     }
 
     public int timeToSmelt(ItemStack input, ItemStack fuel) {
-        var recipe = ModRecipes.getWorktableRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
+        var recipe = getRecipe(input, fuel);
         return recipe != null ? recipe.getDuration() : WorktableMenu.DEFAULT_DURATION;
     }
 

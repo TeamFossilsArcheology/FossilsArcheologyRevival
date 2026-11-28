@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.block.entity;
 
 import com.github.teamfossilsarcheology.fossil.inventory.SifterMenu;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
+import com.github.teamfossilsarcheology.fossil.recipe.SifterRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -28,8 +29,12 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
         return new SifterBlockEntity(pos, state);
     }
 
+    private SifterRecipe getRecipe(ItemStack input) {
+        return findRecipe(ModRecipes.SIFTER_TYPE.get(), new SimpleContainer(input));
+    }
+
     public int timeToSmelt(ItemStack input) {
-        var recipe = ModRecipes.getSifterRecipeForItem(new SimpleContainer(input), level);
+        var recipe = getRecipe(input);
         return recipe != null ? recipe.getDuration() : SifterMenu.DEFAULT_DURATION;
     }
 
@@ -45,14 +50,14 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
     @Override
     protected boolean canProcess(ItemStack fuel) {
         ItemStack input = items.get(SifterMenu.INPUT_SLOT_ID);
-        return !input.isEmpty() && isSiftable(input) && hasAnyEmptySlot(FIRST_OUTPUT_SLOT, CONTAINER_SIZE);
+        return !input.isEmpty() && getRecipe(input) != null && hasAnyEmptySlot(FIRST_OUTPUT_SLOT, CONTAINER_SIZE);
     }
 
     @Override
     protected void createItem() {
         if (canProcess(ItemStack.EMPTY)) {
             ItemStack input = items.get(SifterMenu.INPUT_SLOT_ID);
-            ItemStack result = ModRecipes.getSifterRecipeForItem(new SimpleContainer(input), level).assemble(this).copy();
+            ItemStack result = getRecipe(input).assemble(this).copy();
             if (insertIntoOutputs(result, FIRST_OUTPUT_SLOT, CONTAINER_SIZE)) {
                 input.shrink(1);
             }

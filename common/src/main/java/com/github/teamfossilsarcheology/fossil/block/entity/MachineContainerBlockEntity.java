@@ -8,12 +8,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -21,6 +25,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.lang.ref.WeakReference;
+import java.util.Optional;
 
 /**
  * Base class for all machines that turn input items into output items over time. Handles the tick loop, the optional
@@ -40,6 +47,10 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
     protected int cookingTotalTime; //item x
     /** Copy of the fuel item that is currently burning. Used by the machines where different recipes can have with different fuel */
     protected ItemStack fuel = ItemStack.EMPTY;
+    //TODO: Use vanilla quickcheck in later versions
+    @Nullable
+    private Recipe<?> cachedRecipe;
+    private WeakReference<RecipeManager> cachedRecipeManager = new WeakReference<>(null);
     private final ContainerData dataAccess = new ContainerData() {
         @Override
         public int get(int index) {
@@ -212,6 +223,27 @@ public abstract class MachineContainerBlockEntity extends BaseContainerBlockEnti
     }
 
     protected void afterTick(Level level, BlockPos pos, BlockState state) {
+    }
+
+    @Nullable
+    protected <C extends Container, T extends Recipe<C>> T findRecipe(RecipeType<T> type, C container) {
+        RecipeManager recipeManager = level.getRecipeManager();
+        if (level.isClientSide) {
+            return recipeManager.getRecipeFor(type, container, level).orElse(null);
+        }
+        //First check cached recipe
+        if (cachedRecipe != null && cachedRecipe.getType() == type && cachedRecipeManager.get() == recipeManager) {
+            T recipe = (T) cachedRecipe;
+            if (recipe.matches(container, level)) {
+                return recipe;
+            }
+        }
+        Optional<T> recipe = recipeManager.getRecipeFor(type, container, level);
+        if (recipe.isPresent()) {
+            cachedRecipe = recipe.get();
+            cachedRecipeManager = new WeakReference<>(recipeManager);
+        }
+        return recipe.orElse(null);
     }
 
     protected boolean insertIntoOutputs(ItemStack result, int from, int to) {

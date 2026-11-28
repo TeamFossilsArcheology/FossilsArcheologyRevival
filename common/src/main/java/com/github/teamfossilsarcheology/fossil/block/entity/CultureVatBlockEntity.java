@@ -74,7 +74,7 @@ public class CultureVatBlockEntity extends EnergyContainerBlockEntity {
     }
 
     private CultureVatRecipe getRecipe(ItemStack input, ItemStack fuel) {
-        return ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(input, fuel), level);
+        return findRecipe(ModRecipes.CULTURE_VAT_TYPE.get(), new WithFuelRecipe.ContainerWithAnyFuel(input, fuel));
     }
 
     @Override
