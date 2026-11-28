@@ -6,7 +6,6 @@ import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncActiveAnimationMessage;
 import com.github.teamfossilsarcheology.fossil.network.debug.S2CCancelAnimationMessage;
-import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -40,11 +39,29 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * Any animation in here will replace the active animation on the next tick
      */
     private final Map<String, ActiveAnimationInfo> nextAnimations = new Object2ObjectOpenHashMap<>();
-    private final Map<String, Float> prevAnimationSpeeds = new Object2FloatOpenHashMap<>();
+    private double moveSpeed;
+    private double prevMoveSpeed;
     protected final T entity;
 
     public AnimationLogic(T entity) {
         this.entity = entity;
+    }
+
+    public void clientTick() {
+        //Measures the horizontal distance the entity moved this tick. Some inertia and smoothing is added
+        prevMoveSpeed = moveSpeed;
+        double dx = entity.getX() - entity.xo;
+        double dz = entity.getZ() - entity.zo;
+        double rawSpeed = Math.sqrt(dx * dx + dz * dz) * 20;
+        if (rawSpeed > 60) {
+            //More than 3 blocks per tick is most likely a teleport
+            rawSpeed = moveSpeed;
+        }
+        //Add some inertia to prevent sudden animation stops
+        moveSpeed += (rawSpeed - moveSpeed) * (rawSpeed > moveSpeed ? 0.5 : 0.25);
+        if (moveSpeed < 0.01) {
+            moveSpeed = 0;
+        }
     }
 
     /**
@@ -251,7 +268,6 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
         }
-        prevAnimationSpeeds.put(controller.getName(), (float) animationSpeed);
         setAnimationSpeed(controller, animationSpeed, event.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
         if (newAnimation.isPresent()) {
@@ -308,6 +324,10 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         return animationSpeed;
     }
 
+    public double getMoveSpeed(float partialTick) {
+        return Mth.lerp(partialTick, prevMoveSpeed, moveSpeed);
+    }
+
     public double addMovementAnimation(AnimationEvent<? extends Prehistoric> event, boolean canSprint) {
         AnimationController<? extends Prehistoric> controller = event.getController();
         ClientAnimationInfo walkAnim = (ClientAnimationInfo) entity.nextWalkingAnimation();
@@ -315,15 +335,12 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         double scaleMult = 1 / event.getAnimatable().getScale();
         double animationSpeed = scaleMult;
         //the deltaMovement of the animation should match the mobs deltaMovement
-        double f = entity.isOnGround() ? entity.level.getBlockState(entity.blockPosition().below()).getBlock().getFriction() * 0.91F : 0.91F;
-        double mobSpeed = entity.getDeltaMovement().horizontalDistance() / f * 20;
-        if (mobSpeed == 0 || entity.isVehicle()) {
-            //deltaMovement is incorrect for vehicles
-            //TODO: Maybe figure out what the riding limit could be
-            mobSpeed = entity.position().subtract(entity.xo, entity.yo, entity.zo).horizontalDistance() * 20;
-        } else {
+        double mobSpeed = getMoveSpeed(event.getPartialTick());
+        if (!entity.isVehicle()) {
             //Limit mobSpeed to the mobs maximum natural movement speed
-            mobSpeed = Math.min(Util.attributeToSpeed(entity.getAttributeValue(Attributes.MOVEMENT_SPEED), event.getAnimatable().attributes().sprintMod(), entity.isSprinting()), mobSpeed);
+            //TODO: Maybe figure out what the riding limit could be
+            double maxSpeed = entity.getAttributeValue(Attributes.MOVEMENT_SPEED) * event.getAnimatable().attributes().sprintMod();
+            mobSpeed = Math.min(Util.attributeToSpeed(maxSpeed), mobSpeed);
         }
         //All animations were done for a specific movespeed -> Slow down animation if mobSpeed is slower than that speed
         if (walkAnim.blocksPerSecond > 0) {
@@ -334,10 +351,6 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
             animationSpeed = 1;
         } else {
-            if (animationSpeed < prevAnimationSpeeds.getOrDefault(controller.getName(), 0f) - Mth.EPSILON) {
-                //Add some inertia to prevent sudden animation stops
-                animationSpeed = Mth.approach(prevAnimationSpeeds.get(controller.getName()), (float) animationSpeed, 0.05f);
-            }
             boolean useSprint;
             Optional<ActiveAnimationInfo> current = getActiveAnimation(controller.getName());
             if (!canSprint) {
@@ -460,7 +473,6 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
         }
-        prevAnimationSpeeds.put(controller.getName(), (float) animationSpeed);
         setAnimationSpeed(controller, animationSpeed, event.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
         if (newAnimation.isPresent()) {

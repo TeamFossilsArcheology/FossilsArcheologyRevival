@@ -906,6 +906,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public void tick() {
         super.tick();
         if (level.isClientSide) {
+            getAnimationLogic().clientTick();
             //Used for smooth rotation
             prevClimbTick = climbTick;
             if (isClimbing()) {

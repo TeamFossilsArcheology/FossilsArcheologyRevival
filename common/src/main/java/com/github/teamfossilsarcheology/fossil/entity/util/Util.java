@@ -102,10 +102,6 @@ public class Util {
         return 43.1718061674 * Mth.square(speed);
     }
 
-    public static double attributeToSpeed(double speed, double sprintMod, boolean isSprinting) {
-        return attributeToSpeed(isSprinting ? speed * sprintMod : speed);
-    }
-
     public static double calculateSpeed(EntityDataLoader.Data data, float scale, boolean swim) {
         Attribute attributes = data.attributes();
         double baseSpeed = swim ? attributes.baseSwimSpeed() : attributes.baseSpeed();
