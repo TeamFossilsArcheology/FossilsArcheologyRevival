@@ -3,7 +3,7 @@ package com.github.teamfossilsarcheology.fossil.network.debug;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.InstructionTab;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.instruction.Instruction;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
@@ -36,17 +36,15 @@ public class InstructionMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
-            if (Version.debugEnabled()) {
-                Level level = contextSupplier.get().getPlayer().level;
-                Entity entity = contextSupplier.get().getPlayer().level.getEntity(entityId);
-                if (entity instanceof Prehistoric prehistoric) {
-                    if (level.isClientSide) {
-                        if (InstructionTab.activeEntity == null || InstructionTab.activeEntity.getId() != entity.getId()) {
-                            InstructionTab.INSTRUCTIONS.put(entity.getUUID(), new InstructionTab.Pair(entityId, instructions));
-                        }
-                    } else {
-                        prehistoric.getInstructionSystem().start(instructions, loop, !instructions.isEmpty());
+            Level level = contextSupplier.get().getPlayer().level;
+            Entity entity = contextSupplier.get().getPlayer().level.getEntity(entityId);
+            if (entity instanceof Prehistoric prehistoric) {
+                if (level.isClientSide) {
+                    if (InstructionTab.activeEntity == null || InstructionTab.activeEntity.getId() != entity.getId()) {
+                        InstructionTab.INSTRUCTIONS.put(entity.getUUID(), new InstructionTab.Pair(entityId, instructions));
                     }
+                } else if (MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                    prehistoric.getInstructionSystem().start(instructions, loop, !instructions.isEmpty());
                 }
             }
         });

@@ -2,7 +2,7 @@ package com.github.teamfossilsarcheology.fossil.network.debug;
 
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategory;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
@@ -42,8 +42,11 @@ public class C2SForceAnimationMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
+            if (!MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                return;
+            }
             Entity entity = contextSupplier.get().getPlayer().level.getEntity(entityId);
-            if (entity instanceof PrehistoricAnimatable<?> animatable && Version.debugEnabled()) {
+            if (entity instanceof PrehistoricAnimatable<?> animatable) {
                 animatable.getAnimationLogic().forceAnimation(controller, animatable.getAllAnimations().get(animation), AnimationCategory.IDLE, speed, transitionLength, loop);
             }
         });

@@ -5,7 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.mojang.datafixers.util.Pair;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
@@ -39,7 +39,10 @@ public class C2SStructureMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
-            if (Version.debugEnabled() && contextSupplier.get().getPlayer().level instanceof ServerLevel serverLevel) {
+            if (!MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                return;
+            }
+            if (contextSupplier.get().getPlayer().level instanceof ServerLevel serverLevel) {
                 spawnTestStructure3(serverLevel, contextSupplier.get().getPlayer());
             }
         });
