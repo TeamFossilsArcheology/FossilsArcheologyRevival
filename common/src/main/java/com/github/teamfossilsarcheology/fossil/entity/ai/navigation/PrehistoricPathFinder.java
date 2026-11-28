@@ -3,15 +3,11 @@ package com.github.teamfossilsarcheology.fossil.entity.ai.navigation;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.util.profiling.metrics.MetricCategory;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.PathNavigationRegion;
 import net.minecraft.world.level.pathfinder.*;
-import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -134,24 +130,6 @@ public class PrehistoricPathFinder extends PathFinder {
         if (nodeEvaluator instanceof CenteredNodeEvaluator evaluator) {
             return new CenteredPath(nodes, targetPos, reachesTarget, evaluator.getCenterOffset());
         }
-        return new PatchedPath(nodes, targetPos, reachesTarget);
-    }
-
-    /**
-     * Path for node evaluators that use the vanilla way of the node being the corner of the mob
-     */
-    public static class PatchedPath extends Path {
-        public PatchedPath(List<Node> list, BlockPos blockPos, boolean bl) {
-            super(list, blockPos, bl);
-        }
-
-        @Override
-        public @NotNull Vec3 getEntityPosAtNode(Entity entity, int index) {
-            Node point = getNode(index);
-            double d0 = point.x + Mth.floor(entity.getBbWidth() + 1) * 0.5;
-            double d1 = point.y;
-            double d2 = point.z + Mth.floor(entity.getBbWidth() + 1) * 0.5;
-            return new Vec3(d0, d1, d2);
-        }
+        return new Path(nodes, targetPos, reachesTarget);
     }
 }
