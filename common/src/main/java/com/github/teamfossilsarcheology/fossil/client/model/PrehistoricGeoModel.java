@@ -58,6 +58,10 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
             float deltaTail = -Util.clampedMap(ridingSystem.getTailRotationDelta(partial), maxRotation - 5, 1);
             molangParser.setValue("tail_delta_y", () -> deltaTail);
             molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
+        } else {
+            molangParser.setValue("head_delta_y", () -> 0);
+            molangParser.setValue("tail_delta_y", () -> 0);
+            molangParser.setValue("rotation_slowdown", () -> 1);
         }
         super.setCustomAnimations(animatable, instanceId, animationEvent);
     }
