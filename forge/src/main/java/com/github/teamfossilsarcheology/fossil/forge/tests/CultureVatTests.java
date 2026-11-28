@@ -93,7 +93,7 @@ public class CultureVatTests extends MachineTests {
             }
             be.setItem(CultureVatMenu.INPUT_SLOT_ID, new ItemStack(inputItem));
         });
-        int fuelTime = ModRecipes.getCultureVatFuelValue(fuelItem);
+        int fuelTime = ModRecipes.getCultureVatFuelDuration(helper.getLevel(), new ItemStack(fuelItem));
         int smeltTime = be.timeToSmelt(new ItemStack(inputItem), new ItemStack(fuelItem));
         helper.runAtTickTime(1, () -> {
             if (dataAccess.get(LIT_TIME) != fuelTime) {
@@ -119,9 +119,9 @@ public class CultureVatTests extends MachineTests {
         ContainerData dataAccess = be.getDataAccess();
         for (int i = 0; i < list.size(); i++) {
             var recipe = list.get(i);
-            Item fuelItem = recipe.getFuel().getItems()[0].getItem();
+            Item fuelItem = ModRecipes.getDisplayFuel(helper.getLevel().getRecipeManager(), recipe).getItems()[0].getItem();
             Item inputItem = recipe.getInput().getItems()[0].getItem();
-            int fuelNeeded = recipe.getDuration() / ModRecipes.getCultureVatFuelValue(fuelItem);
+            int fuelNeeded = recipe.getDuration() / ModRecipes.getCultureVatFuelDuration(helper.getLevel(), new ItemStack(fuelItem));
             long startTick = i * 3L;
             helper.runAtTickTime(startTick, () -> {
                 be.setItem(CultureVatMenu.FUEL_SLOT_ID, new ItemStack(fuelItem, fuelNeeded));
@@ -148,7 +148,7 @@ public class CultureVatTests extends MachineTests {
         Item fuelItem = fuelItem();
         Item inputItem = inputItem();
         var recipe = ModRecipes.getCultureVatRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(new ItemStack(inputItem), new ItemStack(fuelItem)), helper.getLevel());
-        int fuelNeeded = recipe.getDuration() / ModRecipes.getCultureVatFuelValue(fuelItem);
+        int fuelNeeded = recipe.getDuration() / ModRecipes.getCultureVatFuelDuration(helper.getLevel(), new ItemStack(fuelItem));
         be.setItem(CultureVatMenu.FUEL_SLOT_ID, new ItemStack(fuelItem, fuelNeeded));
         be.setItem(CultureVatMenu.INPUT_SLOT_ID, new ItemStack(inputItem));
         ContainerData dataAccess = be.getDataAccess();

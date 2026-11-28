@@ -1,0 +1,7 @@
+{
+  "type": "fossil:culture_vat_fuel",
+  "fuel": {
+    "item": "fossil:bio_goo"
+  },
+  "duration": 6000
+}

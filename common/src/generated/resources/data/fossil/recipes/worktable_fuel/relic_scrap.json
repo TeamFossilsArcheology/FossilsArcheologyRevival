@@ -1,0 +1,7 @@
+{
+  "type": "fossil:worktable_fuel",
+  "fuel": {
+    "item": "fossil:relic_scrap"
+  },
+  "duration": 300
+}

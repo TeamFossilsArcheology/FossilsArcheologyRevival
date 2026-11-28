@@ -3,8 +3,5 @@
   "input": {
     "item": "fossil:fossil_seed_ephedra"
   },
-  "fuel": {
-    "item": "fossil:bio_goo"
-  },
   "result": "fossil:seed_ephedra"
 }

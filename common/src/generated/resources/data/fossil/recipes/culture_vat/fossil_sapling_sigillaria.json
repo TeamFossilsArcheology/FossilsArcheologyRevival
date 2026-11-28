@@ -3,8 +3,5 @@
   "input": {
     "item": "fossil:fossil_sapling_sigillaria"
   },
-  "fuel": {
-    "item": "fossil:bio_goo"
-  },
   "result": "fossil:sigillaria_sapling"
 }

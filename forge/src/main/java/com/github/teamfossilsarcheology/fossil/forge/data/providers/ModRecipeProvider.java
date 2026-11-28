@@ -486,6 +486,9 @@ public class ModRecipeProvider extends RecipeProvider {
             for (PrehistoricPlantInfo info : PrehistoricPlantInfo.plantsWithSeeds()) {
                 cultureVat(info.getFossilizedPlantSeedItem(), info.getPlantSeedItem(), consumer);
             }
+            MachineFuelBuilder.cultureVat(FossilMod.MOD_ID, ModItems.BIO_GOO.get(), 6000).save(consumer);
+            MachineFuelBuilder.worktable(FossilMod.MOD_ID, ModItems.POTTERY_SHARD.get(), 300).save(consumer);
+            MachineFuelBuilder.worktable(FossilMod.MOD_ID, ModItems.RELIC_SCRAP.get(), 300).save(consumer);
         }
         if (ModList.get().isLoaded(ModConstants.CREATE)) {
             FossilCreateRecipeProvider.buildCraftingRecipes(consumer);

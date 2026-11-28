@@ -3,8 +3,5 @@
   "input": {
     "item": "fossil:fossil_seed_dillhoffia"
   },
-  "fuel": {
-    "item": "fossil:bio_goo"
-  },
   "result": "fossil:seed_dillhoffia"
 }

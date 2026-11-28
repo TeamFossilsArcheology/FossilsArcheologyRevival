@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.recipe;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
+import com.github.teamfossilsarcheology.fossil.util.Version;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -129,6 +130,9 @@ public class ModRecipes {
             if (recipe.getDuration() > duration && recipe.getFuel().test(stack)) {
                 duration = recipe.getDuration();
             }
+        }
+        if (duration != 0 && Version.debugEnabled()) {
+            return 1000;
         }
         return duration;
     }
