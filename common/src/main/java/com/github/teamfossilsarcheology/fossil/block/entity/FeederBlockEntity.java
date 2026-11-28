@@ -33,6 +33,7 @@ import static com.github.teamfossilsarcheology.fossil.food.FoodType.*;
 import static com.github.teamfossilsarcheology.fossil.inventory.FeederMenu.*;
 
 public class FeederBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+    public static final int MAX_FOOD_STORED = 10000;
     private static final int SIZE = 3;
     private static final int[] SLOTS_TOP = new int[]{MEAT_SLOT_ID, PLANT_SLOT_ID, FISH_SLOT_ID};
     private static final String[] NAMES = new String[]{"Meat", "Plant", "Fish"};
@@ -73,7 +74,7 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
             int current = blockEntity.foodStored.get(type);
             blockEntity.foodStored.put(type, Math.max(current, 0));
             ItemStack foodStack = blockEntity.getItem(i);
-            if (!foodStack.isEmpty() && blockEntity.ticksExisted % 5 == 0 && current < 10000) {
+            if (!foodStack.isEmpty() && blockEntity.ticksExisted % 5 == 0 && current < MAX_FOOD_STORED) {
                 int foodPoints = FoodMappings.getFoodAmount(foodStack.getItem(), type);
                 if (foodPoints > 0) {
                     dirty = true;
@@ -141,8 +142,9 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
         return true;
     }
 
-    public Integer getSignalStrength() {
-        return foodStored.values().stream().reduce(Integer::sum).orElse(0);
+    public float getSignalStrength() {
+        int total = foodStored.values().stream().reduce(Integer::sum).orElse(0);
+        return Math.min(1, (float) total / (MAX_FOOD_STORED * FOOD_TYPES.length));
     }
 
     public void feedDinosaur(Prehistoric mob) {
