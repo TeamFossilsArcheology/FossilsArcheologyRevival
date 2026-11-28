@@ -3,8 +3,8 @@ package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
-import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.*;
+import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
@@ -226,7 +226,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         woodBlock(STRIPPED_TEMPSKYA_WOOD.get(), STRIPPED_TEMPSKYA_LOG.get());
         crossBlock(TEMPSKYA_SAPLING.get());
 
-
         simpleBlock(CULTURE_VAT.get(), models().getExistingFile(blockTexture(CULTURE_VAT.get())));
 
         simpleBlock(AMBER_BLOCK.get());
@@ -261,6 +260,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         simpleBlock(OBSIDIAN_SPIKES.get(), models().crop(key(OBSIDIAN_SPIKES.get()).getPath(), blockTexture(OBSIDIAN_SPIKES.get())));
         simpleBlock(FAKE_OBSIDIAN.get(), models().getExistingFile(blockTexture(Blocks.OBSIDIAN)));
+
+        emptyModel(INVISIBLE_LEAVES.get());
+        emptyModel(ASH_VENT.get());
     }
 
     public void horizontalBlockWithBack(Block block, String top, String front, String side, String back) {
@@ -285,6 +287,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     public void particleOnly(Block block, ResourceLocation particleTexture) {
         models().registerExistingTexture(particleTexture);
         getVariantBuilder(block).partialState().setModels(new ConfiguredModel(models().particleOnly(key(block).getPath(), particleTexture.toString())));
+    }
+
+    public void emptyModel(Block block) {
+        getVariantBuilder(block).partialState().setModels(new ConfiguredModel(models().getBuilder(key(block).getPath())));
     }
 
     public void registerExistingTextures(Block... blocks) {

@@ -27,6 +27,7 @@ structurized-reborn = "1.18.2-02"
 # Optional integrations
 rei = "8.3.583"
 jei = "10.2.1.283"
+emi = "0.7.3+1.18.2"
 jade-fabric = "MSJGBHIo"
 jade-forge = "L2um3gq1"
 carryon = "1.17.2.15"
@@ -46,6 +47,7 @@ terrablender-min = "1.2.0"
 morehitboxes-min = "1.9.2"
 cardinal-components-min = "4.1.4"
 rei-min = "8.3.495"
+emi-min = "0.7.3"
 carryon-min = "1.17.2.15"
 
 [libraries]
@@ -83,6 +85,7 @@ jei-fabric-api = { module = "mezz.jei:jei-1.18.2-fabric-api", version.ref = "jei
 jei-forge-api = { module = "mezz.jei:jei-1.18.2-forge-api", version.ref = "jei" }
 jei-fabric = { module = "mezz.jei:jei-1.18.2-fabric", version.ref = "jei" }
 jei-forge = { module = "mezz.jei:jei-1.18.2-forge", version.ref = "jei" }
+emi-fabric = { module = "dev.emi:emi", version.ref = "emi" }
 jade-fabric = { module = "maven.modrinth:jade", version.ref = "jade-fabric" }
 jade-forge = { module = "maven.modrinth:jade", version.ref = "jade-forge" }
 carryon = { module = "maven.modrinth:carry-on", version.ref = "carryon" }

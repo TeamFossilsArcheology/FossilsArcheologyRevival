@@ -17,6 +17,7 @@ f7dd9b3d9b90306b094184f716a71069302bcfdb assets/fossil/blockstates/anu_barrier_f
 a59153dba1dd8713d2511b2f166eface76df052c assets/fossil/blockstates/anu_barrier_origin.json
 e067f32f2bcf079433d84b68a193ef17a0ab50e3 assets/fossil/blockstates/anu_statue.json
 8f77d2c3abddc1f52d02f9c027bc365ad165a874 assets/fossil/blockstates/anubite_statue.json
+56df11c1373af8fdee3b78a42e49d96865835d06 assets/fossil/blockstates/ash_vent.json
 01caa810ea05847e16712c6e4fe3daa172483784 assets/fossil/blockstates/bennettitales_large.json
 5a61d4e9cba3419972012b882228c89800cb1443 assets/fossil/blockstates/bennettitales_small.json
 c57dc2138b1dbab15fe614d8933a6b70913f4e61 assets/fossil/blockstates/calamites_button.json
@@ -258,6 +259,7 @@ d3780416de5565a55872388f854037d48581ee44 assets/fossil/models/block/anu_barrier_
 d3780416de5565a55872388f854037d48581ee44 assets/fossil/models/block/anu_barrier_origin.json
 43ab98fdd73171aa81f069b423707fdf2b69bb06 assets/fossil/models/block/anu_statue.json
 43ab98fdd73171aa81f069b423707fdf2b69bb06 assets/fossil/models/block/anubite_statue.json
+9ed931619e39f59a8520c1e3b03fea2e9a56fb60 assets/fossil/models/block/ash_vent.json
 0ad4229263924ebc484ec75f08b4d019a2a37b0e assets/fossil/models/block/calamites_button.json
 4b7757f09cc426d7c39baf2a0c1e55522ac35e0d assets/fossil/models/block/calamites_button_inventory.json
 71d0b91a5a4c5d8c9cf5d98651da68ed81870af0 assets/fossil/models/block/calamites_button_pressed.json
@@ -1584,6 +1586,15 @@ cd18a69e8d32bcbfdb917eb7b66b7d63d5009751 assets/fossil/models/item/whip.json
 46bc0177be67b9baf35b98e5d029836bdeef1844 assets/fossil/models/item/white_sturgeon_dna.json
 8491accea0af47eed05526f1315a09392ea8e225 assets/fossil/models/item/wolf_dna.json
 d8ef323a369aa0b4436763593fa3762bc4d0b0d9 assets/fossil/models/item/wooden_javelin.json
+3afac4697be49bc06f3c2985842f9140801397c7 data/c/tags/blocks/glass_blocks.json
+77be5cd6690184fded64bc06f9bdb181a128b977 data/c/tags/items/axes.json
+a4b6a2c4beb2372a9639e76b387886d7a16d10c8 data/c/tags/items/foods.json
+3afac4697be49bc06f3c2985842f9140801397c7 data/c/tags/items/glass_blocks.json
+7b3aca59cc58a55635b9ac9c7cd9b4bdac33eca4 data/c/tags/items/hoes.json
+a083e6ed4b857d87010db118a6bca1af10f9ff3d data/c/tags/items/pickaxes.json
+19e72048a5f9ed76de0c77bda90b625f4b0ccf7e data/c/tags/items/shovels.json
+1636fb2ea8e84a76906451a69cb7363639a6e91a data/c/tags/items/swords.json
+1ce317daf25f0044990191304880fed6eb7097a9 data/c/tags/items/water_buckets.json
 b691586b1bdda9472f856f57f0bf0157db15af4c data/fossil/advancements/fossil/all_eggs.json
 1652b8cfaae4bd36fcbc6dea28245e007317a1e7 data/fossil/advancements/fossil/all_embryos.json
 8c8885c9815df080ee35659bd7a716862cee7186 data/fossil/advancements/fossil/analyzer.json
@@ -2107,6 +2118,7 @@ fad09415cafbb5560737b748799c1839122032d7 data/fossil/advancements/recipes/fossil
 3d1d7442836164b3387e5a5a872d367687de0590 data/fossil/advancements/recipes/fossil.fa_other_item_tab/scarab_shovel.json
 b6e8615c18d26002050b08bf93f2ee9da161fce1 data/fossil/advancements/recipes/fossil.fa_other_item_tab/scarab_sword.json
 eef8ca123dfb50f09499d026d3aa52f3369bf48e data/fossil/advancements/recipes/fossil.fa_other_item_tab/skull_stick.json
+a597cfd20ced5f5a14a6f4bdfe698ea34d2ae6ce data/fossil/advancements/recipes/fossil.fa_other_item_tab/tooth_dagger.json
 412bc49bb948a0e964c6d6f4749f90489d9df8c9 data/fossil/advancements/recipes/fossil.fa_other_item_tab/whip.json
 5d03f23af069219611dd66726ff56fa3109988c5 data/fossil/advancements/recipes/misc/bone_meal_from_ash.json
 1ecffd5508b2b5141acf42508e99ff81ed0402d5 data/fossil/advancements/recipes/misc/bone_meal_from_skull_bone.json
@@ -2208,6 +2220,7 @@ f59120468d16af21096f613b22843656c0d4d220 data/fossil/loot_tables/blocks/fossil_t
 864a9397bd1edaafcae72897457720abd6718f7b data/fossil/loot_tables/blocks/horsetail_large.json
 3a6e6ff17f901cb1733f09d18c2057d0f74e958b data/fossil/loot_tables/blocks/horsetail_small.json
 6df66e0e01e00be2257de14927924725ced54e80 data/fossil/loot_tables/blocks/iced_dirt.json
+374fc761ad454802cb3e7a484cfec94537b114d8 data/fossil/loot_tables/blocks/invisible_leaves.json
 d4f9b5d31e23bf90d15990e3d00d90a7512d01ba data/fossil/loot_tables/blocks/large_chain_fence.json
 42b65bed880ce286df86a9e795fb74bda109d337 data/fossil/loot_tables/blocks/licopodiophyta.json
 7481f2037016d3c254096a2f89e4eff8574fe32b data/fossil/loot_tables/blocks/mutant_plant.json
@@ -2232,7 +2245,7 @@ e7bd79e54da33ef76c48378ec28f43ea909ca1a1 data/fossil/loot_tables/blocks/mutant_t
 5fe40d88ec178e6cd3ecf878437d1ab91ab157d8 data/fossil/loot_tables/blocks/palm_door.json
 2fc4aeb3c82470fa0923de09236eb27b81d0231d data/fossil/loot_tables/blocks/palm_fence.json
 7c75d18e83e6a16473f82f0052813487eb0fe962 data/fossil/loot_tables/blocks/palm_fence_gate.json
-c01f48ff739b3ccfe117e0ebc6b07fc184835a70 data/fossil/loot_tables/blocks/palm_leaves.json
+035a9e7e0afddaf4fde4e4a25680789ebb42f630 data/fossil/loot_tables/blocks/palm_leaves.json
 db63c08124af68fbf27ebf77509354bdcade1d20 data/fossil/loot_tables/blocks/palm_log.json
 8e841bf16619e79e4083b2dda62f5c249cfdef20 data/fossil/loot_tables/blocks/palm_planks.json
 663046f50691cd4e3186adc37fca92978dc67a9c data/fossil/loot_tables/blocks/palm_pressure_plate.json
@@ -2284,7 +2297,7 @@ a46195a788edac04d57e6e3d62f954660f7a9ad0 data/fossil/loot_tables/blocks/tarred_d
 c1ea19276f24a9f1890d01e3ff950fbdb84c8e23 data/fossil/loot_tables/blocks/tempskya_door.json
 f0669d17bd05391688dfff643035a9a294663d00 data/fossil/loot_tables/blocks/tempskya_fence.json
 73d94e0274d7a1e8090a2b34f5d13e2a69f726de data/fossil/loot_tables/blocks/tempskya_fence_gate.json
-88cb8ac71ee002425775a6ee9ecad60e5f48d5ea data/fossil/loot_tables/blocks/tempskya_leaf.json
+ae6cb29ed0d088ec0e119f80fe0bbc5187ee00b3 data/fossil/loot_tables/blocks/tempskya_leaf.json
 53c6ef978bd8310ea63b78520b5776171bc89049 data/fossil/loot_tables/blocks/tempskya_log.json
 6ad9fb3a2522a2ae2500b83a11c8b419eaf25a2c data/fossil/loot_tables/blocks/tempskya_planks.json
 97d42c40e681d4ef54a3bbd75462f36601b42975 data/fossil/loot_tables/blocks/tempskya_pressure_plate.json
@@ -2989,6 +3002,7 @@ f0f3dcf4b6816633b2020fab5a309dce9fbeb76c data/fossil/recipes/tempskya_slab.json
 7d8587c646e509750ad95bcff331324662732d43 data/fossil/recipes/tempskya_stairs.json
 41d46b2233ad96121d8cb06e93570ab2255d7666 data/fossil/recipes/tempskya_trapdoor.json
 b32f99e6830df96095ca2c97989e72b7baeb54ee data/fossil/recipes/tempskya_wood.json
+db6dee6744948f2cf1243d88ebc748b2c28eb9d5 data/fossil/recipes/tooth_dagger.json
 aad12fd103669f7230cbfee5f4fb07d0c6753e1e data/fossil/recipes/toy_ball_black.json
 9cb5960b12a946866697f3e0d515b87284abecfd data/fossil/recipes/toy_ball_black_to_white.json
 1d060a56c1169c0baba02cf6fb4344826c87ec12 data/fossil/recipes/toy_ball_blue.json
@@ -3182,12 +3196,12 @@ ff3aff475eddfa7e3638138dd0596774215c1521 data/fossil/tags/items/embryos.json
 2b91317cd06c4101a6dd0e8081bc6fd8ba5ab937 data/fossil/tags/items/extra_enchant_levels.json
 10460075539ccb49e59b8e8db23a8234a217c4ba data/fossil/tags/items/figurines.json
 e20cfb1bef816ca1869ed4a6fc010588768ba237 data/fossil/tags/items/filter_bones.json
-1ce317daf25f0044990191304880fed6eb7097a9 data/fossil/tags/items/filter_buckets.json
+283d3ba353623b69f6c833251ceec5b806303b0b data/fossil/tags/items/filter_buckets.json
 73c28626ac9474dea0afd7e7ff5f5f8964d3dcb8 data/fossil/tags/items/filter_building_blocks.json
 dce2b8515233f9bac90c7a0f6748c983be5ba55e data/fossil/tags/items/filter_dna.json
 253c5bb4c1f545e07f60b70e2b5453ad48b39574 data/fossil/tags/items/filter_eggs.json
 af67688d6113b3c2aad5fa005c2da2d5ad92faa7 data/fossil/tags/items/filter_machines.json
-86e5cde28868d24d7f221cbf21a9d5f8eead4ac2 data/fossil/tags/items/filter_meat.json
+db15a15ac794db7e38c4b208bffe5ad2cf05b226 data/fossil/tags/items/filter_meat.json
 7b6446e1b3803a3b081cb78a7c6f420574ba0812 data/fossil/tags/items/filter_other.json
 3ad2bb97ae39a2f71bb37180903c58039396c350 data/fossil/tags/items/filter_park.json
 afa2acc934d60e35c41ca37616d20a0fa8a6877f data/fossil/tags/items/filter_plants.json
@@ -3200,6 +3214,7 @@ bc9d1dc2dade26dc7c035031c27e5ed15af10c3c data/fossil/tags/items/filter_vases.jso
 a0acc017da4b89f13b66c6f373e328d76b1e6f25 data/fossil/tags/items/fossil_saplings.json
 0dc37e6307f53036d6b388480e1af5e63066ecf8 data/fossil/tags/items/fossil_seeds.json
 a5c4f55dde4f2c8611185a5330e319d53c13c099 data/fossil/tags/items/fossils.json
+c6ddbfc7de1d88753ff50389e5dddc163a9cd141 data/fossil/tags/items/meat_cooked.json
 58d41c1db54e4192a818797ef4710e22c144e716 data/fossil/tags/items/meat_dna.json
 98cdd9b2cee0f67cddf24746010a9dc0a1fd8928 data/fossil/tags/items/meat_uncooked.json
 f1ad8b4f116dbdbf76d59146f196d2f79712aa3f data/fossil/tags/items/mutant_tree_logs.json

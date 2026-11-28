@@ -99,6 +99,8 @@ dependencies {
     modRuntimeOnly(libs.jade.fabric)
     modImplementation(libs.rei.fabric)
     modCompileOnly(libs.jei.fabric.api)
+    modImplementation(libs.emi.fabric)
+    modCompileOnly(variantOf(libs.emi.fabric) { classifier("api") })
     //modRuntimeOnly(libs.jei.fabric)
 
     //Dev only
