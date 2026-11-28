@@ -16,7 +16,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEn
 import com.github.teamfossilsarcheology.fossil.food.FoodType;
 import com.github.teamfossilsarcheology.fossil.item.MammalEmbryoItem;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
-import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.tags.ModEntityTypeTags;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
@@ -65,7 +64,6 @@ public class ModEvents {
         BlockEvent.PLACE.register((level, pos, state, entity) -> testAnuBlockInteraction(level, entity, state, true));
         BlockEvent.BREAK.register((level, pos, state, player, xp) -> testAnuBlockInteraction(level, player, state, false));
         LifecycleEvent.SETUP.register(() -> {
-            ModRecipes.initRecipes();
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
                 if (info.birdEggItem != null) {
                     DispenserBlock.registerBehavior(info.birdEggItem, ThrownBirdEgg.getProjectile(info, false));

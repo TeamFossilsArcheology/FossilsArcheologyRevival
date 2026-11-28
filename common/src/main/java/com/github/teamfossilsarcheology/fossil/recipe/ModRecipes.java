@@ -1,17 +1,12 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.core.Registry;
 import net.minecraft.world.Container;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -20,11 +15,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
-import java.util.Map;
 
 public class ModRecipes {
-    public static final Map<Item, AnalyzerRecipe> ANALYZER_RECIPES = new Object2ObjectOpenHashMap<>();
-
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(FossilMod.MOD_ID,
             Registry.RECIPE_SERIALIZER_REGISTRY);
     public static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(FossilMod.MOD_ID, Registry.RECIPE_TYPE_REGISTRY);
@@ -54,52 +46,6 @@ public class ModRecipes {
         TYPES.register();
     }
 
-    public static void initRecipes() {
-        for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
-            if (info.skullBoneItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.skullBoneItem)
-                        .addOutput(Items.BONE_MEAL, 25)
-                        .addOutput(Items.BONE, 30)
-                        .addOutput(info.dnaItem, 45));
-            }
-            if (info.uniqueBoneItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.uniqueBoneItem)
-                        .addOutput(Items.BONE_MEAL, 25)
-                        .addOutput(Items.BONE, 30)
-                        .addOutput(info.dnaItem, 45));
-            }
-        }
-        for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
-            if (info.foodItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.foodItem).addOutput(info.dnaItem, 100));
-            }
-            if (info.eggItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.eggItem).addOutput(info.dnaItem, 100));
-            }
-            if (info.birdEggItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.birdEggItem).addOutput(info.dnaItem, 100));
-            }
-            if (info.cultivatedBirdEggItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.cultivatedBirdEggItem).addOutput(info.dnaItem, 100));
-            }
-            if (info.embryoItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.embryoItem).addOutput(info.dnaItem, 100));
-            }
-        }
-        for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
-            if (info.eggItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.eggItem).addOutput(info.dnaItem, 100));
-            }
-            if (info.embryoItem != null) {
-                registerAnalyzer(new AnalyzerRecipe.Builder(info.embryoItem).addOutput(info.dnaItem, 100));
-            }
-        }
-    }
-
-    private static void registerAnalyzer(AnalyzerRecipe.Builder recipe) {
-        ANALYZER_RECIPES.put(recipe.item.asItem(), recipe.build());
-    }
-
     @Nullable
     public static SifterRecipe getSifterRecipeForItem(Container container, Level level) {
         return level.getRecipeManager().getRecipeFor(SIFTER_TYPE.get(), container, level).orElse(null);
@@ -107,8 +53,7 @@ public class ModRecipes {
 
     @Nullable
     public static AnalyzerRecipe getAnalyzerRecipeForItem(Container container, Level level) {
-        return ANALYZER_RECIPES.computeIfAbsent(container.getItem(0).getItem(), item ->
-                level.getRecipeManager().getRecipeFor(ANALYZER_TYPE.get(), container, level).orElse(null));
+        return level.getRecipeManager().getRecipeFor(ANALYZER_TYPE.get(), container, level).orElse(null);
     }
 
     @Nullable

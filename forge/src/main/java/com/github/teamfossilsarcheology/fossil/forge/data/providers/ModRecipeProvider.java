@@ -282,36 +282,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 shaleFossil.addOutput(info.dnaItem, shaleFossilDNAChance);
             }
             shaleFossil.save(consumer);
-            /*for (PrehistoricEntityType type : PrehistoricEntityType.entitiesWithBones()) {
-                analyzed(type.legBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.armBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.footBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.skullBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.ribcageBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.vertebraeBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.uniqueBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-            }*/
+            for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
+                if (info.skullBoneItem != null) {
+                    analyzed(info.skullBoneItem)
+                            .addOutput(Items.BONE_MEAL, 25)
+                            .addOutput(Items.BONE, 30)
+                            .addOutput(info.dnaItem, 45).save(consumer);
+                }
+                if (info.uniqueBoneItem != null) {
+                    analyzed(info.uniqueBoneItem)
+                            .addOutput(Items.BONE_MEAL, 25)
+                            .addOutput(Items.BONE, 30)
+                            .addOutput(info.dnaItem, 45).save(consumer);
+                }
+            }
             analyzed(TAR_DROP.get())
                     .addOutput(Items.COAL, 20)
                     .addOutput(Items.CHARCOAL, 20)
@@ -341,21 +325,21 @@ public class ModRecipeProvider extends RecipeProvider {
             double failuresaurusDNAChance = 67F / (PrehistoricEntityInfo.values().length + VanillaEntityInfo.values().length);
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
                 failuresaurusFlesh.addOutput(info.dnaItem, failuresaurusDNAChance);
-                /*if (type.foodItem != null) {
-                    analyzed(type.foodItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.foodItem != null) {
+                    analyzed(info.foodItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.eggItem != null) {
-                    analyzed(type.eggItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.eggItem != null) {
+                    analyzed(info.eggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.birdEggItem != null) {
-                    analyzed(type.birdEggItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.birdEggItem != null) {
+                    analyzed(info.birdEggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.cultivatedBirdEggItem != null) {
-                    analyzed(type.cultivatedBirdEggItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.cultivatedBirdEggItem != null) {
+                    analyzed(info.cultivatedBirdEggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.embryoItem != null) {
-                    analyzed(type.embryoItem).addOutput(type.dnaItem, 100).save(consumer);
-                }*/
+                if (info.embryoItem != null) {
+                    analyzed(info.embryoItem).addOutput(info.dnaItem, 100).save(consumer);
+                }
                 if (info.posterItem != null && info.dnaItem != null) {
                     ShapelessRecipeBuilder.shapeless(info.posterItem).requires(BLANK_POSTER.get()).requires(info.dnaItem).unlockedBy("has_dna",
                             RecipeProvider.has(info.dnaItem)).save(consumer);
@@ -472,6 +456,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 }
                 if (info.cultivatedBirdEggItem != null) {
                     analyzed(info.cultivatedBirdEggItem).addOutput(info.dnaItem, 100).save(consumer);
+                }
+                if (info.eggItem != null) {
+                    analyzed(info.eggItem).addOutput(info.dnaItem, 100).save(consumer);
+                }
+                if (info.embryoItem != null) {
+                    analyzed(info.embryoItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
             }
             analyzed(Items.NAUTILUS_SHELL).addOutput(PrehistoricEntityInfo.NAUTILUS.dnaItem, 100).save(consumer);

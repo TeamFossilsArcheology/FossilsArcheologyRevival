@@ -50,13 +50,13 @@ public class FossilEmiPlugin implements EmiPlugin {
         }
 
         registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.SKULL_BONES)
-                .addOutput(Items.BONE_MEAL, 30)
-                .addOutput(Items.BONE, 35)
-                .addOutput(ModItemTags.BONES_DNA, 35).build());
+                .addOutput(Items.BONE_MEAL, 25)
+                .addOutput(Items.BONE, 30)
+                .addOutput(ModItemTags.BONES_DNA, 45).build());
         registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.UNIQUE_BONES)
-                .addOutput(Items.BONE_MEAL, 30)
-                .addOutput(Items.BONE, 35)
-                .addOutput(ModItemTags.BONES_DNA, 35).build());
+                .addOutput(Items.BONE_MEAL, 25)
+                .addOutput(Items.BONE, 30)
+                .addOutput(ModItemTags.BONES_DNA, 45).build());
         registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.UNCOOKED_MEAT)
                 .addOutput(ModItemTags.MEAT_DNA, 100).build());
         registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.DINO_EGGS)

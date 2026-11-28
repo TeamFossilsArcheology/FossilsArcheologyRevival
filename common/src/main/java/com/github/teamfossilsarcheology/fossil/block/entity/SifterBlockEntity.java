@@ -57,7 +57,11 @@ public class SifterBlockEntity extends MachineContainerBlockEntity {
     protected void createItem() {
         if (canProcess(ItemStack.EMPTY)) {
             ItemStack input = items.get(SifterMenu.INPUT_SLOT_ID);
-            ItemStack result = getRecipe(input).assemble(this).copy();
+            SifterRecipe recipe = getRecipe(input);
+            if (recipe == null) {
+                return;
+            }
+            ItemStack result = recipe.assemble(this).copy();
             if (insertIntoOutputs(result, FIRST_OUTPUT_SLOT, CONTAINER_SIZE)) {
                 input.shrink(1);
             }

@@ -29,8 +29,12 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
         return ModRecipes.getAnalyzerRecipeForItem(new SimpleContainer(itemStack), level) != null;
     }
 
+    private AnalyzerRecipe getRecipe(ItemStack input) {
+        return findRecipe(ModRecipes.ANALYZER_TYPE.get(), new SimpleContainer(input));
+    }
+
     public int timeToSmelt(ItemStack input) {
-        var recipe = ModRecipes.getAnalyzerRecipeForItem(new SimpleContainer(input), level);
+        var recipe = getRecipe(input);
         return recipe != null ? recipe.getDuration() : AnalyzerMenu.DEFAULT_DURATION;
     }
 
@@ -43,7 +47,7 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
     protected boolean canProcess(ItemStack fuel) {
         rawIndex = -1;
         for (int slot = 0; slot < FIRST_OUTPUT_SLOT; ++slot) {
-            if (!items.get(slot).isEmpty() && isAnalyzable(items.get(slot))) {
+            if (!items.get(slot).isEmpty() && getRecipe(items.get(slot)) != null) {
                 rawIndex = slot;
                 break;
             }
@@ -55,7 +59,7 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
     protected void createItem() {
         if (canProcess(ItemStack.EMPTY)) {
             ItemStack input = items.get(rawIndex);
-            AnalyzerRecipe recipe = ModRecipes.getAnalyzerRecipeForItem(new SimpleContainer(input), level);
+            AnalyzerRecipe recipe = getRecipe(input);
             if (recipe == null) {
                 return;
             }
