@@ -51,6 +51,6 @@ public class MessageHandler {
     }
 
     public static boolean canUseDebug(@Nullable Player player) {
-        return Version.debugEnabled() && player != null && player.hasPermissions(2);
+        return Version.debugEnabled() && player != null && (player.level.isClientSide || player.hasPermissions(2));
     }
 }
