@@ -1,10 +1,10 @@
 {
   "animations": {
     "animation.dodo.run": {
-      "blocks_per_second": 1.2
+      "blocks_per_second": 0.9
     },
     "animation.dodo.walk": {
-      "blocks_per_second": 0.6
+      "blocks_per_second": 0.5
     }
   }
 }

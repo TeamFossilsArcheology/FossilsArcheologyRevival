@@ -1,10 +1,10 @@
 {
   "animations": {
     "animation.allosaurus.run": {
-      "blocks_per_second": 3.5
+      "blocks_per_second": 3.61
     },
     "animation.allosaurus.walk": {
-      "blocks_per_second": 0.9
+      "blocks_per_second": 0.892
     }
   }
 }
