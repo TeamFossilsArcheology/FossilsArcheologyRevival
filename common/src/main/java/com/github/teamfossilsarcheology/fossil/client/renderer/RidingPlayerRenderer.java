@@ -4,36 +4,37 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Matrix4f;
 import com.mojang.math.Vector3f;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib3.geo.render.built.GeoBone;
 import software.bernie.geckolib3.util.RenderUtils;
 
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class RidingPlayerRenderer {
-    private static final Map<Integer, Matrix4f> poses = new Int2ObjectOpenHashMap<>();
-    private static final Map<Integer, GeoBone> bones = new Int2ObjectOpenHashMap<>();
+    private static final Map<Entity, Matrix4f> poses = new WeakHashMap<>();
+    private static final Map<Entity, GeoBone> bones = new WeakHashMap<>();
 
-    public static void addPose(int entityId, Matrix4f pose) {//TODO: clear old ones?
-        poses.put(entityId, pose);
+    public static void addPose(Entity entity, Matrix4f pose) {
+        poses.put(entity, pose);
     }
 
-    public static void addBone(int entityId, GeoBone bone) {
-        bones.put(entityId, bone);
+    public static void addBone(Entity entity, GeoBone bone) {
+        bones.put(entity, bone);
     }
 
     /**
      * Apply the rotation and position from the rider_pos bone. This way animations also move the player model
      */
     public static void applyRideOrientationToPoseStack(float partialTicks, PoseStack poseStack, Prehistoric prehistoric, Player player) {
-        Matrix4f matrix4f = poses.get(prehistoric.getId());
+        Matrix4f matrix4f = poses.get(prehistoric);
         if (matrix4f == null) {
             return;
         }
-        GeoBone bone = bones.get(prehistoric.getId());
+        GeoBone bone = bones.get(prehistoric);
         if (bone == null) {
             return;
         }
