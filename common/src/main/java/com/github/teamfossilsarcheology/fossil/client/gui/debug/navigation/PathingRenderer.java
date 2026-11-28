@@ -274,6 +274,21 @@ public class PathingRenderer {
             mc.font.drawShadow(poseStack, new TranslatableComponent("Advance: %s", ClientInit.debugAdvanceKey.getTranslatedKeyMessage()), xPos, yPosition + 220, 0xEEEBF0);
             mc.font.drawShadow(poseStack, new TranslatableComponent("Reverse: %s", ClientInit.debugReverseKey.getTranslatedKeyMessage()), xPos, yPosition + 240, 0xEEEBF0);
         }
+
+        if (mc.player.getVehicle() instanceof Prehistoric dino) {
+            /*double dist = dino.position().subtract(dino.xo, dino.yo, dino.zo).length();
+            double dive = dino.getY() - dino.yo;
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("speed: %.1f dive: %.1f", dist, dive)), 2, yPosition, 16777215);
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("yBodyRot: %.1f = %.1f", dino.yBodyRot, Mth.wrapDegrees(dino.yBodyRot))), 2, yPosition, 16777215);
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("yHeadRot: %.1f = %.1f", dino.yHeadRot, Mth.wrapDegrees(dino.yHeadRot))), 2, yPosition + 20, 16777215);
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("yRot: %.1f = %.1f", dino.getYRot(), Mth.wrapDegrees(dino.getYRot()))), 2, yPosition + 40, 16777215);
+            Vec3 move = dino.getDeltaMovement();
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("x: %.1f norm: %.1f", move.x, move.normalize().x)), 2, yPosition + 60, 16777215);
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("y: %.1f norm: %.1f", move.y, move.normalize().y)), 2, yPosition + 80, 16777215);
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("z: %.1f norm: %.1f", move.z, move.normalize().z)), 2, yPosition + 100, 16777215);
+            mc.font.drawShadow(poseStack, new TranslatableComponent(String.format("%.2f / %.2f", dino.getDeltaMovement().horizontalDistance(), dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2 * (dino.isSprinting() ? dino.attributes().sprintMod() : 1))), 2, yPosition + 120, 16777215);
+            */
+        }
         poseStack.popPose();
     }
 

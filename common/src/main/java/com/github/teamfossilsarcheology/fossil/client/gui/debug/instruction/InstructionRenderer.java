@@ -30,7 +30,6 @@ public class InstructionRenderer {
     public static Vec3 rulerEndPos;
 
     public static void render(PoseStack poseStack, MultiBufferSource buffer, float partialTicks, long finishNanoTime, Frustum frustum) {
-        RenderSystem.enableBlend();
         Minecraft mc = Minecraft.getInstance();
         if (InstructionTab.activeEntity != null) {
             List<Instruction> instructions = InstructionTab.INSTRUCTIONS.get(InstructionTab.activeEntity.getUUID()).instructions();
@@ -103,7 +102,7 @@ public class InstructionRenderer {
         }
         if (rulerEndPos != null && rulerStartPos != null) {
             Vec3 vec = rulerEndPos.subtract(rulerStartPos);
-            PathingRenderUtil.renderLine(poseStack, rulerStartPos, rulerStartPos.add(vec));
+            PathingRenderUtil.renderLine(poseStack, rulerStartPos, rulerEndPos);
             InstructionRenderUtil.renderFloatingText(poseStack, mc, String.valueOf(vec.length()), rulerStartPos.add(vec.scale(0.5)).add(0, 0.5, 0));
         }
     }

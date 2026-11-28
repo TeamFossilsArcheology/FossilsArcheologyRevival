@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.mojang.datafixers.util.Pair;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.core.BlockPos;
@@ -13,6 +14,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -38,7 +40,7 @@ public class C2SStructureMessage {
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
             if (Version.debugEnabled() && contextSupplier.get().getPlayer().level instanceof ServerLevel serverLevel) {
-                spawnTestStructure(serverLevel, onlyStructure);
+                spawnTestStructure3(serverLevel, contextSupplier.get().getPlayer());
             }
         });
     }
@@ -218,9 +220,5 @@ public class C2SStructureMessage {
             level.addFreshEntity(velociraptor);
             */
         }
-    }
-
-    public static void register(NetworkChannel channel) {
-        channel.register(C2SStructureMessage.class, C2SStructureMessage::write, C2SStructureMessage::new, C2SStructureMessage::apply);
     }
 }
