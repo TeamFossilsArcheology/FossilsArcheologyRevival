@@ -186,4 +186,9 @@ public class FossilConfigImpl extends MidnightConfig {
         INTEGER_OVERRIDES.putAll(ints);
         BOOLEAN_OVERRIDES.putAll(bools);
     }
+
+    public static void clearOverrides() {
+        INTEGER_OVERRIDES.clear();
+        BOOLEAN_OVERRIDES.clear();
+    }
 }

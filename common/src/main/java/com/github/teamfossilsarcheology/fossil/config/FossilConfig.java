@@ -113,4 +113,9 @@ public class FossilConfig {
     public static void overrideEntries(Map<String, Integer> ints, Map<String, Boolean> bools) {
         throw new NotImplementedException();
     }
+
+    @ExpectPlatform
+    public static void clearOverrides() {
+        throw new NotImplementedException();
+    }
 }

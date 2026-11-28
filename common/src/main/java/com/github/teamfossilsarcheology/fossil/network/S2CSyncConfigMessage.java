@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 /**
- * Sync certain config options on server join to client. Also called when the player joins a client world to reset overrides
+ * Sync certain config options on server join to client. Also called when the player leaves a server world to reset overrides
  */
 public class S2CSyncConfigMessage {
     private final Map<String, Integer> ints;

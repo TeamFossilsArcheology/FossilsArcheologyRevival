@@ -15,6 +15,7 @@ import com.github.teamfossilsarcheology.fossil.client.model.block.SarcophagusMod
 import com.github.teamfossilsarcheology.fossil.client.particle.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.blockentity.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.*;
+import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.Quagga;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ClientAnimationInfoLoader;
@@ -325,6 +326,10 @@ public class ClientInit {
     }
 
     private static void registerEventHandlers() {
+        ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> {
+            FossilConfig.clearOverrides();
+            PrehistoricFlying.setClientFlightAllowed(true);
+        });
         InteractionEvent.INTERACT_ENTITY.register((player, entity, hand) -> {
             if (player.getItemInHand(hand).is(ModItems.DINOPEDIA.get())) {
                 if (player.level.isClientSide) {
