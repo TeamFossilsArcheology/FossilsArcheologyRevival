@@ -322,6 +322,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public void saveAdditionalSpawnData(FriendlyByteBuf buf) {
         buf.writeInt(getAge());
         buf.writeFloat(getXRot());
+        buf.writeFloat(getYRot());
         buf.writeUtf(getVariantId());
         buf.writeFloat(dimensions.width);
         buf.writeFloat(dimensions.height);
@@ -332,6 +333,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public void loadAdditionalSpawnData(FriendlyByteBuf buf) {
         setAgeInTicks(buf.readInt());
         setXRot(buf.readFloat());
+        setYRot(buf.readFloat());
+        xRotO = getXRot();
+        yRotO = getYRot();
         setVariantId(buf.readUtf());
         setFixedDimensions(buf.readFloat(), buf.readFloat());
         refreshTexturePath();
