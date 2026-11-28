@@ -1,8 +1,10 @@
 package com.github.teamfossilsarcheology.fossil.forge.mixin;
 
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationControllerOverride;
+import com.github.teamfossilsarcheology.fossil.compat.geckolib.CatmullRomAnimationPoint;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import org.apache.commons.lang3.tuple.Pair;
 import org.spongepowered.asm.mixin.Final;
@@ -15,10 +17,12 @@ import software.bernie.geckolib3.core.IAnimatable;
 import software.bernie.geckolib3.core.builder.Animation;
 import software.bernie.geckolib3.core.controller.AnimationController;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.keyframe.AnimationPoint;
 import software.bernie.geckolib3.core.keyframe.BoneAnimationQueue;
 import software.bernie.geckolib3.core.molang.MolangParser;
 import software.bernie.geckolib3.core.processor.IBone;
 import software.bernie.geckolib3.core.snapshot.BoneSnapshot;
+import software.bernie.geckolib3.core.util.Axis;
 
 import java.util.HashMap;
 import java.util.List;
@@ -56,5 +60,10 @@ public abstract class AnimationControllerMixin<T extends IAnimatable> {
             AnimationControllerOverride.saveSnapshotPerController(animation, pause, boneSnapshots);
             ci.cancel();
         }
+    }
+
+    @ModifyReturnValue(method = "getAnimationPointAtTick", remap = false, at = @At("RETURN"))
+    private AnimationPoint addCatmullRomControlPoints(AnimationPoint original, @Local(argsOnly = true) boolean isRotation, @Local(argsOnly = true) Axis axis) {
+        return CatmullRomAnimationPoint.convert(original, isRotation, axis);
     }
 }

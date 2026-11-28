@@ -4,7 +4,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import software.bernie.geckolib3.core.easing.EasingType;
 import software.bernie.geckolib3.core.keyframe.KeyFrame;
 import software.bernie.geckolib3.core.molang.MolangParser;
@@ -20,8 +19,8 @@ import java.util.Map;
 /**
  * Adds support for Bedrock {@code "lerp_mode": "catmullrom"} keyframes from GeckoLib 4
  * <p>
- * Each {@code catmullrom} keyframe gets mapped to a {@link EasingType#CUSTOM} easing and the two neighboring values are stored as {@link KeyFrame#easingArgs}.
- * During runtime these get used in {@link AnimationControllerOverride} for a custom spline
+ * Each {@code catmullrom} keyframe gets mapped to a {@link EasingType#CUSTOM} easing and turned into a {@link CatmullRomKeyFrame} that stores the two neighboring values.
+ * During runtime these get calculated in {@link CatmullRomAnimationPoint} and used in {@link AnimationProcessorOverride} for a custom spline
  * <p>
  * This of course prevents any of the actual custom easing type, but we don't use it for F&A
  */
@@ -30,7 +29,7 @@ public class JsonKeyFrameUtilsOverride {
     /**
      * Runs at the beginning of {@link JsonKeyFrameUtils#convertJson(List, boolean, MolangParser)} to modify each keyframe so that GeckoLib 3 can parse it
      * <p>
-     * Each {@code catmullrom} keyframe gets mapped to a {@link EasingType#CUSTOM} easing and the two neighboring values are stored as {@link KeyFrame#easingArgs}
+     * Each {@code catmullrom} keyframe gets mapped to a {@link EasingType#CUSTOM} easing and turned into a {@link CatmullRomKeyFrame} that stores the two neighboring values
      *
      * @return the converted entries with all non catmullrom keyframes being unchanged
      */
@@ -112,9 +111,7 @@ public class JsonKeyFrameUtilsOverride {
             if (frame.easingType == EasingType.CUSTOM) {
                 IValue p0 = i < 2 ? frame.getStartValue() : frames.get(i - 2).getEndValue();
                 IValue p3 = i + 1 >= frames.size() ? frame.getEndValue() : frames.get(i + 1).getEndValue();
-                KeyFrame<IValue> newKeyFrame = new KeyFrame<>(frame.getLength(), frame.getStartValue(), frame.getEndValue(),
-                        frame.easingType, ObjectArrayList.of(p0.get(), p3.get()));
-                frames.set(i, newKeyFrame);
+                frames.set(i, new CatmullRomKeyFrame(frame.getLength(), frame.getStartValue(), frame.getEndValue(), p0, p3));
             }
         }
     }

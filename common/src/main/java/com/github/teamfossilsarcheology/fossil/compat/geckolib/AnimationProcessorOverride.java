@@ -165,16 +165,16 @@ public class AnimationProcessorOverride {
             return (float) animationPoint.animationEndValue;
         }
 
-        KeyFrame<?> keyFrame = animationPoint.keyframe;
-        if (keyFrame == null || keyFrame.easingType != EasingType.CUSTOM) {
-            return MathUtil.lerpValues(animationPoint, easingType, customEasingMethod);
+        if (animationPoint instanceof CatmullRomAnimationPoint spline) {
+            double lerpValue = animationPoint.currentTick / animationPoint.animationEndTick;
+            return (float) getPointOnSpline(lerpValue, spline.p0, animationPoint.animationStartValue, animationPoint.animationEndValue, spline.p3);
         }
-        if (keyFrame.easingArgs == null || keyFrame.easingArgs.size() < 2) {
+        KeyFrame<?> keyFrame = animationPoint.keyframe;
+        if (keyFrame != null && keyFrame.easingType == EasingType.CUSTOM) {
             //Slightly different to how GeckoLib 4 does it to keep it simple
             return MathUtil.lerpValues(animationPoint, EasingType.Linear, null);
         }
-        double lerpValue = animationPoint.currentTick / animationPoint.animationEndTick;
-        return (float) getPointOnSpline(lerpValue, keyFrame.easingArgs.get(0), animationPoint.animationStartValue, animationPoint.animationEndValue, keyFrame.easingArgs.get(1));
+        return MathUtil.lerpValues(animationPoint, easingType, customEasingMethod);
     }
 
     private static double getPointOnSpline(double delta, double p0, double p1, double p2, double p3) {
