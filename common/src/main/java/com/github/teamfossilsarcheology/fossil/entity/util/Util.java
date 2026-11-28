@@ -89,11 +89,17 @@ public class Util {
     /**
      * Returns the average blocks per second for the given {@link net.minecraft.world.entity.ai.attributes.Attributes#MOVEMENT_SPEED MOVEMENT_SPEED} value.
      * Should be usable for all mobs using {@link com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl SmoothTurningMoveControl}
-     * with speed values ranging from ~0.08 to ~0.25. Formula is based on sample data
+     * with speed values ranging from ~0.08 to ~0.25
+     * <p>
+     * Assumes default block friction of 0.6
      */
     public static double attributeToSpeed(double speed) {
-        //Same-ish values but probably less performance: 42.42624 * Math.pow(speed, 1.98832);
-        return 44.23174 * Mth.square(speed) - 0.504912 * speed + 0.0592455;
+        //Redid the calculations and both of my old values really could have been simplified
+        //Version 1: 42.42624 * Math.pow(speed, 1.98832)
+        //Version 2: 44.23174 * Mth.square(speed) - 0.504912 * speed + 0.0592455;
+        //Full version: 20 * (0.98 * Mth.square(speed) * (0.21600002f / (friction * friction * friction))) / (1 - 0.91f * friction);
+        //Final version with default friction:
+        return 43.1718061674 * Mth.square(speed);
     }
 
     public static double attributeToSpeed(double speed, double sprintMod, boolean isSprinting) {
