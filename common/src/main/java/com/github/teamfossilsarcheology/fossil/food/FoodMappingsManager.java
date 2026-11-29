@@ -50,12 +50,23 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
     private Map<FoodType, Map<TagKey<Block>, Integer>> blockTags = ImmutableMap.of();
     private Map<FoodType, Map<TagKey<Item>, Integer>> itemTags = ImmutableMap.of();
     private Map<FoodType, Set<TagKey<EntityType<?>>>> entityTags = ImmutableMap.of();
+
+    //Maps with tag entries
     private Map<FoodType, Map<Block, Integer>> blockValues = ImmutableMap.of();
     private Map<FoodType, Map<Item, Integer>> itemValues = ImmutableMap.of();
     private Map<FoodType, Map<EntityType<?>, Integer>> entityValues = ImmutableMap.of();
     private Map<Diet, TreeSet<ItemLike>> items;
     private Set<EntityType<?>> entities = ImmutableSet.of();
+
+    //Maps without tag entries
+    private Map<FoodType, Map<Block, Integer>> rawBlockValues = ImmutableMap.of();
+    private Map<FoodType, Map<Item, Integer>> rawItemValues = ImmutableMap.of();
+    private Map<FoodType, Map<EntityType<?>, Integer>> rawEntityValues = ImmutableMap.of();
+    private Set<EntityType<?>> rawEntities = ImmutableSet.of();
+
     private final List<Consumer<FoodMappingsManager>> listeners = new ArrayList<>();
+    /** Tags are loaded lazily */
+    private boolean tagsLoaded;
 
     public FoodMappingsManager() {
         super(PackType.SERVER_DATA, FossilMod.MOD_ID, "food", "json");
@@ -183,9 +194,14 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         itemValues = mapPair.items;
         entityValues = mapPair.entities;
         entities = mapPair.allEntities;
+        rawBlockValues = blockValues;
+        rawItemValues = itemValues;
+        rawEntityValues = entityValues;
+        rawEntities = entities;
         blockTags = mapPair.blockTags;
         itemTags = mapPair.itemTags;
         entityTags = mapPair.entityTags;
+        tagsLoaded = false;
         FossilMod.LOGGER.info("Loaded food values: (blocks: {}) (items: {}) (entities: {}, {}) (Tags: {}, {}, {})",
                 blockValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
                 itemValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
@@ -213,6 +229,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         this.itemValues = itemValues;
         this.entityValues = entityValues;
         this.entities = entities;
+        tagsLoaded = true;
         generateCache();
     }
 
@@ -236,18 +253,22 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
     }
 
     public Map<Block, Integer> getBlockValues(FoodType type) {
+        ensureTagsLoaded();
         return blockValues.get(type);
     }
 
     public Map<Item, Integer> getItemValues(FoodType type) {
+        ensureTagsLoaded();
         return itemValues.get(type);
     }
 
     public Map<EntityType<?>, Integer> getEntityValues(FoodType type) {
+        ensureTagsLoaded();
         return entityValues.get(type);
     }
 
     public boolean hasEntityEntry(EntityType<?> entityType) {
+        ensureTagsLoaded();
         return entities.contains(entityType);
     }
 
@@ -264,6 +285,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
     }
 
     public Map<Diet, TreeSet<ItemLike>> getItemCache() {
+        ensureTagsLoaded();
         if (items == null) {
             generateCache();
         }
@@ -318,42 +340,51 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         addItem(FoodType.PLANT, item, food);
     }
 
+    private void ensureTagsLoaded() {
+        if (!tagsLoaded && !rawBlockValues.isEmpty()) {
+            loadTags();
+        }
+    }
+
     /**
      * Load items from tags. Tags have lower priority than direct references
      */
     private void loadTags() {
+        tagsLoaded = true;
         ImmutableMap.Builder<FoodType, Map<Block, Integer>> blockBuilder = new ImmutableMap.Builder<>();
         ImmutableMap.Builder<FoodType, Map<Item, Integer>> itemBuilder = new ImmutableMap.Builder<>();
         ImmutableMap.Builder<FoodType, Map<EntityType<?>, Integer>> entityBuilder = new ImmutableMap.Builder<>();
         ImmutableSet.Builder<EntityType<?>> setBuilder = new ImmutableSet.Builder<>();
-        setBuilder.addAll(entities);
+        setBuilder.addAll(rawEntities);
         for (FoodType type : FoodType.values()) {
             Map<Block, Integer> innerBlockBuilder = new Object2IntOpenHashMap<>();
             Map<Item, Integer> innerItemBuilder = new Object2IntOpenHashMap<>();
             Map<EntityType<?>, Integer> innerEntityBuilder = new Object2IntOpenHashMap<>();
-            innerBlockBuilder.putAll(blockValues.get(type));
-            innerItemBuilder.putAll(itemValues.get(type));
-            innerEntityBuilder.putAll(entityValues.get(type));
+            innerBlockBuilder.putAll(rawBlockValues.get(type));
+            innerItemBuilder.putAll(rawItemValues.get(type));
+            innerEntityBuilder.putAll(rawEntityValues.get(type));
             for (Map.Entry<TagKey<Block>, Integer> entry : blockTags.get(type).entrySet()) {
                 for (Holder<Block> itemHolder : Registry.BLOCK.getTagOrEmpty(entry.getKey())) {
                     Block block = itemHolder.value();
                     if (entry.getValue() != -1) {
-                        innerBlockBuilder.put(block, entry.getValue());
+                        innerBlockBuilder.putIfAbsent(block, entry.getValue());
                     } else {
-                        innerBlockBuilder.put(block, type.fallback());
+                        innerBlockBuilder.putIfAbsent(block, type.fallback());
                     }
                 }
             }
             for (Map.Entry<TagKey<Item>, Integer> entry : itemTags.get(type).entrySet()) {
                 for (Holder<Item> itemHolder : Registry.ITEM.getTagOrEmpty(entry.getKey())) {
                     Item item = itemHolder.value();
-                    if (item.getFoodProperties() != null) {
-                        innerItemBuilder.put(item, item.getFoodProperties().getNutrition() * type.multiplier());
-                    } else if (entry.getValue() != -1) {
-                        innerItemBuilder.put(item, entry.getValue());
+                    int value;
+                    if (entry.getValue() != -1) {
+                        value = entry.getValue();
+                    } else if (item.getFoodProperties() != null) {
+                        value = item.getFoodProperties().getNutrition() * type.multiplier();
                     } else {
-                        innerItemBuilder.put(item, type.fallback());
+                        value = type.fallback();
                     }
+                    innerItemBuilder.putIfAbsent(item, value);
                 }
             }
             for (TagKey<EntityType<?>> tagKey : entityTags.get(type)) {
@@ -361,7 +392,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
                     EntityType<?> entityType = entityHolder.value();
                     setBuilder.add(entityType);
                     //0 means that the value will be calculated at run time
-                    innerEntityBuilder.put(entityType, 0);
+                    innerEntityBuilder.putIfAbsent(entityType, 0);
                 }
             }
             blockBuilder.put(type, innerBlockBuilder);
@@ -380,8 +411,10 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         return new S2CSyncFoodMappingsMessage(blockValues, itemValues, entityValues, entities);
     }
 
-    protected record MapPair(Map<FoodType, Map<Block, Integer>> blocks, Map<FoodType, Map<Item, Integer>> items, Map<FoodType, Map<EntityType<?>, Integer>> entities,
-                             Set<EntityType<?>> allEntities, Map<FoodType, Map<TagKey<Block>, Integer>> blockTags, Map<FoodType, Map<TagKey<Item>, Integer>> itemTags,
+    protected record MapPair(Map<FoodType, Map<Block, Integer>> blocks, Map<FoodType, Map<Item, Integer>> items,
+                             Map<FoodType, Map<EntityType<?>, Integer>> entities,
+                             Set<EntityType<?>> allEntities, Map<FoodType, Map<TagKey<Block>, Integer>> blockTags,
+                             Map<FoodType, Map<TagKey<Item>, Integer>> itemTags,
                              Map<FoodType, Set<TagKey<EntityType<?>>>> entityTags) {
 
     }
