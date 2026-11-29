@@ -374,9 +374,17 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         super.readAdditionalSaveData(compound);
         aiSystems.forEach(system -> system.load(compound));
         //The exact saved bounding box will be restored in load()
-        setAgeInTicks(compound.getInt("Age"));
+        if (compound.contains("Age", Tag.TAG_ANY_NUMERIC)) {
+            setAgeInTicks(compound.getInt("Age"));
+        } else {
+            setAgeInDays(data().adultAgeDays());
+        }
         setMatingCooldown(compound.getInt("MatingCooldown"));
-        setHunger(compound.getInt("Hunger"));
+        if (compound.contains("Hunger", Tag.TAG_ANY_NUMERIC)) {
+            setHunger(compound.getInt("Hunger"));
+        } else {
+            setHunger(getMaxHunger());
+        }
         setFleeing(compound.getBoolean("Fleeing"));
         setClimbing(compound.getBoolean("Climbing"));
         ticksClimbing = compound.getInt("TicksClimbing");
@@ -394,7 +402,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             } else {
                 setGender(Gender.MALE);
             }
-        } else {
+        } else if (compound.contains("Gender", Tag.TAG_ANY_NUMERIC)) {
             setGender(Gender.values()[compound.getByte("Gender")]);
         }
         ListTag saved = compound.getList("Variants", Tag.TAG_COMPOUND);

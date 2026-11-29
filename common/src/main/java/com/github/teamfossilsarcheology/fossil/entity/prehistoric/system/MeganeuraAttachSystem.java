@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -238,11 +239,16 @@ public class MeganeuraAttachSystem extends AISystem {
     public void load(CompoundTag tag) {
         attachTicks = tag.getInt("AttachTicks");
         attachCooldown = tag.getInt("AttachCooldown");
-        setAttachmentFace(Direction.from3DDataValue(tag.getInt("AttachFace")));
+        if (tag.contains("AttachFace", Tag.TAG_INT)) {
+            setAttachmentFace(Direction.from3DDataValue(tag.getInt("AttachFace")));
+        }
         setAttached(tag.getBoolean("Attached"));
         setAttachmentPos(new Vec3(tag.getDouble("AttachX"), tag.getDouble("AttachY"), tag.getDouble("AttachZ")));
         if (tag.contains("AttachPos")) {
             targetBlockPos = NbtUtils.readBlockPos(tag.getCompound("AttachPos"));
+        }
+        if (attachStarted() && (!isAttached() || targetBlockPos == null)) {
+            stopAttaching(attachCooldown);
         }
     }
 }

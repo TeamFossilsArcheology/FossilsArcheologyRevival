@@ -52,7 +52,7 @@ public class Velociraptor extends PrehistoricLeaping {
 
     @Override
     public boolean canAttackType(EntityType<?> entityType) {
-        return !entityType.equals(ModEntities.DEINONYCHUS.get()) && super.canAttackType(entityType);
+        return !entityType.equals(ModEntities.VELOCIRAPTOR.get()) && super.canAttackType(entityType);
     }
 
     @Override

@@ -23,6 +23,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -116,23 +117,26 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
     public void tick() {
         super.tick();
         int currentHatchingTime = getHatchingTime();
-        if ((!isGoldenEgg() && isTooCold()) || isInWater()) {
+        boolean inWater = isInWater() && getPrehistoricEntityInfo().mobType != PrehistoricMobType.DINOSAUR_FISH;
+        if ((!isGoldenEgg() && isTooCold()) || inWater) {
             if (currentHatchingTime > 0) {
                 setHatchingTime(currentHatchingTime - 1);
             }
         } else {
             setHatchingTime(currentHatchingTime + 1);
         }
+        //TODO: Maybe add particles for too hot and too cold (snowflake, fire?)
         if (getHatchingTime() >= getTotalHatchingTime() && !level.isClientSide) {
             Player player = level.getNearestPlayer(this, 16);
             hatchEgg(level, getX(), getY(), getZ(), (ServerPlayer) player, getPrehistoricEntityInfo(), true);
+            ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(getPrehistoricEntityInfo().eggItem));
             for (int i = 0; i < 4; i++) {
                 double x = getX() + (random.nextFloat() - 0.5) * getBbWidth();
                 double y = getBoundingBox().minY + 0.1;
                 double z = getZ() + (random.nextFloat() - 0.5) * getBbWidth();
                 double motionX = random.nextFloat() - 0.5;
                 double motionZ = random.nextFloat() - 0.5;
-                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(getPrehistoricEntityInfo().eggItem)), x, y, z, motionX, 0.5, motionZ);
+                ((ServerLevel) level).sendParticles(particle, x, y, z, 0, motionX, 0.5, motionZ, 1);
             }
             discard();
         }
@@ -152,6 +156,11 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
     @Override
     public void kill() {
         this.remove(Entity.RemovalReason.KILLED);
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return getPrehistoricEntityInfo().mobType == PrehistoricMobType.DINOSAUR_FISH;
     }
 
     @Override

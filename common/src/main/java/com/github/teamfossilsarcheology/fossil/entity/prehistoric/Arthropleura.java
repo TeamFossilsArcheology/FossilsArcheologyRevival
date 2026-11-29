@@ -73,7 +73,8 @@ public class Arthropleura extends Prehistoric {
 
     @Override
     public void setCustomName(@Nullable Component name) {
-        if (name != null && name.getContents().equals("Bee")) {
+        boolean bee = name != null && name.getContents().equals("Bee");
+        if (bee && oldMoveControl == null) {
             entityData.set(IS_BEE, true);
             navigation.stop();
             setDeltaMovement(Vec3.ZERO);
@@ -94,12 +95,15 @@ public class Arthropleura extends Prehistoric {
             navigation = flyingPathNavigation;
             goalSelector.addGoal(3, temptGoal);
             goalSelector.addGoal(Util.WANDER - 1, wanderGoal);
-        } else if (getName().getContents().equals("Bee")) {
+        } else if (!bee && oldMoveControl != null) {
             navigation.stop();
             setDeltaMovement(Vec3.ZERO);
             entityData.set(IS_BEE, false);
             moveControl = oldMoveControl;
             lookControl = oldLookControl;
+            oldMoveControl = null;
+            oldLookControl = null;
+            setNoGravity(false);
             navigation = createNavigation(level);
             goalSelector.removeGoal(temptGoal);
             goalSelector.removeGoal(wanderGoal);

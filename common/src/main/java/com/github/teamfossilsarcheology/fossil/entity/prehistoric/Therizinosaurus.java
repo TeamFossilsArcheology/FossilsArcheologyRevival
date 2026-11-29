@@ -123,7 +123,9 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
 
     @Override
     public boolean readyForShearing() {
-        return !isSheared() && !isBaby();
+        //Disabled because of missing texture
+        //return !isSheared() && !isBaby();
+        return false;
     }
 
     @Override

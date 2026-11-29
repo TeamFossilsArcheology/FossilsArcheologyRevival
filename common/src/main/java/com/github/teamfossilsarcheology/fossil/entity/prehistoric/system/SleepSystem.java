@@ -94,7 +94,7 @@ public class SleepSystem extends AISystem {
             }
             return !mob.level.canSeeSky(mob.blockPosition().above());
         }
-        return mob.aiActivityType() == PrehistoricEntityInfoAI.Activity.BOTH && ticksSlept <= 4000 && cathermalSleepCooldown == 0;
+        return mob.aiActivityType() == PrehistoricEntityInfoAI.Activity.BOTH && (!mob.isSleeping() || ticksSlept <= 4000) && cathermalSleepCooldown == 0;
     }
 
     /**
@@ -108,6 +108,7 @@ public class SleepSystem extends AISystem {
         mob.getEntityData().set(Prehistoric.SLEEPING, sleeping);
         mob.updatePose();
         if (!sleeping) {
+            ticksSlept = 0;
             cathermalSleepCooldown = 10000 + mob.getRandom().nextInt(6000);
         } else {
             ticksSlept = 0;

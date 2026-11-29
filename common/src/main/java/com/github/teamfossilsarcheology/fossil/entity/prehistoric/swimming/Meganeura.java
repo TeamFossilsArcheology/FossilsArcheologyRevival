@@ -256,7 +256,11 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
             }
         } else {//isWaterNavigator
             if (isBaby()) {
-                if (!isInWater() && isOnGround()) {
+                if (isInWater() && moveControl != aquaticMoveControl) {
+                    moveControl = aquaticMoveControl;
+                    lookControl = new SmoothSwimmingLookControl(this, 20);
+                    navigation = amphibiousNav;
+                } else if (!isInWater() && isOnGround()) {
                     //Baby start walking
                     moveControl = landMoveControl;
                     lookControl = new LookControl(this);

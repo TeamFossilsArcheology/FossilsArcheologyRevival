@@ -10,10 +10,13 @@ import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.stream.Stream;
 
 public abstract class PrehistoricFlocking extends Prehistoric {
     protected int groupSize = 1;
+    private final Set<PrehistoricFlocking> followers = new HashSet<>();
     protected PrehistoricFlocking groupLeader;
     protected long flockAttackedTick;
     protected LivingEntity flockAttackedTarget;
@@ -40,7 +43,7 @@ public abstract class PrehistoricFlocking extends Prehistoric {
 
     public void leaveGroup() {
         if (groupLeader != null) {
-            groupLeader.decreaseGroupSize();
+            groupLeader.decreaseGroupSize(this);
             groupLeader = null;
         }
     }
@@ -49,12 +52,20 @@ public abstract class PrehistoricFlocking extends Prehistoric {
         return groupLeader != null;
     }
 
-    public void increaseGroupSize() {
-        groupSize++;
+    private void increaseGroupSize(PrehistoricFlocking follower) {
+        followers.add(follower);
+        groupSize = 1 + followers.size();
     }
 
-    public void decreaseGroupSize() {
-        groupSize--;
+    private void decreaseGroupSize(PrehistoricFlocking follower) {
+        followers.remove(follower);
+        groupSize = 1 + followers.size();
+    }
+
+    private void removeInvalidFollowers() {
+        if (followers.removeIf(follower -> !follower.isAlive() || follower.groupLeader != this)) {
+            groupSize = 1 + followers.size();
+        }
     }
 
     public boolean canGroupGrow() {
@@ -91,8 +102,9 @@ public abstract class PrehistoricFlocking extends Prehistoric {
     }
 
     public PrehistoricFlocking startFollowing(PrehistoricFlocking groupLeader) {
+        leaveGroup();
         this.groupLeader = groupLeader;
-        groupLeader.increaseGroupSize();
+        groupLeader.increaseGroupSize(this);
         return groupLeader;
     }
 
@@ -107,6 +119,9 @@ public abstract class PrehistoricFlocking extends Prehistoric {
     public void aiStep() {
         if (hasGroupLeader() && !groupLeader.isAlive()) {
             leaveGroup();
+        }
+        if (!followers.isEmpty() && tickCount % 20 == 0) {
+            removeInvalidFollowers();
         }
         super.aiStep();
         if (hasGroupLeader() && level.random.nextInt(200) == 1 && level.getEntitiesOfClass(getClass(), getBoundingBox().inflate(getFlockDistance()), flocking -> flocking == groupLeader).isEmpty()) {

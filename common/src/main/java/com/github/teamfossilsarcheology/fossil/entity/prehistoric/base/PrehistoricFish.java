@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -81,6 +82,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super.addAdditionalSaveData(compound);
         compound.putInt("AbsoluteEggCooldown", absoluteEggCooldown);
         compound.putInt("Age", age);
+        compound.putFloat("Scale", entityData.get(SCALE));
     }
 
     @Override
@@ -88,6 +90,9 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super.readAdditionalSaveData(compound);
         absoluteEggCooldown = compound.getInt("AbsoluteEggCooldown");
         setAge(compound.getInt("Age"));
+        if (compound.contains("Scale", Tag.TAG_FLOAT)) {
+            setScale(compound.getFloat("Scale"));
+        }
     }
 
     @Override
@@ -101,6 +106,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         CompoundTag tag = bucket.getOrCreateTag();
         tag.putInt("AbsoluteEggCooldown", absoluteEggCooldown);
         tag.putInt("Age", age);
+        tag.putFloat("Scale", entityData.get(SCALE));
     }
 
     @Override
@@ -111,6 +117,9 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         }
         if (tag.contains("Age")) {
             setAge(tag.getInt("Age"));
+        }
+        if (tag.contains("Scale", Tag.TAG_FLOAT)) {
+            setScale(tag.getFloat("Scale"));
         }
     }
 
@@ -144,7 +153,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        if (BABY.equals(key)) {
+        if (BABY.equals(key) || SCALE.equals(key)) {
             refreshDimensions();
         }
         super.onSyncedDataUpdated(key);
