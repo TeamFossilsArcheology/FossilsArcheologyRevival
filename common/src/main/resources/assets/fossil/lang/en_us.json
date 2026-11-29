@@ -770,6 +770,8 @@
   "emi.category.fossil.culture_vat": "Cultivating",
   "emi.category.fossil.sifter": "Sifting",
   "emi.category.fossil.worktable": "Repairing",
+  "rei.fossil.recipe_duration": "%s s",
+  "rei.fossil.fuel_duration": "Burns for %s s",
   "category.fossil.controls": "Fossils and Archeology",
   "key.fossil.fly_camera_unlock": "Unlock Flight Camera",
   "filter.fossil.figurines": "Figurines",

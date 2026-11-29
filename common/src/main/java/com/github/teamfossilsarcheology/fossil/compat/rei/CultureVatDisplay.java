@@ -15,8 +15,8 @@ public class CultureVatDisplay extends WithFuelDisplay {
         super(recipe, recipeManager);
     }
 
-    protected CultureVatDisplay(EntryIngredient input, EntryIngredient fuel, EntryStack<?> output, ResourceLocation location) {
-        super(input, fuel, output, location);
+    protected CultureVatDisplay(EntryIngredient input, EntryIngredient fuel, EntryStack<?> output, ResourceLocation location, int duration) {
+        super(input, fuel, output, location, duration);
     }
 
     @Override

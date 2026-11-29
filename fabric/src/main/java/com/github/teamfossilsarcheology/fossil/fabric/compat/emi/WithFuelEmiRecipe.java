@@ -1,12 +1,12 @@
 package com.github.teamfossilsarcheology.fossil.fabric.compat.emi;
 
-import com.github.teamfossilsarcheology.fossil.recipe.MachineFuel;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -33,11 +33,7 @@ public abstract class WithFuelEmiRecipe<T extends WithFuelRecipe> implements Emi
         ItemStack[] fuelItems = displayFuel.getItems();
         int duration = 0;
         if (fuelItems.length > 0) {
-            for (MachineFuel machineFuel : recipeManager.getAllRecipesFor(recipe.getFuelType())) {
-                if (machineFuel.getDuration() > duration && machineFuel.getFuel().test(fuelItems[0])) {
-                    duration = machineFuel.getDuration();
-                }
-            }
+            duration = ModRecipes.getFuelDuration(Minecraft.getInstance().level, recipe.getFuelType(), fuelItems[0]);
         }
         this.fuelDuration = duration;
     }

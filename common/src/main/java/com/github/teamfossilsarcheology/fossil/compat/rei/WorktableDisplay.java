@@ -15,8 +15,8 @@ public class WorktableDisplay extends WithFuelDisplay {
         super(recipe, recipeManager);
     }
 
-    protected WorktableDisplay(EntryIngredient input, EntryIngredient fuel, EntryStack<?> output, ResourceLocation location) {
-        super(input, fuel, output, location);
+    protected WorktableDisplay(EntryIngredient input, EntryIngredient fuel, EntryStack<?> output, ResourceLocation location, int duration) {
+        super(input, fuel, output, location, duration);
     }
 
     @Override

@@ -33,6 +33,7 @@ public class CultureVatCategory extends WithFuelCategory<CultureVatRecipe> {
     public void draw(@NotNull CultureVatRecipe recipe, @NotNull IRecipeSlotsView recipeSlotsView, @NotNull PoseStack poseStack, double mouseX, double mouseY) {
         animatedFuel.draw(poseStack, 42, 21);
         animatedProgress.draw(poseStack, 38, 6);
+        super.draw(recipe, recipeSlotsView, poseStack, mouseX, mouseY);
     }
 
     @Override

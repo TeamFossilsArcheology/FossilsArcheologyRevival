@@ -99,13 +99,14 @@ dependencies {
     modRuntimeOnly(libs.jade.fabric)
     modImplementation(libs.rei.fabric)
     modCompileOnly(libs.jei.fabric.api)
-    modImplementation(libs.emi.fabric)
-    modCompileOnly(variantOf(libs.emi.fabric) { classifier("api") })
     //modRuntimeOnly(libs.jei.fabric)
+    modCompileOnly(libs.emi.fabric)
+    modCompileOnly(variantOf(libs.emi.fabric) { classifier("api") })
 
     //Dev only
     /*
     modRuntimeOnly("maven.modrinth:auth-me:3.1.0")
+    modRuntimeOnly("maven.modrinth:cloth-config:6.5.102")
     modRuntimeOnly("curse.maven:hugestructureblocks-474114:3647042")
     modRuntimeOnly("curse.maven:worldedit-225608:3697298")
     modRuntimeOnly("curse.maven:cyanide-543444:3811794")
