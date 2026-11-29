@@ -37,9 +37,6 @@ public class ComposterRegistry {
                 case SINGLE, SINGLE_GROWABLE, SINGLE_BERRY -> addDelayed(value.getPlantBlockSupplier(), medium);
                 case DOUBLE, DOUBLE_GROWABLE, DOUBLE_BERRY, FOUR -> addDelayed(value.getPlantBlockSupplier(), big);
             }
-            if (value.getPlantBlockSupplier() != null) {
-                addDelayed(value.getPlantBlockSupplier(), medium);
-            }
         }
         addDelayed(ModItems.FERN_SEED, small);
         addDelayed(ModBlocks.FERNS, small);

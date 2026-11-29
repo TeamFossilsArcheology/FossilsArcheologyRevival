@@ -38,6 +38,7 @@ public class PermafrostBlock extends Block {
                         continue;
                     }
                     level.setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
+                    return;
                 }
                 level.setBlock(offsetPos, Blocks.ICE.defaultBlockState(), 3);
                 return;

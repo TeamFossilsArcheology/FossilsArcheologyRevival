@@ -67,7 +67,7 @@ public class AnalyzerBlockEntity extends EnergyContainerBlockEntity {
             if (output.getCount() > 1) {
                 output.setCount(1 + level.random.nextInt(output.getCount()));
             }
-            if (!output.isEmpty() && insertIntoOutputs(output, FIRST_OUTPUT_SLOT, CONTAINER_SIZE)) {
+            if (output.isEmpty() || insertIntoOutputs(output, FIRST_OUTPUT_SLOT, CONTAINER_SIZE)) {
                 input.shrink(1);
             }
         }

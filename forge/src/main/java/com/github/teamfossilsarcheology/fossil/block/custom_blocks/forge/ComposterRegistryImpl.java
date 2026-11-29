@@ -8,6 +8,6 @@ import net.minecraft.world.level.block.ComposterBlock;
  */
 public class ComposterRegistryImpl {
     public static void add(ItemLike itemLike, float chance) {
-        ComposterBlock.COMPOSTABLES.put(itemLike, chance);
+        ComposterBlock.COMPOSTABLES.put(itemLike.asItem(), chance);
     }
 }

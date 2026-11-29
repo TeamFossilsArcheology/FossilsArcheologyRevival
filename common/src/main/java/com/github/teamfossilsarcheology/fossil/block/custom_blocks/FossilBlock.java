@@ -36,7 +36,7 @@ public class FossilBlock extends Block {
         int count = 1;
         int fortune = enchantments.getOrDefault(Enchantments.BLOCK_FORTUNE, 0);
         if (fortune > 0) {
-            count += builder.getLevel().random.nextInt(fortune);
+            count += builder.getLevel().random.nextInt(fortune + 1);
         }
         for (int i = 0; i < count; i++) {
             items.addAll(super.getDrops(state, builder));
