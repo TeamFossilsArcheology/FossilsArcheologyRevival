@@ -181,10 +181,14 @@ public class ModBlockLootTables extends BlockLoot {
         if (info.getPlantBlock() instanceof BerryBushBlock block) {
             var lootTable = LootTable.lootTable();
             for (int i = info.berryAge(); i <= info.maxAge(); i++) {
+                var properties = StatePropertiesPredicate.Builder.properties().hasProperty(block.ageProperty(), i);
+                if (block instanceof TallBerryBushBlock) {
+                    properties.hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER);
+                }
                 lootTable = lootTable.withPool(
                         LootPool.lootPool()
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(info.getPlantBlock())
-                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(block.ageProperty(), i)))
+                                        .setProperties(properties))
                                 .add(LootItem.lootTableItem(info.berryItem().get()))
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1 + (i - info.berryAge()), 2 + (i - info.berryAge()))))
                                 .apply(ApplyBonusCount.addUniformBonusCount(Enchantments.BLOCK_FORTUNE))

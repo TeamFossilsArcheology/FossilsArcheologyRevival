@@ -67,7 +67,7 @@ public abstract class TallBerryBushBlock extends DoublePlantBlock implements Ber
 
     @Override
     public @NotNull BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        if (state.getValue(HALF) == DoubleBlockHalf.LOWER && getShapesByAge()[state.getValue(ageProperty())].bounds().maxY < 1) {
+        if (direction == Direction.UP && state.getValue(HALF) == DoubleBlockHalf.LOWER && getShapesByAge()[state.getValue(ageProperty())].bounds().maxY < 1) {
             return state;
         }
         return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
