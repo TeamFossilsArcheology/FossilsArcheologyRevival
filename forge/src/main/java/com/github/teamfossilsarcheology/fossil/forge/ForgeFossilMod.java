@@ -70,9 +70,11 @@ public class ForgeFossilMod {
     }
 
     public void onClient(FMLClientSetupEvent event) {
-        ClientModEvents.registerOverlays();
-        ClientInit.later();
-        GeoArmorRenderer.registerArmorRenderer(AncientHelmetItemImpl.class, ForgeAncientHelmetRenderer::new);
+        event.enqueueWork(() -> {
+            ClientModEvents.registerOverlays();
+            ClientInit.later();
+            GeoArmorRenderer.registerArmorRenderer(AncientHelmetItemImpl.class, ForgeAncientHelmetRenderer::new);
+        });
     }
 
     public void onCommon(FMLCommonSetupEvent event) {

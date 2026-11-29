@@ -11,19 +11,20 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricShearable;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.MoodSystem;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappingsManager;
+import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -38,39 +39,28 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ExecutionException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 public class DinopediaScreen extends Screen {
     private static final ResourceLocation DINOPEDIA_BACKGROUND = FossilMod.location("textures/gui/dinopedia.png");
     private static final ResourceLocation MOODS = FossilMod.location("textures/gui/dinopedia_mood.png");
-    private static final LoadingCache<UUID, Component> USERNAMES = CacheBuilder.newBuilder()
-            .expireAfterWrite(24, TimeUnit.HOURS).build(new CacheLoader<>() {
-                @Override
-                public @NotNull Component load(@NotNull UUID key) {
-                    Player player = Minecraft.getInstance().level.getPlayerByUUID(key);
-                    if (player != null) {
-                        return player.getName();
-                    }
-                    GameProfile gameProfile = new GameProfile(key, null);
-                    gameProfile = Minecraft.getInstance().getMinecraftSessionService().fillProfileProperties(gameProfile, true);
-                    if (gameProfile.isComplete()) {
-                        return new TextComponent(gameProfile.getName());
-                    }
-                    return new TextComponent("Invalid User");
-                }
-            });
+    private static final Component INVALID_USER = new TextComponent("Unknown User");
+    private static final Component LOADING_USER = new TextComponent("...");
+    private static final Cache<UUID, Component> USERNAMES = CacheBuilder.newBuilder().expireAfterWrite(24, TimeUnit.HOURS).build();
+    private static final Cache<UUID, Boolean> FAILED_USERNAMES = CacheBuilder.newBuilder().expireAfterWrite(5, TimeUnit.MINUTES).build();
+    private static final Set<UUID> PENDING_USERNAMES = ConcurrentHashMap.newKeySet();
     private static final Component STUNTED_GROWTH = new TranslatableComponent("pedia.fossil.condition.stunted");
     private static final Component SHEARED = new TranslatableComponent("pedia.fossil.condition.sheared");
     private static final Component NOT_SHEARED = new TranslatableComponent("pedia.fossil.condition.not_sheared");
@@ -280,11 +270,7 @@ public class DinopediaScreen extends Screen {
             if (dino.getOwnerUUID() == null) {
                 font.draw(poseStack, new TranslatableComponent("pedia.fossil.untamed"), x, y + 80f, col);
             } else {
-                try {
-                    font.draw(poseStack, new TranslatableComponent("pedia.fossil.owner", USERNAMES.get(dino.getOwnerUUID())), x, y + 80f, col);
-                } catch (ExecutionException e) {
-                    font.draw(poseStack, new TranslatableComponent("pedia.fossil.owner", "Invalid User"), x, y + 80f, col);
-                }
+                font.draw(poseStack, new TranslatableComponent("pedia.fossil.owner", getOwnerName(dino.getOwnerUUID())), x, y + 80f, col);
             }
             var order = dino.getCurrentOrder();
             renderHoverInfo(poseStack, x, y + 90, mouseX, mouseY, order.getName(), order.getDescription());
@@ -507,5 +493,45 @@ public class DinopediaScreen extends Screen {
         public void playDownSound(SoundManager handler) {
             handler.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1));
         }
+    }
+
+    /**
+     * Returns the name of the player with the given UUID. Players that are not online are looked up asynchronously
+     * because the session server request can take several seconds.
+     */
+    private static Component getOwnerName(UUID uuid) {
+        Component cached = USERNAMES.getIfPresent(uuid);
+        if (cached != null) {
+            return cached;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.getConnection() != null) {
+            PlayerInfo playerInfo = mc.getConnection().getPlayerInfo(uuid);
+            if (playerInfo != null) {
+                Component name = new TextComponent(playerInfo.getProfile().getName());
+                USERNAMES.put(uuid, name);
+                return name;
+            }
+        }
+        if (FAILED_USERNAMES.getIfPresent(uuid) != null) {
+            return INVALID_USER;
+        }
+        if (PENDING_USERNAMES.add(uuid)) {
+            CompletableFuture.runAsync(() -> {
+                try {
+                    GameProfile gameProfile = mc.getMinecraftSessionService().fillProfileProperties(new GameProfile(uuid, null), true);
+                    if (gameProfile.isComplete()) {
+                        USERNAMES.put(uuid, new TextComponent(gameProfile.getName()));
+                    } else {
+                        FAILED_USERNAMES.put(uuid, true);
+                    }
+                } catch (Exception e) {
+                    FAILED_USERNAMES.put(uuid, true);
+                } finally {
+                    PENDING_USERNAMES.remove(uuid);
+                }
+            }, Util.backgroundExecutor());
+        }
+        return LOADING_USER;
     }
 }

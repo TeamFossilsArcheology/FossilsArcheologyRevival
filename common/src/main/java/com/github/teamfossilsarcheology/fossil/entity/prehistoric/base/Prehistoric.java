@@ -430,11 +430,14 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 break;
             }
         }
-        allVariants.remove(VariantRegistry.DATE);
-        for (VariantCondition.WithVariant<DateCondition> pair : variantsByCondition(DateCondition.class)) {
-            if (pair.condition().test(random, ZonedDateTime.now(ZoneId.systemDefault()), false)) {
-                setVariant(VariantRegistry.DATE, pair);
-                break;
+        VariantCondition.WithVariant<?> savedDate = allVariants.get(VariantRegistry.DATE);
+        if (savedDate == null || !savedDate.condition().shouldSave()) {
+            allVariants.remove(VariantRegistry.DATE);
+            for (VariantCondition.WithVariant<DateCondition> pair : variantsByCondition(DateCondition.class)) {
+                if (pair.condition().test(random, ZonedDateTime.now(ZoneId.systemDefault()), false)) {
+                    setVariant(VariantRegistry.DATE, pair);
+                    break;
+                }
             }
         }
         refreshVariant();
@@ -1242,6 +1245,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 prehistoricHatchling.finalizeSpawn((ServerLevelAccessor) level, level.getCurrentDifficultyAt(blockPosition()),
                         MobSpawnType.BREEDING, new Prehistoric.PrehistoricGroupData(0), null);
                 prehistoricHatchling.grow(0);
+                if (prehistoricHatchling.aiTameType() == PrehistoricEntityInfoAI.Taming.IMPRINTING && getOwner() instanceof Player player && distanceTo(player) < 32) {
+                    prehistoricHatchling.tame(player);
+                }
             }
             level.addFreshEntity(hatchling);
         }
@@ -1272,7 +1278,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     protected void refreshVariant() {
-        VariantRegistry.getHighestPriority(allVariants).ifPresent(variant -> setVariantId(variant.getVariantId()));
+        setVariantId(VariantRegistry.getHighestPriority(allVariants).map(Variant::getVariantId).orElse(""));
     }
 
     private void clearVariant(VariantRegistry.RegistryObject<?> type) {
@@ -1424,7 +1430,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 stack.shrink(1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
-        } else if (stack.is(ModItems.CHICKEN_ESSENCE.get()) && aiTameType() != Taming.GEM && aiTameType() != Taming.AQUATIC_GEM) {
+        } else if (stack.is(ModItems.CHICKEN_ESSENCE.get()) && aiTameType() != Taming.GEM && aiTameType() != Taming.AQUATIC_GEM && !isAgingDisabled()) {
             //Grow up with chicken essence
             if (!level.isClientSide) {
                 if (isAdult()) {

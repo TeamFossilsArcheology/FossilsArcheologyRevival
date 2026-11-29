@@ -7,6 +7,7 @@ import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.item.ModTabs;
 import dev.architectury.event.EventResult;
 import dev.architectury.event.events.client.ClientGuiEvent;
+import dev.architectury.event.events.client.ClientPlayerEvent;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.core.NonNullList;
@@ -73,6 +74,10 @@ public class CreativeTabFilters {
                 tabs.put(ModTabs.FA_BLOCK_TAB.getId(), FilterTab.build(creativeScreen, blocks, access));
                 activeTab = -1;
             }
+        });
+        ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> {
+            tabs.clear();
+            activeTab = -1;
         });
     }
 }

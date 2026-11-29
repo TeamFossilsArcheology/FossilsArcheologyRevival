@@ -4,16 +4,19 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.client.OptionalTextureLoader;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.SleepingGeoRenderer;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.ints.IntIntPair;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.Resource;
 import software.bernie.geckolib3.renderers.geo.GeoLayerRenderer;
 import software.bernie.geckolib3.renderers.geo.IGeoRenderer;
-import software.bernie.geckolib3.util.RenderUtils;
 
+import java.io.IOException;
 import java.util.Map;
 
 /**
@@ -40,7 +43,18 @@ public class HeadLayer<T extends Prehistoric> extends GeoLayerRenderer<T> {
     }
 
     private static IntIntPair getTextureSize(ResourceLocation texture) {
-        return TEXTURE_DIMENSIONS_CACHE.computeIfAbsent(texture, RenderUtils::getTextureDimensions);
+        if (!TEXTURE_DIMENSIONS_CACHE.containsKey(texture)) {
+            TEXTURE_DIMENSIONS_CACHE.put(texture, getTextureDimensions(texture));
+        }
+        return TEXTURE_DIMENSIONS_CACHE.get(texture);
+    }
+
+    private static IntIntPair getTextureDimensions(ResourceLocation texture) {
+        try (Resource resource = Minecraft.getInstance().getResourceManager().getResource(texture); NativeImage image = NativeImage.read(resource.getInputStream())) {
+            return IntIntPair.of(image.getWidth(), image.getHeight());
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     private ResourceLocation getSleepingTexture(T entity) {

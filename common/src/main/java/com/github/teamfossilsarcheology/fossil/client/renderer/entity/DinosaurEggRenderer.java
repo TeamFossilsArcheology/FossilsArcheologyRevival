@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.client.OptionalTextureLoader;
 import com.github.teamfossilsarcheology.fossil.client.model.DinosaurEggModel;
 import com.github.teamfossilsarcheology.fossil.client.renderer.RendererFabricFix;
 import com.github.teamfossilsarcheology.fossil.entity.data.EntityDataLoader;
@@ -11,8 +12,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
@@ -23,6 +22,10 @@ import java.util.Map;
 public class DinosaurEggRenderer extends LivingEntityRenderer<DinosaurEgg, DinosaurEggModel> implements RendererFabricFix {
     private static final Map<String, ResourceLocation> TEXTURES = new Object2ObjectOpenHashMap<>();
     private static final ResourceLocation GOLDEN_EGG = FossilMod.location("textures/entity/egg/golden.png");
+
+    static {
+        OptionalTextureLoader.INSTANCE.listen(loader -> TEXTURES.clear());
+    }
 
     public DinosaurEggRenderer(EntityRendererProvider.Context context) {
         super(context, new DinosaurEggModel(context.bakeLayer(DinosaurEggModel.LAYER)), 0.25f);
@@ -67,14 +70,10 @@ public class DinosaurEggRenderer extends LivingEntityRenderer<DinosaurEgg, Dinos
         return TEXTURES.computeIfAbsent(entity.getPrehistoricEntityInfo().resourceName,
                 name -> {
                     ResourceLocation rl = FossilMod.location("textures/entity/egg/egg_" + name + ".png");
-                    //Calling getTexture twice is needed because the first call will not return the missing texture
-                    Minecraft.getInstance().getTextureManager().getTexture(rl);
-                    AbstractTexture tex = Minecraft.getInstance().getTextureManager().getTexture(rl);
-                    if (tex == MissingTextureAtlasSprite.getTexture()) {
-                        return FossilMod.location("textures/entity/egg/fallback.png");
-                    } else {
+                    if (Minecraft.getInstance().getResourceManager().hasResource(rl)) {
                         return rl;
                     }
+                    return FossilMod.location("textures/entity/egg/fallback.png");
                 });
     }
 }

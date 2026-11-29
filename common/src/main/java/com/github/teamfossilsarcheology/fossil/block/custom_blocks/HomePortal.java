@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -20,6 +21,7 @@ import net.minecraft.world.level.portal.PortalInfo;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Optional;
 import java.util.Random;
 
 public class HomePortal extends HalfTransparentBlock {
@@ -37,18 +39,27 @@ public class HomePortal extends HalfTransparentBlock {
             if (!entity.level.isClientSide && !pos.equals(entity.portalEntrancePos)) {
                 entity.portalEntrancePos = pos.immutable();
             }
-            Level entityLevel = entity.level;
-            MinecraftServer server = entityLevel.getServer();
+            MinecraftServer server = entity.level.getServer();
             if (server != null) {
                 ServerLevel overworld = server.getLevel(Level.OVERWORLD);
                 entity.setPortalCooldown();
-                BlockPos spawnPoint;
+                ServerLevel targetLevel = overworld;
+                Vec3 target = null;
                 if (entity instanceof ServerPlayer player && player.getRespawnPosition() != null) {
-                    spawnPoint = player.getRespawnPosition();
-                } else {
-                    spawnPoint = overworld.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, overworld.getSharedSpawnPos());
+                    ServerLevel respawnLevel = server.getLevel(player.getRespawnDimension());
+                    if (respawnLevel != null) {
+                        Optional<Vec3> respawnPos = Player.findRespawnPositionAndUseSpawnBlock(respawnLevel, player.getRespawnPosition(), player.getRespawnAngle(), player.isRespawnForced(), true);
+                        if (respawnPos.isPresent()) {
+                            targetLevel = respawnLevel;
+                            target = respawnPos.get();
+                        }
+                    }
                 }
-                ModDimensions.changeDimension(entity, overworld, new PortalInfo(new Vec3(spawnPoint.getX() + 0.5, spawnPoint.getY(), spawnPoint.getZ() + 0.5), entity.getDeltaMovement(), entity.getYRot(), entity.getXRot()));
+                if (target == null) {
+                    BlockPos spawnPoint = overworld.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, overworld.getSharedSpawnPos());
+                    target = new Vec3(spawnPoint.getX() + 0.5, spawnPoint.getY(), spawnPoint.getZ() + 0.5);
+                }
+                ModDimensions.changeDimension(entity, targetLevel, new PortalInfo(target, entity.getDeltaMovement(), entity.getYRot(), entity.getXRot()));
             }
         }
     }

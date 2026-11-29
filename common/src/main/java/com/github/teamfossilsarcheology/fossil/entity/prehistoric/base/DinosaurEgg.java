@@ -128,7 +128,11 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
         //TODO: Maybe add particles for too hot and too cold (snowflake, fire?)
         if (getHatchingTime() >= getTotalHatchingTime() && !level.isClientSide) {
             Player player = level.getNearestPlayer(this, 16);
-            hatchEgg(level, getX(), getY(), getZ(), (ServerPlayer) player, getPrehistoricEntityInfo(), true);
+            if (player != null) {
+                hatchEgg(level, getX(), getY(), getZ(), (ServerPlayer) player, getPrehistoricEntityInfo(), true);
+            } else {
+                hatchEgg(level, getX(), getY(), getZ(), null, getPrehistoricEntityInfo(), true);
+            }
             ItemParticleOption particle = new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(getPrehistoricEntityInfo().eggItem));
             for (int i = 0; i < 4; i++) {
                 double x = getX() + (random.nextFloat() - 0.5) * getBbWidth();

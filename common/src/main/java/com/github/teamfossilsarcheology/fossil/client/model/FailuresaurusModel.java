@@ -26,16 +26,16 @@ public class FailuresaurusModel extends AnimatedGeoModel<Failuresaurus> {
 
     @Override
     public ResourceLocation getModelLocation(Failuresaurus failuresaurus) {
-        return modelLocations.get(failuresaurus.getVariant());
+        return modelLocations.getOrDefault(failuresaurus.getVariant(), modelLocations.get(Failuresaurus.Variant.DODO.name()));
     }
 
     @Override
     public ResourceLocation getTextureLocation(Failuresaurus failuresaurus) {
-        return textureLocations.get(failuresaurus.getVariant());
+        return textureLocations.getOrDefault(failuresaurus.getVariant(), modelLocations.get(Failuresaurus.Variant.DODO.name()));
     }
 
     @Override
     public ResourceLocation getAnimationFileLocation(Failuresaurus failuresaurus) {
-        return animationLocations.get(failuresaurus.getVariant());
+        return animationLocations.getOrDefault(failuresaurus.getVariant(), modelLocations.get(Failuresaurus.Variant.DODO.name()));
     }
 }

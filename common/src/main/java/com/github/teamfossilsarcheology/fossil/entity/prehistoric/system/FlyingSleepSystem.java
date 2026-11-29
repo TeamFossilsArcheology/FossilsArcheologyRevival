@@ -37,9 +37,18 @@ public class FlyingSleepSystem extends SleepSystem {
                     trySleepingOrLanding();
                 }
             }
-        } else if (nextTryTick == mob.level.getGameTime()) {
-            trySleepingOrLanding();
+        } else if (mob.level.getGameTime() >= nextTryTick) {
+            if (wantsToSleep() && canSleep()) {
+                trySleepingOrLanding();
+            } else {
+                cancelLanding();
+            }
         }
+    }
+
+    private void cancelLanding() {
+        nextTryTick = -1;
+        landingPos = null;
     }
 
     private void trySleepingOrLanding() {
@@ -74,6 +83,9 @@ public class FlyingSleepSystem extends SleepSystem {
     @Override
     public void serverTick() {
         super.serverTick();
+        if (landingPos != null && mob.tickCount % 20 == 0 && !(wantsToSleep() && canSleep())) {
+            cancelLanding();
+        }
         if (landingPos != null) {
             if (mob.isFlying()) {
                 mob.moveTo(Vec3.atCenterOf(landingPos), true, true);

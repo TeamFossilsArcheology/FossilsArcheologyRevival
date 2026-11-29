@@ -35,6 +35,11 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
         }
         final float partial = animationEvent.getPartialTick();
         MolangParser molangParser = GeckoLibCache.getInstance().parser;
+        molangParser.setValue("rider_rot_x", () -> 0);
+        molangParser.setValue("rider_rot_z", () -> 0);
+        molangParser.setValue("head_delta_y", () -> 0);
+        molangParser.setValue("tail_delta_y", () -> 0);
+        molangParser.setValue("rotation_slowdown", () -> 1);
         if (animatable instanceof PrehistoricSwimming && animatable.isInWater()) {
             IBone root = getAnimationProcessor().getBone("pitch_root");
             if (root != null) {
@@ -58,10 +63,6 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
             float deltaTail = -Util.clampedMap(ridingSystem.getTailRotationDelta(partial), maxRotation - 5, 1);
             molangParser.setValue("tail_delta_y", () -> deltaTail);
             molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
-        } else {
-            molangParser.setValue("head_delta_y", () -> 0);
-            molangParser.setValue("tail_delta_y", () -> 0);
-            molangParser.setValue("rotation_slowdown", () -> 1);
         }
         super.setCustomAnimations(animatable, instanceId, animationEvent);
     }

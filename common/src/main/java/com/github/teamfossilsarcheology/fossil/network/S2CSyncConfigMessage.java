@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import dev.architectury.utils.Env;
+import dev.architectury.utils.GameInstance;
 import net.minecraft.network.FriendlyByteBuf;
 
 import java.util.HashMap;
@@ -15,6 +16,8 @@ import java.util.stream.Collectors;
 
 /**
  * Sync certain config options on server join to client. Also called when the player leaves a server world to reset overrides
+ * <p>
+ * Not applied in singleplayer or on a LAN host, where the client already uses the same config as the integrated server
  */
 public class S2CSyncConfigMessage {
     private final Map<String, Integer> ints;
@@ -47,11 +50,16 @@ public class S2CSyncConfigMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         if (contextSupplier.get().getEnvironment() == Env.SERVER) return;
-        FossilMod.LOGGER.info("Received config from the server: {}", ints.entrySet().stream().map(entry -> entry.getKey() + ": " + entry.getValue()).collect(Collectors.joining(", ", "{", "}")));
-        FossilMod.LOGGER.info("Received config from the server: {}", bools.entrySet().stream().map(entry -> entry.getKey() + ": " + entry.getValue()).collect(Collectors.joining(", ", "{", "}")));
-        FossilMod.LOGGER.info("Received config from the server: {flightAllowed: {}}", flightAllowed);
-        FossilConfig.overrideEntries(ints, bools);
-        PrehistoricFlying.setClientFlightAllowed(flightAllowed);
+        contextSupplier.get().queue(() -> {
+            PrehistoricFlying.setClientFlightAllowed(flightAllowed);
+            FossilMod.LOGGER.info("Received config from the server: {flightAllowed: {}}", flightAllowed);
+            if (GameInstance.getServer() != null) {
+                return;
+            }
+            FossilMod.LOGGER.info("Received config from the server: {}", ints.entrySet().stream().map(entry -> entry.getKey() + ": " + entry.getValue()).collect(Collectors.joining(", ", "{", "}")));
+            FossilMod.LOGGER.info("Received config from the server: {}", bools.entrySet().stream().map(entry -> entry.getKey() + ": " + entry.getValue()).collect(Collectors.joining(", ", "{", "}")));
+            FossilConfig.overrideEntries(ints, bools);
+        });
     }
 
     public static void register(NetworkChannel channel) {

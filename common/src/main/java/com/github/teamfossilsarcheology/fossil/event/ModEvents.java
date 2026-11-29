@@ -147,7 +147,7 @@ public class ModEvents {
             return EventResult.pass();
         }
         if (entity instanceof Player player) {
-            if (player.isCreative() || serverLevel.getServer().getProfilePermissions(player.getGameProfile()) < serverLevel.getServer().getOperatorUserPermissionLevel()) {
+            if (player.isCreative() || serverLevel.getServer().getProfilePermissions(player.getGameProfile()) >= serverLevel.getServer().getOperatorUserPermissionLevel()) {
                 return EventResult.pass();
             }
             player.displayClientMessage(ANU_BREAK_BLOCK, true);

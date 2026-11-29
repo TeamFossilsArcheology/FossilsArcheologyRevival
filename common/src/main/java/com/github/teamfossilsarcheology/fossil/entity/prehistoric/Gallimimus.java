@@ -59,6 +59,9 @@ public class Gallimimus extends PrehistoricFlocking {
 
     @Override
     public PrehistoricEntityInfoAI.Response aiResponseType() {
+        if (isBaby() || isFleeing()) {
+            return PrehistoricEntityInfoAI.Response.SCARED;
+        }
         if (hasGroupLeader()) {
             return groupLeader.aiResponseType();
         }

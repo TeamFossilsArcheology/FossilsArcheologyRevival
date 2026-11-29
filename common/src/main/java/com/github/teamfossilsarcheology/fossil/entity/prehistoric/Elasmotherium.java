@@ -19,6 +19,8 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -93,6 +95,15 @@ public class Elasmotherium extends Prehistoric implements PrehistoricShearable {
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.ELASMOTHERIUM;
+    }
+
+    @Override
+    public void aiStep() {
+        boolean tooWarm = !level.isClientSide && level.getBiome(blockPosition()).value().shouldSnowGolemBurn(blockPosition());
+        if (tooWarm && getEffect(MobEffects.WEAKNESS) == null && !isSheared()) {
+            addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
+        }
+        super.aiStep();
     }
 
     @Override

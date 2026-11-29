@@ -104,9 +104,14 @@ public class Mammoth extends PrehistoricFlocking implements PrehistoricShearable
     }
 
     @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+    }
+
+    @Override
     public void aiStep() {
-        boolean tooWarm = level.getBiome(blockPosition()).value().shouldSnowGolemBurn(blockPosition());
-        if (tooWarm && getEffect(MobEffects.WEAKNESS) != null && !isSheared()) {
+        boolean tooWarm = !level.isClientSide && level.getBiome(blockPosition()).value().shouldSnowGolemBurn(blockPosition());
+        if (tooWarm && getEffect(MobEffects.WEAKNESS) == null && !isSheared()) {
             addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
         }
         super.aiStep();

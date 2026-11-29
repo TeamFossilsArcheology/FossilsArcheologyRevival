@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 
+import com.github.teamfossilsarcheology.fossil.client.OptionalTextureLoader;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.layers.HeadLayer;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -33,6 +34,10 @@ import java.util.function.Function;
  */
 public class SleepingGeoRenderer<T extends Prehistoric> extends PrehistoricGeoRenderer<T> {
     private static final Map<GeoModel, Triple<List<GeoBone>, Float, Float>> MODEL_HEAD_CACHE = new Object2ObjectOpenHashMap<>();
+
+    static {
+        OptionalTextureLoader.INSTANCE.listen(loader -> MODEL_HEAD_CACHE.clear());
+    }
 
     /**
      * @param model     the file model name (including extension)

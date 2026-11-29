@@ -81,7 +81,7 @@ public class Megaloceros extends Prehistoric {
 
     @Override
     public PrehistoricEntityInfoAI.Response aiResponseType() {
-        return getGender() == Gender.MALE && !isBaby() ? PrehistoricEntityInfoAI.Response.TERRITORIAL : PrehistoricEntityInfoAI.Response.SCARED;
+        return getGender() == Gender.MALE && !isBaby() && !isFleeing() ? PrehistoricEntityInfoAI.Response.TERRITORIAL : PrehistoricEntityInfoAI.Response.SCARED;
     }
 
     @Nullable
