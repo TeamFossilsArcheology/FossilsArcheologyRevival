@@ -29,7 +29,7 @@ public class FriendlyPiglinTrigger extends SimpleCriterionTrigger<FriendlyPiglin
         private final boolean tamed;
 
         public TriggerInstance(ResourceLocation resourceLocation, EntityPredicate.Composite player, boolean tamed) {
-            super(resourceLocation, EntityPredicate.Composite.ANY);
+            super(resourceLocation, player);
             this.tamed = tamed;
         }
 
@@ -37,7 +37,7 @@ public class FriendlyPiglinTrigger extends SimpleCriterionTrigger<FriendlyPiglin
         public @NotNull JsonObject serializeToJson(SerializationContext context) {
             JsonObject jsonObject = super.serializeToJson(context);
             jsonObject.addProperty("tamed", tamed);
-            return super.serializeToJson(context);
+            return jsonObject;
         }
 
         public static TriggerInstance tamed() {

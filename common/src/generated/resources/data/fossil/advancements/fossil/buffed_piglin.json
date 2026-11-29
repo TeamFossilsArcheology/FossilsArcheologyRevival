@@ -19,7 +19,9 @@
   "criteria": {
     "requirement": {
       "trigger": "fossil:friendly_piglin_interaction",
-      "conditions": {}
+      "conditions": {
+        "tamed": false
+      }
     }
   },
   "requirements": [
