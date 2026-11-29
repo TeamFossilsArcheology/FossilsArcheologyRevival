@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_megalograptus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:megalograptus_dna",
+      "weight": 100.0
+    }
+  ]
+}

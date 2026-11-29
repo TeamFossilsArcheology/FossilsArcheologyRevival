@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_megalodon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:megalodon_dna",
+      "weight": 100.0
+    }
+  ]
+}

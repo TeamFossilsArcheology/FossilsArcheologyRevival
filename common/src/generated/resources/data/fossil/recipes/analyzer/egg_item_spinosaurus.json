@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_spinosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:spinosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

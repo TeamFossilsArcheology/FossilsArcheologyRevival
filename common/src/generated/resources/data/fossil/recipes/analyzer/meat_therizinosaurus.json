@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_therizinosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:therizinosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

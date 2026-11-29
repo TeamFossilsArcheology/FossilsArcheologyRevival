@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_dimetrodon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:dimetrodon_dna",
+      "weight": 100.0
+    }
+  ]
+}

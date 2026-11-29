@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_aquilolamna"
+  },
+  "outputs": [
+    {
+      "item": "fossil:aquilolamna_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_alligator_gar"
+  },
+  "outputs": [
+    {
+      "item": "fossil:alligator_gar_dna",
+      "weight": 100.0
+    }
+  ]
+}

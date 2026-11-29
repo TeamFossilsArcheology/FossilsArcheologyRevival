@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_quetzalcoatlus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:quetzalcoatlus_dna",
+      "weight": 100.0
+    }
+  ]
+}

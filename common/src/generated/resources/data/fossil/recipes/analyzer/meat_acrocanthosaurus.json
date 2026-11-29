@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_acrocanthosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:acrocanthosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

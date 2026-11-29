@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:syringe_polar_bear"
+  },
+  "outputs": [
+    {
+      "item": "fossil:polar_bear_dna",
+      "weight": 100.0
+    }
+  ]
+}

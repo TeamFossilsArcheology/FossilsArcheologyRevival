@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_confuciusornis"
+  },
+  "outputs": [
+    {
+      "item": "fossil:confuciusornis_dna",
+      "weight": 100.0
+    }
+  ]
+}

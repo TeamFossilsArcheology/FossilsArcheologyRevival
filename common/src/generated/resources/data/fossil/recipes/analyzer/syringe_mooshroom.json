@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:syringe_mooshroom"
+  },
+  "outputs": [
+    {
+      "item": "fossil:mooshroom_dna",
+      "weight": 100.0
+    }
+  ]
+}
