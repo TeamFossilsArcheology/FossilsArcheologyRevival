@@ -7,7 +7,6 @@ import com.github.teamfossilsarcheology.fossil.client.gui.SifterScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.WorktableScreen;
 import com.github.teamfossilsarcheology.fossil.item.ModTabs;
 import com.github.teamfossilsarcheology.fossil.recipe.*;
-import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
@@ -16,7 +15,6 @@ import me.shedaniel.rei.api.client.registry.screen.ExclusionZones;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
@@ -63,23 +61,5 @@ public class FossilREIClientPlugin implements REIClientPlugin {
         registry.registerRecipeFiller(CultureVatRecipe.class, ModRecipes.CULTURE_VAT_TYPE.get(), recipe -> new CultureVatDisplay(recipe, recipeManager));
         registry.registerRecipeFiller(AnalyzerRecipe.class, ModRecipes.ANALYZER_TYPE.get(), AnalyzerDisplay::new);
         registry.registerRecipeFiller(SifterRecipe.class, ModRecipes.SIFTER_TYPE.get(), SifterDisplay::new);
-        registry.registerFiller(AnalyzerTagRecipe.class, AnalyzerDisplay::new);
-
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.SKULL_BONES)
-                .addOutput(Items.BONE_MEAL, 25)
-                .addOutput(Items.BONE, 30)
-                .addOutput(ModItemTags.BONES_DNA, 45).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.UNIQUE_BONES)
-                .addOutput(Items.BONE_MEAL, 25)
-                .addOutput(Items.BONE, 30)
-                .addOutput(ModItemTags.BONES_DNA, 45).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.UNCOOKED_MEAT)
-                .addOutput(ModItemTags.MEAT_DNA, 100).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.DINO_EGGS)
-                .addOutput(ModItemTags.DINO_DNA, 100).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.FISH_EGGS)
-                .addOutput(ModItemTags.FISH_DNA, 100).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.EMBRYOS)
-                .addOutput(ModItemTags.EMBRYO_DNA, 100).build());
     }
 }
