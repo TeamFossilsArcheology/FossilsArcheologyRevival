@@ -13,35 +13,17 @@ import com.github.teamfossilsarcheology.fossil.network.S2CMammalCapMessage;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 
 public class ModCapabilitiesImpl {
-    private static final ConcurrentMap<Animal, LazyOptional<IMammalCap>> cachedMammals = new ConcurrentHashMap<>();
-    private static final ConcurrentMap<Player, LazyOptional<IFirstHatchCap>> cachedPlayers = new ConcurrentHashMap<>();
-
     public static Optional<IMammalCap> getMammalCap(Animal animal) {
-        LazyOptional<IMammalCap> cap = cachedMammals.get(animal);
-        if (cap == null) {
-            cap = animal.getCapability(MammalCapProvider.MAMMAL_CAPABILITY);
-            cachedMammals.put(animal, cap);
-            cap.addListener(optional -> cachedMammals.remove(animal));
-        }
-        return cap.resolve();
+        return animal.getCapability(MammalCapProvider.MAMMAL_CAPABILITY).resolve();
     }
 
     public static Optional<IFirstHatchCap> getFirstHatchCap(Player player) {
-        LazyOptional<IFirstHatchCap> cap = cachedPlayers.get(player);
-        if (cap == null) {
-            cap = player.getCapability(FirstHatchCapProvider.FIRST_HATCH_CAPABILITY);
-            cachedPlayers.put(player, cap);
-            cap.addListener(optional -> cachedPlayers.remove(player));
-        }
-        return cap.resolve();
+        return player.getCapability(FirstHatchCapProvider.FIRST_HATCH_CAPABILITY).resolve();
     }
 
     public static boolean hasEmbryo(Animal animal) {

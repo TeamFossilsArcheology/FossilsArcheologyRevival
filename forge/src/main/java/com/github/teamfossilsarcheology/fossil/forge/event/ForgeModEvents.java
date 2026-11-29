@@ -110,7 +110,6 @@ public class ForgeModEvents {
             event.addCapability(MammalCapProvider.IDENTIFIER, mammalProvider);
         } else if (event.getObject() instanceof Player) {
             FirstHatchCapProvider playerProvider = new FirstHatchCapProvider();
-            event.addListener(playerProvider::invalidate);
             event.addCapability(FirstHatchCapProvider.IDENTIFIER, playerProvider);
         }
     }
