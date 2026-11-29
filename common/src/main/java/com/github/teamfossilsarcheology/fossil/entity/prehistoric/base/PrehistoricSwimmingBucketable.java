@@ -125,12 +125,17 @@ public abstract class PrehistoricSwimmingBucketable extends PrehistoricSwimming 
         ListTag saved = tag.getList("Variants", Tag.TAG_COMPOUND);
         allVariants.clear();
         for (Tag savedTag : saved) {
-            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse((CompoundTag) savedTag);
-            String variantId = tag.getString("VariantId");
+            CompoundTag variantTag = (CompoundTag) savedTag;
+            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse(variantTag);
+            if (type == null) {
+                continue;
+            }
+            String variantId = variantTag.getString("VariantId");
             if (variants().containsKey(variantId)) {
-                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load((CompoundTag) savedTag), variants().get(variantId)));
+                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load(variantTag), variants().get(variantId)));
             }
         }
+        refreshVariant();
     }
 
     @Override

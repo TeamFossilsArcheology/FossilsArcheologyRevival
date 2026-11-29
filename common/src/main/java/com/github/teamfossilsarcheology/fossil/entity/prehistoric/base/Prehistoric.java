@@ -400,10 +400,14 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         ListTag saved = compound.getList("Variants", Tag.TAG_COMPOUND);
         allVariants.clear();
         for (Tag savedTag : saved) {
-            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse((CompoundTag) savedTag);
-            String variantId = compound.getString("VariantId");
+            CompoundTag tag = (CompoundTag) savedTag;
+            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse(tag);
+            if (type == null) {
+                continue;
+            }
+            String variantId = tag.getString("VariantId");
             if (variants().containsKey(variantId)) {
-                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load((CompoundTag) savedTag), variants().get(variantId)));
+                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load(tag), variants().get(variantId)));
             }
         }
     }
@@ -425,7 +429,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 break;
             }
         }
-        VariantRegistry.getHighestPriority(allVariants).ifPresent(variant -> setVariantId(variant.getVariantId()));
+        refreshVariant();
         if (!level.isClientSide && compound.contains("Width", Tag.TAG_FLOAT) && compound.contains("Height", Tag.TAG_FLOAT)) {
             //Collision checks are not possible while loading. Restore the exact bounding box the mob was saved with
             //and let the normal growth logic in refreshDimensions handle the rest after the first tick
@@ -1259,6 +1263,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         entityData.set(DATA_VARIANT, variant);
     }
 
+    protected void refreshVariant() {
+        VariantRegistry.getHighestPriority(allVariants).ifPresent(variant -> setVariantId(variant.getVariantId()));
+    }
+
     private void clearVariant(VariantRegistry.RegistryObject<?> type) {
         if (allVariants.containsKey(type)) {
             String removedVariant = allVariants.get(type).variant().getVariantId();
@@ -1500,7 +1508,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             if (!level.isClientSide) {
                 jumping = false;
                 getNavigation().stop();
-                setCurrentOrder(OrderType.values()[(getCurrentOrder().ordinal() + 1) % 3]);
+                setCurrentOrder(OrderType.values()[(getCurrentOrder().ordinal() + 1) % OrderType.values().length]);
                 sendOrderMessage(getCurrentOrder());
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
