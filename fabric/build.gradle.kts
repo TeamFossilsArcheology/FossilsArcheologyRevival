@@ -158,7 +158,7 @@ javaComponent.withVariantsFromConfiguration(configurations["shadowRuntimeElement
 }
 
 modrinth {
-    token = "${project.property("MODRINTH_TOKEN") ?: "no value"}"
+    token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
     projectId = "IJY7IqPP"
     versionNumber.set("$minecraftVersion-$modVersion-${project.name}")
     versionType.set("release")

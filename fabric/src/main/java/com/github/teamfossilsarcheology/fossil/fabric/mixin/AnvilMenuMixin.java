@@ -32,11 +32,15 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
             Map<Enchantment, Integer> rightEnchanments = EnchantmentHelper.getEnchantments(right);
             for (Map.Entry<Enchantment, Integer> entry : map.entrySet()) {
                 Enchantment enchantment = entry.getKey();
-                if (leftEnchantments.containsKey(enchantment) && rightEnchanments.containsKey(enchantment)) {
-                    int max = enchantment.getMaxLevel();
-                    if (leftEnchantments.get(enchantment) == max && rightEnchanments.get(enchantment) == max) {
-                        map.put(enchantment, max + 1);
-                    }
+                int leftLevel = leftEnchantments.getOrDefault(enchantment, 0);
+                int rightLevel = rightEnchanments.getOrDefault(enchantment, 0);
+                int max = enchantment.getMaxLevel();
+                int level = Math.max(leftLevel, rightLevel);
+                if (leftLevel == max && rightLevel == max) {
+                    level = max + 1;
+                }
+                if (level > entry.getValue()) {
+                    entry.setValue(level);
                 }
             }
         }

@@ -45,8 +45,9 @@
     "fossil_fabric.mixins.json"
   ],
   "depends": {
+    "fabricloader": ">=0.16.5",
     "fabric": "*",
-    "minecraft": ">=${minecraftVersion}",
+    "minecraft": "~${minecraftVersion}",
     "architectury": ">=${architecturyFabricMin}",
     "geckolib3": ">=${geckolibFabricMin}",
     "terrablender": ">=${terrablenderMin}",
