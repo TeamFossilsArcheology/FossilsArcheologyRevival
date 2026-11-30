@@ -7,44 +7,34 @@
         0.33
       ]
     },
-    "animation.megalania.attack_2": {
-      "animation_length": 1.5,
-      "action_delay": [
-        0.33
-      ]
-    },
     "animation.megalania.eat": {
+      "animation_length": 1.5
+    },
+    "animation.megalania.swim": {
+      "loop": true,
+      "animation_length": 2.0408
+    },
+    "animation.megalania.grab": {
       "animation_length": 1.5
     },
     "animation.megalania.idle": {
       "loop": true,
-      "animation_length": 8
+      "animation_length": 4
     },
     "animation.megalania.ride_rotation": {
       "loop": true
     },
     "animation.megalania.run": {
       "loop": true,
-      "animation_length": 1.05
+      "animation_length": 0.89
     },
     "animation.megalania.sleep": {
       "loop": true,
       "animation_length": 3
     },
-    "animation.megalania.swim": {
-      "loop": true,
-      "animation_length": 2.0408
-    },
-    "animation.megalania.tongueflick": {
-      "animation_length": 1.6667
-    },
     "animation.megalania.walk": {
       "loop": true,
-      "animation_length": 1.5
-    },
-    "animation.megalania.!walk": {
-      "loop": true,
-      "animation_length": 1.5
+      "animation_length": 1.67
     }
   }
 }

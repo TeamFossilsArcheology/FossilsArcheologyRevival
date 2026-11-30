@@ -557,10 +557,10 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         //If there is no direct path to all the targets we instead look for the one farthest away
         BlockHitResult furthest = null;
         double distance = 5;
-        for (int i = 1; i < results.length; i++) {
-            double g = position().distanceTo(results[i].getLocation());
+        for (BlockHitResult result : results) {
+            double g = position().distanceTo(result.getLocation());
             if (g > distance) {
-                furthest = results[i];
+                furthest = result;
                 distance = g;
             }
         }

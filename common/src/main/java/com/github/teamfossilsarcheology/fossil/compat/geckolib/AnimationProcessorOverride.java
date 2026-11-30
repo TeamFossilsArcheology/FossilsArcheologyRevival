@@ -64,7 +64,6 @@ public class AnimationProcessorOverride {
                 }
                 //FA: Used to store the next bone snapshot but only the initialSnapshot(for rotations) + the anim values for this specific controller
                 //FA: These are then used during transition to have only
-                //TODO: Still quite a lot of edge cases around transitions. For example: controller A stops playing but most of the rotation was in that snapshot. A proper rework should probably split up additive animations and transition targets
                 BoneSnapshot transitionSnapshot = pause.getTransitionSnapshot().get(bone.getName());
                 // Loop through every single bone and lerp each property
                 BoneAnimationQueue boneAnimation = controller.getBoneAnimationQueues().get(bone.getName());

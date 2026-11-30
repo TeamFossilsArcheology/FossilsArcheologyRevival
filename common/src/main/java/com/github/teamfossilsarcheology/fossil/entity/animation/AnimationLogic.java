@@ -41,6 +41,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     private final Map<String, ActiveAnimationInfo> nextAnimations = new Object2ObjectOpenHashMap<>();
     private double moveSpeed;
     private double prevMoveSpeed;
+    private double smoothSpeed;
     protected final T entity;
 
     public AnimationLogic(T entity) {
@@ -61,6 +62,12 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         moveSpeed += (rawSpeed - moveSpeed) * (rawSpeed > moveSpeed ? 0.5 : 0.25);
         if (moveSpeed < 0.01) {
             moveSpeed = 0;
+        }
+        if (moveSpeed == 0) {
+            smoothSpeed = 0;
+        } else {
+            //Drops faster than it rises, so that the sprint animation doesn't keep playing in slow motion after slowing down
+            smoothSpeed += (rawSpeed - smoothSpeed) * (rawSpeed > smoothSpeed ? 0.2 : 0.35);
         }
     }
 
@@ -139,7 +146,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * @return the animation info if it was successfully added or {@code null}
      */
     public ActiveAnimationInfo addActiveAnimation(String controller, AnimationCategory category) {
-        return addActiveAnimation(controller, entity.getAnimation(category).animation, category, false);
+        return addActiveAnimation(controller, category, false);
     }
 
     /**
@@ -151,7 +158,8 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * @return the animation info if it was successfully added or {@code null}
      */
     public ActiveAnimationInfo addActiveAnimation(String controller, AnimationCategory category, boolean keepActive) {
-        return addActiveAnimation(controller, entity.getAnimation(category).animation, category, keepActive);
+        var animationInfo = entity.getAnimation(category);
+        return addActiveAnimation(controller, animationInfo != null ? animationInfo.animation : null, category, keepActive);
     }
 
     /**
@@ -336,11 +344,15 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         double animationSpeed = scaleMult;
         //the deltaMovement of the animation should match the mobs deltaMovement
         double mobSpeed = getMoveSpeed(event.getPartialTick());
+        //TODO: Bugged: Megalania, PAchycep, protocer
+
+        double smoothedSpeed = smoothSpeed;
         if (!entity.isVehicle()) {
             //Limit mobSpeed to the mobs maximum natural movement speed
             //TODO: Maybe figure out what the riding limit could be
-            double maxSpeed = entity.getAttributeValue(Attributes.MOVEMENT_SPEED) * event.getAnimatable().attributes().sprintMod();
-            mobSpeed = Math.min(Util.attributeToSpeed(maxSpeed), mobSpeed);
+            double maxSpeed = Util.attributeToSpeed(entity.getAttributeValue(Attributes.MOVEMENT_SPEED) * event.getAnimatable().attributes().sprintMod());
+            mobSpeed = Math.min(maxSpeed, mobSpeed);
+            smoothedSpeed = Math.min(maxSpeed, smoothedSpeed);
         }
         //All animations were done for a specific movespeed -> Slow down animation if mobSpeed is slower than that speed
         if (walkAnim.blocksPerSecond > 0) {
@@ -351,6 +363,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
             animationSpeed = 1;
         } else {
+            double smoothedAnimationSpeed = walkAnim.blocksPerSecond > 0 ? scaleMult * smoothedSpeed / walkAnim.blocksPerSecond : 0;
             boolean useSprint;
             Optional<ActiveAnimationInfo> current = getActiveAnimation(controller.getName());
             if (!canSprint) {
@@ -358,9 +371,9 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             } else if (entity.isSprinting()) {
                 useSprint = true;
             } else if (current.isPresent() && current.get().category() == AnimationCategory.SPRINT) {
-                useSprint = animationSpeed > 2.65;
+                useSprint = smoothedAnimationSpeed > 2.5;
             } else {
-                useSprint = animationSpeed > 2.75;
+                useSprint = smoothedAnimationSpeed > 2.75;
             }
             if (useSprint) {
                 //Choose sprint
