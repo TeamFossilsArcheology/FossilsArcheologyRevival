@@ -362,7 +362,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     .addOutput(Items.MUTTON, 15)
                     .addOutput(Items.BEEF, 15)
                     .addOutput(Items.PORKCHOP, 15)
-                    .addOutput(Items.CHICKEN, 15)
+                    .addOutput(Items.RABBIT, 15)
                     .addOutput(TAR_FOSSIL.get(), 20);
             for (EntityInfo info : tarFossilEntityList) {
                 frozenMeat.addOutput(info.dnaItem(), tarFossilDNAChance);

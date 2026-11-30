@@ -82,7 +82,13 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
         setAge(compound.getInt("Age"));
-        entityData.set(INFO_TYPE, compound.getString("Type"));
+        String type = compound.getString("Type");
+        try {
+            valueOf(type);
+            entityData.set(INFO_TYPE, type);
+        } catch (IllegalArgumentException e) {
+            entityData.set(INFO_TYPE, PrehistoricEntityInfo.TRICERATOPS.name());
+        }
     }
 
     @Override

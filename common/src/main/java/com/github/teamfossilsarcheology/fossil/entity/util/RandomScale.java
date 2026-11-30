@@ -66,7 +66,7 @@ public class RandomScale {
             }
         }
         double bestEstimate = (a + b) / 2;
-        sigmaLeft = sigmaForEdge(bestEstimate, leftDensityStart, midHalfWidth);
+        sigmaLeft = sigmaForEdge(bestEstimate, leftDensityEnd, midHalfWidth);
         sigmaRight = sigmaForEdge(bestEstimate, rightDensityStart, midHalfWidth);
         double mLeft = half(bestEstimate, sigmaLeft, midHalfWidth);
         double mRight = half(bestEstimate, sigmaRight, midHalfWidth);
