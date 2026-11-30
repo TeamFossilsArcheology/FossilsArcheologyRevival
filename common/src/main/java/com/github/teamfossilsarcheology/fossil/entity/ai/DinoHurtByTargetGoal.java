@@ -15,10 +15,19 @@ public class DinoHurtByTargetGoal extends HurtByTargetGoal {
     private static final int GIVE_UP_TICKS = 200;
     private static final int PLAYER_GIVE_UP_TICKS = 400;
     private final TargetProgressTracker progressTracker;
+    private int scaredTimestamp;
 
     public DinoHurtByTargetGoal(Prehistoric dino) {
         super(dino);
         progressTracker = new TargetProgressTracker(dino, GIVE_UP_TICKS, PLAYER_GIVE_UP_TICKS);
+    }
+
+    @Override
+    public boolean canUse() {
+        if (((Prehistoric) mob).aiResponseType() == PrehistoricEntityInfoAI.Response.SCARED && mob.getLastHurtByMobTimestamp() == scaredTimestamp) {
+            return false;
+        }
+        return super.canUse();
     }
 
     @Override
@@ -34,6 +43,7 @@ public class DinoHurtByTargetGoal extends HurtByTargetGoal {
     public void start() {
         progressTracker.reset();
         if (((Prehistoric) mob).aiResponseType() == PrehistoricEntityInfoAI.Response.SCARED) {
+            scaredTimestamp = mob.getLastHurtByMobTimestamp();
             alertOthers();
             stop();
         } else {

@@ -29,6 +29,9 @@ public class GrabMeleeAttackGoal extends DelayedAttackGoal<PrehistoricSwimming> 
         if (attackTarget == null || attackTarget.isRemoved() || mob.getCurrentOrder() == OrderType.STAY) {
             return false;
         }
+        if (attackType != GRAB && mob.getTarget() != attackTarget) {
+            return false;
+        }
         if (attackType == GRAB && (!mob.isDoingGrabAttack() || !mob.hasPassenger(attackTarget))) {
             attackEndTick = mob.level.getGameTime() + 20;
             return false;
@@ -74,6 +77,10 @@ public class GrabMeleeAttackGoal extends DelayedAttackGoal<PrehistoricSwimming> 
             if (inRange && attackDamageTick > 0 && currentTime >= attackDamageTick) {
                 mob.attackTarget(enemy);
                 mob.destroyBoat(enemy);
+                attackDamageTick = -1;
+                attackType = -1;
+            } else if (currentTime > attackEndTick) {
+                //If the target left the range before the attack hit
                 attackDamageTick = -1;
                 attackType = -1;
             }

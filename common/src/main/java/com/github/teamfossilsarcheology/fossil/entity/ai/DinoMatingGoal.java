@@ -23,6 +23,7 @@ public class DinoMatingGoal extends Goal {
     private final Prehistoric male;
     private final StuckTracker stuckTracker;
     private final IntSet avoidCache = new IntOpenHashSet();
+    private int nextSearchTick;
     private int clearCacheTick;
     private Prehistoric female;
     private int tryTicks;
@@ -46,6 +47,10 @@ public class DinoMatingGoal extends Goal {
         if (male.getGender() != Gender.MALE || !male.isAdult() || male.getMatingCooldown() > 0 || male.moodSystem.getMood() <= 50) {
             return false;
         }
+        if (male.tickCount < nextSearchTick) {
+            return false;
+        }
+        nextSearchTick = male.tickCount + 40 + male.getRandom().nextInt(40);
         List<? extends Prehistoric> sameTypes = male.getNearbySpeciesMembers(64);
         if (sameTypes.size() + 1 >= male.data().maxPopulation()) {
             male.setMatingCooldown(male.getRandom().nextInt(5000) + 5000);

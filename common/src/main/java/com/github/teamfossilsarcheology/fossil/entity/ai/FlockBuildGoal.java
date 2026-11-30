@@ -14,9 +14,15 @@ public class FlockBuildGoal extends Goal {
         this.entity = entity;
     }
 
+    private int nextSearchTick;
+
     @Override
     public boolean canUse() {
-        return !entity.isGroupLeader();
+        if (entity.isGroupLeader() || entity.tickCount < nextSearchTick) {
+            return false;
+        }
+        nextSearchTick = entity.tickCount + 60 + entity.getRandom().nextInt(60);
+        return true;
     }
 
     @Override

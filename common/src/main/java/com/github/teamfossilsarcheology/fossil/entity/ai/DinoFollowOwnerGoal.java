@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.entity.ai;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.OrderType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
@@ -130,6 +131,9 @@ public class DinoFollowOwnerGoal extends Goal {
         AABB targetBox = dino.getBoundingBox().move(teleportPos.getX() + 0.5 - dino.getX(), teleportPos.getY() - dino.getY(), teleportPos.getZ() + 0.5 - dino.getZ());
         if (type == BlockPathTypes.WATER && dino.getPathfindingMalus(type) == 0) {
             return level.noCollision(dino, targetBox);
+        }
+        if (dino instanceof SwimmingAnimal swimmingAnimal && !swimmingAnimal.isAmphibious()) {
+            return false;
         }
         if (type != BlockPathTypes.WALKABLE) {
             return false;
