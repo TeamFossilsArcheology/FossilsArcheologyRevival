@@ -41,7 +41,6 @@ public class ProceduralBoneRotations {
             bones = BoneChains.create(modelRenderList);
             CACHE.put(modelRenderList, bones);
         }
-        //TODO: Maybe !isImmobile?
         if (!mob.isSleeping() && !mob.isWeak() && bones.head != null) {
             float headYRot = turnAnimation.getHeadYRot(partialTick);
             if (bones.necks.isEmpty()) {
@@ -71,13 +70,13 @@ public class ProceduralBoneRotations {
             return;
         }
         if (!tracker.hasRotationChanged) {
-            //Start from the model values instead of the last frame. //TODO: Test with additive animations
+            //Start from the model values instead of the last frame
             BoneSnapshot initial = bone.getInitialSnapshot();
             bone.setRotationX(initial.rotationValueX);
             bone.setRotationY(initial.rotationValueY);
             bone.setRotationZ(initial.rotationValueZ);
         }
-        bone.setRotationY(bone.getRotationY() + yRot * Mth.DEG_TO_RAD);
+        bone.setRotationY(bone.getRotationY() - yRot * Mth.DEG_TO_RAD);
         BoneSnapshot snapshot = snapshotPair.getRight();
         snapshot.rotationValueX = bone.getRotationX();
         snapshot.rotationValueY = bone.getRotationY();
