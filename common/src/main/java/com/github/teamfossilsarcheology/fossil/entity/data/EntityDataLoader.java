@@ -43,7 +43,13 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
             if (!(fileEntry.getValue() instanceof JsonObject root) || !fileEntry.getKey().getNamespace().equals(FossilMod.MOD_ID)) {
                 continue;
             }
-            Data data = GSON.fromJson(root, Data.class);
+            Data data;
+            try {
+                data = GSON.fromJson(root, Data.class);
+            } catch (RuntimeException e) {
+                FossilMod.LOGGER.error("Could not load entity data {}", fileEntry.getKey(), e);
+                continue;
+            }
             if (data.orderItem() == Items.AIR) {
                 FossilMod.LOGGER.error("Couldn't parse order item or item does not exist from {}", fileEntry.getKey());
             }

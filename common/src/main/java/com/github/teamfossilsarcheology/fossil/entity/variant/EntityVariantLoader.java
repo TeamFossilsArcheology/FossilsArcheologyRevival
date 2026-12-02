@@ -50,9 +50,13 @@ public class EntityVariantLoader extends SimpleJsonResourceReloadListener {
             //No custom value
             root.addProperty("variantId", variantId);
 
-            Variant variant = GSON.fromJson(root, Variant.class);
-            innerBuilder.putIfAbsent(entityName, ImmutableMap.builder());
-            innerBuilder.get(entityName).put(variantId, variant);
+            try {
+                Variant variant = GSON.fromJson(root, Variant.class);
+                innerBuilder.putIfAbsent(entityName, ImmutableMap.builder());
+                innerBuilder.get(entityName).put(variantId, variant);
+            } catch (RuntimeException e) {
+                FossilMod.LOGGER.error("Could not load variant {}", fileEntry.getKey(), e);
+            }
         }
         for (Map.Entry<String, ImmutableMap.Builder<String, Variant>> entry : innerBuilder.entrySet()) {
             builder.put(entry.getKey(), entry.getValue().build());

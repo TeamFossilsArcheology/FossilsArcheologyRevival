@@ -35,7 +35,11 @@ public abstract class VariantCondition {
             throw new JsonSyntaxException("Missing type entry");
         }
         String type = object.get("type").getAsString();
-        return VariantRegistry.get(type).fromJson(object);
+        var registryObject = VariantRegistry.get(type);
+        if (registryObject == null) {
+            throw new JsonSyntaxException("Unknown condition type: " + type);
+        }
+        return registryObject.fromJson(object);
     }
 
     public record WithVariant<T extends VariantCondition>(T condition, Variant variant) {

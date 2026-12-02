@@ -72,8 +72,8 @@ public record Variant(String variantId, String textureName, String renderType, b
             for (JsonElement condition : conditionArray) {
                 try {
                     conditions.add(VariantCondition.deserialize(condition.getAsJsonObject()));
-                } catch (JsonSyntaxException e) {
-                    FossilMod.LOGGER.error("Could not parse {} condition for variant {}.", condition, variantId);
+                } catch (RuntimeException e) {
+                    FossilMod.LOGGER.error("Could not parse {} condition for variant {}.", condition, variantId, e);
                 }
             }
 
