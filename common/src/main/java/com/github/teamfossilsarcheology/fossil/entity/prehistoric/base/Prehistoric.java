@@ -188,6 +188,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     @Override
+    protected @NotNull BodyRotationControl createBodyControl() {
+        return new PrehistoricBodyRotationControl(this);
+    }
+
+    @Override
     public @NotNull EntityHitboxData<Prehistoric> getEntityHitboxData() {
         return hitboxData;
     }

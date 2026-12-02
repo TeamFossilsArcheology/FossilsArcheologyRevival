@@ -44,7 +44,8 @@ public class SmoothTurningMoveControl extends MoveControl {
             } else {
                 yawVelocity = 0;
             }
-            mob.setSpeed((float) (velocityMod * speed));
+            //Mob velocity scales with speed squared (see Util#attributeToSpeed)
+            mob.setSpeed((float) (Math.sqrt(velocityMod) * speed));
             if (mob.isInWater()) {
                 mob.setSpeed(mob.getSpeed() * 2);
             }
@@ -89,8 +90,11 @@ public class SmoothTurningMoveControl extends MoveControl {
         float maxTurn = ((Prehistoric) mob).getMaxTurnDistancePerTick();
         float diff = Mth.degreesDifference(mob.getYRot(), targetYRot);
         float absDiff = Math.abs(diff);
-        float desiredVelocity = Math.copySign(maxTurn, diff);
-        yawVelocity = Mth.approach(yawVelocity, desiredVelocity, maxTurn * 0.25f);
+        float acceleration = maxTurn * 0.25f;
+        //Highest turn speed from which the mob can still slow down before overshooting the target rotation
+        float limit = Mth.sqrt(2 * acceleration * absDiff);
+        float desiredVelocity = Math.copySign(Math.min(maxTurn, limit), diff);
+        yawVelocity = Mth.approach(yawVelocity, desiredVelocity, acceleration);
         if (Math.abs(yawVelocity) > absDiff && Math.signum(yawVelocity) == Math.signum(diff)) {
             yawVelocity = diff;
         }
@@ -100,7 +104,8 @@ public class SmoothTurningMoveControl extends MoveControl {
             return 1;
         }
         //Goal: Find the arc that moves the mob from its current direction to the target and how fast can it move while following it
-        double arcRadius = distance / (2 * Mth.sin(absDiff * Mth.DEG_TO_RAD));
+
+        double arcRadius = distance / (2 * Math.sin(Math.min(absDiff, 90) * Mth.DEG_TO_RAD));
         double maxVelocity = maxTurn * Mth.DEG_TO_RAD * arcRadius;
         double velocity = Util.attributeToSpeed(speed) / 20;
         if (velocity <= 0) {
