@@ -12,6 +12,7 @@ import com.github.teamfossilsarcheology.fossil.entity.LaserPointEntity;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.ScarabBowArrow;
 import com.github.teamfossilsarcheology.fossil.entity.ai.*;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricBodyRotationControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.PrehistoricPathNavigation;
@@ -73,6 +74,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -143,6 +145,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public final AttackSystem attackSystem = registerSystem(new AttackSystem(this));
     public final StatusParticleSystem statusParticleSystem = registerSystem(new StatusParticleSystem(this));
     public final ClientRidingSystem ridingSystem;
+    public final ProceduralTurnAnimation proceduralTurnAnimation = new ProceduralTurnAnimation(this);
     private final AnimationLogic<Prehistoric> animationLogic = new AnimationLogic<>(this);
     private final InstructionSystem instructionSystem = registerSystem(new InstructionSystem(this));
     public final ResourceLocation animationLocation;
@@ -933,6 +936,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public void tick() {
         super.tick();
         if (level.isClientSide) {
+            proceduralTurnAnimation.tick();
             getAnimationLogic().clientTick();
             //Used for smooth rotation
             prevClimbTick = climbTick;
