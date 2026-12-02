@@ -4,10 +4,12 @@ import com.github.teamfossilsarcheology.fossil.client.model.PrehistoricAnimatabl
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationProcessorOverride;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import it.unimi.dsi.fastutil.ints.IntSet;
 import org.apache.commons.lang3.tuple.Pair;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -39,9 +41,26 @@ public abstract class AnimationProcessorMixin<T extends IAnimatable> {
     @Final
     private List<IBone> modelRendererList;
 
+    @Shadow
+    @Final
+    private IntSet animatedEntities;
+
+    @Unique
+    private int fossil$lastAnimatedId = Integer.MIN_VALUE;
+
+    @Inject(method = "tickAnimation", remap = false, at = @At("HEAD"))
+    private void onlySkipIfBonesUnchanged(IAnimatable entity, int uniqueID, double seekTime, AnimationEvent<T> event, MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci) {
+        if (animatedModel instanceof PrehistoricAnimatableModel<?>) {
+            if (uniqueID != fossil$lastAnimatedId) {
+                animatedEntities.remove(uniqueID);
+            }
+            fossil$lastAnimatedId = uniqueID;
+        }
+    }
+
     @Inject(method = "tickAnimation", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/core/manager/AnimationData;getAnimationControllers()Ljava/util/Map;"))
     private void tickAdditiveAnimations(IAnimatable entity, int uniqueID, double seekTime, AnimationEvent<T> event, MolangParser parser, boolean crashWhenCantFindBone, CallbackInfo ci,
-                                       @Local AnimationData manager, @Local(name = "modelTracker") Map<String, DirtyTracker> modelTracker, @Local(name = "boneSnapshots") Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
+                                        @Local AnimationData manager, @Local(name = "modelTracker") Map<String, DirtyTracker> modelTracker, @Local(name = "boneSnapshots") Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
         if (animatedModel instanceof PrehistoricAnimatableModel<?>) {
             AnimationProcessorOverride.tickAdditiveAnimations(seekTime, event, reloadAnimations, modelRendererList, parser, crashWhenCantFindBone, manager, modelTracker, boneSnapshots);
         }

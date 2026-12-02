@@ -6,7 +6,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
-import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -30,9 +29,6 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
 
     @Override
     public void setCustomAnimations(T animatable, int instanceId, AnimationEvent animationEvent) {
-        if (Minecraft.getInstance().isPaused()) {
-            return;
-        }
         final float partial = animationEvent.getPartialTick();
         MolangParser molangParser = GeckoLibCache.getInstance().parser;
         molangParser.setValue("rider_rot_x", () -> 0);

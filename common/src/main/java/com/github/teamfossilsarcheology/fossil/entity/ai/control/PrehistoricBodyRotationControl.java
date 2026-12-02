@@ -58,6 +58,10 @@ public class PrehistoricBodyRotationControl extends BodyRotationControl {
             return;
         }
         mob.yBodyRot = Mth.wrapDegrees(mob.yBodyRot + yawVelocity);
+        if (!mob.level.isClientSide) {
+            //Keep yRot in sync so that the body doesn't snap back mid-rotation once the mob starts moving
+            mob.setYRot(mob.yBodyRot);
+        }
     }
 
     private boolean isMoving2() {
