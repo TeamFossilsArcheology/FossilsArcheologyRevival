@@ -9,14 +9,14 @@ import software.bernie.geckolib3.core.snapshot.BoneSnapshot;
 import software.bernie.geckolib3.core.snapshot.DirtyTracker;
 import software.bernie.geckolib3.geo.render.built.GeoBone;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.regex.Pattern;
 
 /**
  * Applies the rotations of {@link ProceduralTurnAnimation} to the neck, head and tail bones of a model.
+ * <p>
+ * The body bones are derived from the hierarchy: The deepest bone shared by the head and tail chain is treated as the hips.
+ * Bones between the hips and the neck (e.g. upperBody, chest) follow the head
  */
 public class ProceduralBoneRotations {
     //TODO: Unify bone names across models would help here. Or maybe define the bones in data/assets
@@ -25,6 +25,9 @@ public class ProceduralBoneRotations {
     private static final Pattern HEAD = Pattern.compile("(?i)head\\d*");
     /** How much of the head rotation is applied to the actual head bone if there are neck bones */
     private static final float HEAD_SHARE = 0.4f;
+    /** How much of the head rotation is applied to the front body bones (between hips and neck) */
+    //TOOD: Check triceratops. Its legs are also an issue on riding system
+    private static final float FRONT_BODY_SHARE = 0.2f;
     //Threadsafe? Probably
     private static final Map<List<IBone>, BoneChains> CACHE = new IdentityHashMap<>();
 
@@ -43,6 +46,13 @@ public class ProceduralBoneRotations {
         }
         if (!mob.isSleeping() && !mob.isWeak() && bones.head != null) {
             float headYRot = turnAnimation.getHeadYRot(partialTick);
+            if (!bones.frontBody.isEmpty()) {
+                float frontYRot = headYRot * FRONT_BODY_SHARE / bones.frontBody.size();
+                for (IBone front : bones.frontBody) {
+                    addYRot(front, frontYRot, modelTracker, boneSnapshots);
+                }
+                headYRot *= 1 - FRONT_BODY_SHARE;
+            }
             if (bones.necks.isEmpty()) {
                 addYRot(bones.head, headYRot, modelTracker, boneSnapshots);
             } else {
@@ -85,7 +95,7 @@ public class ProceduralBoneRotations {
         tracker.hasRotationChanged = true;
     }
 
-    private record BoneChains(IBone firstBone, List<IBone> necks, IBone head, List<IBone> tail) {
+    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> tail) {
 
         private static BoneChains create(List<IBone> bones) {
             List<IBone> neck = longestChain(bones, NECK);
@@ -103,7 +113,30 @@ public class ProceduralBoneRotations {
                 //In case we have no head or a head not attached to the existing necks though idk if any of our mobs are like that
                 neck = List.of();
             }
-            return new BoneChains(bones.get(0), neck, head, longestChain(bones, TAIL));
+            List<IBone> tail = longestChain(bones, TAIL);
+            List<IBone> frontBody = List.of();
+            if (!tail.isEmpty() && (neck.isEmpty() ? head : neck.get(0)) instanceof GeoBone headStart) {
+                List<IBone> frontPath = pathFromRoot(headStart);
+                List<IBone> backPath = pathFromRoot((GeoBone) tail.get(0));
+                int shared = 0;
+                while (shared < frontPath.size() && shared < backPath.size() && frontPath.get(shared) == backPath.get(shared)) {
+                    shared++;
+                }
+                //Only if both chains share a hip bone that is neither part of the head nor the tail chain
+                if (shared > 0 && shared < frontPath.size() && shared < backPath.size()) {
+                    frontBody = List.copyOf(frontPath.subList(shared, frontPath.size() - 1));
+                }
+            }
+            return new BoneChains(bones.get(0), frontBody, neck, head, tail);
+        }
+
+        private static List<IBone> pathFromRoot(GeoBone bone) {
+            List<IBone> path = new ArrayList<>();
+            for (GeoBone current = bone; current != null; current = current.getParent()) {
+                path.add(current);
+            }
+            Collections.reverse(path);
+            return path;
         }
 
         /**
