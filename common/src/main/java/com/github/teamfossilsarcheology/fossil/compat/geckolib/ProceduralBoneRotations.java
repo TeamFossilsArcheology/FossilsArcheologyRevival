@@ -16,7 +16,8 @@ import java.util.regex.Pattern;
  * Applies the rotations of {@link ProceduralTurnAnimation} to the neck, head and tail bones of a model.
  * <p>
  * The body bones are derived from the hierarchy: The deepest bone shared by the head and tail chain is treated as the hips.
- * Bones between the hips and the neck (e.g. upperBody, chest) follow the head
+ * Bones between the hips and the neck (e.g. upperBody, chest) follow the head and bones between the hips and the tail (e.g. basin) follow the tail.
+ * The hips themselves are never rotated because the legs are often not attached to them.
  */
 public class ProceduralBoneRotations {
     //TODO: Unify bone names across models would help here. Or maybe define the bones in data/assets
@@ -26,8 +27,10 @@ public class ProceduralBoneRotations {
     /** How much of the head rotation is applied to the actual head bone if there are neck bones */
     private static final float HEAD_SHARE = 0.4f;
     /** How much of the head rotation is applied to the front body bones (between hips and neck) */
-    //TOOD: Check triceratops. Its legs are also an issue on riding system
+    //TODO: Check triceratops. Its legs are also an issue on riding system
     private static final float FRONT_BODY_SHARE = 0.2f;
+    /** How much of the tail curve is applied to the back body bones (between hips and tail) */
+    private static final float BACK_BODY_SHARE = 0.15f;
     //Threadsafe? Probably
     private static final Map<List<IBone>, BoneChains> CACHE = new IdentityHashMap<>();
 
@@ -65,11 +68,19 @@ public class ProceduralBoneRotations {
                 }
             }
         }
-        int tailCount = bones.tail.size();
-        for (int i = 0; i < tailCount; i++) {
-            float start = turnAnimation.getTailYRot((float) i / tailCount, partialTick);
-            float end = turnAnimation.getTailYRot((float) (i + 1) / tailCount, partialTick);
-            addYRot(bones.tail.get(i), end - start, modelTracker, boneSnapshots);
+        //The back body takes the start of the tail curve and the tail the rest so that the tip still ends up at the same angle
+        float tailStart = bones.backBody.isEmpty() ? 0 : BACK_BODY_SHARE;
+        addCurveYRot(bones.backBody, 0, tailStart, turnAnimation, partialTick, modelTracker, boneSnapshots);
+        addCurveYRot(bones.tail, tailStart, 1, turnAnimation, partialTick, modelTracker, boneSnapshots);
+    }
+
+    private static void addCurveYRot(List<IBone> bones, float from, float to, ProceduralTurnAnimation turnAnimation, float partialTick,
+                                     Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
+        int count = bones.size();
+        for (int i = 0; i < count; i++) {
+            float start = turnAnimation.getTailYRot(Mth.lerp((float) i / count, from, to), partialTick);
+            float end = turnAnimation.getTailYRot(Mth.lerp((float) (i + 1) / count, to, to), partialTick);
+            addYRot(bones.get(i), end - start, modelTracker, boneSnapshots);
         }
     }
 
@@ -95,7 +106,7 @@ public class ProceduralBoneRotations {
         tracker.hasRotationChanged = true;
     }
 
-    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> tail) {
+    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> backBody, List<IBone> tail) {
 
         private static BoneChains create(List<IBone> bones) {
             List<IBone> neck = longestChain(bones, NECK);
@@ -115,6 +126,7 @@ public class ProceduralBoneRotations {
             }
             List<IBone> tail = longestChain(bones, TAIL);
             List<IBone> frontBody = List.of();
+            List<IBone> backBody = List.of();
             if (!tail.isEmpty() && (neck.isEmpty() ? head : neck.get(0)) instanceof GeoBone headStart) {
                 List<IBone> frontPath = pathFromRoot(headStart);
                 List<IBone> backPath = pathFromRoot((GeoBone) tail.get(0));
@@ -125,9 +137,10 @@ public class ProceduralBoneRotations {
                 //Only if both chains share a hip bone that is neither part of the head nor the tail chain
                 if (shared > 0 && shared < frontPath.size() && shared < backPath.size()) {
                     frontBody = List.copyOf(frontPath.subList(shared, frontPath.size() - 1));
+                    backBody = List.copyOf(backPath.subList(shared, backPath.size() - 1));
                 }
             }
-            return new BoneChains(bones.get(0), frontBody, neck, head, tail);
+            return new BoneChains(bones.get(0), frontBody, neck, head, backBody, tail);
         }
 
         private static List<IBone> pathFromRoot(GeoBone bone) {
