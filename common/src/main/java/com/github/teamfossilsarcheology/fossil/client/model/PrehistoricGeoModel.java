@@ -1,10 +1,10 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -51,12 +51,13 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
         }
 
         if (animatable.getControllingPassenger() instanceof Player) {
-            ClientRidingSystem ridingSystem = animatable.ridingSystem;
+            //ProceduralTurnAnimation handles y rotation of head, neck, tail and body bones. These are for the remaining bones and z/x axes in the rotation animation
+            ProceduralTurnAnimation turnAnimation = animatable.proceduralTurnAnimation;
             float maxRotation = 45;
-            float delta = -Util.clampedMap(ridingSystem.getHeadRotationDelta(partial), maxRotation, 1);
+            //TODO: Remove most stuff from the ride_rotation, rename the rotations and add new ones to the other mobs
+            float delta = -Util.clampedMap(turnAnimation.getHeadYRot(partial), maxRotation, 1);
             molangParser.setValue("head_delta_y", () -> delta);
-            //TODO: Because tail rotations are delayed the maxRotation is never actually reached. For now just lowered it slightly
-            float deltaTail = -Util.clampedMap(ridingSystem.getTailRotationDelta(partial), maxRotation - 5, 1);
+            float deltaTail = -Util.clampedMap(turnAnimation.getTailYRot(1, partial), maxRotation, 1);
             molangParser.setValue("tail_delta_y", () -> deltaTail);
             molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
         }

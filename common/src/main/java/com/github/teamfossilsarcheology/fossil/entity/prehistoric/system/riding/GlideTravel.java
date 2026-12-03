@@ -29,7 +29,7 @@ public class GlideTravel {
         float brake = AirTravel.calculateBrakeFactor(dino, ridingSystem, rider.getXRot());
         float visualTargetXRot = AirTravel.calculateBrakePitch(rider.getXRot(), brake);
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        rotateVehicle(dino, ridingSystem, visualTargetXRot, targetYRot, maxTurn);
+        rotateVehicle(dino, visualTargetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDeltaGlide(dino, ridingSystem, targetXRot, brake);
@@ -44,7 +44,7 @@ public class GlideTravel {
         dino.calculateEntityAnimation(dino, true);
     }
 
-    private static void rotateVehicle(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float targetXRot, float targetYRot, float maxTurn) {
+    private static void rotateVehicle(PrehistoricFlying dino, float targetXRot, float targetYRot, float maxTurn) {
         dino.prevYaw = dino.currentYaw;
         dino.prevPitch = dino.currentPitch;
         dino.yBodyRot = RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn);
@@ -53,9 +53,6 @@ public class GlideTravel {
 
         float targetYaw = Util.clampedMap(Mth.wrapDegrees(targetYRot - dino.yBodyRot), 90, MAX_YAW);
         dino.currentYaw = Mth.approach(dino.currentYaw, -targetYaw, YAW_SPEED);
-
-        //Tail rotations are delayed by some ticks
-        ridingSystem.getTailRotations().add(targetYRot);
         //Limit x rotation to ensure the players view isn't blocked
         float targetX = Mth.clamp(targetXRot, MIN_PITCH, MAX_PITCH);
         dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));

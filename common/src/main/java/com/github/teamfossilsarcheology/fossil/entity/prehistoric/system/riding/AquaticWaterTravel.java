@@ -18,7 +18,7 @@ public class AquaticWaterTravel {
         float targetXRot = rider.getXRot();
         float targetYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick() * 0.75f;
-        rotateVehicle(dino, ridingSystem, direction, targetYRot, targetXRot, maxTurn);
+        rotateVehicle(dino, direction, targetYRot, targetXRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, Mth.sign(rider.zza), targetXRot, targetYRot, maxTurn);
@@ -30,21 +30,17 @@ public class AquaticWaterTravel {
         dino.calculateEntityAnimation(dino, dino instanceof FlyingAnimal);
     }
 
-    public static void rotateVehicle(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetYRot, float targetXRot, float maxTurn) {
-        ridingSystem.getTailRotations().initIfEmpty(dino.getYRot());
+    public static void rotateVehicle(Prehistoric dino, double direction, float targetYRot, float targetXRot, float maxTurn) {
         boolean local = dino.isControlledByLocalInstance();
         boolean isMoving = local ? direction > 0 : dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01;
         if (isMoving) {
             dino.setYRot(RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn));
-            //Tail rotations are delayed by some ticks
             float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), targetYRot), -45, 45);
             dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
-            ridingSystem.getTailRotations().add(dino.yHeadRot);
             //Limit x rotation to ensure the players view isn't blocked
             dino.setXRot(Mth.clamp(targetXRot, -75f, 75f));
         } else {
             dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
-            ridingSystem.getTailRotations().addMax(dino.getYRot(), 5);
         }
         dino.yBodyRot = dino.getYRot();
     }

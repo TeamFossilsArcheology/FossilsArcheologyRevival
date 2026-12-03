@@ -32,9 +32,8 @@ public class ProceduralTurnAnimation {
      * Should be called on the client after the super.tick() call
      */
     public void tick() {
-        //TODO: Merge this with riding tail system
         float yBodyRot = mob.yBodyRot;
-        if (!initialized || !isEnabled()) {
+        if (!initialized) {
             initialized = true;
             for (int i = 0; i < TAIL_SEGMENTS; i++) {
                 tailWorldYRot[i] = yBodyRot;
@@ -53,10 +52,6 @@ public class ProceduralTurnAnimation {
             tailOffset[i] = Mth.degreesDifference(yBodyRot, tailWorldYRot[i]);
             parentYRot = tailWorldYRot[i];
         }
-    }
-
-    public boolean isEnabled() {
-        return !mob.isVehicle();
     }
 
     /**

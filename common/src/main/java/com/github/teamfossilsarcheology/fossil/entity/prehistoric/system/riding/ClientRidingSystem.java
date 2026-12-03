@@ -14,7 +14,6 @@ import net.minecraft.world.phys.Vec3;
 
 public class ClientRidingSystem {
     private final Prehistoric dino;
-    private final DelayedRotation tailRotations = new DelayedRotation(4);
     //TODO: Need more when vehicle has multiple riders
     private final Vec3Deadzone deadzone = new Vec3Deadzone();
     private Vec3 prevVelocity = Vec3.ZERO;
@@ -157,18 +156,6 @@ public class ClientRidingSystem {
 
     public Prehistoric getDino() {
         return dino;
-    }
-
-    public DelayedRotation getTailRotations() {
-        return tailRotations;
-    }
-
-    public float getTailRotationDelta(float partialTick) {
-        return Mth.wrapDegrees(getTailRotations().getDelayed(partialTick, dino.getYRot()) - Mth.lerp(partialTick, dino.yBodyRotO, dino.yBodyRot));
-    }
-
-    public float getHeadRotationDelta(float partialTick) {
-        return Mth.wrapDegrees(Mth.lerp(partialTick, dino.yHeadRotO, dino.yHeadRot) - Mth.lerp(partialTick, dino.yBodyRotO, dino.yBodyRot));
     }
 
     public Vec3 getPrevVelocity() {

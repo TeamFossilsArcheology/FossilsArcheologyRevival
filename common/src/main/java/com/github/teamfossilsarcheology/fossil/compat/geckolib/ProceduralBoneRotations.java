@@ -36,7 +36,7 @@ public class ProceduralBoneRotations {
      */
     public static void apply(Prehistoric mob, float partialTick, List<IBone> modelRenderList, Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
         ProceduralTurnAnimation turnAnimation = mob.proceduralTurnAnimation;
-        if (modelRenderList.isEmpty() || !turnAnimation.isEnabled()) {
+        if (modelRenderList.isEmpty()) {
             return;
         }
         BoneChains bones = CACHE.get(modelRenderList);

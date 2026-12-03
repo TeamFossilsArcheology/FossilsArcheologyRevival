@@ -23,7 +23,7 @@ public class LandTravel {
             //Slow down turn while walking backwards
             maxTurn /= 2;
         }
-        rotateVehicle(dino, ridingSystem, direction, targetYRot, maxTurn);
+        rotateVehicle(dino, direction, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, targetYRot, maxTurn);
@@ -36,26 +36,16 @@ public class LandTravel {
 
     }
 
-    private static void rotateVehicle(Prehistoric dino, ClientRidingSystem ridingSystem, double direction, float targetYRot, float maxTurn) {
-        ridingSystem.getTailRotations().initIfEmpty(dino.getYRot());
+    private static void rotateVehicle(Prehistoric dino, double direction, float targetYRot, float maxTurn) {
         boolean local = dino.isControlledByLocalInstance();
         boolean isMoving = local ? direction != 0 : dino.position().subtract(dino.xo, dino.getY(), dino.zo).horizontalDistance() > 0.01;
         if (isMoving) {
             dino.setYRot(RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn));
-            //Tail rotations are delayed by some ticks
             float headTarget = Mth.clamp(Mth.degreesDifference(dino.getYRot(), targetYRot), -45, 45);
             headTarget = direction < 0 ? -headTarget : headTarget;
             dino.yHeadRot = Mth.wrapDegrees(Mth.approachDegrees(dino.yHeadRotO, dino.getYRot() + headTarget, maxTurn + 5));
-
-            float tail = dino.yHeadRot;
-            if (direction < 0) {
-                //flip tail but turn it only half as wide
-                tail += 1.5f * (Mth.degreesDifference(dino.yHeadRot, dino.getYRot()));
-            }
-            ridingSystem.getTailRotations().add(tail);
         } else {
             dino.yHeadRot = Mth.approachDegrees(dino.yHeadRotO, dino.getYRot(), 5);
-            ridingSystem.getTailRotations().addMax(dino.getYRot(), 5);
         }
         dino.yBodyRot = dino.getYRot();
     }

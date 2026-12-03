@@ -56,7 +56,7 @@ public class AirTravel {
         float visualTargetXRot = calculateBrakePitch(targetXRot, brake);
         float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        rotateVehicle(dino, ridingSystem, direction, visualTargetXRot, targetYRot, maxTurn);
+        rotateVehicle(dino, direction, visualTargetXRot, targetYRot, maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction, targetXRot, targetYRot, maxTurn, brake);
@@ -130,7 +130,7 @@ public class AirTravel {
         return Mth.lerp(brake, riderXRot, pullUp);
     }
 
-    private static void rotateVehicleOnlyWhenMoving(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
+    private static void rotateVehicleOnlyWhenMoving(PrehistoricFlying dino, double direction, float targetXRot, float targetYRot, float maxTurn) {
         dino.prevYaw = dino.currentYaw;
         dino.prevPitch = dino.currentPitch;
         boolean local = dino.isControlledByLocalInstance();
@@ -148,9 +148,6 @@ public class AirTravel {
                 dino.currentYaw = Mth.approach(dino.currentYaw, 0, 3);
             }
             dino.currentYaw = -Util.clampedMap(Mth.wrapDegrees(dino.yHeadRot - dino.yBodyRot), 90, MAX_YAW);
-
-            //Tail rotations are delayed by some ticks
-            ridingSystem.getTailRotations().add(targetYRot);
             //Limit x rotation to ensure the players view isn't blocked
             float targetX = Mth.clamp(targetXRot, -MAX_PITCH, MAX_PITCH);
             if (direction != 0 || Math.abs(targetX) - 10 < Mth.EPSILON) {
@@ -163,7 +160,7 @@ public class AirTravel {
         dino.currentPitch = dino.getXRot();
     }
 
-    private static void rotateVehicle(PrehistoricFlying dino, ClientRidingSystem ridingSystem, double direction, float targetXRot, float targetYRot, float maxTurn) {
+    private static void rotateVehicle(PrehistoricFlying dino, double direction, float targetXRot, float targetYRot, float maxTurn) {
         dino.prevYaw = dino.currentYaw;
         dino.prevPitch = dino.currentPitch;
         dino.yBodyRot = RidingUtil.rotlerp(dino.getYRot(), targetYRot, maxTurn);
@@ -172,9 +169,6 @@ public class AirTravel {
 
         float targetYaw = Util.clampedMap(Mth.wrapDegrees(targetYRot - dino.yBodyRot), 90, MAX_YAW);
         dino.currentYaw = Mth.approach(dino.currentYaw, -targetYaw, YAW_SPEED);
-
-        //Tail rotations are delayed by some ticks
-        ridingSystem.getTailRotations().add(targetYRot);
         //Limit x rotation to ensure the players view isn't blocked
         float targetX = Mth.clamp(targetXRot, -MAX_PITCH, MAX_PITCH);
         dino.setXRot(Mth.approach(dino.getXRot(), targetX, PITCH_SPEED));

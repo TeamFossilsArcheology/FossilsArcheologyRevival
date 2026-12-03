@@ -16,7 +16,7 @@ public class NonAquaticWaterTravel {
         double direction = Mth.sign(rider.zza);
         float riderYRot = Mth.wrapDegrees(rider.getYRot());
         float maxTurn = dino.getMaxTurnDistancePerTick();
-        AquaticWaterTravel.rotateVehicle(dino, ridingSystem, direction, riderYRot, rider.getXRot(), maxTurn);
+        AquaticWaterTravel.rotateVehicle(dino, direction, riderYRot, rider.getXRot(), maxTurn);
 
         if (dino.isControlledByLocalInstance()) {
             Vec3 targetMoveDelta = calculateMoveDelta(dino, ridingSystem, direction);
