@@ -6,6 +6,12 @@ import net.minecraft.util.GsonHelper;
 
 import java.lang.reflect.Type;
 
+/**
+ * Riding settings of a mob. Read from the {@code "riding"} object of the entity info
+ *
+ * @param canBeRidden whether the owner can ride the mob. Defaults to {@code false}
+ * @param moveCamera  whether riding the mob should move the third person camera. Defaults to {@code false}
+ */
 public record Riding(boolean canBeRidden, boolean moveCamera) {
     public static Riding readBuf(FriendlyByteBuf buf) {
         return new Riding(buf.readBoolean(), buf.readBoolean());

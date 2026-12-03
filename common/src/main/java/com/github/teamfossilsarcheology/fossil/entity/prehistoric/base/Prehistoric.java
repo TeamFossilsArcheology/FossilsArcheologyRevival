@@ -1747,7 +1747,21 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     public float getMaxTurnDistancePerTick() {
-        return Mth.clamp(90 - Math.max(getBbWidth(), getBbHeight()) * 35, 5, 90);
+        if (data().turnSpeedMax() > 0) {
+            double percent = Math.min((double) getAge() / data().adultAgeInTicks(), 1);
+            return (float) Mth.lerp(percent, data().turnSpeedBase(), data().turnSpeedMax());
+        }
+        if (getEntityHitboxData().hasCustomParts()) {
+            return turnSpeedForSize(getEntityHitboxData().getLength() * getScale(), 3.5f);
+        }
+        return turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.665f);
+    }
+
+    /**
+     * @param referenceSize the size at which the mob turns 15 degrees per tick
+     */
+    private static float turnSpeedForSize(float size, float referenceSize) {
+        return Mth.clamp(90 * (float) Math.pow(15 / 90d, size / referenceSize), 5, 90);
     }
 
     public float getProximityToNextPathSkip() {

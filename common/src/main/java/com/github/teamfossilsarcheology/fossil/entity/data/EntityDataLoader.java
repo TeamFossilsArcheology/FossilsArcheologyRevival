@@ -72,12 +72,28 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
         FossilMod.LOGGER.info("Replacing client data for {} entities", entities.size());
     }
 
+    /**
+     * Static information about a mob type, loaded from {@code data/fossil/entity_info}
+     *
+     * @param attributes    base (newborn) and max (adult) values of the attributes. Values in between scale with age
+     * @param eggScale      the render scale of the egg of this mob
+     * @param minScale      the render and hitbox scale of a newborn
+     * @param maxScale      the render and hitbox scale of an adult. Values in between scale with age
+     * @param teenAgeDays   the age in days at which the mob stops being a baby
+     * @param adultAgeDays  the age in days at which the mob becomes an adult and stops growing
+     * @param maxHunger     the hunger value of a fully fed mob
+     * @param maxPopulation the number of nearby mobs of the same type at which the mob stops breeding and its mood drops
+     * @param breaksBlocks  whether the mob breaks blocks it walks into while in a bad mood
+     * @param orderItem     the item the owner uses to give orders to the mob
+     * @param turnSpeedBase max turn speed in degrees per tick of a newborn. Only used if {@code turnSpeedMax} is set
+     * @param turnSpeedMax  max turn speed in degrees per tick of an adult. 0 if not set, in which case it will be calculated from the size of the mob
+     */
     public record Data(Attribute attributes, AI ai, Diet diet, Riding riding, float eggScale, float minScale, float maxScale,
                        int teenAgeDays, int adultAgeDays,
-                       int maxHunger, int maxPopulation, boolean breaksBlocks, Item orderItem) {
+                       int maxHunger, int maxPopulation, boolean breaksBlocks, Item orderItem, float turnSpeedBase, float turnSpeedMax) {
 
         public static Data readBuf(FriendlyByteBuf buf) {
-            return new Data(Attribute.readBuf(buf), AI.readBuf(buf), Diet.readBuf(buf), Riding.readBuf(buf), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), Item.byId(buf.readInt()));
+            return new Data(Attribute.readBuf(buf), AI.readBuf(buf), Diet.readBuf(buf), Riding.readBuf(buf), buf.readFloat(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt(), buf.readBoolean(), Item.byId(buf.readInt()), buf.readFloat(), buf.readFloat());
         }
 
         public static void writeBuf(FriendlyByteBuf buf, Data data) {
@@ -86,7 +102,8 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
             Diet.writeBuf(buf, data.diet);
             Riding.writeBuf(buf, data.riding);
             buf.writeFloat(data.eggScale).writeFloat(data.minScale).writeFloat(data.maxScale).writeInt(data.teenAgeDays).writeInt(data.adultAgeDays)
-                    .writeInt(data.maxHunger).writeInt(data.maxPopulation).writeBoolean(data.breaksBlocks).writeInt(Item.getId(data.orderItem));
+                    .writeInt(data.maxHunger).writeInt(data.maxPopulation).writeBoolean(data.breaksBlocks).writeInt(Item.getId(data.orderItem))
+                    .writeFloat(data.turnSpeedBase).writeFloat(data.turnSpeedMax);
         }
 
         public static class Deserializer implements JsonDeserializer<Data> {
@@ -106,8 +123,10 @@ public class EntityDataLoader extends SimpleJsonResourceReloadListener {
                 int maxPopulation = GsonHelper.getAsInt(root, "maxPopulation", 15);
                 boolean breaksBlocks = GsonHelper.getAsBoolean(root, "breaksBlocks", false);
                 Item orderItem = getOrderItem(root);
+                float turnSpeedMax = GsonHelper.getAsFloat(root, "turnSpeedMax", 0);
+                float turnSpeedBase = GsonHelper.getAsFloat(root, "turnSpeedBase", turnSpeedMax);
                 return new Data(attribute, ai, diet, riding, eggScale, minScale, maxScale, teenAgeDays, adultAgeDays,
-                        maxHunger, maxPopulation, breaksBlocks, orderItem);
+                        maxHunger, maxPopulation, breaksBlocks, orderItem, turnSpeedBase, turnSpeedMax);
             }
 
             private Item getOrderItem(JsonObject json) {
