@@ -12,7 +12,6 @@ public class PrehistoricBodyRotationControl extends BodyRotationControl {
     private boolean turningInPlace;
 
     //TODO: Flying mobs?
-    //TODO: Head pitch
     public PrehistoricBodyRotationControl(Prehistoric mob) {
         super(mob);
         this.mob = mob;

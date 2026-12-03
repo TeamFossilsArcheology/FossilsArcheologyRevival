@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import org.apache.commons.lang3.tuple.Pair;
 import software.bernie.geckolib3.core.processor.IBone;
 import software.bernie.geckolib3.core.snapshot.BoneSnapshot;
@@ -52,19 +53,21 @@ public class ProceduralBoneRotations {
             if (!bones.frontBody.isEmpty()) {
                 float frontYRot = headYRot * FRONT_BODY_SHARE / bones.frontBody.size();
                 for (IBone front : bones.frontBody) {
-                    addYRot(front, frontYRot, modelTracker, boneSnapshots);
+                    addRotation(front, 0, frontYRot, modelTracker, boneSnapshots);
                 }
                 headYRot *= 1 - FRONT_BODY_SHARE;
             }
+            float headXRot = turnAnimation.getHeadXRot(partialTick);
             if (bones.necks.isEmpty()) {
-                addYRot(bones.head, headYRot, modelTracker, boneSnapshots);
+                addRotation(bones.head, headXRot, headYRot, modelTracker, boneSnapshots);
             } else {
-                addYRot(bones.head, headYRot * HEAD_SHARE, modelTracker, boneSnapshots);
+                addRotation(bones.head, headXRot * HEAD_SHARE, headYRot * HEAD_SHARE, modelTracker, boneSnapshots);
                 //Split remaining share between neck bones
                 //TODO: all bones are get the same values (also true for tails). This might look weird
                 float neckYRot = headYRot * (1 - HEAD_SHARE) / bones.necks.size();
+                float neckXRot = headXRot * (1 - HEAD_SHARE) / bones.necks.size();
                 for (IBone neck : bones.necks) {
-                    addYRot(neck, neckYRot, modelTracker, boneSnapshots);
+                    addRotation(neck, neckXRot, neckYRot, modelTracker, boneSnapshots);
                 }
             }
         }
@@ -79,15 +82,21 @@ public class ProceduralBoneRotations {
         int count = bones.size();
         for (int i = 0; i < count; i++) {
             float start = turnAnimation.getTailYRot(Mth.lerp((float) i / count, from, to), partialTick);
-            float end = turnAnimation.getTailYRot(Mth.lerp((float) (i + 1) / count, to, to), partialTick);
-            addYRot(bones.get(i), end - start, modelTracker, boneSnapshots);
+            float end = turnAnimation.getTailYRot(Mth.lerp((float) (i + 1) / count, from, to), partialTick);
+            addRotation(bones.get(i), 0, end - start, modelTracker, boneSnapshots);
         }
     }
 
-    private static void addYRot(IBone bone, float yRot, Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
+    /**
+     * Adds the rotations on top of the animations
+     *
+     * @param xRot in degrees, positive looks down
+     * @param yRot in degrees, relative to the body like {@link Entity#getYRot()}
+     */
+    private static void addRotation(IBone bone, float xRot, float yRot, Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
         DirtyTracker tracker = modelTracker.get(bone.getName());
         Pair<IBone, BoneSnapshot> snapshotPair = boneSnapshots.get(bone.getName());
-        if (tracker == null || snapshotPair == null || yRot == 0) {
+        if (tracker == null || snapshotPair == null || (xRot == 0 && yRot == 0)) {
             return;
         }
         if (!tracker.hasRotationChanged) {
@@ -97,6 +106,7 @@ public class ProceduralBoneRotations {
             bone.setRotationY(initial.rotationValueY);
             bone.setRotationZ(initial.rotationValueZ);
         }
+        bone.setRotationX(bone.getRotationX() - xRot * Mth.DEG_TO_RAD);
         bone.setRotationY(bone.getRotationY() - yRot * Mth.DEG_TO_RAD);
         BoneSnapshot snapshot = snapshotPair.getRight();
         snapshot.rotationValueX = bone.getRotationX();

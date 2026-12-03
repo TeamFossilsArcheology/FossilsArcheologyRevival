@@ -2,7 +2,10 @@ package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.ProceduralBoneRotations;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
 
 /**
  * Client side procedural rotations for head and tail
@@ -62,6 +65,21 @@ public class ProceduralTurnAnimation {
         float body = Mth.rotLerp(partialTick, mob.yBodyRotO, mob.yBodyRot);
         float debugmaxRotation = 60;
         return Mth.clamp(Mth.degreesDifference(body, head), -debugmaxRotation, debugmaxRotation);
+    }
+
+    /**
+     * @return xRot of the head in degrees, positive is looking down
+     */
+    public float getHeadXRot(float partialTick) {
+        if (mob instanceof PrehistoricSwimming && mob.isInWater() || mob instanceof PrehistoricFlying flying && (flying.isFlying() || flying.isFallFlying())) {
+            //These mobs use x rot to rotate the body
+            return 0;
+        }
+        if (mob.getControllingPassenger() instanceof Player || mob.isClimbing()) {
+            return 0;
+        }
+        float maxRotation = 45;
+        return Mth.clamp(Mth.lerp(partialTick, mob.xRotO, mob.getXRot()), -maxRotation, maxRotation);
     }
 
     /**
