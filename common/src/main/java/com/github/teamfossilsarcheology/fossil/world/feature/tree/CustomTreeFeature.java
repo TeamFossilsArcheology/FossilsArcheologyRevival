@@ -11,11 +11,11 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public abstract class CustomTreeFeature extends Feature<NoneFeatureConfiguration> {
-    private final Map<BlockPos, BlockState> placedLeaves = new LinkedHashMap<>();
+    private final Set<BlockPos> placedLeaves = new LinkedHashSet<>();
 
     protected CustomTreeFeature() {
         super(NoneFeatureConfiguration.CODEC);
@@ -25,9 +25,22 @@ public abstract class CustomTreeFeature extends Feature<NoneFeatureConfiguration
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         placedLeaves.clear();
         if (placeTree(context)) {
-            for (Map.Entry<BlockPos, BlockState> leaf : placedLeaves.entrySet()) {
-                if (context.level().getBlockState(leaf.getKey()).is(leaf.getValue().getBlock())) {
-                    context.level().setBlock(leaf.getKey(), FossilLeavesBlock.updateDistance(leaf.getValue(), context.level(), leaf.getKey()), 3);
+            WorldGenLevel level = context.level();
+            //Neighbour updates don't happen during worldgen, so repeat until max distance
+            for (int pass = 0; pass < 7; pass++) {
+                boolean changed = false;
+                for (BlockPos pos : placedLeaves) {
+                    BlockState current = level.getBlockState(pos);
+                    if (current.getBlock() instanceof FossilLeavesBlock) {
+                        BlockState updated = FossilLeavesBlock.updateDistance(current, level, pos);
+                        if (updated != current) {
+                            level.setBlock(pos, updated, 3);
+                            changed = true;
+                        }
+                    }
+                }
+                if (!changed) {
+                    break;
                 }
             }
             return true;
@@ -39,7 +52,7 @@ public abstract class CustomTreeFeature extends Feature<NoneFeatureConfiguration
 
     protected void placeLeaf(WorldGenLevel level, BlockPos pos, BlockState state) {
         level.setBlock(pos, state, 19);
-        placedLeaves.put(pos.immutable(), state);
+        placedLeaves.add(pos.immutable());
     }
 
     protected void removeLeaf(WorldGenLevel level, BlockPos pos) {

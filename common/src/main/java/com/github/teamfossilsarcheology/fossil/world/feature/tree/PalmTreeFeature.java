@@ -23,7 +23,6 @@ public class PalmTreeFeature extends CustomTreeFeature {
         }
         BlockState log = ModBlocks.PALM_LOG.get().defaultBlockState();
         BlockState leaves = ModBlocks.PALM_LEAVES.get().defaultBlockState();
-        BlockState invis = ModBlocks.INVISIBLE_LEAVES.get().defaultBlockState();
 
         for (int i = 0; i < treeHeight; ++i) {
             level.setBlock(pos.above(i), log, Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
@@ -40,7 +39,6 @@ public class PalmTreeFeature extends CustomTreeFeature {
             placeLeaf(level, pos.offset(x * 3, y2, z * 3), leaves);
             placeLeaf(level, pos.offset(x * 4, y2, z * 4), leaves);
             placeLeaf(level, pos.offset(x * 5, y1, z * 5), leaves);
-            placeLeaf(level, pos.offset(x * 5, y2, z * 5), invis);
             //NorthEast, etc
             Direction next = direction.getClockWise();
             x = x + next.getStepX();
@@ -48,9 +46,6 @@ public class PalmTreeFeature extends CustomTreeFeature {
             placeLeaf(level, pos.offset(x, y2, z), leaves);
             placeLeaf(level, pos.offset(x * 2, y2, z * 2), leaves);
             placeLeaf(level, pos.offset(x * 3, y1, z * 3), leaves);
-            placeLeaf(level, pos.offset(x * 3, y2, z * 3), invis);
-            placeLeaf(level, pos.offset(x * 2, y2, z * 3), invis);
-            placeLeaf(level, pos.offset(x * 1, y2, z * 2), invis);
         });
 
         return true;

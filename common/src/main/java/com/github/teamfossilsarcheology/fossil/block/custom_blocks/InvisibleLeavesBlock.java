@@ -1,6 +1,8 @@
 package com.github.teamfossilsarcheology.fossil.block.custom_blocks;
 
+import com.github.teamfossilsarcheology.fossil.datafixers.InvisibleLeavesFix;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -14,9 +16,24 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Random;
 
+/**
+ * No longer used. Only kept registered so old worlds don't run into missing registry entries. Existing blocks are removed by
+ * {@link InvisibleLeavesFix} and as a fallback remove themselves on random tick
+ */
+@Deprecated(forRemoval = true, since = "10.0.0.0")
 public class InvisibleLeavesBlock extends LeavesBlock {
     public InvisibleLeavesBlock() {
         super(Properties.copy(Blocks.AIR).randomTicks());
+    }
+
+    @Override
+    public boolean isRandomlyTicking(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
+        level.removeBlock(pos, false);
     }
 
     @Override

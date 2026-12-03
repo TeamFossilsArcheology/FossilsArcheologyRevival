@@ -84,6 +84,10 @@ public class ModDataFixers {
         builder.addFixer(new AdvancementsRenameFix(schemaV2, false, "sturgeon recipe advancement renamer", createRenamer(SturgeonRenameFix.RENAMED_ADVANCEMENTS)));
         builder.addFixer(new SturgeonRenameFix(schemaV2, true));
         builder.addFixer(new SturgeonAdvancementFix(schemaV2, false));
+
+        Schema schemaV3 = builder.addSchema(3, SAME_NAMESPACED);
+        // Removes invisible leaves. Diagonal leaves are now connected without them
+        builder.addFixer(new InvisibleLeavesFix(schemaV3, false));
     }
 
     private static UnaryOperator<String> createRenamer(Map<String, String> renameMap) {
