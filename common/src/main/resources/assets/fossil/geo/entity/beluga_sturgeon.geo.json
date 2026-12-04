@@ -12,7 +12,12 @@
 			},
 			"bones": [
 				{
+					"name": "pitch_root",
+					"pivot": [0, 3.4, -1.6]
+				},
+				{
 					"name": "Body",
+					"parent": "pitch_root",
 					"pivot": [0, 3.6, -9.5],
 					"cubes": [
 						{"origin": [-4, -0.4, -9.5], "size": [8, 8, 11], "uv": [89, 32]}

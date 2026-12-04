@@ -40,6 +40,11 @@ Both of these changes will not be reversible when downgrading
   - Particles for increased/decreased mood
   - Beached aquatic mobs drip water
   - Mobs coming out of the water will drip water for a short time
+- Turning animations for all mobs
+  - All mobs now have a turning radius depending on their size
+  - They will move their head and tail accordingly using procedural animations
+  - Mobs will now use their head to look at targets
+  - Aquatic mobs will additionally be able to change their pitch when moving up and down
 
 ### Items
 - Added new prehistoric posters for 33 mobs
@@ -50,20 +55,20 @@ Both of these changes will not be reversible when downgrading
 - Added the Scarab Bow
   - Increased enchantability and +1 max level on enchantments (i.e. Protection V instead of IV)
   - Capable of piercing the hide of an apex creature (see Mechanics)
-- whip removal (not yet done)
 
 ### Mechanics
 #### Riding
 - The riding system has been fully reworked
 - Bigger mobs now have a larger turning radius and take longer to accelerate
 - Turning is now only possible while moving and will slow down the mob
-- All rideable mobs now have turning animations
 - The riding speed of all mobs has been increased
 - A hunger bar has been added to the riding UI
 - The riding player can now direct their dino to attack all mobs in front of them
 - A proper backwards walking animation will now play while walking backwards
 - The player model is now attached to the mob. Animations like walking or breathing will cause the player model to follow
 - Sprinting now works properly on multiplayer
+- Mobs are now mounted by right-clicking with an empty hand instead of using the whip
+  - The new client config option `sneakToRide` lets each player choose to require sneaking while right-clicking instead
 - Changes to aquatic mobs:
   - Vertical movement now fully follows the players view direction
 - Changes to flying mobs:
@@ -97,6 +102,9 @@ Both of these changes will not be reversible when downgrading
 - Some analyzer recipes for vanilla items have reduced drop rates of dna
 - Analyzer, Culture Vat and Sifter now have a duration field in its recipes like the Worktable. It can be used to override the default "cooking" duration
 - Culture Vat recipes no longer have a `fuel` field and accept any Culture Vat fuel
+- Machine recipes are now cached, improving performance
+- Using Bonemeal on Ferns is more reliable
+- Our custom tree leaves now count their neigbours diagonally which will prevent despawning if only connected on the corners. The previous method of spawning invisible leaves has been removed
 
 ### Items
 - All bones except for the skull and unique bone have been removed. **All removed bone items will be turned into regular bones**
@@ -123,6 +131,8 @@ Both of these changes will not be reversible when downgrading
   - Small mobs falling into holes
 - Made various changes to bounding box sizes and more conditional bounding boxes
 - Improved hitboxes for many mobs
+- Mammals will now get tamed on birth if the parents owner was nearby
+- Elasmotherium now also gets the weakness debuff if it not sheared and in a warm biome
 
 ### Animations
 - Added support for Catmull-Rom/Smooth easing in animations. GeckoLib only added this in version 4 so until now the 1.18.2 version only ran "limited" animations
@@ -133,8 +143,11 @@ Both of these changes will not be reversible when downgrading
 - The walking animation speed of a ridden mob is now properly lined up with its movement speed
 - The following mobs have new animations
   - Aquilolamna: swim
+  - Brachiosaurus: run, walk
+  - Ceratosaurus: run, walk
   - Dimetrodon: run, walk
   - Dodo: walk
+  - Edaphosaurus: run, walk
   - Psittacosaurus: walk
   - Tiktaalik: swim, walk
   - Titanis: run, walk
@@ -147,10 +160,21 @@ Both of these changes will not be reversible when downgrading
 ## Fixed
 - Berry items can now place their bush
 - Fixed the loot tables for some plant blocks
+- Fixed GrowableFlowerBlock removing blocks above it when bonemealed
+- Fixed TallBerryBushBlock being dropped twice when destroyed
 - Fixed some blocks having incorrect particles
+- Fixed AmphoraVaseBlock dropping its item when destroyed without a tool
+- Fixed Permafrost not running its tick logic
+- Fixed Fortune 1 not applying on FossilBlock
+- Fixed an issue where the Anu Barrier would not render if on the edge of the screen
+- Fixed Chicken Soup being consumed twice
+- Fixed Chicken Essence being consumed even if the aging as disabled
+- Fixed a crash with the thrown bird egg
+- Fixed Frozen Meat never returning Rabbit in an Analyzer
 - Blocks without a BlockItem will no longer show up as air in the dinopedia
 - Wood logs now have the #logs_that_burn data tag
 - Plant blocks can now be added to the Composter
+- Comparators attached to a Feeder now return their output based on the percentage of food filled 
 - Worktable "cooking" duration now changes correctly on recipe change
 - Worktables now correctly save which fuel they're using
 - Tar slimes now actually spawn from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
@@ -159,6 +183,8 @@ Both of these changes will not be reversible when downgrading
 - Fossil entities now properly sync their correct model and age on load
 - Mobs (including Meganeura) should no longer be able to glitch through walls (hopefully) (~~this is the third or fourth attempt~~)
 - Meganeura will no longer keep moving if their navigation fails
+- Fixed dinosaur eggs not spawning particles when hatching
+- Fixed aquatic eggs not working in water
 - Apex mobs now correctly adjust their bounding box when knocked out
 - Mobs can no longer sit at the bottom of the ocean
 - Mobs will no longer play their swimming animation while actually standing in water
@@ -178,11 +204,15 @@ Both of these changes will not be reversible when downgrading
 - Fixed small mobs falling into holes
 - The swimming height of mobs will now properly reset
 - Fixed Deinonychus and Velociraptor being able to attach themselves to the laser point
+- Fixed baby Gallimimus and Megaloceros not being scared when attacked
 - Fixed flocking mobs not following the player if they had a nearby leader
+- Fixed flocking leaders not finding new if their followers die
+- Fixed Mammoth weakness not applying correctly
 - Fixed animation issues when flying mobs were taking off from water
 - Fixed mobs being unable to follow a moving food item
 - Fixed food item entities not updating correctly after a mob ate from it
 - Fixed various issues in many goals
+- Mobs with cathermal sleep behaviour (day and night) will no longer only sleep once
 - Passive feeding mobs no longer eat 100 food/s
 - Config variants now no longer stay around after disabling the corresponding config option
 - Mobs can now have multiple variants of the same type
@@ -190,6 +220,8 @@ Both of these changes will not be reversible when downgrading
 - Fixed mob buckets not saving the mob variant
 - The player can no longer fall while dismounting from a large mob
 - Outdated player configs now properly update their outdated values
+- Configs now properly reset to the players values when leaving a server
+- Fixed a memory leak in creative tab filters that kept the world loaded
 
 ## Internal/datapack/resourcepack
 - Sleeping textures have been cropped to the size of the head cube
@@ -200,6 +232,7 @@ Both of these changes will not be reversible when downgrading
 - Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
 - Improved some of the debug screens
 - Fixed debug renderers not working
+- Debug actions on a server now require the user to be an operator even if the server allows them
 - Any gear with the `#fossil:extra_enchant_levels` tag will now have its maximum enchantment level increase by one
 - Most item and block textures have been moved into new folders
 - Inside the entity_info file of a mob the `canBeRidden` field has been moved to a `riding` block. 
@@ -207,6 +240,9 @@ Both of these changes will not be reversible when downgrading
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
 - Dependency management has been to Gradle catalog 
 - Culture Vat and Worktable fuels are now data driven with the new `fossil:culture_vat_fuel` and `fossil:worktable_fuel` recipe types (`fuel` ingredient and `duration` in ticks)
+- The remaining analyzer recipes are now data driven (bones, eggs, meat)
+- Spawning a mob without nbt will no longer spawn a starving male baby
+- Added some GameEvent calls that were previously missing. Mostly EAT and ENTITY_PLACE
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored
@@ -214,3 +250,4 @@ Both of these changes will not be reversible when downgrading
   - All Farmer's Delight addons
   - Alex Mobs
 - Fixed other mods not being able to set dinos as babys using vanilla methods (For example Mob Control)
+- JEI/REI/EMI now show fuel and recipe duration for our recipes

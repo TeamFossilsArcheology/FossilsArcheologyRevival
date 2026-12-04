@@ -6,18 +6,18 @@
 				"identifier": "geometry.alligator_gar",
 				"texture_width": 128,
 				"texture_height": 64,
-				"visible_bounds_width": 4,
+				"visible_bounds_width": 5,
 				"visible_bounds_height": 2.5,
 				"visible_bounds_offset": [0, 0.75, 0]
 			},
 			"bones": [
 				{
-					"name": "root",
-					"pivot": [0, 0, 0]
+					"name": "pitch_root",
+					"pivot": [0, 3.4, -2.9]
 				},
 				{
 					"name": "Body",
-					"parent": "root",
+					"parent": "pitch_root",
 					"pivot": [0, 3.5, -10],
 					"cubes": [
 						{"origin": [-3.5, 0, -10], "size": [7, 7, 12], "uv": [89, 30]}

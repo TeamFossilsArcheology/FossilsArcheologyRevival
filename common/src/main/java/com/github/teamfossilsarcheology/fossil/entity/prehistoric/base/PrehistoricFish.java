@@ -300,6 +300,11 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         return proceduralTurnAnimation;
     }
 
+    @Override
+    public float getProceduralBodyXRot() {
+        return isInWater() ? Mth.clamp(getXRot(), -50, 50) : 0;
+    }
+
     public @NotNull AnimationInfo nextBeachedAnimation() {
         return getAnimation(AnimationCategory.BEACHED);
     }
