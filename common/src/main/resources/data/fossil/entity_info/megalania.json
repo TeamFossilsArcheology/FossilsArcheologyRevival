@@ -14,7 +14,7 @@
     "healthMax": 38.0,
     "speedBase": 0.12,
     "speedMax": 0.18,
-    "sprintMod": 1.6,
+    "sprintMod": 1.4,
     "armorBase": 2.0,
     "armorMax": 8.0,
     "knockBackResistanceBase": 0.0,
