@@ -16,7 +16,7 @@ public class GlideTravel {
     private static final float MAX_YAW = 60f;
     private static final float YAW_SPEED = 9f;
     /** Vanilla elytra uses 0.99 */
-    private static final double HORIZONTAL_DRAG = 0.99;
+    private static final double HORIZONTAL_DRAG = 0.996;
     /** Fraction of the horizontal speed kept each tick at full dive boost (during and shortly after a dive) */
     private static final double HORIZONTAL_DRAG_DIVE = 0.999;
     /** Vanilla elytra uses 0.98 */
@@ -70,7 +70,7 @@ public class GlideTravel {
         double l = Math.cos(xRotRad);
         l = l * l * Math.min(1.0, lookLength / 0.4);
         double d = 0.08;
-        move = dino.getDeltaMovement().add(0.0, d * (-1.0 + l * 0.75), 0.0);
+        move = dino.getDeltaMovement().add(0.0, d * (-1.0 + l * 0.85), 0.0);
         if (move.y < 0.0 && lookDist > 0.0) {
             double m = move.y * -0.1 * l;
             move = move.add(look.x * m / lookDist, m, look.z * m / lookDist);

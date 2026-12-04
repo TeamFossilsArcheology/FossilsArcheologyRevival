@@ -45,7 +45,7 @@ public class AirTravel {
     /** How fast the dive boost builds up per tick while diving (0-1) */
     private static final float DIVE_BOOST_RAMP_UP = 0.1f;
     /** How fast the dive boost decays per tick after the dive is over (0-1) */
-    private static final float DIVE_BOOST_RAMP_DOWN = 0.01f;
+    private static final float DIVE_BOOST_RAMP_DOWN = 0.005f;
     private static final float WATER_DRAG = 0.9f;
 
 

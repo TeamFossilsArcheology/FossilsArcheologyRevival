@@ -12,8 +12,10 @@ import com.mojang.math.Vector4f;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import static net.minecraft.client.gui.GuiComponent.blit;
@@ -79,11 +81,22 @@ public class OverlayRenderer {
     }
 
     public static void renderVehicleHungerBar(PoseStack poseStack, LivingEntity livingEntity, int screenWidth, int screenHeight, int blitOffset) {
+        //Place the bar above the vehicle heart rows (each row is 10px high)
+        int heartRows = (int) Math.ceil(getVehicleMaxHearts(livingEntity) / 10.0);
+        int yPos = screenHeight - 39 - heartRows * 10;
+        Player player = Minecraft.getInstance().player;
+        if (player != null && (player.isEyeInFluid(FluidTags.WATER) || player.getAirSupply() < player.getMaxAirSupply())) {
+            //Vanilla renders the air bar directly above the vehicle hearts, so move the hunger bar one row further up
+            yPos -= 10;
+        }
+        renderVehicleHungerBarAt(poseStack, livingEntity, screenWidth, yPos, blitOffset);
+    }
+
+    public static boolean renderVehicleHungerBarAt(PoseStack poseStack, LivingEntity livingEntity, int screenWidth, int yPos, int blitOffset) {
         if (livingEntity instanceof Prehistoric dino) {
             int maxHunger = dino.getMaxHunger();
             if (maxHunger != 0) {
                 int hunger = dino.getHunger();
-                int yPos = screenHeight - 39 - getVehicleMaxHearts(livingEntity);
                 int xPos = screenWidth / 2 + 91;
                 int x = xPos - 9;
 
@@ -99,8 +112,10 @@ public class OverlayRenderer {
                     }
                     x -= 8;
                 }
+                return true;
             }
         }
+        return false;
     }
 
     private static int getVehicleMaxHearts(LivingEntity mountEntity) {

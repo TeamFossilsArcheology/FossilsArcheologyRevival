@@ -44,7 +44,7 @@ Both of these changes will not be reversible when downgrading
   - All mobs now have a turning radius depending on their size
   - They will move their head and tail accordingly using procedural animations
   - Mobs will now use their head to look at targets
-  - Aquatic mobs will additionally be able to change their pitch when moving up and down
+  - Aquatic mobs will additionally be able to change their pitch when swimming up and down
 
 ### Items
 - Added new prehistoric posters for 33 mobs
