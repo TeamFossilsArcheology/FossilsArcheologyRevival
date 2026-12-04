@@ -1,7 +1,7 @@
 {
   "animations": {
     "animation.pachycephalosaurus.run": {
-      "blocks_per_second": 3.5
+      "blocks_per_second": 4
     },
     "animation.pachycephalosaurus.walk": {
       "blocks_per_second": 0.75

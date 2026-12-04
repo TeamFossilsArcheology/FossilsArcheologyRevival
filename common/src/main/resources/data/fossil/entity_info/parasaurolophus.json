@@ -31,5 +31,7 @@
   "maxPopulation": 6,
   "scaleBase": 0.25,
   "scaleMax": 1.65,
+  "turnSpeedBase": 20,
+  "turnSpeedMax": 10,
   "orderItem": "minecraft:stick"
 }

@@ -32,5 +32,6 @@
   "maxPopulation": 7,
   "scaleBase": 0.4,
   "scaleMax": 1.0,
+  "turnSpeedMax": 15,
   "orderItem": "minecraft:bone"
 }

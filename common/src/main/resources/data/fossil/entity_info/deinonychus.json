@@ -14,7 +14,7 @@
     "healthMax": 20.0,
     "speedBase": 0.15,
     "speedMax": 0.2,
-    "sprintMod": 1.8,
+    "sprintMod": 1.6,
     "armorBase": 0.0,
     "armorMax": 2.0,
     "knockBackResistanceBase": 0.0,
@@ -33,5 +33,7 @@
   "eggScale": 0.6,
   "scaleBase": 0.2,
   "scaleMax": 0.79,
+  "turnSpeedBase": 35,
+  "turnSpeedMax": 21,
   "orderItem": "minecraft:bone"
 }
