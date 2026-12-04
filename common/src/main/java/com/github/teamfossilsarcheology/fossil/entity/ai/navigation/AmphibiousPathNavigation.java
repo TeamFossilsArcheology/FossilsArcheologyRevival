@@ -48,7 +48,7 @@ public class AmphibiousPathNavigation<T extends Prehistoric & SwimmingAnimal> ex
                 if (NavUtil.isAt(mob, path, Math.min(mob.getBbWidth() * 0.75f, 0.5f), 1) || NavUtil.atElevationChange(mob, path) && NavUtil.isAt(mob, path, mob.getBbWidth() * 0.75F, 1)) {
                     path.advance();
                     if (!path.isDone()) {
-                        mob.getLookControl().setLookAt(path.getNextEntityPos(mob));
+                        mob.getLookControl().setLookAt(path.getNextEntityPos(mob).add(0, mob.getEyeHeight(), 0));
                     }
                 }
             }

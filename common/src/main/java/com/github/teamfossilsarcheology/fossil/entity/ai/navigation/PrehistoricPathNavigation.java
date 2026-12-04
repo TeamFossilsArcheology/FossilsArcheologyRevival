@@ -61,8 +61,10 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
         final Vec3 max = base.add(mob.getBbWidth(), mob.getBbHeight(), mob.getBbWidth());
         if (!tryShortcut(path, new Vec3(mob.getX(), mob.getY(), mob.getZ()), pathLength, base, max)) {
             if (NavUtil.isAt(mob, path, 0.5F, 1) || NavUtil.atElevationChange(mob, path) && NavUtil.isAt(mob, path, mob.getBbWidth() * 0.75F, 1)) {
-                mob.getLookControl().setLookAt(path.getNextEntityPos(mob));
                 path.advance();
+                if (!path.isDone()) {
+                    mob.getLookControl().setLookAt(path.getNextEntityPos(mob).add(0, mob.getEyeHeight(), 0));
+                }
             }
         }
         doStuckDetection(entityPos);
