@@ -165,7 +165,7 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
                     spawnAtLocation(new ItemStack(Items.BONE, Math.min(getAge(), data().adultAgeDays())), 1);
                     droppedBiofossil = true;
                 }
-                discard();
+                kill();
             }
             return true;
         }

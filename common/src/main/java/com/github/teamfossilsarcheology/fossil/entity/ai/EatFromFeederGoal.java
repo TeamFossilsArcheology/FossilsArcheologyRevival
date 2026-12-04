@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.Comparator;
 import java.util.Map;
@@ -48,6 +49,7 @@ public class EatFromFeederGoal extends MoveToFoodGoal {
                     AnimationInfo animationInfo = entity.nextEatingAnimation();
                     entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
                     animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
+                    entity.gameEvent(GameEvent.EAT, entity.eyeBlockPosition());
                 }
             }
         }

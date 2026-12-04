@@ -11,6 +11,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 
 public class FlowerSeedsItem extends Item {
@@ -48,6 +49,7 @@ public class FlowerSeedsItem extends Item {
             } else if (flower.get() instanceof FourTallFlowerBlock tall) {
                 tall.setPlacedBy(level, pos, null, null, null);
             }
+            level.gameEvent(context.getPlayer(), GameEvent.BLOCK_PLACE, pos);
             context.getItemInHand().shrink(1);
             return InteractionResult.SUCCESS;
         }

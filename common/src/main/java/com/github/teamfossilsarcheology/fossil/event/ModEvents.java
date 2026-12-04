@@ -45,6 +45,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
@@ -106,6 +107,7 @@ public class ModEvents {
                         if (!player.getAbilities().instabuild) {
                             stack.shrink(1);
                         }
+                        animal.gameEvent(GameEvent.MOB_INTERACT, animal.eyeBlockPosition());
                     } else {
                         Random random = player.getRandom();
                         for (int i = 0; i < 7; i++) {

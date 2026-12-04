@@ -21,6 +21,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -229,6 +230,7 @@ public class ToyBall extends ToyBase {
         } else if (source.getDirectEntity() instanceof AbstractArrow javelin) {
             playSound(attackNoise, 1, getVoicePitch());
             push(javelin);
+            gameEvent(GameEvent.ENTITY_DAMAGED, source.getEntity());
             return true;
         }
         return super.hurt(source, amount);

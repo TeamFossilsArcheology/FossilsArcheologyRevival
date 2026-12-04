@@ -12,6 +12,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.Comparator;
 import java.util.List;
@@ -74,6 +75,7 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
                 AnimationInfo animationInfo = entity.nextEatingAnimation();
                 entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
                 animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
+                entity.gameEvent(GameEvent.EAT, entity.eyeBlockPosition());
             }
         }
     }

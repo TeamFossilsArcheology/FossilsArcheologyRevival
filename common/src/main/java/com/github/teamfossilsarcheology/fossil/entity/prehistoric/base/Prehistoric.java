@@ -99,6 +99,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -1344,6 +1345,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             feed(FoodMappings.getFoodAmount(stack.getItem(), data().diet()));
             stack.shrink(1);
             animationLogic.triggerAnimation(AnimationLogic.EAT_CTRL, nextEatingAnimation(), AnimationCategory.EAT);
+            gameEvent(GameEvent.EAT, eyeBlockPosition());
             return true;
         }
         return false;
@@ -1437,6 +1439,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 tame(player);
                 level.broadcastEntityEvent(this, TOTEM_PARTICLES);
                 stack.shrink(1);
+                gameEvent(GameEvent.MOB_INTERACT, eyeBlockPosition());
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         } else if (stack.is(ModItems.CHICKEN_ESSENCE.get()) && aiTameType() != Taming.GEM && aiTameType() != Taming.AQUATIC_GEM && !isAgingDisabled()) {
@@ -1456,6 +1459,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 }
                 grow(1);
                 setHunger(1 + random.nextInt(getHunger()));
+                gameEvent(GameEvent.MOB_INTERACT, eyeBlockPosition());
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         } else if (stack.is(ModItems.STUNTED_ESSENCE.get()) && !isAgingDisabled()) {
@@ -1466,6 +1470,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 setAgingDisabled(true);
                 stack.shrink(1);
                 playSound(SoundEvents.ZOMBIE_VILLAGER_CURE, getSoundVolume(), getVoicePitch());
+                gameEvent(GameEvent.MOB_INTERACT, eyeBlockPosition());
             } else {
                 AABB aabb = eatPos == null ? getBoundingBoxForCulling() : new AABB(eatPos, eatPos);
                 Util.spawnItemParticles(level, stack.getItem(), 15, aabb);
@@ -1479,6 +1484,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             //Feed dino
             if (getHunger() < getMaxHunger() || getHealth() < getMaxHealth() && FossilConfig.isEnabled(FossilConfig.HEALING_DINOS) || !isTame() && aiTameType() == Taming.FEEDING) {
                 if (!level.isClientSide && eatItem(stack)) {
+                    gameEvent(GameEvent.MOB_INTERACT, eyeBlockPosition());
                     if (FossilConfig.isEnabled(FossilConfig.HEALING_DINOS)) {
                         heal(3);
                     }

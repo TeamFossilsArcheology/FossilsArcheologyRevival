@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public class FishEggItem extends EggItem {
 
@@ -31,6 +32,7 @@ public class FishEggItem extends EggItem {
                 mob.setPersistenceRequired();
             }
             level.addFreshEntity(entity);
+            entity.gameEvent(GameEvent.ENTITY_PLACE, player);
             return true;
         }
         return false;

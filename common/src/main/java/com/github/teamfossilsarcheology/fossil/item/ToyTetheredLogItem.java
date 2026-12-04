@@ -11,6 +11,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -45,6 +46,7 @@ public class ToyTetheredLogItem extends Item {
             entity.setWoodType(woodType.name());
             entity.moveTo(blockPos.getX() + 0.5, blockPos.getY() - 1.95, blockPos.getZ() + 0.5, 0, 0);
             level.addFreshEntity(entity);
+            entity.gameEvent(GameEvent.ENTITY_PLACE, context.getPlayer());
         }
         context.getItemInHand().shrink(1);
         return InteractionResult.sidedSuccess(level.isClientSide);
