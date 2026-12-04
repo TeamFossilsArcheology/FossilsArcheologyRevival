@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.ProceduralBoneRotations;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import net.minecraft.util.Mth;
@@ -9,9 +10,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Client side procedural rotations for head and tail
+ * Client side procedural rotations for head, body and tail
  * <p>
- * Tail is simulated as a chain of segments that gets sort of mapped to a curve. The actual bones will later take a slice from that curve
+ * Tail is simulated as a chain of segments that gets sort of mapped to a curve. The actual bones will later take a slice from that curve.
+ * This is done separately for the yaw (turning left/right) and the pitch (swimming up/down). For the pitch the body itself follows
+ * {@link PrehistoricAnimatable#getProceduralBodyXRot()} and the neck/head lead by a mirrored version of the tail curve.
  *
  * @see ProceduralBoneRotations
  */
@@ -22,10 +25,10 @@ public class ProceduralTurnAnimation {
     private static final float MAX_TAIL_SEGMENT_ANGLE = 15;
 
     private final Mob mob;
-    private final float[] tailWorldYRot = new float[TAIL_SEGMENTS];
-    /** yRot of each tail segment relative to the body. Index 0 is the base of the tail */
-    private final float[] tailOffset = new float[TAIL_SEGMENTS];
-    private final float[] tailOffsetPrev = new float[TAIL_SEGMENTS];
+    private final LaggingChain tailYRot = new LaggingChain(TAIL_SEGMENTS, 0.4f, MAX_TAIL_SEGMENT_ANGLE);
+    private final LaggingChain tailXRot = new LaggingChain(TAIL_SEGMENTS, 0.3f, 15);
+    private float bodyXRot;
+    private float bodyXRotO;
     private boolean initialized;
 
     public ProceduralTurnAnimation(Mob mob) {
@@ -37,25 +40,19 @@ public class ProceduralTurnAnimation {
      */
     public void tick() {
         float yBodyRot = mob.yBodyRot;
+        float targetXRot = mob instanceof PrehistoricAnimatable<?> animatable ? animatable.getProceduralBodyXRot() : 0;
         if (!initialized) {
             initialized = true;
-            for (int i = 0; i < TAIL_SEGMENTS; i++) {
-                tailWorldYRot[i] = yBodyRot;
-                tailOffset[i] = 0;
-                tailOffsetPrev[i] = 0;
-            }
+            bodyXRot = targetXRot;
+            bodyXRotO = targetXRot;
+            tailYRot.reset(yBodyRot);
+            tailXRot.reset(bodyXRot);
             return;
         }
-        float parentYRot = yBodyRot;
-        for (int i = 0; i < TAIL_SEGMENTS; i++) {
-            tailOffsetPrev[i] = tailOffset[i];
-            float lag = Mth.degreesDifference(tailWorldYRot[i], parentYRot) * 0.4f;
-            float yRot = tailWorldYRot[i] + lag;
-            float relative = Mth.clamp(Mth.degreesDifference(parentYRot, yRot), -MAX_TAIL_SEGMENT_ANGLE, MAX_TAIL_SEGMENT_ANGLE);
-            tailWorldYRot[i] = Mth.wrapDegrees(parentYRot + relative);
-            tailOffset[i] = Mth.degreesDifference(yBodyRot, tailWorldYRot[i]);
-            parentYRot = tailWorldYRot[i];
-        }
+        tailYRot.tick(yBodyRot);
+        bodyXRotO = bodyXRot;
+        bodyXRot = Mth.approach(bodyXRot, targetXRot, 8);
+        tailXRot.tick(bodyXRot);
     }
 
     /**
@@ -91,17 +88,89 @@ public class ProceduralTurnAnimation {
      * @return yRot of the tail at that position relative to the body in degrees
      */
     public float getTailYRot(float position, float partialTick) {
-        //position gets mapped to [floor(pos) - 1, floor(pos)] (pos = 2.4 is between segment 2 and 3 -> result = [1] + 0.4 * ([2] - [1]))
-        float pos = Mth.clamp(position, 0, 1) * TAIL_SEGMENTS;
-        int index = Mth.floor(pos);
-        float start = index == 0 ? 0 : lerpTailOffset(index - 1, partialTick);
-        if (index >= TAIL_SEGMENTS) {
-            return start;
-        }
-        return Mth.lerp(pos - index, start, lerpTailOffset(index, partialTick));
+        return tailYRot.get(position, partialTick);
     }
 
-    private float lerpTailOffset(int index, float partialTick) {
-        return Mth.lerp(partialTick, tailOffsetPrev[index], tailOffset[index]);
+    /**
+     * @return xRot of the whole body in degrees, positive is looking down
+     */
+    public float getBodyXRot(float partialTick) {
+        return Mth.lerp(partialTick, bodyXRotO, bodyXRot);
+    }
+
+    /**
+     * @param position position along the tail from 0 (base) to 1 (tip)
+     * @return xRot of the tail at that position relative to the body in degrees, positive is looking down
+     */
+    public float getTailXRot(float position, float partialTick) {
+        return tailXRot.get(position, partialTick);
+    }
+
+    /**
+     * The front of the body leads in the direction the body is pitching. It mirrors how much the tail trails behind
+     *
+     * @param position position along the front from 0 (hips) to 1 (head)
+     * @return xRot of the front at that position relative to the body in degrees, positive is looking down
+     */
+    public float getFrontXRot(float position, float partialTick) {
+        return -getTailXRot(position, partialTick) * 0.6f;
+    }
+
+    /**
+     * A chain of segments where each segment lags behind its parent. The first segment follows the body
+     */
+    private static class LaggingChain {
+        private final int segments;
+        private final float lagFactor;
+        private final float maxSegmentAngle;
+        private final float[] worldRot;
+        /** Rotation of each segment relative to the body. Index 0 is the base of the chain */
+        private final float[] offset;
+        private final float[] offsetPrev;
+
+        private LaggingChain(int segments, float lagFactor, float maxSegmentAngle) {
+            this.segments = segments;
+            this.lagFactor = lagFactor;
+            this.maxSegmentAngle = maxSegmentAngle;
+            this.worldRot = new float[segments];
+            this.offset = new float[segments];
+            this.offsetPrev = new float[segments];
+        }
+
+        private void reset(float bodyRot) {
+            for (int i = 0; i < segments; i++) {
+                worldRot[i] = bodyRot;
+                offset[i] = 0;
+                offsetPrev[i] = 0;
+            }
+        }
+
+        private void tick(float bodyRot) {
+            float parentRot = bodyRot;
+            for (int i = 0; i < segments; i++) {
+                offsetPrev[i] = offset[i];
+                float lag = Mth.degreesDifference(worldRot[i], parentRot) * lagFactor;
+                float rot = worldRot[i] + lag;
+                float relative = Mth.clamp(Mth.degreesDifference(parentRot, rot), -maxSegmentAngle, maxSegmentAngle);
+                worldRot[i] = Mth.wrapDegrees(parentRot + relative);
+                offset[i] = Mth.degreesDifference(bodyRot, worldRot[i]);
+                parentRot = worldRot[i];
+            }
+        }
+
+        private float get(float position, float partialTick) {
+            //position gets mapped to [floor(pos) - 1, floor(pos)] (pos = 2.4 is between segment 2 and 3 -> result = [1] + 0.4 * ([2] - [1]))
+            float pos = Mth.clamp(position, 0, 1) * segments;
+            int index = Mth.floor(pos);
+            float start = index == 0 ? 0 : lerpOffset(index - 1, partialTick);
+            if (index >= segments) {
+                return start;
+            }
+            return Mth.lerp(pos - index, start, lerpOffset(index, partialTick));
+        }
+
+        private float lerpOffset(int index, float partialTick) {
+            return Mth.lerp(partialTick, offsetPrev[index], offset[index]);
+        }
     }
 }

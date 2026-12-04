@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import org.apache.commons.lang3.tuple.Pair;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.core.processor.IBone;
 import software.bernie.geckolib3.core.snapshot.BoneSnapshot;
 import software.bernie.geckolib3.core.snapshot.DirtyTracker;
@@ -19,12 +20,15 @@ import java.util.regex.Pattern;
  * The body bones are derived from the hierarchy: The deepest bone shared by the head and tail chain is treated as the hips.
  * Bones between the hips and the neck (e.g. upperBody, chest) follow the head and bones between the hips and the tail (e.g. basin) follow the tail.
  * The hips themselves are never rotated because the legs are often not attached to them.
+ * <p>
+ * If the model has a {@code pitch_root} bone it gets the x rotation of the body. The tail trails behind and the front (body, neck, head) leads that pitch
  */
 public class ProceduralBoneRotations {
     //TODO: Unify bone names across models would help here. Or maybe define the bones in data/assets
     private static final Pattern TAIL = Pattern.compile("(?i)tail\\d*");
     private static final Pattern NECK = Pattern.compile("(?i)neck\\d*");
     private static final Pattern HEAD = Pattern.compile("(?i)head\\d*");
+    private static final String PITCH_ROOT = "pitch_root";
     /** How much of the head rotation is applied to the actual head bone if there are neck bones */
     private static final float HEAD_SHARE = 0.4f;
     /** How much of the head rotation is applied to the front body bones (between hips and neck) */
@@ -47,6 +51,11 @@ public class ProceduralBoneRotations {
         if (bones == null || bones.firstBone != modelRenderList.get(0)) {
             bones = BoneChains.create(modelRenderList);
             CACHE.put(modelRenderList, bones);
+        }
+        boolean pitch = bones.pitchRoot != null;
+        if (pitch) {
+            addRotation(bones.pitchRoot, turnAnimation.getBodyXRot(partialTick), 0, modelTracker, boneSnapshots);
+            addCurveYRot(bones.front, 0, 1, turnAnimation::getFrontXRot, null, partialTick, modelTracker, boneSnapshots);
         }
         if (mob.canRotateHeadProcedurally() && bones.head != null) {
             float headYRot = turnAnimation.getHeadYRot(partialTick);
@@ -73,18 +82,30 @@ public class ProceduralBoneRotations {
         }
         //The back body takes the start of the tail curve and the tail the rest so that the tip still ends up at the same angle
         float tailStart = bones.backBody.isEmpty() ? 0 : BACK_BODY_SHARE;
-        addCurveYRot(bones.backBody, 0, tailStart, turnAnimation, partialTick, modelTracker, boneSnapshots);
-        addCurveYRot(bones.tail, tailStart, 1, turnAnimation, partialTick, modelTracker, boneSnapshots);
+        Curve tailXRot = pitch ? turnAnimation::getTailXRot : null;
+        addCurveYRot(bones.backBody, 0, tailStart, tailXRot, turnAnimation::getTailYRot, partialTick, modelTracker, boneSnapshots);
+        addCurveYRot(bones.tail, tailStart, 1, tailXRot, turnAnimation::getTailYRot, partialTick, modelTracker, boneSnapshots);
     }
 
-    private static void addCurveYRot(List<IBone> bones, float from, float to, ProceduralTurnAnimation turnAnimation, float partialTick,
+    private static void addCurveYRot(List<IBone> bones, float from, float to, @Nullable Curve xCurve, @Nullable Curve yCurve, float partialTick,
                                      Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
         int count = bones.size();
         for (int i = 0; i < count; i++) {
-            float start = turnAnimation.getTailYRot(Mth.lerp((float) i / count, from, to), partialTick);
-            float end = turnAnimation.getTailYRot(Mth.lerp((float) (i + 1) / count, from, to), partialTick);
-            addRotation(bones.get(i), 0, end - start, modelTracker, boneSnapshots);
+            float start = Mth.lerp((float) i / count, from, to);
+            float end = Mth.lerp((float) (i + 1) / count, from, to);
+            float xRot = xCurve == null ? 0 : xCurve.get(end, partialTick) - xCurve.get(start, partialTick);
+            float yRot = yCurve == null ? 0 : yCurve.get(end, partialTick) - yCurve.get(start, partialTick);
+            addRotation(bones.get(i), xRot, yRot, modelTracker, boneSnapshots);
         }
+    }
+
+    @FunctionalInterface
+    private interface Curve {
+        /**
+         * @param position position along the curve from 0 to 1
+         * @return rotation in degrees at that position
+         */
+        float get(float position, float partialTick);
     }
 
     /**
@@ -116,9 +137,10 @@ public class ProceduralBoneRotations {
         tracker.hasRotationChanged = true;
     }
 
-    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> backBody, List<IBone> tail) {
+    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> front, List<IBone> backBody, List<IBone> tail, IBone pitchRoot) {
 
         private static BoneChains create(List<IBone> bones) {
+            IBone pitchRoot = bones.stream().filter(bone -> PITCH_ROOT.equalsIgnoreCase(bone.getName())).findFirst().orElse(null);
             List<IBone> neck = longestChain(bones, NECK);
             IBone head = null;
             for (IBone bone : bones) {
@@ -150,7 +172,12 @@ public class ProceduralBoneRotations {
                     backBody = List.copyOf(backPath.subList(shared, backPath.size() - 1));
                 }
             }
-            return new BoneChains(bones.get(0), frontBody, neck, head, backBody, tail);
+            List<IBone> front = new ArrayList<>(frontBody);
+            front.addAll(neck);
+            if (head != null) {
+                front.add(head);
+            }
+            return new BoneChains(bones.get(0), frontBody, neck, head, List.copyOf(front), backBody, tail, pitchRoot);
         }
 
         private static List<IBone> pathFromRoot(GeoBone bone) {

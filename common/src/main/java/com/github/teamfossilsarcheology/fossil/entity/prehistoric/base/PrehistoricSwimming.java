@@ -370,7 +370,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     public float getMaxTurnDistancePerTick() {
         if (data().turnSpeedMax() > 0) {
-            super.getMaxTurnDistancePerTick();
+            return super.getMaxTurnDistancePerTick();
         }
         if (getEntityHitboxData().hasCustomParts()) {
             return Util.turnSpeedForSize(getEntityHitboxData().getLength() * getScale(), 2.5f);
@@ -437,6 +437,11 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             data.addAnimationController(new PausableAnimationController<>(this, AnimationLogic.ROTATION_CTRL, 5, getAnimationLogic()::rotationPredicate));
         }
         registerEatController(data);
+    }
+
+    @Override
+    public float getProceduralBodyXRot() {
+        return isInWater() && !isBeached() ? getXRot() : 0;
     }
 
     @Override

@@ -87,19 +87,6 @@
 		"animation.tiktaalik.eat": {
 			"animation_length": 1.2917,
 			"bones": {
-				"pitch_root": {
-					"rotation": {
-						"0.0": {
-							"vector": [0, 0, 0]
-						},
-						"0.25": {
-							"vector": [-5, 0, 0]
-						},
-						"0.5": {
-							"vector": [0, 0, 0]
-						}
-					}
-				},
 				"bodyfront": {
 					"rotation": {
 						"0.0": {
@@ -259,12 +246,10 @@
 			"loop": true,
 			"animation_length": 4,
 			"bones": {
-				"pitch_root": {
+				"bodyfront": {
 					"rotation": {
 						"vector": [-10, 0, 0]
-					}
-				},
-				"bodyfront": {
+					},
 					"position": {
 						"vector": [0, "math.sin(query.anim_time*90)*0.25", 0]
 					}

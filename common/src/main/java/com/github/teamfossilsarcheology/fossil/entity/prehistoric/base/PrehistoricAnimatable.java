@@ -34,6 +34,16 @@ public interface PrehistoricAnimatable<T extends Mob & PrehistoricAnimatable<T>>
         return true;
     }
 
+    /**
+     * Only used on the client.
+     *
+     * @return the xRot in degrees the whole body should have
+     * @see ProceduralTurnAnimation
+     */
+    default float getProceduralBodyXRot() {
+        return 0;
+    }
+
     default @NotNull AnimationInfo nextEatingAnimation() {
         return getAnimation(AnimationCategory.EAT);
     }

@@ -252,7 +252,7 @@
 						"vector": ["-5+math.sin(query.anim_time*180)*-1", 20, "-5+math.sin(query.anim_time*45)*2.5"]
 					},
 					"position": {
-						"vector": [0, "-12+math.sin(query.anim_time*180+60)*0.25", 0]
+						"vector": [0, "-2+math.sin(query.anim_time*180+60)*0.25", 0]
 					}
 				},
 				"head": {
@@ -354,11 +354,6 @@
 					"rotation": {
 						"vector": [0, "math.sin(query.anim_time*180+90)*4", "-25+math.sin(query.anim_time*180+90)*-4"]
 					}
-				},
-				"pitch_root": {
-					"position": {
-						"vector": [0, 10, 0]
-					}
 				}
 			}
 		},
@@ -371,7 +366,7 @@
 						"vector": [-20, "2.5+math.sin(query.anim_time*180)*2", "102+math.sin(query.anim_time*45)*2"]
 					},
 					"position": {
-						"vector": [0, "-11+math.sin(query.anim_time*180-60)*0.25", 0]
+						"vector": [0, "math.sin(query.anim_time*180-60)*0.25", 0]
 					}
 				},
 				"head": {
@@ -478,11 +473,6 @@
 				"cranium_eyes": {
 					"rotation": {
 						"vector": [-20, "math.sin(query.anim_time*180)*-2", "math.sin(query.anim_time*45)*5"]
-					}
-				},
-				"pitch_root": {
-					"position": {
-						"vector": [0, 10, 0]
 					}
 				},
 				"head_hitbox": {
@@ -1642,11 +1632,6 @@
 		"animation.megalodon.rotation": {
 			"loop": true,
 			"bones": {
-				"pitch_root": {
-					"rotation": {
-						"vector": ["-rider_rot_x", 0, 0]
-					}
-				},
 				"body": {
 					"rotation": {
 						"vector": [0, 0, "head_delta_y*10"]

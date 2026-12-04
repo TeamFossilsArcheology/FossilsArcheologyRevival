@@ -72,7 +72,10 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                 operation = MoveControl.Operation.WAIT;
             }
         } else {
-            mob.setXRot(Mth.approach(mob.getXRot(), 0, 5));
+            if (!mob.isInWater()) {
+                //Mobs in water keep their pitch while idle
+                mob.setXRot(Mth.approach(mob.getXRot(), 0, 5));
+            }
             mob.setSpeed(0);
             mob.setXxa(0);
             mob.setYya(0);

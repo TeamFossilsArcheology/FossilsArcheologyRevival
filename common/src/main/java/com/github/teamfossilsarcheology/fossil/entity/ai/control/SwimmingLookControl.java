@@ -7,7 +7,8 @@ import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 
 /**
- * {@link SmoothSwimmingLookControl} but while swimming without a look target the head turns towards the swim direction ahead of the body
+ * {@link SmoothSwimmingLookControl} but while swimming without a look target the head turns towards the swim direction ahead of the body.
+ * Also xRot is kept while idle.
  *
  * @see FishMoveControl
  * @see CustomSwimMoveControl
@@ -40,6 +41,13 @@ public class SwimmingLookControl extends SmoothSwimmingLookControl {
             //Vanilla turns the head back to the body with yMaxRotSpeed
             yMaxRotSpeed = (float) mob.getHeadRotSpeed();
         }
+        float xRot = mob.getXRot();
+        if (lookAtCooldown > 0 && mob.getNavigation().isDone()) {
+            //Only when not moving, because xRot also decides the swim direction
+            float current = xRot;
+            xRot = getXRotD().map(target -> rotateTowards(current, Mth.clamp(target, -60, 60), 3)).orElse(xRot);
+        }
         super.tick();
+        mob.setXRot(xRot);
     }
 }

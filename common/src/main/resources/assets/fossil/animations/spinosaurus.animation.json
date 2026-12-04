@@ -2410,6 +2410,227 @@
 				}
 			}
 		},
+		"animation.spinosaurus.eat_water": {
+			"animation_length": 3,
+			"bones": {
+				"neck1": {
+					"rotation": {
+						"0.0": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/0.5)*10", "math.sin(query.anim_time*180/0.5)*5", "math.sin(query.anim_time*180/0.5)*5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.5)*30", "math.sin(query.anim_time*720/1.5+120)*-5", "math.sin(query.anim_time*720/1.5+120)*-5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.875": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.5+30)*30", "math.sin(query.anim_time*720/1.5+120)*-5", "math.sin(query.anim_time*720/1.5+120)*-5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.75-30)*-5", "math.sin(query.anim_time*720/1.75+60)*5", "math.sin(query.anim_time*720/1.75+60)*5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.75": {
+							"post": {
+								"vector": ["-5+math.sin(query.anim_time*720/1)*-10", "math.sin(query.anim_time*180/3+60)*-5", "math.sin(query.anim_time*180/3+60)*-5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"2.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*360/1+60)*-10", "math.sin(query.anim_time*180/3+60)*-5", "math.sin(query.anim_time*180/3+60)*-5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": {
+								"vector": [0, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"neck2": {
+					"rotation": {
+						"0.0": {
+							"post": {
+								"vector": [0, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.875": {
+							"post": {
+								"vector": [-16, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.4583": {
+							"post": {
+								"vector": [-17.79091, -1.1789, 0.66194]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"2.0417": {
+							"post": {
+								"vector": [-7.5, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"2.9167": {
+							"post": {
+								"vector": [0, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"head": {
+					"rotation": {
+						"0.0": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/0.5)*-20", "math.sin(query.anim_time*180/0.5)*-5", "math.sin(query.anim_time*180/0.5)*-5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.5-90)*-40", "math.sin(query.anim_time*720/1.5+120)*5", "math.sin(query.anim_time*720/1.5+120)*5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.875": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.5+60)*-40", "math.sin(query.anim_time*720/1.5+120)*5", "math.sin(query.anim_time*720/1.5+120)*5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.75-30)*5", "math.sin(query.anim_time*720/1.75)*-5", "math.sin(query.anim_time*720/1.75)*-5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.75": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*720/1-60)*20", "math.sin(query.anim_time*180/3)*5", "math.sin(query.anim_time*180/3)*5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"2.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*360/1)*10", "math.sin(query.anim_time*180/3)*5", "math.sin(query.anim_time*180/3)*5"]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": {
+								"vector": [0, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"lowerJaw": {
+					"rotation": {
+						"0.0": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/0.5)*20", 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.5": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.5)*40", 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"0.875": {
+							"post": {
+								"vector": ["math.sin(query.anim_time*180/1.5-60)*10", 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.5": {
+							"post": {
+								"vector": ["10+math.sin(query.anim_time*180/1.75)*-2.5", 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"1.75": {
+							"post": {
+								"vector": ["15+math.sin(query.anim_time*720/1+60)*15", 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"2.5": {
+							"post": {
+								"vector": ["15+math.sin(query.anim_time*360/1+60)*15", 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						},
+						"3.0": {
+							"post": {
+								"vector": [0, 0, 0]
+							},
+							"lerp_mode": "catmullrom"
+						}
+					}
+				},
+				"neck_hitbox": {
+					"position": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.75": {
+							"vector": [0, 0, -5]
+						},
+						"1.0": {
+							"vector": [0, -2, -1]
+						},
+						"1.4167": {
+							"vector": [0, 1, 2]
+						}
+					}
+				}
+			},
+			"sound_effects": {
+				"0.75": {
+					"effect": "eat"
+				},
+				"1.75": {
+					"effect": "eat"
+				},
+				"2.25": {
+					"effect": "eat"
+				},
+				"3.0": {
+					"effect": "eat"
+				}
+			},
+			"particle_effects": {
+				"0.75": {
+					"effect": "eat"
+				},
+				"1.75": {
+					"effect": "eat"
+				},
+				"2.25": {
+					"effect": "eat"
+				},
+				"3.0": {
+					"effect": "eat"
+				}
+			}
+		},
 		"animation.spinosaurus.grab": {
 			"animation_length": 4.4167,
 			"bones": {

@@ -4,7 +4,6 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -36,12 +35,7 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
         molangParser.setValue("head_delta_y", () -> 0);
         molangParser.setValue("tail_delta_y", () -> 0);
         molangParser.setValue("rotation_slowdown", () -> 1);
-        if (animatable instanceof PrehistoricSwimming && animatable.isInWater()) {
-            IBone root = getAnimationProcessor().getBone("pitch_root");
-            if (root != null) {
-                molangParser.setValue("rider_rot_x", () -> -Mth.lerp(animationEvent.getPartialTick(), animatable.xRotO, animatable.getXRot()));
-            }
-        } else if (animatable instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
+        if (animatable instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
             IBone root = getAnimationProcessor().getBone("pitch_root");
             if (root != null) {
                 //TODO: In 1.21.1 https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/loading/math/MolangQueries.java

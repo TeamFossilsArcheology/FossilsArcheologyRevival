@@ -2926,16 +2926,6 @@
 				}
 			}
 		},
-		"animation.liopleurodon.rotation": {
-			"loop": true,
-			"bones": {
-				"pitch_root": {
-					"rotation": {
-						"vector": ["-rider_rot_x", 0, 0]
-					}
-				}
-			}
-		},
 		"animation.liopleurodon.swim": {
 			"loop": true,
 			"animation_length": 3.75,

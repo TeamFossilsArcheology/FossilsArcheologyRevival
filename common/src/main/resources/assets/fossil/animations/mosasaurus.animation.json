@@ -10066,11 +10066,6 @@
 		"animation.mosasaurus.rotation": {
 			"loop": true,
 			"bones": {
-				"pitch_root": {
-					"rotation": {
-						"vector": ["-rider_rot_x", 0, 0]
-					}
-				},
 				"neck": {
 					"position": {
 						"vector": ["head_delta_y", 0, 0]

@@ -141,7 +141,7 @@
 						"vector": [0, "-2.5+math.sin(query.anim_time*360-60)*1", "-90+math.sin(query.anim_time*90)*5"]
 					},
 					"position": {
-						"vector": [0, "-9+math.sin(query.anim_time*360+90)*0.5", 0]
+						"vector": [-1, "-4+math.sin(query.anim_time*360+90)*0.5", 0]
 					}
 				},
 				"upperBody": {
@@ -291,11 +291,6 @@
 						"6.5": {
 							"vector": [-15, 20, "-17.5+math.sin(query.anim_time*360-90)*-5"]
 						}
-					}
-				},
-				"pitch_root": {
-					"position": {
-						"vector": [0, 5, 0]
 					}
 				},
 				"head_hitbox": {
