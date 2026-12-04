@@ -119,7 +119,7 @@ public class CenteredNodeEvaluator extends WalkNodeEvaluator {
             if (mob.getX() > nodeX + 0.5) nodeX++;
             if (mob.getZ() > nodeZ + 0.5) nodeZ++;
         }
-        return new Target(getNode(nodeX, Mth.floor(y), nodeZ));
+        return new Target(super.getNode(nodeX, Mth.floor(y), nodeZ));
     }
 
     @Nullable
