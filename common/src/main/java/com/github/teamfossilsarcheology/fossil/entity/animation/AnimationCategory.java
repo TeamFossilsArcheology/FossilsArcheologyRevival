@@ -32,7 +32,7 @@ public record AnimationCategory(String name, @Nullable AnimationCategory backup,
     public static final AnimationCategory CLIMB = register("climb", WALK);
     public static final AnimationCategory SWIM = register("swim", WALK, s -> s.contains("swim") && !s.contains("fast"));
     public static final AnimationCategory SWIM_FAST = register("swim_fast", SWIM, s -> s.contains("swim") && s.contains("fast"));
-    public static final AnimationCategory RIDE = register("ride_rotation", null);
+    public static final AnimationCategory ROTATION = register("rotation", null);
 
     public boolean canMapAnimation(String key) {
         return predicate.test(key) && !key.contains("!") && !key.contains("demo");

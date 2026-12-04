@@ -3186,14 +3186,9 @@
 				}
 			}
 		},
-		"quetzalcoatlus.ride_rotation": {
+		"quetzalcoatlus.rotation": {
 			"loop": true,
 			"bones": {
-				"neck1": {
-					"rotation": {
-						"vector": [0, "-head_delta_y * 20", 0]
-					}
-				},
 				"neck2": {
 					"rotation": {
 						"vector": [0, 0, "head_delta_y * 15"]
@@ -3201,7 +3196,7 @@
 				},
 				"Head": {
 					"rotation": {
-						"vector": [0, "-head_delta_y * 15", "head_delta_y * 15"]
+						"vector": [0, 0, "head_delta_y * 15"]
 					},
 					"position": {
 						"vector": ["-head_delta_y * -1", 0, 0]
@@ -3209,7 +3204,7 @@
 				}
 			}
 		},
-		"quetzalcoatlus.ride_rotation_air": {
+		"quetzalcoatlus.rotation_air": {
 			"loop": true,
 			"bones": {
 				"pitch_root": {

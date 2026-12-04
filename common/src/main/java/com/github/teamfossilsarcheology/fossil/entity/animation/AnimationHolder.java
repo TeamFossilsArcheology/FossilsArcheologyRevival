@@ -45,6 +45,10 @@ public class AnimationHolder {
         }
     }
 
+    public boolean isEmpty() {
+        return lookup.isEmpty();
+    }
+
     public boolean hasAnimation(String animationName) {
         return lookup.contains(animationName);
     }

@@ -603,8 +603,8 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         registerEatController(data);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
-        if (data().riding().canBeRidden()) {
-            data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
+        if (hasRotationAnimation()) {
+            data.addAnimationController(new PausableAnimationController<>(this, AnimationLogic.ROTATION_CTRL, 5, getAnimationLogic()::rotationPredicate));
         }
     }
 

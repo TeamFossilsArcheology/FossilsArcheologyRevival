@@ -1847,6 +1847,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         return getRandomAnimation(category);
     }
 
+    public boolean hasRotationAnimation() {
+        AnimationHolder rotation = getAnimations().get(AnimationCategory.ROTATION);
+        return rotation != null && !rotation.isEmpty();
+    }
+
     @Override
     public Map<String, ServerAnimationInfo> getServerAnimationInfos() {
         return ServerAnimationInfoLoader.INSTANCE.getAnimations(animationLocation).animations();
@@ -1863,8 +1868,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, animationLogic::attackPredicate));
-        if (data().riding().canBeRidden()) {
-            data.addAnimationController(new PausableAnimationController<>(this, "Ride", 5, getAnimationLogic()::ridePredicate));
+        if (hasRotationAnimation()) {
+            data.addAnimationController(new PausableAnimationController<>(this, AnimationLogic.ROTATION_CTRL, 5, getAnimationLogic()::rotationPredicate));
         }
         registerEatController(data);
     }

@@ -30,6 +30,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     public static final String IDLE_CTRL = "Movement/Idle";
     public static final String EAT_CTRL = "Eat";
     public static final String ATTACK_CTRL = "Attack";
+    public static final String ROTATION_CTRL = "Rotation";
     private final Map<String, ActiveAnimationInfo> activeAnimations = new Object2ObjectOpenHashMap<>();
     /**
      * If the supplier returns true for an active animation with keepActive == true it will still be replaced
@@ -610,14 +611,13 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         return PlayState.CONTINUE;
     }
 
-    public PlayState ridePredicate(AnimationEvent<Prehistoric> event) {
-        if (entity.isVehicle()) {
-            AnimationInfo ride = entity.getAnimation(AnimationCategory.RIDE);
-            if (ride != null) {
-                AnimationBuilder rideAnim = new AnimationBuilder().addAnimation(ride.animation.animationName, ride.animation.loop);
-                event.getController().setAnimation(rideAnim);
-                return PlayState.CONTINUE;
-            }
+    public PlayState rotationPredicate(AnimationEvent<Prehistoric> event) {
+        AnimationInfo rotation = entity.getAnimation(AnimationCategory.ROTATION);
+        if (rotation != null) {
+            //Pretty much breaks if there are multiple rotation animations but just not do that
+            AnimationBuilder rotationAnim = new AnimationBuilder().addAnimation(rotation.animation.animationName, rotation.animation.loop);
+            event.getController().setAnimation(rotationAnim);
+            return PlayState.CONTINUE;
         }
         return fadeOut(event.getController());
     }
