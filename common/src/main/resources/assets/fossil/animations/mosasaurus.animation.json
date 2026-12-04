@@ -10063,7 +10063,7 @@
 				}
 			}
 		},
-		"animation.mosasaurus.ride_rotation": {
+		"animation.mosasaurus.rotation": {
 			"loop": true,
 			"bones": {
 				"pitch_root": {
@@ -10072,36 +10072,13 @@
 					}
 				},
 				"neck": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*25", 0]
-					},
 					"position": {
 						"vector": ["head_delta_y", 0, 0]
 					}
 				},
-				"head": {
+				"upperBody": {
 					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"tail1": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-10", 0]
-					}
-				},
-				"tail2": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-20", 0]
-					}
-				},
-				"tail3": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-20", 0]
-					}
-				},
-				"upperBody_cube": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", 0]
+						"vector": [0, 0, "head_delta_y*10"]
 					}
 				}
 			}

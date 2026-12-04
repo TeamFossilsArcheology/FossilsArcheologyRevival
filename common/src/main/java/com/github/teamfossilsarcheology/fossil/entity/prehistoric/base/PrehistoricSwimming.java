@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.*;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomSwimMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.SwimmingLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.AmphibiousPathNavigation;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
@@ -21,7 +22,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -143,7 +143,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             isLandNavigator = true;
         } else {
             moveControl = new CustomSwimMoveControl<>(this);
-            lookControl = new SmoothSwimmingLookControl(this, 20);
+            lookControl = new SwimmingLookControl(this, 20);
             isLandNavigator = false;
         }
     }
@@ -368,6 +368,16 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         }
     }
 
+    public float getMaxTurnDistancePerTick() {
+        if (data().turnSpeedMax() > 0) {
+            super.getMaxTurnDistancePerTick();
+        }
+        if (getEntityHitboxData().hasCustomParts()) {
+            return Util.turnSpeedForSize(getEntityHitboxData().getLength() * getScale(), 2.5f);
+        }
+        return Math.min(20, Util.turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.2f));
+    }
+
     @Override
     public boolean onClimbable() {
         return false;
@@ -432,11 +442,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     @Override
     public int getMaxHeadXRot() {
         //I can't really tell if this does anything
-        return 1;
-    }
-
-    @Override
-    public int getMaxHeadYRot() {
         return 1;
     }
 }

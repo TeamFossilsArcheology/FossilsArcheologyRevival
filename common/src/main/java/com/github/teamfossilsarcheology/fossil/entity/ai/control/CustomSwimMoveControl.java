@@ -30,10 +30,10 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
             } else {
                 if (horizontalDist > 0.3) {
                     float h = Util.clampTo360(Util.yawToYRot(Mth.atan2(z, x) * Mth.RAD_TO_DEG));
-                    float g = rotlerp(Util.clampTo360(mob.getYRot()), h, 5);
+                    float g = rotlerp(Util.clampTo360(mob.getYRot()), h, mob.getMaxTurnDistancePerTick());
                     mob.setYRot(g);
                     mob.yBodyRot = mob.getYRot();
-                    mob.yHeadRot = mob.getYRot();
+                    //The head is handled by SwimmingLookControl
                 }
                 if (mob.isInWater()) {
                     float i = (float) mob.swimSpeed();

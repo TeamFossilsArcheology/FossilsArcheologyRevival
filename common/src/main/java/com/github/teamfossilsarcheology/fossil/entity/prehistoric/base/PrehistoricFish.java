@@ -1,8 +1,8 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishMoveControl;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.SwimmingLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
@@ -55,7 +55,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super(entityType, level);
         this.animationLocation = FossilMod.location("animations/" + EntityType.getKey(entityType).getPath() + ".animation.json");
         this.moveControl = new FishMoveControl(this);
-        this.lookControl = new FishLookControl(this);
+        this.lookControl = new SwimmingLookControl(this, 10);
     }
 
     public static AttributeSupplier.@NotNull Builder createAttributes() {

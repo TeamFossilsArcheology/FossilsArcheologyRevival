@@ -29,7 +29,7 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.mosasaurus.ride_rotation": {
+    "animation.mosasaurus.rotation": {
       "loop": true
     },
     "animation.mosasaurus.sit": {

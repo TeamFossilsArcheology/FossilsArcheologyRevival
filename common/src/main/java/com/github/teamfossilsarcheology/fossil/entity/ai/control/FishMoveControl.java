@@ -19,7 +19,7 @@ public class FishMoveControl extends SmoothSwimmingMoveControl {
 
     @Override
     public void tick() {
-        //The super method sets the head to the body rotation while swimming. Instead, we want FishLookControl to handle it
+        //The super method sets the head to the body rotation while swimming. Instead, we want SwimmingLookControl to handle it
         float yHeadRot = mob.yHeadRot;
         super.tick();
         mob.yHeadRot = yHeadRot;

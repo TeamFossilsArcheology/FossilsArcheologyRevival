@@ -30,7 +30,7 @@
       "loop": true,
       "animation_length": 2.5417
     },
-    "animation.megalodon.ride_rotation": {
+    "animation.megalodon.rotation": {
       "loop": true
     },
     "animation.megalodon.sleep": {

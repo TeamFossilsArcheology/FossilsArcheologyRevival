@@ -15,6 +15,9 @@
       "loop": true,
       "animation_length": 10
     },
+    "animation.aquilolamna.rotation": {
+      "loop": true
+    },
     "animation.aquilolamna.sit/sleep": {
       "loop": true,
       "animation_length": 4

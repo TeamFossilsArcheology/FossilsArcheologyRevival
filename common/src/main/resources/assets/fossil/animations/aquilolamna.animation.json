@@ -117,12 +117,12 @@
 						"vector": [0, 0, 7]
 					}
 				},
-				"tail": {
+				"tail1": {
 					"rotation": {
 						"vector": ["5+math.sin(query.anim_time*180-60)*1", -5, "-20+math.sin(query.anim_time*45-60)*-5"]
 					}
 				},
-				"taillower": {
+				"tail2": {
 					"rotation": {
 						"vector": [3.86157, -12.42267, -17.42043]
 					}
@@ -426,7 +426,7 @@
 						}
 					}
 				},
-				"tail": {
+				"tail1": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -460,7 +460,7 @@
 						}
 					}
 				},
-				"taillower": {
+				"tail2": {
 					"rotation": {
 						"0.0": {
 							"post": {
@@ -508,6 +508,21 @@
 				}
 			}
 		},
+		"animation.aquilolamna.rotation": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": {
+						"vector": [0, 0, "head_delta_y*10"]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": [0, "-head_delta_y*-2.5", "head_delta_y*-2.5"]
+					}
+				}
+			}
+		},
 		"animation.aquilolamna.sit/sleep": {
 			"loop": true,
 			"animation_length": 4,
@@ -540,12 +555,12 @@
 						"vector": [0, 0, 7]
 					}
 				},
-				"tail": {
+				"tail1": {
 					"rotation": {
 						"vector": [0, "15+math.sin(query.anim_time*90+60)*5", "5+math.sin(query.anim_time*180+60)*-2.5"]
 					}
 				},
-				"taillower": {
+				"tail2": {
 					"rotation": {
 						"vector": [0, "20+math.sin(query.anim_time*90)*5", "math.sin(query.anim_time*180)*-5"]
 					}
@@ -1324,7 +1339,7 @@
 						}
 					}
 				},
-				"tail": {
+				"tail1": {
 					"rotation": {
 						"0.0": {
 							"vector": [-1.269, -2.201, 0]
@@ -1421,7 +1436,7 @@
 						}
 					}
 				},
-				"taillower": {
+				"tail2": {
 					"rotation": {
 						"0.0": {
 							"vector": [-1.465, -5.478, 0]

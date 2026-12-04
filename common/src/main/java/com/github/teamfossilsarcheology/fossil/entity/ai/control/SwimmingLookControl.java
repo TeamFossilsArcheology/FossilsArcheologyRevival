@@ -1,8 +1,8 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai.control;
 
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 
@@ -10,13 +10,14 @@ import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
  * {@link SmoothSwimmingLookControl} but while swimming without a look target the head turns towards the swim direction ahead of the body
  *
  * @see FishMoveControl
+ * @see CustomSwimMoveControl
  */
-public class FishLookControl extends SmoothSwimmingLookControl {
+public class SwimmingLookControl extends SmoothSwimmingLookControl {
     /** Max yRot of the head relative to the body while swimming */
     private static final float MAX_SWIM_HEAD_Y_ROT = 45;
 
-    public FishLookControl(PrehistoricFish fish) {
-        super(fish, 10);
+    public SwimmingLookControl(Mob mob, int maxYRotFromCenter) {
+        super(mob, maxYRotFromCenter);
     }
 
     @Override

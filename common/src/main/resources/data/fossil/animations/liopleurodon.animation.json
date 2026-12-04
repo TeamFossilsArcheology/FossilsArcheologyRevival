@@ -26,7 +26,7 @@
       "loop": true,
       "animation_length": 20.0833
     },
-    "animation.liopleurodon.ride_rotation": {
+    "animation.liopleurodon.rotation": {
       "loop": true
     },
     "animation.liopleurodon.swim": {
