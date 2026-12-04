@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.DinoHurtByTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.DinoOwnerHurtByTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.DinoOwnerHurtTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.LeaveWaterGoal;
+import com.github.teamfossilsarcheology.fossil.entity.animation.SpinePitchSettings;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
@@ -18,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Sarcosuchus extends PrehistoricSwimming {
+    private static final SpinePitchSettings SPINE_PITCH = new SpinePitchSettings(0.3f, 15, 0.6f);
 
     public Sarcosuchus(EntityType<Sarcosuchus> entityType, Level level) {
         super(entityType, level);
@@ -58,6 +60,11 @@ public class Sarcosuchus extends PrehistoricSwimming {
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return getBbHeight() * 0.4f;
+    }
+
+    @Override
+    public SpinePitchSettings getSpinePitchSettings() {
+        return SPINE_PITCH;
     }
 
     @Nullable

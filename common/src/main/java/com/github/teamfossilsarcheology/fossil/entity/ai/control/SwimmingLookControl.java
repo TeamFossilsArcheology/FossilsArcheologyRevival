@@ -16,6 +16,8 @@ import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 public class SwimmingLookControl extends SmoothSwimmingLookControl {
     /** Max yRot of the head relative to the body while swimming */
     private static final float MAX_SWIM_HEAD_Y_ROT = 45;
+    private static final float MAX_LOOK_X_ROT = 60;
+    private static final float LOOK_X_ROT_SPEED = 3;
 
     public SwimmingLookControl(Mob mob, int maxYRotFromCenter) {
         super(mob, maxYRotFromCenter);
@@ -45,7 +47,7 @@ public class SwimmingLookControl extends SmoothSwimmingLookControl {
         if (lookAtCooldown > 0 && mob.getNavigation().isDone()) {
             //Only when not moving, because xRot also decides the swim direction
             float current = xRot;
-            xRot = getXRotD().map(target -> rotateTowards(current, Mth.clamp(target, -60, 60), 3)).orElse(xRot);
+            xRot = getXRotD().map(target -> rotateTowards(current, Mth.clamp(target, -MAX_LOOK_X_ROT, MAX_LOOK_X_ROT), LOOK_X_ROT_SPEED)).orElse(xRot);
         }
         super.tick();
         mob.setXRot(xRot);

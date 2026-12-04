@@ -23,10 +23,13 @@ public class ProceduralTurnAnimation {
     private static final int TAIL_SEGMENTS = 4;
     /** Max angle between segments in degrees */
     private static final float MAX_TAIL_SEGMENT_ANGLE = 15;
+    private static final float TAIL_LAG_FACTOR = 0.4f;
+    private static final float MAX_BODY_PITCH_SPEED = 8;
 
     private final Mob mob;
-    private final LaggingChain tailYRot = new LaggingChain(TAIL_SEGMENTS, 0.4f, MAX_TAIL_SEGMENT_ANGLE);
-    private final LaggingChain tailXRot = new LaggingChain(TAIL_SEGMENTS, 0.3f, 15);
+    private final LaggingChain tailYRot = new LaggingChain(TAIL_SEGMENTS, TAIL_LAG_FACTOR, MAX_TAIL_SEGMENT_ANGLE);
+    private LaggingChain tailXRot;
+    private SpinePitchSettings pitchSettings = SpinePitchSettings.DEFAULT;
     private float bodyXRot;
     private float bodyXRotO;
     private boolean initialized;
@@ -43,6 +46,10 @@ public class ProceduralTurnAnimation {
         float targetXRot = mob instanceof PrehistoricAnimatable<?> animatable ? animatable.getProceduralBodyXRot() : 0;
         if (!initialized) {
             initialized = true;
+            if (mob instanceof PrehistoricAnimatable<?> animatable) {
+                pitchSettings = animatable.getSpinePitchSettings();
+            }
+            tailXRot = new LaggingChain(TAIL_SEGMENTS, pitchSettings.lagFactor(), pitchSettings.maxSegmentAngle());
             bodyXRot = targetXRot;
             bodyXRotO = targetXRot;
             tailYRot.reset(yBodyRot);
@@ -51,7 +58,7 @@ public class ProceduralTurnAnimation {
         }
         tailYRot.tick(yBodyRot);
         bodyXRotO = bodyXRot;
-        bodyXRot = Mth.approach(bodyXRot, targetXRot, 8);
+        bodyXRot = Mth.approach(bodyXRot, targetXRot, MAX_BODY_PITCH_SPEED);
         tailXRot.tick(bodyXRot);
     }
 
@@ -103,7 +110,7 @@ public class ProceduralTurnAnimation {
      * @return xRot of the tail at that position relative to the body in degrees, positive is looking down
      */
     public float getTailXRot(float position, float partialTick) {
-        return tailXRot.get(position, partialTick);
+        return tailXRot == null ? 0 : tailXRot.get(position, partialTick);
     }
 
     /**
@@ -113,7 +120,7 @@ public class ProceduralTurnAnimation {
      * @return xRot of the front at that position relative to the body in degrees, positive is looking down
      */
     public float getFrontXRot(float position, float partialTick) {
-        return -getTailXRot(position, partialTick) * 0.6f;
+        return -getTailXRot(position, partialTick) * pitchSettings.frontLead();
     }
 
     /**

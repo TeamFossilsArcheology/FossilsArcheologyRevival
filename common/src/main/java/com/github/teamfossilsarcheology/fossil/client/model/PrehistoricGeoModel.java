@@ -47,7 +47,6 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
         //ProceduralTurnAnimation handles y rotation of head, neck, tail and body bones. These are for the remaining bones and z/x axes in the rotation animation
         ProceduralTurnAnimation turnAnimation = animatable.proceduralTurnAnimation;
         float maxRotation = 45;
-        //TODO: Remove most stuff from the ride_rotation, rename the rotations and add new ones to the other mobs
         float delta = -Util.clampedMap(turnAnimation.getHeadYRot(partial), maxRotation, 1);
         molangParser.setValue("head_delta_y", () -> delta);
         float deltaTail = -Util.clampedMap(turnAnimation.getTailYRot(1, partial), maxRotation, 1);

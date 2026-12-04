@@ -137,7 +137,8 @@ public class ProceduralBoneRotations {
         tracker.hasRotationChanged = true;
     }
 
-    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> front, List<IBone> backBody, List<IBone> tail, IBone pitchRoot) {
+    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> front, List<IBone> backBody, List<IBone> tail,
+                              IBone pitchRoot) {
 
         private static BoneChains create(List<IBone> bones) {
             IBone pitchRoot = bones.stream().filter(bone -> PITCH_ROOT.equalsIgnoreCase(bone.getName())).findFirst().orElse(null);
@@ -177,6 +178,8 @@ public class ProceduralBoneRotations {
             if (head != null) {
                 front.add(head);
             }
+            //The pitch root rotates the whole body, so it must never be rotated again as part of a chain
+            front.remove(pitchRoot);
             return new BoneChains(bones.get(0), frontBody, neck, head, List.copyOf(front), backBody, tail, pitchRoot);
         }
 

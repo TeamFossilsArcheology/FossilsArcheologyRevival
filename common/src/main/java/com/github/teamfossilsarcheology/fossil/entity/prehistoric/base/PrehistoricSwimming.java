@@ -184,11 +184,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     }
 
     @Override
-    protected @NotNull MovementEmission getMovementEmission() {
-        return MovementEmission.EVENTS;
-    }
-
-    @Override
     public void aiStep() {
         super.aiStep();
         boolean wasBeached = beached;
@@ -280,7 +275,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
                 // could just be -0.735 for instance
                 float t = 5 * Mth.sin(Mth.PI + tickCount * 0.275f);
                 float radius = 0.35f * 0.7f * getScale() * -3;
-                float angle = Mth.DEG_TO_RAD * yBodyRot + 3.15f + t * 1.75f * 0.05f;
+                float angle = Mth.DEG_TO_RAD * yBodyRot + Mth.PI + t * 1.75f * 0.05f;
                 double extraX = radius * Mth.sin(Mth.PI + angle);
                 double extraY = 0.065 * getScale();
                 double extraZ = radius * Mth.cos(angle);

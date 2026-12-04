@@ -44,6 +44,10 @@ public interface PrehistoricAnimatable<T extends Mob & PrehistoricAnimatable<T>>
         return 0;
     }
 
+    default SpinePitchSettings getSpinePitchSettings() {
+        return SpinePitchSettings.DEFAULT;
+    }
+
     default @NotNull AnimationInfo nextEatingAnimation() {
         return getAnimation(AnimationCategory.EAT);
     }
