@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:block/sigillaria_sapling"
+    "layer0": "fossil:block/wood/sigillaria_sapling"
   }
 }

@@ -9,9 +9,12 @@ import com.github.teamfossilsarcheology.fossil.food.FoodMappings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.level.gameevent.GameEvent;
 
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -53,18 +56,26 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
     }
 
     @Override
+    protected BlockPos getMoveToTarget() {
+        return targetItem != null ? targetItem.blockPosition() : super.getMoveToTarget();
+    }
+
+    @Override
     public void tick() {
         super.tick();
         if (isReachedTarget()) {
             if (entity.getHunger() < entity.getMaxHunger()) {
                 entity.feed(FoodMappings.getFoodAmount(targetItem.getItem().getItem(), entity.data().diet()));
-                targetItem.getItem().shrink(1);
+                ItemStack stack = targetItem.getItem().copy();
+                stack.setCount(stack.getCount() - 1);
+                targetItem.setItem(stack);
             }
             recentlyAte = true;
             if (entity.level.getGameTime() > animEndTick) {
                 AnimationInfo animationInfo = entity.nextEatingAnimation();
-                entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+                entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
                 animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
+                entity.gameEvent(GameEvent.EAT);
             }
         }
     }
@@ -74,7 +85,7 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
         if (!super.isValidTarget(level, pos)) {
             return false;
         }
-        return targetItem != null && targetItem.isAlive();
+        return targetItem != null && !targetItem.getItem().isEmpty() && targetItem.isAlive();
     }
 
     /**
@@ -87,7 +98,7 @@ public class EatItemEntityGoal extends MoveToFoodGoal {
                 entity.getBoundingBox().inflate(searchRange),
                 itemEntity -> FoodMappings.getFoodAmount(itemEntity.getItem().getItem(), entity.data().diet()) > 0
                         && !avoidCache.contains(itemEntity.blockPosition().asLong()));
-        targetItem = nearbyItems.stream().min((o1, o2) -> Double.compare(entity.distanceToSqr(o1), entity.distanceToSqr(o2))).orElse(null);
+        targetItem = nearbyItems.stream().min(Comparator.comparingDouble(entity::distanceToSqr)).orElse(null);
         if (targetItem == null) {
             this.clearTicks = !avoidCache.isEmpty() ? CLEAR_TICKS : 0;
             return false;

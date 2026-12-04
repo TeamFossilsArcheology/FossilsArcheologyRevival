@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "F": {
-      "tag": "fossil:bones_foot"
+    "B": {
+      "item": "minecraft:bone"
     },
-    "L": {
-      "tag": "fossil:bones_leg"
+    "U": {
+      "tag": "fossil:bones_unique"
     }
   },
   "pattern": [
-    "L L",
-    "F F"
+    "U U",
+    "B B"
   ],
   "result": {
     "item": "fossil:bone_boots"

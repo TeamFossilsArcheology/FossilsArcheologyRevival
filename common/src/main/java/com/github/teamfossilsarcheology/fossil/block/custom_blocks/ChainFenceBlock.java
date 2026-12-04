@@ -9,12 +9,12 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.NotNull;
 
 // copied IronBarsBlock but changed the constructor to use a different collisionHeight (so that you can't jump it, like a fence)
 public class ChainFenceBlock extends CrossCollisionBlock {
@@ -47,20 +47,19 @@ public class ChainFenceBlock extends CrossCollisionBlock {
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if ((Boolean)state.getValue(WATERLOGGED)) {
+    public @NotNull BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (Boolean.TRUE.equals(state.getValue(WATERLOGGED))) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        return direction.getAxis().isHorizontal()
-                ? state.setValue(
-                (Property)PROPERTY_BY_DIRECTION.get(direction), this.attachsTo(neighborState, neighborState.isFaceSturdy(level, neighborPos, direction.getOpposite()))
-        )
-                : super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        if (direction.getAxis().isHorizontal()) {
+            return state.setValue(PROPERTY_BY_DIRECTION.get(direction), this.attachsTo(neighborState, neighborState.isFaceSturdy(level, neighborPos, direction.getOpposite())));
+        }
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     @Override
-    public VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public @NotNull VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return Shapes.empty();
     }
 
@@ -71,10 +70,10 @@ public class ChainFenceBlock extends CrossCollisionBlock {
                 return true;
             }
 
-            if ((Boolean)state.getValue((Property)PROPERTY_BY_DIRECTION.get(direction))
-                    && (Boolean)adjacentState.getValue((Property)PROPERTY_BY_DIRECTION.get(direction.getOpposite()))) {
-                return true;
+            if (Boolean.FALSE.equals(state.getValue(PROPERTY_BY_DIRECTION.get(direction)))) {
+                return false;
             }
+            return Boolean.TRUE.equals(state.getValue(PROPERTY_BY_DIRECTION.get(direction.getOpposite())));
         }
 
         return super.skipRendering(state, adjacentState, direction);
@@ -89,7 +88,6 @@ public class ChainFenceBlock extends CrossCollisionBlock {
                 block instanceof FenceBlock ||
                 block instanceof FenceGateBlock ||
                 state.is(BlockTags.WALLS);
-
     }
 
 

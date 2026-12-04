@@ -35,49 +35,35 @@ configurations {
 dependencies {
     mappings loom.layered() {
         officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-$parchment_mc_version:$parchment_date@zip")
+        parchment("org.parchmentmc.data:parchment-$parchment_mc_version:${libs.versions.parchment.get()}@zip")
     }
 
     //Required
-    modImplementation "net.fabricmc:fabric-loader:$fabric_loader_version"
-    modApi "net.fabricmc.fabric-api:fabric-api:$fabric_api_version+$minecraft_version"
-    modApi "dev.architectury:architectury-fabric:$architectury_version"
-    modApi include("teamreborn:energy:$energy_version")
-    modImplementation include("maven.modrinth:sructurized-reborn:1.19-01")//Structurized Reborneborn
-    modImplementation "software.bernie.geckolib:geckolib-fabric-1.19:$gecko_lib_version"
-    modImplementation "com.github.glitchfiend:TerraBlender-fabric:$minecraft_version-$terra_blender_version"
-    modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-base:$cardinal_components_version")
-    modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:$cardinal_components_version")
-    modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-base:$cardinal_components_version")
-    modImplementation include("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:$cardinal_components_version")
-    modImplementation include("maven.modrinth:midnightlib:$midnight_lib_version")
-    modImplementation "com.github.darkpred.morehitboxes:morehitboxes-fabric-$minecraft_version:1.9.2"
+    modImplementation libs.fabric.loader
+    modApi libs.fabric.api
+    modApi libs.architectury.fabric
+    modApi libs.energy
+    include libs.energy
+    modImplementation libs.structurized.reborn
+    include libs.structurized.reborn
+    modImplementation libs.geckolib.fabric
+    modImplementation libs.terrablender.fabric
+    modImplementation libs.bundles.cardinal.components
+    include libs.bundles.cardinal.components
+    modImplementation libs.midnightlib
+    include libs.midnightlib
+    modImplementation libs.morehitboxes.fabric
 
     //Optional
-    modCompileOnly "maven.modrinth:jade:$jade_version_fabric"
-    modRuntimeOnly "maven.modrinth:jade:$jade_version_fabric"
-    modImplementation "me.shedaniel:RoughlyEnoughItems-fabric:$rei_version"
-    modCompileOnly "mezz.jei:jei-$minecraft_version-fabric-api:$jei_version"
-    //modRuntimeOnly "mezz.jei:jei-$minecraft_version-fabric:$jei_version"
-    modCompileOnly "dev.emi:emi-fabric:$emi_version+$minecraft_version:api"
-    modCompileOnly "dev.emi:emi-fabric:$emi_version+$minecraft_version"
+    modCompileOnly libs.jade.fabric
+    modRuntimeOnly libs.jade.fabric
+    modImplementation libs.rei.fabric
+    modCompileOnly libs.jei.fabric.api
+    //modRuntimeOnly libs.jei.fabric
+    modCompileOnly variantOf(libs.emi.fabric) { classifier("api") }
+    modCompileOnly libs.emi.fabric
 
-    modCompileOnly "maven.modrinth:carry-on:$carry_on_version_fabric"
-    modCompileOnly "maven.modrinth:farmers-delight-fabric:$farmers_delight_version_fabric"
-
-    //FD addons
-    modCompileOnly "maven.modrinth:oceans-delight:fabric-1.0.2-1.19.2"
-    modCompileOnly "curse.maven:nethers-delight-fabric-701831:4353098" //1.19.2 1.0.1
-    modCompileOnly "maven.modrinth:biomesyougo:b3yqYAnG" //1.19.2-2.0.1.6
-    modCompileOnly "maven.modrinth:ends-delight:VQxr0ozB" //1.19.2-2.0
-    modCompileOnly "maven.modrinth:cultural-delights-fabric:0.14.12+1.19.2"
-    //modCompileOnly "maven.modrinth:pineapple-delight:1.0.9"
-    modCompileOnly "maven.modrinth:festive-delight:pJ5h6NXI" //1.19.2-1.1.0
-    modCompileOnly "maven.modrinth:coffee-delight:IOftAwJN" //1.19.2 1.4
-    modCompileOnly "maven.modrinth:casualness-delight:1.19.2-0.4"
-    modCompileOnly "maven.modrinth:brewin-and-chewin-fabric:fabric-2.3.1+1.19.2"
-    modCompileOnly "curse.maven:farmers-respite-fabric-811003:4658852" //1.19.2-2.2.5
-    modCompileOnly "curse.maven:expanded-delight-620770:4409058" //1.19.2 0.2.5.2
+    modCompileOnly libs.carryon.fabric
 
     //Dev only
     /*
@@ -127,7 +113,7 @@ components.java {
 
 tasks.named("modrinth") {
     modrinth {
-        token = "${project.property("MODRINTH_TOKEN") ?: "no value"}"
+        token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
         projectId = "IJY7IqPP"
         versionNumber = "$minecraft_version-$mod_version-${project.name}"
         versionType = "release"
@@ -151,7 +137,7 @@ tasks.named("modrinth") {
 tasks.register('publishCurseForge', TaskPublishCurseForge) {
     group = "publishing"
     description = "Publishes jar to CurseForge"
-    apiToken = project.property("CURSEFORGE_TOKEN") ?: "no value"
+    apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     def mainFile = upload(223908, tasks.remapJar)
     mainFile.addEnvironment("Fabric")

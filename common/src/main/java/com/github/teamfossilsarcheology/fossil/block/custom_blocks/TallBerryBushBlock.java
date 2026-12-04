@@ -16,12 +16,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.Material;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -59,7 +61,7 @@ public abstract class TallBerryBushBlock extends DoublePlantBlock implements Ber
 
     @Override
     public @NotNull BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        if (state.getValue(HALF) == DoubleBlockHalf.LOWER && getShapesByAge()[state.getValue(ageProperty())].bounds().maxY < 1) {
+        if (direction == Direction.UP && state.getValue(HALF) == DoubleBlockHalf.LOWER && getShapesByAge()[state.getValue(ageProperty())].bounds().maxY < 1) {
             return state;
         }
         return super.updateShape(state, direction, neighborState, level, currentPos, neighborPos);
@@ -108,7 +110,7 @@ public abstract class TallBerryBushBlock extends DoublePlantBlock implements Ber
             }
             int dropAmount = 1 + level.random.nextInt(2) + i - info.berryAge();
             BlockPos sourcePos = state.getValue(HALF) == DoubleBlockHalf.LOWER ? pos.above() : pos;
-            SweetBerryBushBlock.popResource(level, sourcePos, new ItemStack(info.berryItem().get(), dropAmount));
+            Block.popResource(level, sourcePos, new ItemStack(info.berryItem().get(), dropAmount));
             level.playSound(null, sourcePos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1, 0.8f + level.random.nextFloat() * 0.4f);
             updateAge(level, pos, state, info.berryAge() - 1);
             return InteractionResult.CONSUME;

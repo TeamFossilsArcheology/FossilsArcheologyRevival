@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "fossil:poster"
+    },
+    {
+      "item": "fossil:pachycephalosaurus_dna"
+    }
+  ],
+  "result": {
+    "item": "fossil:poster_pachycephalosaurus"
+  }
+}

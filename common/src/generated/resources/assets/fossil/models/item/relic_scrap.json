@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/relic_scrap"
+    "layer0": "fossil:item/archeology/relic_scrap"
   }
 }

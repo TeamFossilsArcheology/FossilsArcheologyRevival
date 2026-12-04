@@ -89,15 +89,24 @@ public class Util {
     /**
      * Returns the average blocks per second for the given {@link net.minecraft.world.entity.ai.attributes.Attributes#MOVEMENT_SPEED MOVEMENT_SPEED} value.
      * Should be usable for all mobs using {@link com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl SmoothTurningMoveControl}
-     * with speed values ranging from ~0.08 to ~0.25. Formula is based on sample data
+     * with speed values ranging from ~0.08 to ~0.25
+     * <p>
+     * Assumes default block friction of 0.6
      */
     public static double attributeToSpeed(double speed) {
-        //Same-ish values but probably less performance: 42.42624 * Math.pow(speed, 1.98832);
-        return 44.23174 * Mth.square(speed) - 0.504912 * speed + 0.0592455;
+        //Redid the calculations and both of my old values really could have been simplified
+        //Version 1: 42.42624 * Math.pow(speed, 1.98832)
+        //Version 2: 44.23174 * Mth.square(speed) - 0.504912 * speed + 0.0592455;
+        //Full version: 20 * (0.98 * Mth.square(speed) * (0.21600002f / (friction * friction * friction))) / (1 - 0.91f * friction);
+        //Final version with default friction:
+        return 43.1718061674 * Mth.square(speed);
     }
 
-    public static double attributeToSpeed(double speed, double sprintMod, boolean isSprinting) {
-        return attributeToSpeed(isSprinting ? speed * sprintMod : speed);
+    /**
+     * @param referenceSize the size at which the mob turns 15 degrees per tick
+     */
+    public static float turnSpeedForSize(float size, float referenceSize) {
+        return Mth.clamp(90 * (float) Math.pow(15 / 90d, size / referenceSize), 5, 90);
     }
 
     public static double calculateSpeed(EntityDataLoader.Data data, float scale, boolean swim) {
@@ -173,6 +182,17 @@ public class Util {
     }
 
     /**
+     * Maps the given value in the range [{@code -from}, {@code from}] to [{@code -to}, {@code to}]. Any value outside that range gets clamped
+     */
+    public static float clampedMap(float value, float from, float to) {
+        return Mth.clamp(value / from, -1, 1) * to;
+    }
+
+    public static float clampedMap(float value, float fromStart, float fromEnd, float toStart, float toEnd) {
+        return Mth.clampedMap(value, fromStart, fromEnd, toStart, toEnd);
+    }
+
+    /**
      * Returns the directional vector from start to end
      */
     public static Vec3 directionVecTo(Entity start, Entity end) {
@@ -207,5 +227,46 @@ public class Util {
             dir = Direction.SOUTH;
         }
         return Pair.of(dir, smallest);
+    }
+
+    /**
+     * Looks for a small offset that lets the current (already grown) bounding box of the entity fit without colliding with blocks. The center may move by up
+     * to half the size difference in each direction, mirroring the search area of {@link Level#findFreePosition} without its cost for large entities.
+     *
+     * @return the offset to move by, or {@code null} if no free position was found
+     */
+    public static @Nullable Vec3 fastFindFreePosition(Entity entity, double wDiff, double hDiff) {
+        AABB box = entity.getBoundingBox();
+        if (isFreeOfBlocks(entity, box)) {
+            //Don't bother searching if it's an adult mob or everything is fine
+            return Vec3.ZERO;
+        }
+        //Number of steps depends on size difference. Only uncommon actions like chicken essence have a large difference and need more expensive checks
+        int steps = Mth.clamp(Mth.ceil(wDiff / 0.5), 1, 4);
+        double hStep = wDiff / 2 / steps;
+        double[] yOffsets = {0, hDiff / 2, -hDiff / 2};
+        Vec3 best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (double dy : yOffsets) {
+            for (int x = -steps; x <= steps; x++) {
+                for (int z = -steps; z <= steps; z++) {
+                    double dx = x * hStep;
+                    double dz = z * hStep;
+                    double dist = dx * dx + dy * dy + dz * dz;
+                    if (dist < bestDist && isFreeOfBlocks(entity, box.move(dx, dy, dz))) {
+                        best = new Vec3(dx, dy, dz);
+                        bestDist = dist;
+                    }
+                }
+            }
+            if (best != null) {
+                return best;
+            }
+        }
+        return null;
+    }
+
+    private static boolean isFreeOfBlocks(Entity entity, AABB box) {
+        return entity.level.getWorldBorder().isWithinBounds(box) && !entity.level.getBlockCollisions(entity, box).iterator().hasNext();
     }
 }

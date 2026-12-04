@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * {@link WalkNodeEvaluatorMixinOpt} replacement
  */
 @Mixin(PathNodeDefaults.class)
-public class PathNodeDefaultsMixin {
+public abstract class PathNodeDefaultsMixin {
 
     @Inject(method = "getNodeType", remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FluidState;is(Lnet/minecraft/tags/TagKey;)Z", ordinal = 0), cancellable = true)
     private static void addTarAsDangerousPath(BlockState state, CallbackInfoReturnable<BlockPathTypes> cir, @Local FluidState fluidState) {

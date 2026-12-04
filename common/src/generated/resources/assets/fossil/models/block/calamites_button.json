@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/button",
   "textures": {
-    "texture": "fossil:block/calamites_planks"
+    "texture": "fossil:block/wood/calamites_planks"
   }
 }

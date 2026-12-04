@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MouseHandler.class)
-public class DebugMouseHandlerMixin {
+public abstract class DebugMouseHandlerMixin {
 
 
     @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)

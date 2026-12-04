@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.lang.reflect.Field;
 
 @Mixin(MidnightConfig.class)
-public class MidnightConfigMixin {
+public abstract class MidnightConfigMixin {
 
     @Inject(method = "init", remap = false, at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;"))
     private static void initFabricConfig(String modId, Class<?> config, CallbackInfo ci) {

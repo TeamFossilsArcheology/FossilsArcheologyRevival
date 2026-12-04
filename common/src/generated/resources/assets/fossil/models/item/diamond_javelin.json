@@ -1,6 +1,6 @@
 {
   "parent": "fossil:item/javelin",
   "textures": {
-    "layer0": "fossil:item/diamond_javelin"
+    "layer0": "fossil:item/equipment/diamond_javelin"
   }
 }

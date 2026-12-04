@@ -10,9 +10,6 @@
     "animation.sarcosuchus.eat": {
       "animation_length": 3.3
     },
-    "animation.sarcosuchus.!eat_long": {
-      "animation_length": 8.3333
-    },
     "animation.sarcosuchus.idle": {
       "loop": true,
       "animation_length": 6
@@ -37,6 +34,5 @@
       "loop": true,
       "animation_length": 2.8571
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

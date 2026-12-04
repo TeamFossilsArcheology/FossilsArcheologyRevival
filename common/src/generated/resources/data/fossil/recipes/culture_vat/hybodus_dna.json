@@ -1,0 +1,7 @@
+{
+  "type": "fossil:culture_vat",
+  "input": {
+    "item": "fossil:hybodus_dna"
+  },
+  "result": "fossil:egg_item_hybodus"
+}

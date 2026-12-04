@@ -19,14 +19,18 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.0
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 5,
   "teenAgeDays": 2,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "HERBIVORE",
   "maxHunger": 50,
   "maxPopulation": 10,
   "eggScale": 0.6,
   "scaleBase": 0.2,
-  "scaleMax": 0.75
+  "scaleMax": 0.75,
+  "orderItem": "minecraft:stick"
 }

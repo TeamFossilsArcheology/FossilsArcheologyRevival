@@ -16,7 +16,8 @@
 			"name": "head",
 			"pos": [0, 8, 13.5],
 			"width": 8,
-			"height": 7
+			"height": 7,
+			"ref": "head_hitbox"
 		},
 		{
 			"name": "tail",

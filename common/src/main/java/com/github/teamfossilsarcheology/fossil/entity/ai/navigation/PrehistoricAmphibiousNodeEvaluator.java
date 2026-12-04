@@ -7,70 +7,29 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.*;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Node;
+import net.minecraft.world.level.pathfinder.Target;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 
-public class PrehistoricAmphibiousNodeEvaluator extends WalkNodeEvaluator {
+public class PrehistoricAmphibiousNodeEvaluator extends CenteredNodeEvaluator {
 
     @Override
     public @NotNull Node getStart() {
         if (mob.isInWater() || (mob instanceof SwimmingAnimal swimmingAnimal && !swimmingAnimal.isAmphibious())) {
-            return super.getNode(Mth.floor(mob.getBoundingBox().minX), Mth.floor(mob.getBoundingBox().minY + 0.5), Mth.floor(mob.getBoundingBox().minZ));
+            int x = NavUtil.toNodeCoord(mob.getX(), footprint);
+            int z = NavUtil.toNodeCoord(mob.getZ(), footprint);
+            return super.getNode(x, Mth.floor(mob.getBoundingBox().minY + 0.5), z);
         }
-        BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
-        int i = mob.getBlockY();
-        BlockState blockState = level.getBlockState(mutableBlockPos.set(mob.getX(), i, mob.getZ()));
-        if (!mob.canStandOnFluid(blockState.getFluidState())) {
-            if (this.mob.isOnGround()) {
-                i = Mth.floor(mob.getY() + 0.5);
-            } else {
-                BlockPos blockPos = mob.blockPosition();
-
-                while ((level.getBlockState(blockPos).isAir() || level.getBlockState(blockPos).isPathfindable(level, blockPos, PathComputationType.LAND))
-                                && blockPos.getY() > mob.level.getMinBuildHeight()) {
-                    blockPos = blockPos.below();
-                }
-
-                i = blockPos.above().getY();
-            }
-        } else {
-            while (mob.canStandOnFluid(blockState.getFluidState())) {
-                blockState = level.getBlockState(mutableBlockPos.set(mob.getX(), ++i, mob.getZ()));
-            }
-            i--;
-        }
-
-        BlockPos blockPos = mob.blockPosition();
-        BlockPathTypes blockPathTypes = getCachedBlockType(mob, blockPos.getX(), i, blockPos.getZ());
-        if (mob.getPathfindingMalus(blockPathTypes) < 0.0F) {
-            AABB aABB = mob.getBoundingBox();
-            if (hasPositiveMalus(mutableBlockPos.set(aABB.minX, i, aABB.minZ))
-                    || hasPositiveMalus(mutableBlockPos.set(aABB.minX, i, aABB.maxZ))
-                    || hasPositiveMalus(mutableBlockPos.set(aABB.maxX, i, aABB.minZ))
-                    || hasPositiveMalus(mutableBlockPos.set(aABB.maxX, i, aABB.maxZ))) {
-                Node node = getNode(mutableBlockPos);
-                BlockPos nodePos = node.asBlockPos();
-                node.type = getCachedBlockType(mob, nodePos.getX(), nodePos.getY(), nodePos.getZ());
-                node.costMalus = mob.getPathfindingMalus(node.type);
-                return node;
-            }
-        }
-
-        Node node2 = getNode(blockPos.getX(), i, blockPos.getZ());
-        BlockPos node2Pos = node2.asBlockPos();
-        node2.type = getCachedBlockType(mob, node2Pos.getX(), node2Pos.getY(), node2Pos.getZ());
-        node2.costMalus = mob.getPathfindingMalus(node2.type);
-        return node2;
+        return super.getStart();
     }
 
     @Override
     public @NotNull Target getGoal(double x, double y, double z) {
-        return new Target(super.getNode(Mth.floor(x), Mth.floor(y + 0.5), Mth.floor(z)));
+        return super.getGoal(x, y + 0.5, z);
     }
 
     @Override
@@ -135,11 +94,19 @@ public class PrehistoricAmphibiousNodeEvaluator extends WalkNodeEvaluator {
     }
 
     protected boolean isNodeValid(@Nullable Node node) {
-        return node != null && !node.closed && getBlockPathType(level, node.x, node.y, node.z) != BlockPathTypes.BLOCKED;
+        return node != null && !node.closed && isPassable(node);
     }
 
     protected boolean isDiagonalNodeValid(@Nullable Node diagonal, @Nullable Node node1, @Nullable Node node2) {
-        return isNodeValid(diagonal) && node1 != null && node1.costMalus >= 0 && node2 != null && node2.costMalus >= 0;
+        return isNodeValid(diagonal) && node1 != null && node1.costMalus >= 0 && isPassable(node1)
+                && node2 != null && node2.costMalus >= 0 && isPassable(node2);
+    }
+
+    /**
+     * Checks the whole area the mob would occupy at this node instead of a single block. Otherwise, large mobs get stuck
+     */
+    private boolean isPassable(Node node) {
+        return getCachedBlockType(mob, node.x, node.y, node.z) != BlockPathTypes.BLOCKED;
     }
 
     protected boolean isVerticalDiagonalNodeValid(@Nullable Node diagonal, @Nullable Node node1, @Nullable Node node2) {

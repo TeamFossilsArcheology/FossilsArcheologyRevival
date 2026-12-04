@@ -22,6 +22,26 @@ public class NbtCondition extends VariantCondition {
         this.nbtKey = nbtKey;
     }
 
+    @Override
+    public boolean shouldSave() {
+        return true;
+    }
+
+    /**
+     * Conditions are compared after /reload and when restored from NBT, so compare by value
+     */
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        return nbtKey.equals(((NbtCondition) object).nbtKey);
+    }
+
+    @Override
+    public int hashCode() {
+        return nbtKey.hashCode();
+    }
+
     public boolean test(CompoundTag tag) {
         return tag.contains(nbtKey, Tag.TAG_BYTE) && tag.getBoolean(nbtKey);
     }

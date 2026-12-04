@@ -34,14 +34,16 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
     @Override
     protected double getGroundY(Vec3 vec) {
         BlockPos blockPos = new BlockPos(vec);
-        BlockPos entityPos = mob.blockPosition();
+        if (Math.abs(blockPos.getY() - mob.getBlockY()) > 4) {
+            return vec.y;
+        }
         if (level.getBlockState(blockPos.below()).isPathfindable(level, blockPos, PathComputationType.LAND)) {
             if (blockPos.getY() >= mob.getY() + 2) {
                 return vec.y - 1;
             }
             return vec.y;
         }
-        return  WalkNodeEvaluator.getFloorLevel(this.level, blockPos);
+        return WalkNodeEvaluator.getFloorLevel(this.level, blockPos);
     }
 
     @Override
@@ -59,8 +61,10 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
         final Vec3 max = base.add(mob.getBbWidth(), mob.getBbHeight(), mob.getBbWidth());
         if (!tryShortcut(path, new Vec3(mob.getX(), mob.getY(), mob.getZ()), pathLength, base, max)) {
             if (NavUtil.isAt(mob, path, 0.5F, 1) || NavUtil.atElevationChange(mob, path) && NavUtil.isAt(mob, path, mob.getBbWidth() * 0.75F, 1)) {
-                mob.getLookControl().setLookAt(path.getNextEntityPos(mob));
                 path.advance();
+                if (!path.isDone()) {
+                    mob.getLookControl().setLookAt(path.getNextEntityPos(mob).add(0, mob.getEyeHeight(), 0));
+                }
             }
         }
         doStuckDetection(entityPos);
@@ -79,8 +83,8 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
     @Override
     public void tick() {
         super.tick();
-        if (getTargetPos() != null) {
-            mob.getLookControl().setLookAt(getTargetPos().getX(), getTargetPos().getY(), getTargetPos().getZ());
+        if (!isDone() && getTargetPos() != null) {
+            mob.getLookControl().setLookAt(getTargetPos().getX() + 0.5, getTargetPos().getY() + mob.getEyeHeight(), getTargetPos().getZ() + 0.5);
         }
     }
 

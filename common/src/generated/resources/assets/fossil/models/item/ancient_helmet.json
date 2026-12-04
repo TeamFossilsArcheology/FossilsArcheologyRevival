@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/ancient_helmet"
+    "layer0": "fossil:item/equipment/ancient_helmet"
   }
 }

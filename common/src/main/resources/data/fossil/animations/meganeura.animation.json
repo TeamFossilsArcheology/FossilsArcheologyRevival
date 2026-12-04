@@ -16,12 +16,6 @@
     "animation.meganeura.eat_baby": {
       "animation_length": 2.6667
     },
-    "animation.meganeura.emote_1": {
-      "animation_length": 3
-    },
-    "animation.meganeura.emote_2": {
-      "animation_length": 2
-    },
     "animation.meganeura.fly": {
       "loop": true,
       "animation_length": 2
@@ -70,6 +64,5 @@
       "loop": true,
       "animation_length": 8
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

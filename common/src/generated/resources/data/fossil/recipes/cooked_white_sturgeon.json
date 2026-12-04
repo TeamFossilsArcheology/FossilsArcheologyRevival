@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.5,
+  "ingredient": {
+    "item": "fossil:meat_white_sturgeon"
+  },
+  "result": "fossil:cooked_white_sturgeon"
+}

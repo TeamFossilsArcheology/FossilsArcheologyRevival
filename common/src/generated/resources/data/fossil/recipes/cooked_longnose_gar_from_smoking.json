@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "cookingtime": 100,
+  "experience": 1.5,
+  "ingredient": {
+    "item": "fossil:meat_longnose_gar"
+  },
+  "result": "fossil:cooked_longnose_gar"
+}

@@ -1,6 +1,5 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FleeBattleGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlocking;
@@ -22,12 +21,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -52,24 +48,8 @@ public class Mammoth extends PrehistoricFlocking implements PrehistoricShearable
     }
 
     @Override
-    public void refreshTexturePath() {
-        if (!level.isClientSide) {
-            return;
-        }
-        StringBuilder builder = new StringBuilder();
-        builder.append("textures/entity/mammoth/mammoth");
-        if (isBaby()) builder.append("_baby");
-        if (isTeen() || isAdult()) {
-            if (getGender() == Gender.MALE) {
-                builder.append("_male");
-            } else {
-                builder.append("_female");
-            }
-        }
-        if (isSleeping()) builder.append("_sleeping");
-        if (isSheared()) builder.append("_shaved");
-        builder.append(".png");
-        textureLocation = FossilMod.location(builder.toString());
+    protected String appendTexturePath() {
+        return isSheared() ? "_shaved" : super.appendTexturePath();
     }
 
     @Override
@@ -101,6 +81,19 @@ public class Mammoth extends PrehistoricFlocking implements PrehistoricShearable
     }
 
     @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.7f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.8f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.MAMMOTH;
     }
@@ -111,9 +104,14 @@ public class Mammoth extends PrehistoricFlocking implements PrehistoricShearable
     }
 
     @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+    }
+
+    @Override
     public void aiStep() {
-        boolean tooWarm = level.getBiome(blockPosition()).value().shouldSnowGolemBurn(blockPosition());
-        if (tooWarm && getEffect(MobEffects.WEAKNESS) != null && !isSheared()) {
+        boolean tooWarm = !level.isClientSide && level.getBiome(blockPosition()).value().shouldSnowGolemBurn(blockPosition());
+        if (tooWarm && getEffect(MobEffects.WEAKNESS) == null && !isSheared()) {
             addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
         }
         super.aiStep();
@@ -129,11 +127,6 @@ public class Mammoth extends PrehistoricFlocking implements PrehistoricShearable
                 woolRegenTicks = 0;
             }
         }
-    }
-
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
     }
 
     @Override

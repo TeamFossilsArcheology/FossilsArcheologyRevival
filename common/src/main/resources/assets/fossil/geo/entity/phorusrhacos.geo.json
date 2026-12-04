@@ -75,7 +75,7 @@
 					]
 				},
 				{
-					"name": "head1",
+					"name": "head",
 					"parent": "neck2",
 					"pivot": [0, 40.3, -17.2],
 					"rotation": [7.46, 0, 0],
@@ -85,7 +85,7 @@
 				},
 				{
 					"name": "Pbeak1P",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 40.8, -23.5],
 					"rotation": [-0.7, 0, 0],
 					"cubes": [
@@ -103,7 +103,7 @@
 				},
 				{
 					"name": "Tlowerjaw",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 40.8, -20.8],
 					"rotation": [-0.37, 0, 0],
 					"cubes": [
@@ -125,7 +125,7 @@
 				},
 				{
 					"name": "maincrownRP2",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 40.8, -16.6],
 					"rotation": [-5.22, 0, 0],
 					"cubes": [
@@ -152,7 +152,7 @@
 				},
 				{
 					"name": "maincrownRP",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 40.8, -16.6],
 					"rotation": [-5.22, -0.9, 0],
 					"cubes": [
@@ -161,7 +161,7 @@
 				},
 				{
 					"name": "head_hitbox",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 19.8, -23.2],
 					"cubes": []
 				},

@@ -1,6 +1,8 @@
 package com.github.teamfossilsarcheology.fossil.loot;
 
+import com.github.teamfossilsarcheology.fossil.entity.Quagga;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
@@ -8,10 +10,12 @@ import com.google.gson.JsonSerializationContext;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -35,8 +39,17 @@ public class CustomizeToDinoFunction extends LootItemConditionalFunction {
             Entity entity = context.getParamOrNull(entityTarget.getParam());
             if (entity instanceof Prehistoric prehistoric) {
                 if (stack.is(ModItemTags.UNCOOKED_MEAT)) {
-                    stack.setCount(Math.min(prehistoric.getAgeInDays(), prehistoric.data().adultAgeDays()));
+                    stack.setCount((int) Math.min(1, entity.getBbWidth() * 3));
                     return prehistoric.isOnFire() ? new ItemStack(prehistoric.info().cookedFoodItem, stack.getCount()) : stack;
+                } else if (stack.is(Items.BONE)) {
+                    stack.setCount((int) Math.min(1, entity.getBbWidth() * 3));
+                }
+            } else if (entity instanceof Quagga) {
+                if (stack.is(ModItemTags.UNCOOKED_MEAT)) {
+                    stack.setCount(1 + UniformGenerator.between(0, 2).getInt(context));
+                    return entity.isOnFire() ? new ItemStack(PrehistoricEntityInfo.QUAGGA.cookedFoodItem, stack.getCount()) : stack;
+                } else if (stack.is(Items.BONE)) {
+                    stack.setCount(1 + UniformGenerator.between(0, 2).getInt(context));
                 }
             }
         }

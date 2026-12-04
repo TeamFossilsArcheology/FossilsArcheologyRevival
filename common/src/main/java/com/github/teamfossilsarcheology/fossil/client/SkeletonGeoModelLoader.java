@@ -39,7 +39,6 @@ public class SkeletonGeoModelLoader extends ResourceLoader<Map<ResourceLocation,
                 map.put(resourceLocation, GeoBuilder.getGeoBuilder(FossilMod.MOD_ID).constructGeoModel(rawGeometryTree));
             } catch (IOException e) {
                 FossilMod.LOGGER.error(String.format("Error parsing %s", resourceLocation), e);
-                throw new RuntimeException(e);
             }
         }
         return map;

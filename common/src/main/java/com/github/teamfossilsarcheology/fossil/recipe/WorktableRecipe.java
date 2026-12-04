@@ -10,13 +10,18 @@ import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 
 public class WorktableRecipe extends WithFuelRecipe {
-    protected WorktableRecipe(ResourceLocation location, Ingredient input, Ingredient fuel, ItemStack output, int duration, int fuelDuration) {
-        super(location, input, fuel, output, duration, fuelDuration);
+    protected WorktableRecipe(ResourceLocation location, Ingredient input, Ingredient fuel, ItemStack output, int duration) {
+        super(location, input, fuel, output, duration);
     }
 
     @Override
     public @NotNull ItemStack getToastSymbol() {
         return new ItemStack(ModBlocks.WORKTABLE.get());
+    }
+
+    @Override
+    public RecipeType<MachineFuel> getFuelType() {
+        return ModRecipes.WORKTABLE_FUEL_TYPE.get();
     }
 
     @Override
@@ -40,17 +45,7 @@ public class WorktableRecipe extends WithFuelRecipe {
         public static final Serializer INSTANCE = new Serializer(WorktableRecipe::new);
 
         public Serializer(Constructor<WorktableRecipe> constructor) {
-            super(constructor);
-        }
-
-        @Override
-        int defaultDuration() {
-            return WorktableMenu.DEFAULT_DURATION;
-        }
-
-        @Override
-        int defaultFuelDuration() {
-            return WorktableMenu.DEFAULT_FUEL_DURATION;
+            super(constructor, WorktableMenu.DEFAULT_DURATION, true);
         }
     }
 }

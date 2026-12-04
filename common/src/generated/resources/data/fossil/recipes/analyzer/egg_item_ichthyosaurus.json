@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_ichthyosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:ichthyosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

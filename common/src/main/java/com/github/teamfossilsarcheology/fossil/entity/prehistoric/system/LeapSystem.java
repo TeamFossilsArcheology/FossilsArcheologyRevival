@@ -52,7 +52,7 @@ public class LeapSystem extends AISystem {
                 startLeap();
                 if (mob.hasLeapAnimation()) {
                     ServerAnimationInfo animation = (ServerAnimationInfo) mob.getLeapStartAnimation();
-                    jumpDelayTick = (long) (currentTick + animation.actionDelay);
+                    jumpDelayTick = currentTick + animation.actionDelay;
                 } else {
                     jumpDelayTick = currentTick + 2;
                 }
@@ -64,7 +64,7 @@ public class LeapSystem extends AISystem {
                 startLeap();
                 if (mob.hasLeapAnimation()) {
                     ServerAnimationInfo animation = (ServerAnimationInfo) mob.getLeapStartAnimation();
-                    jumpDelayTick = (long) (currentTick + animation.actionDelay);
+                    jumpDelayTick = currentTick + animation.actionDelay;
                 } else {
                     jumpDelayTick = currentTick + 2;
                 }
@@ -166,6 +166,10 @@ public class LeapSystem extends AISystem {
     }
 
     public void tryAttackRiding(Entity target) {
+        if (target.noPhysics || target.isNoGravity()) {
+            //Prevent mob from riding the laser pointer entity
+            return;
+        }
         if (target.getPassengers().isEmpty() && mob.hasLeapAnimation()) {
             setLeapFlying(false);
             setAttackRiding(true);

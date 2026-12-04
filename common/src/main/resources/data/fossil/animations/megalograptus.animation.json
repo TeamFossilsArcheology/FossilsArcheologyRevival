@@ -7,19 +7,7 @@
         0.5
       ]
     },
-    "animation.megalograptus.bask": {
-      "loop": true,
-      "animation_length": 3
-    },
     "animation.megalograptus.eat": {
-      "animation_length": 2
-    },
-    "animation.megalograptus.extra": {
-      "loop": true,
-      "animation_length": 2
-    },
-    "animation.megalograptus.jump/fall": {
-      "loop": true,
       "animation_length": 2
     },
     "animation.megalograptus.idle/sleep/sit": {
@@ -28,7 +16,7 @@
     },
     "animation.megalograptus.run": {
       "loop": true,
-      "animation_length": 0.5833
+      "animation_length": 0.625
     },
     "animation.megalograptus.swim": {
       "loop": true,
@@ -38,6 +26,5 @@
       "loop": true,
       "animation_length": 1
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

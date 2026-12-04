@@ -11,19 +11,20 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricShearable;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.MoodSystem;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappingsManager;
+import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.google.common.cache.CacheLoader;
-import com.google.common.cache.LoadingCache;
 import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -36,42 +37,32 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ExecutionException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 public class DinopediaScreen extends Screen {
     private static final ResourceLocation DINOPEDIA_BACKGROUND = FossilMod.location("textures/gui/dinopedia.png");
     private static final ResourceLocation MOODS = FossilMod.location("textures/gui/dinopedia_mood.png");
-    private static final LoadingCache<UUID, Component> USERNAMES = CacheBuilder.newBuilder()
-            .expireAfterWrite(24, TimeUnit.HOURS).build(new CacheLoader<>() {
-                @Override
-                public @NotNull Component load(@NotNull UUID key) {
-                    Player player = Minecraft.getInstance().level.getPlayerByUUID(key);
-                    if (player != null) {
-                        return player.getName();
-                    }
-                    GameProfile gameProfile = new GameProfile(key, null);
-                    gameProfile = Minecraft.getInstance().getMinecraftSessionService().fillProfileProperties(gameProfile, true);
-                    if (gameProfile.isComplete()) {
-                        return Component.literal(gameProfile.getName());
-                    }
-                    return Component.literal("Invalid User");
-                }
-            });
+    private static final Component INVALID_USER = Component.literal("Unknown User");
+    private static final Component LOADING_USER = Component.literal("...");
+    private static final Cache<UUID, Component> USERNAMES = CacheBuilder.newBuilder().expireAfterWrite(24, TimeUnit.HOURS).build();
+    private static final Cache<UUID, Boolean> FAILED_USERNAMES = CacheBuilder.newBuilder().expireAfterWrite(5, TimeUnit.MINUTES).build();
+    private static final Set<UUID> PENDING_USERNAMES = ConcurrentHashMap.newKeySet();
     private static final Component STUNTED_GROWTH = Component.translatable("pedia.fossil.condition.stunted");
     private static final Component SHEARED = Component.translatable("pedia.fossil.condition.sheared");
     private static final Component NOT_SHEARED = Component.translatable("pedia.fossil.condition.not_sheared");
+    private static final Component CAN_BE_RIDDEN = Component.translatable("pedia.fossil.condition.can_be_ridden");
     private static final int MOOD_FACE_WIDTH = 16;
     private static final int MOOD_FACE_HEIGHT = 15;
     private static final int MOOD_BAR_WIDTH = 206;
@@ -82,8 +73,8 @@ public class DinopediaScreen extends Screen {
     private final LivingEntity entity;
     private List<String> currentBio;
     private final List<Component> toolTipList = new ArrayList<>();
-    private final int xSize = 390;
-    private final int ySize = 245;
+    private static final int X_SIZE = 390;
+    private static final int Y_SIZE = 245;
     private int leftPos;
     private int topPos;
     private DinopediaPageButton backButton;
@@ -138,12 +129,12 @@ public class DinopediaScreen extends Screen {
 
     @Override
     protected void init() {
-        leftPos = (width - xSize) / 2;
-        topPos = (height - ySize) / 2;
-        backButton = addRenderableWidget(new DinopediaPageButton(leftPos + 10, topPos + ySize - 45, 200, 100, false, button -> pageBack()));
+        leftPos = (width - X_SIZE) / 2;
+        topPos = (height - Y_SIZE) / 2;
+        backButton = addRenderableWidget(new DinopediaPageButton(leftPos + 10, topPos + Y_SIZE - 45, 200, 100, false, button -> pageBack()));
         if (entity instanceof Prehistoric || entity instanceof Quagga || entity instanceof PrehistoricFish) {
             forwardButton = addRenderableWidget(
-                    new DinopediaPageButton(leftPos + xSize - 43, topPos + ySize - 45, 200, 100, true, button -> pageForward()));
+                    new DinopediaPageButton(leftPos + X_SIZE - 43, topPos + Y_SIZE - 45, 200, 100, true, button -> pageForward()));
         }
         updateButtonVisibility();
     }
@@ -178,9 +169,9 @@ public class DinopediaScreen extends Screen {
     @Override
     public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
         renderBackground(poseStack);
-        renderBackgroundLayer(poseStack, mouseX, mouseY);
+        renderBackgroundLayer(poseStack);
         super.render(poseStack, mouseX, mouseY, partialTick);
-        renderForegroundLayer(poseStack, mouseX, mouseY, partialTick);
+        renderForegroundLayer(poseStack, mouseX, mouseY);
         if (!toolTipList.isEmpty()) {
             renderComponentTooltip(poseStack, toolTipList, mouseX, mouseY);
             toolTipList.clear();
@@ -190,11 +181,11 @@ public class DinopediaScreen extends Screen {
     /**
      * Renders the background texture and the entity
      */
-    private void renderBackgroundLayer(PoseStack poseStack, int mouseX, int mouseY) {
+    private void renderBackgroundLayer(PoseStack poseStack) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.setShaderTexture(0, DINOPEDIA_BACKGROUND);
-        blit(poseStack, leftPos, topPos, 0, 0, xSize, ySize, 390, 390);
+        blit(poseStack, leftPos, topPos, 0, 0, X_SIZE, Y_SIZE, 390, 390);
         if (currentPage == PAGE_1) {
             renderEntityInDinopedia(leftPos + 100, topPos + 80, entity);
         }
@@ -203,7 +194,7 @@ public class DinopediaScreen extends Screen {
     /**
      * Renders the information about the entity
      */
-    private void renderForegroundLayer(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+    private void renderForegroundLayer(PoseStack poseStack, int mouseX, int mouseY) {
         if (currentPage == PAGE_1) {
             renderFirstPage(poseStack, mouseX, mouseY);
         } else if (currentPage >= PAGE_2) {
@@ -228,7 +219,7 @@ public class DinopediaScreen extends Screen {
      * Returns the x position so that the scaled element will be centered on the left or right page
      */
     private float getScaledX(boolean left, int width, float scale) {
-        return (leftPos + (left ? 0 : xSize / 2f) + (xSize / 2f - width * scale) / 2) / scale;
+        return (leftPos + (left ? 0 : X_SIZE / 2f) + (X_SIZE / 2f - width * scale) / 2) / scale;
     }
 
     private static float roundToHalf(double value) {
@@ -247,7 +238,7 @@ public class DinopediaScreen extends Screen {
                 drawLeftPage = false;
                 float quot = roundToHalf(embryoProgress / (FossilConfig.getInt(FossilConfig.PREGNANCY_DURATION) + 1) * 100);
                 var progress = Component.translatable("pedia.fossil.pregnantTime", quot);
-                font.draw(poseStack, progress, getScaledX(true, font.width(progress), 1), topPos + 135, col);
+                font.draw(poseStack, progress, getScaledX(true, font.width(progress), 1), topPos + 135f, col);
                 poseStack.pushPose();
                 float scale = 1.5f;
                 poseStack.scale(scale, scale, scale);
@@ -266,32 +257,28 @@ public class DinopediaScreen extends Screen {
             poseStack.popPose();
             int x = leftPos + 30;
             int y = topPos + 85;
-            font.draw(poseStack, Component.translatable("pedia.fossil.age", dino.getAgeInDays()), x, y + 20, col);
-            font.draw(poseStack, Component.translatable("pedia.fossil.health", entity.getHealth() + "/" + entity.getMaxHealth()), x, y + 30, col);
-            font.draw(poseStack, Component.translatable("pedia.fossil.hunger", dino.getHunger() + "/" + dino.getMaxHunger()), x, y + 40, col);
+            font.draw(poseStack, Component.translatable("pedia.fossil.age", dino.getAgeInDays()), x, y + 20f, col);
+            font.draw(poseStack, Component.translatable("pedia.fossil.health", entity.getHealth() + "/" + entity.getMaxHealth()), x, y + 30f, col);
+            font.draw(poseStack, Component.translatable("pedia.fossil.hunger", dino.getHunger() + "/" + dino.getMaxHunger()), x, y + 40f, col);
             var dietText = dino.data().diet().getName();
             renderHoverInfo(poseStack, x, y + 50, mouseX, mouseY, dietText, dino.data().diet().getDescription());
             var tempText = dino.aiResponseType().getName();
             renderHoverInfo(poseStack, x, y + 60, mouseX, mouseY, tempText, dino.aiResponseType().getDescription());
-            font.draw(poseStack, dino.getGender().getName(), x, y + 70, col);
+            font.draw(poseStack, dino.getGender().getName(), x, y + 70f, col);
             if (dino.getOwnerUUID() == null) {
-                font.draw(poseStack, Component.translatable("pedia.fossil.untamed"), x, y + 80, col);
+                font.draw(poseStack, Component.translatable("pedia.fossil.untamed"), x, y + 80f, col);
             } else {
-                try {
-                    font.draw(poseStack, Component.translatable("pedia.fossil.owner", USERNAMES.get(dino.getOwnerUUID())), x, y + 80, col);
-                } catch (ExecutionException e) {
-                    font.draw(poseStack, Component.translatable("pedia.fossil.owner", "Invalid User"), x, y + 80, col);
-                }
+                font.draw(poseStack, Component.translatable("pedia.fossil.owner", getOwnerName(dino.getOwnerUUID())), x, y + 80f, col);
             }
             var order = dino.getCurrentOrder();
             renderHoverInfo(poseStack, x, y + 90, mouseX, mouseY, order.getName(), order.getDescription());
 
-            font.draw(poseStack, Component.translatable("pedia.fossil.order.item", Component.translatable(dino.getOrderItem().getDescriptionId())), x, y + 100, col);
+            font.draw(poseStack, Component.translatable("pedia.fossil.order.item", Component.translatable(dino.getOrderItem().getDescriptionId())), x, y + 100f, col);
 
             var activity = dino.aiActivityType();
             renderHoverInfo(poseStack, x, y + 110, mouseX, mouseY, activity.getName(), activity.getDescription());
 
-            font.draw(poseStack, Component.translatable("pedia.fossil.population", dino.data().maxPopulation()), x, y + 120, col);
+            font.draw(poseStack, Component.translatable("pedia.fossil.population", dino.data().maxPopulation()), x, y + 120f, col);
         } else if (entity instanceof DinosaurEgg egg) {
             poseStack.pushPose();
             float scale = 1.5f;
@@ -301,7 +288,7 @@ public class DinopediaScreen extends Screen {
             poseStack.popPose();
             int time = Mth.floor((float) egg.getHatchingTime() / egg.getTotalHatchingTime() * 100);
             var progress = Component.translatable("pedia.fossil.egg.time", Math.max(time, 0));
-            font.draw(poseStack, progress, getScaledX(true, font.width(progress), 1), topPos + 120, (157 << 16) | (126 << 8) | 103);
+            font.draw(poseStack, progress, getScaledX(true, font.width(progress), 1), topPos + 120f, (157 << 16) | (126 << 8) | 103);
 
             Component status;
             if (egg.isInWater()) {
@@ -314,7 +301,7 @@ public class DinopediaScreen extends Screen {
                 }
             }
             status = Component.translatable("pedia.fossil.egg.status", status);
-            font.draw(poseStack, status, getScaledX(true, font.width(status), 1), topPos + 140, (157 << 16) | (126 << 8) | 103);
+            font.draw(poseStack, status, getScaledX(true, font.width(status), 1), topPos + 140f, (157 << 16) | (126 << 8) | 103);
         } else if (entity instanceof PrehistoricFish || entity instanceof Quagga) {
             poseStack.pushPose();
             float scale = 1.5f;
@@ -381,7 +368,7 @@ public class DinopediaScreen extends Screen {
             int itemCount = 0;
             int renderSize = 16;
             for (ItemLike itemLike : keys) {
-                x = (leftPos + xSize / 2 + (xSize / 2 - renderSize * 8) / 2) + renderSize * (itemCount % 8);
+                x = (leftPos + X_SIZE / 2 + (X_SIZE / 2 - renderSize * 8) / 2) + renderSize * (itemCount % 8);
                 y = topPos + 65 + renderSize * (itemCount / 8);
                 itemCount++;
                 ItemStack itemStack = new ItemStack(itemLike);
@@ -390,7 +377,7 @@ public class DinopediaScreen extends Screen {
                     toolTipList.addAll(getTooltipFromItem(itemStack));
                 }
             }
-            x = leftPos + 4 + xSize / 2;
+            x = leftPos + 4 + X_SIZE / 2;
             y = topPos + 70 + renderSize * (itemCount / 8);
             if (dino.isAgingDisabled()) {
                 x += 16;
@@ -407,6 +394,13 @@ public class DinopediaScreen extends Screen {
                 }
                 if (toolTipList.isEmpty() && mouseX >= x && mouseY >= y && mouseX < x + renderSize && mouseY < y + renderSize) {
                     toolTipList.add(shearable.isSheared() ? SHEARED : NOT_SHEARED);
+                }
+            }
+            if (dino.canBeRidden()) {
+                x += 16;
+                itemRenderer.renderAndDecorateItem(new ItemStack(Items.SADDLE), x, y);
+                if (toolTipList.isEmpty() && mouseX >= x && mouseY >= y && mouseX < x + renderSize && mouseY < y + renderSize) {
+                    toolTipList.add(CAN_BE_RIDDEN);
                 }
             }
             if (Minecraft.getInstance().player.isCreative()) {
@@ -429,6 +423,10 @@ public class DinopediaScreen extends Screen {
         }
     }
 
+    private void renderMoodBar() {
+
+    }
+
     private List<String> loadBio(LivingEntity entity) {
         String name;
         if (entity instanceof Prehistoric) {
@@ -443,7 +441,7 @@ public class DinopediaScreen extends Screen {
         final String bio = DinopediaBioLoader.INSTANCE.getDinopediaBio(name);
         StringSplitter stringSplitter = font.getSplitter();
         List<String> list = new ArrayList<>();
-        stringSplitter.splitLines(bio, xSize / 2, Style.EMPTY, true, (style, i, j) -> {
+        stringSplitter.splitLines(bio, X_SIZE / 2, Style.EMPTY, true, (style, i, j) -> {
             String string2 = bio.substring(i, j);
             list.add(StringUtils.stripEnd(string2, " \n"));
         });
@@ -458,12 +456,11 @@ public class DinopediaScreen extends Screen {
         int left = 0;
         int offset = currentPage - 1;
         List<String> currentLines = currentBio.stream().skip(offset * 42L).limit(42).toList();
-
         for (int i = 0; i < currentLines.size(); i++) {
             if (i <= 20) {//1344, 32 per line
-                font.draw(poseStack, currentLines.get(i), getScaledX(true, xSize / 2, scale), (topPos + 10 + font.lineHeight * ++left) / scale, 0x9D7E67);
+                font.draw(poseStack, currentLines.get(i), getScaledX(true, X_SIZE / 2, scale), (topPos + 10 + font.lineHeight * ++left) / scale, 0x9D7E67);
             } else {
-                font.draw(poseStack, currentLines.get(i), getScaledX(false, xSize / 2, scale), (topPos + 10 + font.lineHeight * ++right) / scale, 0x9D7E67);
+                font.draw(poseStack, currentLines.get(i), getScaledX(false, X_SIZE / 2, scale), (topPos + 10 + font.lineHeight * ++right) / scale, 0x9D7E67);
             }
         }
         poseStack.popPose();
@@ -494,5 +491,45 @@ public class DinopediaScreen extends Screen {
         public void playDownSound(SoundManager handler) {
             handler.play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1));
         }
+    }
+
+    /**
+     * Returns the name of the player with the given UUID. Players that are not online are looked up asynchronously
+     * because the session server request can take several seconds.
+     */
+    private static Component getOwnerName(UUID uuid) {
+        Component cached = USERNAMES.getIfPresent(uuid);
+        if (cached != null) {
+            return cached;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.getConnection() != null) {
+            PlayerInfo playerInfo = mc.getConnection().getPlayerInfo(uuid);
+            if (playerInfo != null) {
+                Component name = Component.literal(playerInfo.getProfile().getName());
+                USERNAMES.put(uuid, name);
+                return name;
+            }
+        }
+        if (FAILED_USERNAMES.getIfPresent(uuid) != null) {
+            return INVALID_USER;
+        }
+        if (PENDING_USERNAMES.add(uuid)) {
+            CompletableFuture.runAsync(() -> {
+                try {
+                    GameProfile gameProfile = mc.getMinecraftSessionService().fillProfileProperties(new GameProfile(uuid, null), true);
+                    if (gameProfile.isComplete()) {
+                        USERNAMES.put(uuid, Component.literal(gameProfile.getName()));
+                    } else {
+                        FAILED_USERNAMES.put(uuid, true);
+                    }
+                } catch (Exception e) {
+                    FAILED_USERNAMES.put(uuid, true);
+                } finally {
+                    PENDING_USERNAMES.remove(uuid);
+                }
+            }, Util.backgroundExecutor());
+        }
+        return LOADING_USER;
     }
 }

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.utahraptor.attack": {
+      "animation_length": 1.25,
+      "action_delay": [
+        0.63
+      ]
+    },
+    "animation.utahraptor.eat": {
+      "animation_length": 2.83
+    },
+    "animation.utahraptor.idle": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.utahraptor.run": {
+      "loop": true,
+      "animation_length": 0.84
+    },
+    "animation.utahraptor.sit": {
+      "loop": true,
+      "animation_length": 8
+    },
+    "animation.utahraptor.sleep": {
+      "loop": true,
+      "animation_length": 8
+    },
+    "animation.utahraptor.swim": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.utahraptor.walk": {
+      "loop": true,
+      "animation_length": 1.66
+    }
+  }
+}

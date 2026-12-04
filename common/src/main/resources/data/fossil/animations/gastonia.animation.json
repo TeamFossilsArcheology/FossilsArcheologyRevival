@@ -1,0 +1,40 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.gastonia.attack": {
+      "animation_length": 1.2083,
+      "action_delay": [
+        0.67
+      ]
+    },
+    "animation.gastonia.eat": {
+      "animation_length": 4.9167
+    },
+    "animation.gastonia.idle": {
+      "loop": true,
+      "animation_length": 12
+    },
+    "animation.gastonia.rotation": {
+      "loop": true
+    },
+    "animation.gastonia.run": {
+      "loop": true,
+      "animation_length": 1.5
+    },
+    "animation.gastonia.sit": {
+      "loop": true,
+      "animation_length": 6
+    },
+    "animation.gastonia.sleep": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.gastonia.swim": {
+      "loop": true
+    },
+    "animation.gastonia.walk": {
+      "loop": true,
+      "animation_length": 2.5
+    }
+  }
+}

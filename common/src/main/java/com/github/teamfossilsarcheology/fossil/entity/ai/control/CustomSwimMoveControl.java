@@ -30,10 +30,10 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
             } else {
                 if (horizontalDist > 0.3) {
                     float h = Util.clampTo360(Util.yawToYRot(Mth.atan2(z, x) * Mth.RAD_TO_DEG));
-                    float g = rotlerp(Util.clampTo360(mob.getYRot()), h, 5);
+                    float g = rotlerp(Util.clampTo360(mob.getYRot()), h, mob.getMaxTurnDistancePerTick());
                     mob.setYRot(g);
                     mob.yBodyRot = mob.getYRot();
-                    mob.yHeadRot = mob.getYRot();
+                    //The head is handled by SwimmingLookControl
                 }
                 if (mob.isInWater()) {
                     float i = (float) mob.swimSpeed();
@@ -53,10 +53,17 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                     float l = Mth.sin(mob.getXRot() * Mth.DEG_TO_RAD);
                     mob.zza = k * i;
                     mob.yya = -l * i;
-                    if (mob.isAmphibious() && mob.level.getFluidState(new BlockPos(wantedX, wantedY, wantedZ)).isEmpty()) {
+                    if (mob.isAmphibious() && mob.horizontalCollision && mob.level.getFluidState(new BlockPos(wantedX, wantedY, wantedZ)).isEmpty()) {
                         mob.getJumpControl().jump();
                         operation = MoveControl.Operation.JUMPING;
                     }
+                } else if (mob.isAmphibious() && !mob.isOnGround()) {
+                    //Mob just left the water. Keep pushing it towards the target so that it lands on the shore instead of falling back into the water
+                    double horDist = Math.sqrt(horizontalDist);
+                    if (horDist > 0.1 && mob.getDeltaMovement().horizontalDistanceSqr() < 0.04) {
+                        mob.setDeltaMovement(mob.getDeltaMovement().add(x / horDist * 0.05, 0, z / horDist * 0.05));
+                    }
+                    mob.setXRot(0);
                 }
             }
         } else if (operation == MoveControl.Operation.JUMPING) {
@@ -65,6 +72,10 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                 operation = MoveControl.Operation.WAIT;
             }
         } else {
+            if (!mob.isInWater()) {
+                //Mobs in water keep their pitch while idle
+                mob.setXRot(Mth.approach(mob.getXRot(), 0, 5));
+            }
             mob.setSpeed(0);
             mob.setXxa(0);
             mob.setYya(0);

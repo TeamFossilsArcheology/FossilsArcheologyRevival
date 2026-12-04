@@ -20,14 +20,18 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": true
+  },
   "adultAgeDays": 9,
   "teenAgeDays": 4,
   "breaksBlocks": false,
-  "canBeRidden": true,
   "diet": "CARNIVORE",
   "maxHunger": 150,
   "maxPopulation": 6,
   "eggScale": 1.25,
   "scaleBase": 0.3,
-  "scaleMax": 1.75
+  "scaleMax": 1.75,
+  "orderItem": "minecraft:arrow"
 }

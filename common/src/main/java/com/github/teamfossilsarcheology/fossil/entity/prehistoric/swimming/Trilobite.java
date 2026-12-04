@@ -9,18 +9,18 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategor
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimmingBucketable;
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.phys.Vec3;
@@ -82,20 +82,20 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.MAGIC_CONCH.get();
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.2f;
     }
 
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.ARTHROPLEURA_HURT.get();
+        return ModSounds.TRILOBITE_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.ARTHROPLEURA_DEATH.get();
+        return ModSounds.TRILOBITE_DEATH.get();
     }
 
     @Override
@@ -142,7 +142,7 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
                     return;
                 }
 
-                float n = (float) (Mth.atan2(e, d) * 180.0F / (float) Math.PI) - 90.0F;
+                float n = (float) (Mth.atan2(e, d) * Mth.RAD_TO_DEG) - 90.0F;
                 this.mob.setYRot(rotlerp(mob.getYRot(), n, 90.0F));
                 this.mob.setSpeed((float) (speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED)) * 0.4f);
             } else {

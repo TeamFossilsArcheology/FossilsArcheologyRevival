@@ -15,14 +15,16 @@
       "loop": true,
       "animation_length": 10
     },
+    "animation.aquilolamna.rotation": {
+      "loop": true
+    },
     "animation.aquilolamna.sit/sleep": {
       "loop": true,
       "animation_length": 4
     },
     "animation.aquilolamna.swim": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.25
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

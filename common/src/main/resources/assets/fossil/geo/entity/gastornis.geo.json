@@ -76,7 +76,7 @@
 					]
 				},
 				{
-					"name": "head1",
+					"name": "head",
 					"parent": "neck2",
 					"pivot": [0, 36.96916, -18.88484],
 					"rotation": [7.9, 0, 0],
@@ -86,7 +86,7 @@
 				},
 				{
 					"name": "Tbeak1",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 38.46916, -24.28484],
 					"rotation": [16.42, 0, 0],
 					"cubes": [
@@ -95,7 +95,7 @@
 				},
 				{
 					"name": "Tlowerjaw",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 35.56916, -22.88484],
 					"rotation": [4.5, 0, 0],
 					"cubes": [
@@ -109,7 +109,7 @@
 				},
 				{
 					"name": "head_hitbox",
-					"parent": "head1",
+					"parent": "head",
 					"pivot": [0, 17.9692, -24.3848],
 					"cubes": []
 				},

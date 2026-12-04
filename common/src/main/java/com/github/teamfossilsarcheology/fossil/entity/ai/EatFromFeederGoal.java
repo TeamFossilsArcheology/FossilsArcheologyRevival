@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.Comparator;
 import java.util.Map;
@@ -38,8 +39,7 @@ public class EatFromFeederGoal extends MoveToFoodGoal {
         super.tick();
         if (isReachedTarget()) {
             //Only start if entity has stopped because eating and moving animations cant stack
-            if (entity.level.getBlockEntity(targetPos) instanceof FeederBlockEntity feeder && Math.abs(entity.animationSpeed) <= Util.SWING_ANIM_THRESHOLD) {
-                feedingTicks++;
+            if (entity.level.getBlockEntity(getMoveToTarget()) instanceof FeederBlockEntity feeder && Math.abs(entity.animationSpeed) <= Util.SWING_ANIM_THRESHOLD) {
                 if (entity.getHunger() < entity.getMaxHunger()) {
                     //Prevent overfeeding when goal is not done due to the running animation
                     feeder.feedDinosaur(entity);
@@ -47,8 +47,9 @@ public class EatFromFeederGoal extends MoveToFoodGoal {
                 entity.heal(0.1f);
                 if (entity.level.getGameTime() > animEndTick) {
                     AnimationInfo animationInfo = entity.nextEatingAnimation();
-                    entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+                    entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
                     animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
+                    entity.gameEvent(GameEvent.EAT);
                 }
             }
         }

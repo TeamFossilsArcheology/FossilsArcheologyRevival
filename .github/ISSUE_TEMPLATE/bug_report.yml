@@ -1,0 +1,110 @@
+name: Bug report
+description: Report something that does not work as intended
+type: Bug
+labels:
+  - bug
+assignees:
+  - DarkPred
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **"Exit code 1" on its own tells us nothing.** Please attach your `latest.log` and, if the game crashed, the crash report. 
+        See [How to get log files](https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki/How-to-get-log-files) if you don't know where to find them.
+        
+        If the bug only happens together with another mod, please use the **Mod compatibility (bug)** template instead.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched the [existing issues](https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/issues?q=is%3Aissue) and this bug has not been reported yet.
+          required: true
+        - label: I am using the latest version of the mod available for my Minecraft version. If not explain why
+          required: true
+  - type: dropdown
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      options:
+        - "1.20.1"
+        - "1.19.4"
+        - "1.19.3"
+        - "1.19.2"
+        - "1.18.2"
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod loader
+      options:
+        - Forge
+        - NeoForge
+        - Fabric
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Multiplayer (dedicated server)
+        - Multiplayer (LAN)
+        - Not sure
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: The exact version of Fossils and Archeology Revival, as shown in the mod list or file name.
+      placeholder: e.g. 10.0.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we make the bug happen? The more precise, the faster we can fix it.
+      placeholder: |
+        1. Place a Cultivator
+        2. Insert a Velociraptor DNA
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: |
+        Upload your `latest.log` (and crash report, if any) to [mclo.gs](https://mclo.gs) or drag the files into this field.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or videos
+      description: If applicable, add screenshots or videos to help explain the problem.
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Are you playing with other mods? List them, or link your modpack. Write "None" if you tested with only this mod and its dependencies.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Anything else that might help us.

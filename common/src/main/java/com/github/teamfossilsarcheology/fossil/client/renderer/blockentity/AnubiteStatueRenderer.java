@@ -21,7 +21,7 @@ public class AnubiteStatueRenderer implements BlockEntityRenderer<AnubiteStatueB
     private final ModelPart anubiteModel;
 
     public AnubiteStatueRenderer(BlockEntityRendererProvider.Context context) {
-        anubiteModel = AnubiteModel.createBodyLayer().bakeRoot();
+        anubiteModel = context.bakeLayer(AnubiteModel.LAYER);
     }
 
     @Override

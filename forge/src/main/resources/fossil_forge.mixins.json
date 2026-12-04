@@ -4,12 +4,16 @@
   "package": "com.github.teamfossilsarcheology.fossil.forge.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "AnimationControllerMixin", "AnimationProcessorMixin", "CameraMixin", "DebugLevelRendererMixin", "DebugMinecraftMixin", "DebugMouseHandlerMixin", "GeoEntityRendererMixin",
-    "ParticleAccessor", "PlayerInfoMixin", "TerrainParticleMixin", "TitleScreenMixin"
+    "AbstractClientPlayerMixin", "AnimationControllerMixin", "AnimationProcessorMixin", "CameraMixin", "DebugLevelRendererMixin", "DebugMinecraftMixin", "DebugMouseHandlerMixin",
+    "GeoEntityRendererMixin", "HotbarManagerMixin", "ItemInHandRendererMixin", "MinecraftMixin", "ParticleAccessor", "PlayerInfoMixin", "PlayerModelMixin", "PlayerRendererMixin",
+    "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractFishMixin", "AnimationControllerAccessor", "CatMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "JigsawPlacementMixin", "MachineContainerBlockEntityMixin",
-    "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PickupHandlerMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin"
+    "AbstractArrowMixin", "AbstractFishMixin", "AnimationControllerAccessor", "AnimationFileLoaderMixin", "AnvilMenuMixin", "CatMixin", "ChunkSerializerMixin",
+    "EnchantmentHelperMixin", "EnergyContainerBlockEntityMixin", "ExplosionMixin", "JigsawPlacementMixin", "JsonKeyFrameUtilsMixin",
+    "MachineContainerBlockEntityMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PathNodeDefaultsMixin", "PickupHandlerMixin",
+    "PlayerAdvancementsMixin", "PlayerMixin",
+    "PrimaryLevelDataMixin", "ServerEntityMixin", "WalkNodeEvaluatorMixin", "WalkNodeEvaluatorMixinOpt"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.forge.ForgeFossilMixinPlugin",
   "injectors": {

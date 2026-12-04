@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_diplodocus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:diplodocus_dna",
+      "weight": 100.0
+    }
+  ]
+}

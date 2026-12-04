@@ -1,17 +1,20 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.Quagga;
 import net.minecraft.client.model.HorseModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 
 public class QuaggaModel<T extends Quagga> extends HorseModel<T> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("quagga"), "main");
     private final ModelPart leftChest;
     private final ModelPart rightChest;
 
-    public QuaggaModel() {
-        super(createBodyLayer().bakeRoot());
+    public QuaggaModel(ModelPart root) {
+        super(root);
         this.leftChest = body.getChild("left_chest");
         this.rightChest = body.getChild("right_chest");
     }

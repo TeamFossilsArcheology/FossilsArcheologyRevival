@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/fence_post",
   "textures": {
-    "texture": "fossil:block/sigillaria_planks"
+    "texture": "fossil:block/wood/sigillaria_planks"
   }
 }

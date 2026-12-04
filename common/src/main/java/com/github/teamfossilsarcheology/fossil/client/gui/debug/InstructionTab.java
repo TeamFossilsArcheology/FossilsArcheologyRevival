@@ -50,7 +50,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
     @Override
     protected void init(int width, int height) {
         super.init(width, height);
-        instructions = addWidget(new InstructionsList(INSTRUCTIONS.computeIfAbsent(entity.getUUID(), id -> new Pair(entity.getId(), new ArrayList<>())), minecraft));
+        instructions = addWidget(new InstructionsList(debugScreen, INSTRUCTIONS.computeIfAbsent(entity.getUUID(), id -> new Pair(entity.getId(), new ArrayList<>())).instructions(), minecraft));
 
         addWidget(new Button(5, 340, 50, 20, Component.literal("Start"), button -> {
             MessageHandler.DEBUG_CHANNEL.sendToServer(new InstructionMessage(entity.getId(), true, INSTRUCTIONS.get(entity.getUUID()).instructions));
@@ -62,7 +62,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         }));
         addWidget(new Button(60, 365, 70, 20, Component.literal("Stop All"), button -> {
             for (Map.Entry<UUID, Pair> entry : INSTRUCTIONS.entrySet()) {
-                MessageHandler.DEBUG_CHANNEL.sendToServer(new InstructionMessage(entry.getValue().id, true,List.of()));
+                MessageHandler.DEBUG_CHANNEL.sendToServer(new InstructionMessage(entry.getValue().id, true, List.of()));
             }
             debugScreen.onClose();
             onClose();
@@ -83,15 +83,22 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         }, (button, poseStack, i, j) -> {
             debugScreen.renderTooltip(poseStack, Component.literal("Starts Instruction without closing the debug menu"), i, j);
         }));
-        addWidget(new Button(220, 5, 100, 20, Component.literal("Walk Builder"), button -> {
+        int y = 5;
+        addWidget(new Button(220, y, 100, 20, Component.literal("Walk Builder"), button -> {
             positionMode = Instruction.Type.MOVE_TO;
             debugScreen.onClose();
             //TODO: Custom icons next to crosshair for walk/teleport
         }, (button, poseStack, i, j) -> {
             debugScreen.renderTooltip(poseStack, Component.literal("Left click to place, Right click to cancel"), i, j);
         }));
+        addWidget(new Button(220, y += 25, 100, 20, Component.literal("Sprint Builder"), button -> {
+            positionMode = Instruction.Type.SPRINT_TO;
+            debugScreen.onClose();
+        }, (button, poseStack, i, j) -> {
+            debugScreen.renderTooltip(poseStack, Component.literal("Left click to place, Right click to cancel"), i, j);
+        }));
 
-        addWidget(new Button(220, 30, 100, 20, Component.literal("Teleport Builder"), button -> {
+        addWidget(new Button(220, y += 25, 100, 20, Component.literal("Teleport Builder"), button -> {
             positionMode = Instruction.Type.TELEPORT_TO;
             teleportRotation = 0;
             debugScreen.onClose();
@@ -99,7 +106,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
             debugScreen.renderTooltip(poseStack, Component.literal("Left click to place, Right click to cancel, Mousewheel to rotate"), i, j);
         }));
         if (entity instanceof Meganeura) {
-            addWidget(new Button(220, 55, 100, 20, Component.literal("Attach Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, Component.literal("Attach Builder"), button -> {
                 positionMode = Instruction.Type.ATTACH_TO;
                 debugScreen.onClose();
             }));
@@ -107,21 +114,21 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         var list = entity.level.getNearbyEntities(LivingEntity.class, TargetingConditions.forNonCombat().range(30).ignoreLineOfSight(), entity, entity.getBoundingBox().inflate(30));
         leapEntities = new EntityList(width - 315, 200, 300, list, minecraft, entity1 -> {
             Instruction instruction = new Instruction.LeapAttack(entity1.getId());
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         });
         if (entity instanceof PrehistoricFlying) {
-            addWidget(new Button(220, 55, 100, 20, Component.literal("Fly Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, Component.literal("Fly Builder"), button -> {
                 positionMode = Instruction.Type.FLY_TO;
                 debugScreen.onClose();
             }));
-            addWidget(new Button(220, 80, 100, 20, Component.literal("Land Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, Component.literal("Land Builder"), button -> {
                 positionMode = Instruction.Type.FLY_LAND;
                 debugScreen.onClose();
             }));
         }
         if (entity instanceof PrehistoricLeaping) {
-            addWidget(new Button(220, 55, 100, 20, Component.literal("Leap Builder"), button -> {
+            addWidget(new Button(220, y += 25, 100, 20, Component.literal("Leap Builder"), button -> {
                 positionMode = Instruction.Type.LEAP_LAND;
                 debugScreen.onClose();
             }));
@@ -143,7 +150,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         List<String> controllers = entity.getFactory().getOrCreateAnimationData(entity.getId()).getAnimationControllers().keySet().stream().toList();
         animations = new AnimationList(width - 315, entity.getAllAnimations(), controllers, minecraft, animationObject -> {
             Instruction instruction = new Instruction.PlayAnim(animationObject.name(), animationObject.controller(), animationObject.loop(), (int) animationObject.transitionLength());
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         });
         addWidget(new Button(width - 215, 5, 90, 20, Component.literal("Open Animations"), button -> {
@@ -157,12 +164,12 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         zPosInput.setValue(new DecimalFormat("##", DecimalFormatSymbols.getInstance(Locale.US)).format(5));
         addWidget(new Button(325, 5, 70, 20, Component.literal("Add Idle"), button -> {
             Instruction instruction = new Instruction.Idle(Integer.parseInt(zPosInput.getValue()) * 20);
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         }));
         addWidget(new Button(400, 5, 70, 20, Component.literal("Add Sleep"), button -> {
             Instruction instruction = new Instruction.Sleep(Integer.parseInt(zPosInput.getValue()) * 20);
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         }));
     }
@@ -188,7 +195,9 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         if (activeEntity == null) return;
         BlockPos target = hitResult.getBlockPos().relative(hitResult.getDirection());
         if (positionMode == Instruction.Type.MOVE_TO) {
-            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.MoveTo(target));
+            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.WalkTo(target));
+        } else if (positionMode == Instruction.Type.SPRINT_TO) {
+            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.SprintTo(target));
         } else if (positionMode == Instruction.Type.FLY_LAND) {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.FlyLand(target));
         } else if (positionMode == Instruction.Type.TELEPORT_TO) {
@@ -200,6 +209,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.LeapLand(hitResult.getLocation(), hitResult.getLocation().add(0, 2, 0)));
         }
     }
+
     public static void addFlyPosition(BlockPos target) {
         if (positionMode == Instruction.Type.FLY_TO) {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.FlyTo(target));

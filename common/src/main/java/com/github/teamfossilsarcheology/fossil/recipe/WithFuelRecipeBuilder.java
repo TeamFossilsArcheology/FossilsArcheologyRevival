@@ -17,11 +17,12 @@ import java.util.function.Consumer;
 public abstract class WithFuelRecipeBuilder implements RecipeBuilder {
     protected final String modId;
     protected final ItemLike itemInput;
+    @Nullable
     protected final ItemLike itemFuel;
     protected final ItemLike itemOutput;
     protected final int duration;
 
-    protected WithFuelRecipeBuilder(String modId, ItemLike itemInput, ItemLike itemFuel, ItemLike itemOutput, int duration) {
+    protected WithFuelRecipeBuilder(String modId, ItemLike itemInput, @Nullable ItemLike itemFuel, ItemLike itemOutput, int duration) {
         this.modId = modId;
         this.itemInput = itemInput;
         this.itemFuel = itemFuel;
@@ -66,24 +67,31 @@ public abstract class WithFuelRecipeBuilder implements RecipeBuilder {
     public abstract static class Result implements FinishedRecipe {
         private final ResourceLocation recipeLocation;
         private final Ingredient input;
+        @Nullable
         private final Ingredient fuel;
         private final ItemLike output;
         private final int duration;
+        private final int defaultDuration;
 
-        protected Result(ResourceLocation recipeLocation, Ingredient input, Ingredient fuel, ItemLike output, int duration) {
+        protected Result(ResourceLocation recipeLocation, Ingredient input, @Nullable Ingredient fuel, ItemLike output, int duration, int defaultDuration) {
             this.recipeLocation = recipeLocation;
             this.input = input;
             this.fuel = fuel;
             this.output = output;
             this.duration = duration;
+            this.defaultDuration = defaultDuration;
         }
 
         @Override
         public void serializeRecipeData(JsonObject json) {
             json.add("input", input.toJson());
-            json.add("fuel", fuel.toJson());
+            if (fuel != null) {
+                json.add("fuel", fuel.toJson());
+            }
             json.addProperty("result", Registry.ITEM.getKey(output.asItem()).toString());
-            json.addProperty("duration", duration);
+            if (duration != defaultDuration) {
+                json.addProperty("duration", duration);
+            }
         }
 
         @Override

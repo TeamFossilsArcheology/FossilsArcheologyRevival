@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_sauropelta"
+  },
+  "outputs": [
+    {
+      "item": "fossil:sauropelta_dna",
+      "weight": 100.0
+    }
+  ]
+}

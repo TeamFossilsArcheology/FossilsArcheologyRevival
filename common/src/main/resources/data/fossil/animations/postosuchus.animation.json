@@ -13,9 +13,6 @@
         0.38
       ]
     },
-    "animation.postosuchus.call": {
-      "animation_length": 2
-    },
     "animation.postosuchus.eat": {
       "animation_length": 3
     },
@@ -43,6 +40,5 @@
       "loop": true,
       "animation_length": 1.6667
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

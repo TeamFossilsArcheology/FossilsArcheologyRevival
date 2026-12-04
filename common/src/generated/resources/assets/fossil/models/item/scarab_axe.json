@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "fossil:item/scarab_axe"
+    "layer0": "fossil:item/equipment/scarab_axe"
   }
 }

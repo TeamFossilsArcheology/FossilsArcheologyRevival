@@ -45,6 +45,7 @@ public class DinoPanicGoal extends PanicGoal {
         super.start();
         ((Prehistoric) mob).sleepSystem.setDisabled(true);
         ((Prehistoric) mob).sitSystem.setDisabled(true);
+        panicReason = null;
         if (mob instanceof PrehistoricFlocking flocking && flocking.getFlockAttackedTarget() != null) {
             panicReason = flocking.getFlockAttackedTarget();
         }
@@ -55,6 +56,7 @@ public class DinoPanicGoal extends PanicGoal {
         super.stop();
         ((Prehistoric) mob).sleepSystem.setDisabled(false);
         ((Prehistoric) mob).sitSystem.setDisabled(false);
+        panicReason = null;
     }
 
     @Override

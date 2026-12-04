@@ -1,16 +1,17 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.swimming.Trilobite;
-import net.minecraft.client.Minecraft;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
+import software.bernie.geckolib3.core.molang.MolangParser;
 import software.bernie.geckolib3.core.processor.IBone;
+import software.bernie.geckolib3.resource.GeckoLibCache;
 
 public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnimatableModel<T> {
     private final ResourceLocation modelLocation;
@@ -27,31 +28,31 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
 
     @Override
     public void setCustomAnimations(T animatable, int instanceId, AnimationEvent animationEvent) {
-        super.setCustomAnimations(animatable, instanceId, animationEvent);
-        if (Minecraft.getInstance().isPaused()) {
-            return;
-        }
-        if (animatable instanceof PrehistoricSwimming && animatable.isInWater() || (animatable instanceof PrehistoricFlying flying && flying.isFlying())) {
-            if (!animatable.isVehicle() && !(animatable instanceof Trilobite)) {
-                IBone root = getAnimationProcessor().getBone("pitch_root");
-                if (root != null) {
-                    float pitch = Mth.lerp(animationEvent.getPartialTick(), animatable.xRotO, animatable.getXRot());
-                    root.setRotationX(-pitch * Mth.DEG_TO_RAD + root.getRotationX());
-                }
-            } else if (animatable instanceof PrehistoricFlying flying) {
-                IBone root = getAnimationProcessor().getBone("pitch_root");
-                if (root != null && animatable.getControllingPassenger() instanceof Player) {
-                    //TODO: I would prefer using the molang query but its very laggy
-                    //GeckoLibCache.getInstance().parser.setValue("rider_rot_x", () -> Mth.lerp(animationEvent.getPartialTick(), flying.prevPitch, flying.currentPitch));
-                    //GeckoLibCache.getInstance().parser.setValue("rider_rot_z", () -> Mth.lerp(animationEvent.getPartialTick(), flying.prevYaw, flying.currentYaw));
-
-                    float pitch = Mth.lerp(animationEvent.getPartialTick(), flying.prevPitch, flying.currentPitch);
-                    root.setRotationX(-pitch * Mth.DEG_TO_RAD + root.getRotationX());
-                    float yaw = Mth.lerp(animationEvent.getPartialTick(), flying.prevYaw, flying.currentYaw);
-                    root.setRotationZ(yaw * Mth.DEG_TO_RAD + root.getRotationZ());
-                }
+        final float partial = animationEvent.getPartialTick();
+        MolangParser molangParser = GeckoLibCache.getInstance().parser;
+        molangParser.setValue("rider_rot_x", () -> 0);
+        molangParser.setValue("rider_rot_z", () -> 0);
+        molangParser.setValue("head_delta_y", () -> 0);
+        molangParser.setValue("tail_delta_y", () -> 0);
+        molangParser.setValue("rotation_slowdown", () -> 1);
+        if (animatable instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
+            IBone root = getAnimationProcessor().getBone("pitch_root");
+            if (root != null) {
+                //TODO: In 1.21.1 https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/loading/math/MolangQueries.java
+                molangParser.setValue("rider_rot_x", () -> Mth.lerp(partial, flying.prevPitch, flying.currentPitch));
+                molangParser.setValue("rider_rot_z", () -> Mth.lerp(partial, flying.prevYaw, flying.currentYaw));
             }
         }
+
+        //ProceduralTurnAnimation handles y rotation of head, neck, tail and body bones. These are for the remaining bones and z/x axes in the rotation animation
+        ProceduralTurnAnimation turnAnimation = animatable.proceduralTurnAnimation;
+        float maxRotation = 45;
+        float delta = -Util.clampedMap(turnAnimation.getHeadYRot(partial), maxRotation, 1);
+        molangParser.setValue("head_delta_y", () -> delta);
+        float deltaTail = -Util.clampedMap(turnAnimation.getTailYRot(1, partial), maxRotation, 1);
+        molangParser.setValue("tail_delta_y", () -> deltaTail);
+        molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
+        super.setCustomAnimations(animatable, instanceId, animationEvent);
     }
 
     @Override

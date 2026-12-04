@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/bone_boots"
+    "layer0": "fossil:item/equipment/bone_boots"
   }
 }

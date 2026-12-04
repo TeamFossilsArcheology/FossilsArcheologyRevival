@@ -156,7 +156,7 @@
 				},
 				{
 					"name": "tail2",
-					"parent": "tail",
+					"parent": "tail1",
 					"pivot": [0, 1.5, 14.5],
 					"cubes": [
 						{"origin": [-2, -0.4, 14.3], "size": [2, 4, 16], "uv": [28, 44]},
@@ -278,6 +278,11 @@
 					"cubes": [
 						{"origin": [-3.50617, 2.15, -10.1], "size": [4, 0, 11], "pivot": [0.39383, -2.75, -0.2], "rotation": [-0.5, 5, 0], "uv": [39, 0], "mirror": true}
 					]
+				},
+				{
+					"name": "rider_pos",
+					"parent": "body",
+					"pivot": [0, 3, -4]
 				}
 			]
 		}

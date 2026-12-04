@@ -10,6 +10,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
+import org.jetbrains.annotations.NotNull;
+
 public class PermafrostBlock extends Block {
 
     public PermafrostBlock(Properties properties) {
@@ -37,6 +39,7 @@ public class PermafrostBlock extends Block {
                         continue;
                     }
                     level.setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
+                    return;
                 }
                 level.setBlock(offsetPos, Blocks.ICE.defaultBlockState(), 3);
                 return;
@@ -47,7 +50,7 @@ public class PermafrostBlock extends Block {
     }
 
     @Override
-    public @NotNull SoundType getSoundType(BlockState blockState) {
+    public @NotNull SoundType getSoundType(BlockState state) {
         return SoundType.GRASS;
     }
 }

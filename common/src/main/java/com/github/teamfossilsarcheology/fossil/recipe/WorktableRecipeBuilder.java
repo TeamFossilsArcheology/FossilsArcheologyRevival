@@ -33,7 +33,7 @@ public class WorktableRecipeBuilder extends WithFuelRecipeBuilder {
     public static class Result extends WithFuelRecipeBuilder.Result {
 
         public Result(ResourceLocation recipeLocation, Ingredient input, Ingredient fuel, ItemLike output, int duration) {
-            super(recipeLocation, input, fuel, output, duration);
+            super(recipeLocation, input, fuel, output, duration, WorktableMenu.DEFAULT_DURATION);
         }
 
         @Override

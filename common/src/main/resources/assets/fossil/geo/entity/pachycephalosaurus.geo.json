@@ -224,6 +224,12 @@
 					"cubes": [
 						{"origin": [3.1, 0.85391, 5.1663], "size": [4, 2, 5], "uv": [25, 44], "mirror": true}
 					]
+				},
+				{
+					"name": "body_hitbox",
+					"parent": "root",
+					"pivot": [0, -1, 1],
+					"cubes": []
 				}
 			]
 		}

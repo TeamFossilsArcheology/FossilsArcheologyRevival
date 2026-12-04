@@ -4,17 +4,17 @@
     "B": {
       "item": "minecraft:bone"
     },
-    "R": {
-      "tag": "fossil:bones_ribcage"
+    "S": {
+      "tag": "fossil:bones_skull"
     },
-    "V": {
-      "tag": "fossil:bones_vertebrae"
+    "U": {
+      "tag": "fossil:bones_unique"
     }
   },
   "pattern": [
     "B B",
-    " V ",
-    "BRB"
+    " S ",
+    "BUB"
   ],
   "result": {
     "item": "fossil:bone_chestplate"

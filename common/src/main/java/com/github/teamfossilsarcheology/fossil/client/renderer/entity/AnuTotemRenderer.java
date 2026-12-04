@@ -22,7 +22,7 @@ public class AnuTotemRenderer extends MobRenderer<AnuTotem, AnuTotemModel> imple
     private static final float HALF_SQRT_3 = (float) (Math.sqrt(3.0) / 2.0);
 
     public AnuTotemRenderer(EntityRendererProvider.Context context) {
-        super(context, new AnuTotemModel(), 0.5f);
+        super(context, new AnuTotemModel(context.bakeLayer(AnuTotemModel.LAYER)), 0.5f);
         addLayer(new AnuTotemOverlayRenderer(this));
     }
 
@@ -70,7 +70,7 @@ public class AnuTotemRenderer extends MobRenderer<AnuTotem, AnuTotemModel> imple
         int passes = 0;
         poseStack.translate(0, 1.5, 0);
         //Rotates entity and creates beams similar to dying enderdragon
-        while ((float) passes < (i + i * i) / 2f * 60f) {
+        while (passes < (i + i * i) / 2f * 60f) {
             poseStack.mulPose(Vector3f.XP.rotationDegrees(random.nextFloat() * 360));
             poseStack.mulPose(Vector3f.YP.rotationDegrees(random.nextFloat() * 360));
             poseStack.mulPose(Vector3f.ZP.rotationDegrees(random.nextFloat() * 360));

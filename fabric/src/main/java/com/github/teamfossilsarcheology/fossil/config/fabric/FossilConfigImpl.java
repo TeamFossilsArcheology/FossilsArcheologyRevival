@@ -49,13 +49,25 @@ public class FossilConfigImpl extends MidnightConfig {
     @MidnightConfig.Entry(min = 0, max = 1000000)
     public static int alligatorGarSpawnWeight = 4;
     @MidnightConfig.Entry
+    public static boolean spawnBelugaSturgeon = true;
+    @MidnightConfig.Entry(min = 0, max = 1000000)
+    public static int belugaSturgeonSpawnWeight = 4;
+    @MidnightConfig.Entry
     public static boolean spawnCoelacanth = true;
     @MidnightConfig.Entry(min = 0, max = 1000000)
     public static int coelacanthSpawnWeight = 3;
     @MidnightConfig.Entry
+    public static boolean spawnLongnoseGar = true;
+    @MidnightConfig.Entry(min = 0, max = 1000000)
+    public static int longnoseGarSpawnWeight = 4;
+    @MidnightConfig.Entry
     public static boolean spawnNautilus = true;
     @MidnightConfig.Entry(min = 0, max = 1000000)
     public static int nautilusSpawnWeight = 2;
+    @MidnightConfig.Entry
+    public static boolean spawnShovelnoseSturgeon = true;
+    @MidnightConfig.Entry(min = 0, max = 1000000)
+    public static int shovelnoseSturgeonSpawnWeight = 4;
     @MidnightConfig.Entry
     public static boolean spawnSturgeon = true;
     @MidnightConfig.Entry(min = 0, max = 1000000)
@@ -110,7 +122,7 @@ public class FossilConfigImpl extends MidnightConfig {
     public static int cultureVatFailChance = 10;
     @MidnightConfig.Entry
     public static boolean machinesRequireEnergy = false;
-    @MidnightConfig.Entry(min = 1, max = 1000000)
+    @MidnightConfig.Entry(min = 1, max = Short.MAX_VALUE)
     public static int machineMaxEnergy = 1000;
     @MidnightConfig.Entry(min = 1, max = 1000000)
     public static int machineTransferRate = 10;
@@ -122,6 +134,10 @@ public class FossilConfigImpl extends MidnightConfig {
     public static boolean customMainMenu = true;
     @MidnightConfig.Entry
     public static boolean helmetOverlays = true;
+    @MidnightConfig.Entry
+    public static boolean statusParticles = true;
+    @MidnightConfig.Entry
+    public static boolean sneakToRide = false;
     @MidnightConfig.Entry(min = 1, max = 1000000)
     public static int fernTickRate = 2;
     @MidnightConfig.Entry(min = 1, max = FossilConfig.VERSION_VALUE)
@@ -163,5 +179,10 @@ public class FossilConfigImpl extends MidnightConfig {
     public static void overrideEntries(Map<String, Integer> ints, Map<String, Boolean> bools) {
         INTEGER_OVERRIDES.putAll(ints);
         BOOLEAN_OVERRIDES.putAll(bools);
+    }
+
+    public static void clearOverrides() {
+        INTEGER_OVERRIDES.clear();
+        BOOLEAN_OVERRIDES.clear();
     }
 }

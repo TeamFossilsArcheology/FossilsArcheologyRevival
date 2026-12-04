@@ -81,14 +81,15 @@ public class WaterPlayGoal<T extends Prehistoric & SwimmingAnimal> extends PlayG
             if (swimming.aiAttackType() != Attacking.GRAB || tooBig || swimming.getRandom().nextInt(5) > 0) {
                 attackType = ATTACK;
                 ServerAnimationInfo animationInfo = dino.startAttack();
-                attackDamageTick = (long) (currentTime + animationInfo.actionDelay);
+                attackDamageTick = currentTime + animationInfo.actionDelay;
                 attackEndTick = (long) (currentTime + animationInfo.animation.animationLength);
                 if (attackDamageTick > attackEndTick) attackDamageTick = attackEndTick;
             } else {
-                attackType = GRAB;
-                swimming.startGrabAttack(target);
-                attackEndTick = 1;
-                grabStartTick = currentTime;
+                if (swimming.startGrabAttack(target)) {
+                    attackType = GRAB;
+                    attackEndTick = 1;
+                    grabStartTick = currentTime;
+                }
             }
         }
     }

@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.*;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomSwimMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.SwimmingLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.AmphibiousPathNavigation;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
@@ -21,8 +22,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -106,7 +105,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     protected void updateControlFlags() {
-        boolean bl = !isBeached() && !isSleeping();
+        boolean bl = !isBeached() && !isSleeping() && getControllingPassenger() == null && !isWeak();
         goalSelector.setControlFlag(Goal.Flag.MOVE, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.JUMP, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.LOOK, bl);
@@ -144,7 +143,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             isLandNavigator = true;
         } else {
             moveControl = new CustomSwimMoveControl<>(this);
-            lookControl = new SmoothSwimmingLookControl(this, 20);
+            lookControl = new SwimmingLookControl(this, 20);
             isLandNavigator = false;
         }
     }
@@ -185,11 +184,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     }
 
     @Override
-    protected @NotNull MovementEmission getMovementEmission() {
-        return MovementEmission.EVENTS;
-    }
-
-    @Override
     public void aiStep() {
         super.aiStep();
         boolean wasBeached = beached;
@@ -201,6 +195,8 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
                     switchNavigator(false);
                 } else if (!isLandNavigator && !inWater && isOnGround()) {
                     switchNavigator(true);
+                    //Reset the swimming pitch, otherwise the mob is still pitched up when it enters the water again
+                    setXRot(0);
                 }
             } else if (isLandNavigator) {
                 switchNavigator(false);
@@ -209,7 +205,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
                 timeInWater++;
                 timeOnLand = 0;
                 setNoGravity(true);
-                if (isSleeping() && level.getBlockState(blockPosition().offset(0, getBbHeight() + 1, 0)).isAir()) {
+                if (isSleeping() && level.getFluidState(blockPosition().offset(0, getBbHeight() + 1, 0)).isEmpty()) {
                     setNoGravity(false);
                 }
             } else if (onGround) {
@@ -221,6 +217,9 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             if (isDoingGrabAttack() && !isVehicle()) {
                 //Failsafe
                 setDoingGrabAttack(false);
+            }
+            if (beached && isVehicle() && getRidingPlayer() != null) {
+                getRidingPlayer().stopRiding();
             }
         } else {
             if (wasBeached != beached) {
@@ -276,7 +275,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
                 // could just be -0.735 for instance
                 float t = 5 * Mth.sin(Mth.PI + tickCount * 0.275f);
                 float radius = 0.35f * 0.7f * getScale() * -3;
-                float angle = Mth.DEG_TO_RAD * yBodyRot + 3.15f + t * 1.75f * 0.05f;
+                float angle = Mth.DEG_TO_RAD * yBodyRot + Mth.PI + t * 1.75f * 0.05f;
                 double extraX = radius * Mth.sin(Mth.PI + angle);
                 double extraY = 0.065 * getScale();
                 double extraZ = radius * Mth.cos(angle);
@@ -289,9 +288,13 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         return getBbWidth() / 2;
     }
 
-    public void startGrabAttack(Entity target) {
-        target.startRiding(this);
+    @Override
+    public boolean startGrabAttack(Entity target) {
+        if (!target.startRiding(this, true)) {
+            return false;
+        }
         setDoingGrabAttack(true);
+        return true;
     }
 
     public void stopGrabAttack(Entity target) {
@@ -317,16 +320,31 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     }
 
     @Override
+    public boolean isImmobile() {
+        return super.isImmobile() || isBeached();
+    }
+
+    @Override
     public void travel(Vec3 travelVector) {
-        if (isImmobile() && !isVehicle() || !isAmphibious() && !isInWater()) {
+        if (isImmobile() && !isVehicle() || (!isAmphibious() && !isInWater())) {
             super.travel(Vec3.ZERO);
             return;
         }
+        if (isAmphibious() && !isInWater()) {
+            super.travel(travelVector);
+            return;
+        }
         LivingEntity rider = (LivingEntity) getControllingPassenger();
-        if (rider == null || !canBeControlledByRider() || (isControlledByLocalInstance() && !steering.trySteering(rider))) {
+        if (rider == null || !canBeControlledByRider()) {
             if (isEffectiveAi() && isInWater()) {
+                double oldY = getY();
                 moveRelative(getSpeed(), travelVector);
                 move(MoverType.SELF, getDeltaMovement());
+                Vec3 movement = getDeltaMovement();
+                if (isAmphibious() && horizontalCollision && isFree(movement.x, movement.y + 0.6 - getY() + oldY, movement.z)) {
+                    //Copy of vanilla. Allows the mob to climb out of the water if the shore is low enough. Not sure if other stuff is also needed
+                    setDeltaMovement(movement.x, 0.3, movement.z);
+                }
                 setDeltaMovement(getDeltaMovement().scale(0.9));
                 if (!isNoGravity() && level.getFluidState(blockPosition().below()).is(FluidTags.WATER)) {
                     setDeltaMovement(getDeltaMovement().add(0.0, -0.005, 0.0));
@@ -337,24 +355,8 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             }
             return;
         }
-        if (!isInWater()) {
-            super.travel(travelVector);
-            return;
-        }
-        setYRot(rider.getYRot());
-        yRotO = getYRot();
-        setXRot(rider.getXRot() * 0.5f);
-        setRot(getYRot(), getXRot());
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
-        float newStrafeMovement = rider.xxa * 0.5f;
-        float newForwardMovement = rider.zza;
-        if (isControlledByLocalInstance()) {
-            setSpeed((float) getAttributeValue(Attributes.MOVEMENT_SPEED));
-            steering.waterTravel(new Vec3(newStrafeMovement, travelVector.y, newForwardMovement), (Player) rider);
-        } else {
-            setDeltaMovement(Vec3.ZERO);
-            calculateEntityAnimation(this, this instanceof FlyingAnimal);
+        if (level.isClientSide) {
+            ridingSystem.tick(rider);
         }
     }
 
@@ -363,6 +365,16 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         if (getBbWidth() < 2) {
             super.onInsideBubbleColumn(downwards);
         }
+    }
+
+    public float getMaxTurnDistancePerTick() {
+        if (data().turnSpeedMax() > 0) {
+            return super.getMaxTurnDistancePerTick();
+        }
+        if (getEntityHitboxData().hasCustomParts()) {
+            return Util.turnSpeedForSize(getEntityHitboxData().getLength() * getScale(), 2.5f);
+        }
+        return Math.min(20, Util.turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.2f));
     }
 
     @Override
@@ -384,11 +396,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             }
 
         }
-    }
-
-    @Override
-    public boolean canBeControlledByRider() {
-        return !isAmphibious() ? isInWater() && super.canBeControlledByRider() : super.canBeControlledByRider();
     }
 
     public boolean isBeached() {
@@ -415,26 +422,30 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     public @NotNull AnimationInfo nextGrabbingAnimation() {
         //TODO: Grab category
-        return nextIdleAnimation();
+        return nextAttackAnimation();
     }
 
     @Override
     public void registerControllers(AnimationData data) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::waterPredicate);
-        registerEatingListeners(controller);
+        registerGenericListeners(controller);
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::grabAttackPredicate));
+        if (hasRotationAnimation()) {
+            data.addAnimationController(new PausableAnimationController<>(this, AnimationLogic.ROTATION_CTRL, 5, getAnimationLogic()::rotationPredicate));
+        }
+        registerEatController(data);
+    }
+
+    @Override
+    public float getProceduralBodyXRot() {
+        return isInWater() && !isBeached() ? getXRot() : 0;
     }
 
     @Override
     public int getMaxHeadXRot() {
         //I can't really tell if this does anything
-        return 1;
-    }
-
-    @Override
-    public int getMaxHeadYRot() {
         return 1;
     }
 }

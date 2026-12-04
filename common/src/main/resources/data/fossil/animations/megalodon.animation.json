@@ -18,10 +18,6 @@
     "animation.megalodon.eat": {
       "animation_length": 2.4167
     },
-    "animation.megalodon.jump/fall": {
-      "loop": true,
-      "animation_length": 4
-    },
     "animation.megalodon.idle": {
       "loop": true,
       "animation_length": 16.3333
@@ -34,9 +30,8 @@
       "loop": true,
       "animation_length": 2.5417
     },
-    "animation.megalodon.!ram_attack": {
-      "loop": true,
-      "animation_length": 2
+    "animation.megalodon.rotation": {
+      "loop": true
     },
     "animation.megalodon.sleep": {
       "loop": true,
@@ -49,11 +44,6 @@
     "animation.megalodon.swim_fast": {
       "loop": true,
       "animation_length": 8
-    },
-    "animation.megalodon.threat": {
-      "loop": true,
-      "animation_length": 8
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

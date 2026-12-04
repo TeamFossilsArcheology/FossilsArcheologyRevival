@@ -39,8 +39,6 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.AirAndWaterRandomPos;
 import net.minecraft.world.entity.ai.util.HoverRandomPos;
 import net.minecraft.world.entity.animal.FlyingAnimal;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -248,7 +246,11 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
             }
         } else {//isWaterNavigator
             if (isBaby()) {
-                if (!isInWater() && isOnGround()) {
+                if (isInWater() && moveControl != aquaticMoveControl) {
+                    moveControl = aquaticMoveControl;
+                    lookControl = new SmoothSwimmingLookControl(this, 20);
+                    navigation = amphibiousNav;
+                } else if (!isInWater() && isOnGround()) {
                     //Baby start walking
                     moveControl = landMoveControl;
                     lookControl = new LookControl(this);
@@ -270,7 +272,7 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
     }
 
     public boolean usesAttachHitBox() {
-        return attachSystem == null || attachSystem.getAttachmentFace().getAxis().isHorizontal();
+        return attachSystem != null && attachSystem.getAttachmentFace().getAxis().isHorizontal();
     }
 
     @Override
@@ -310,11 +312,6 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.MEGANEURA;
-    }
-
-    @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
     }
 
     @Override
@@ -396,10 +393,10 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
             }
             return PlayState.CONTINUE;
         });
-        registerEatingListeners(ctrl);
         data.addAnimationController(ctrl);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        registerEatController(data);
     }
 
     class MeganeuraSleepSystem extends SleepSystem {

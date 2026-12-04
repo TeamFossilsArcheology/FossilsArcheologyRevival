@@ -1,0 +1,32 @@
+{
+  "parent": "fossil:fossil/tamed_piglin",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "tamed": false
+      },
+      "trigger": "fossil:friendly_piglin_interaction"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.fossil.buffed_piglin.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "fossil:scarab_helmet",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.fossil.buffed_piglin.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ]
+}

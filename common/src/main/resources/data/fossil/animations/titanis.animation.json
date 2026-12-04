@@ -7,19 +7,8 @@
         0.38
       ]
     },
-    "animation.titanis.drink": {
-      "animation_length": 3
-    },
     "animation.titanis.eat": {
       "animation_length": 4.4583
-    },
-    "animation.titanis.jump/fall_1": {
-      "loop": true,
-      "animation_length": 2
-    },
-    "animation.titanis.jump/fall_2": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.titanis.idle_1": {
       "loop": true,
@@ -31,7 +20,7 @@
     },
     "animation.titanis.run": {
       "loop": true,
-      "animation_length": 0.9583
+      "animation_length": 1
     },
     "animation.titanis.sit": {
       "loop": true,
@@ -41,17 +30,13 @@
       "loop": true,
       "animation_length": 24.0833
     },
-    "animation.titanis.speak": {
-      "animation_length": 1
-    },
     "animation.titanis.swim": {
       "loop": true,
       "animation_length": 2
     },
     "animation.titanis.walk": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.67
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "cookingtime": 600,
+  "experience": 1.5,
+  "ingredient": {
+    "item": "fossil:meat_beluga_sturgeon"
+  },
+  "result": "fossil:cooked_beluga_sturgeon"
+}

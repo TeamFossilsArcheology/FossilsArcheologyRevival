@@ -324,6 +324,18 @@
 					"cubes": [
 						{"origin": [2.2, -0.2, 6.1], "size": [5, 17, 7], "uv": [34, 67]}
 					]
+				},
+				{
+					"name": "body1_hitbox",
+					"parent": "bone",
+					"pivot": [0, 0, 7],
+					"cubes": []
+				},
+				{
+					"name": "body2_hitbox",
+					"parent": "bone",
+					"pivot": [0, 0, -9],
+					"cubes": []
 				}
 			]
 		}

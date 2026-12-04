@@ -31,8 +31,6 @@ public class EmbryoTab extends DebugTab<Animal> {
         addWidget(hatchingTimeSlider);
         addWidget(new Button(20, yPos += 30, 150, 20, Component.literal("Set Info"), button -> {
             MessageHandler.DEBUG_CHANNEL.sendToServer(new SyncDebugInfoMessage(entity.getId(), "", hatchingTime, 0, 0, 0, 0, 0));
-        }, (button, poseStack, i, j) -> {
-            debugScreen.renderTooltip(poseStack, Component.literal("Set the info above on the server"), i, j);
-        }));
+        }, (button, poseStack, i, j) -> debugScreen.renderTooltip(poseStack, Component.literal("Set the info above on the server"), i, j)));
     }
 }

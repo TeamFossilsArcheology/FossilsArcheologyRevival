@@ -13,25 +13,8 @@
         0.42
       ]
     },
-    "animation.pachycephalosaurus.call": {
-      "animation_length": 2.7083
-    },
-    "animation.pachycephalosaurus.charge": {
-      "loop": true,
-      "animation_length": 0.75
-    },
-    "animation.pachycephalosaurus.display": {
-      "animation_length": 8
-    },
-    "animation.pachycephalosaurus.drink": {
-      "animation_length": 2.25
-    },
     "animation.pachycephalosaurus.eat": {
       "animation_length": 2.25
-    },
-    "animation.pachycephalosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.pachycephalosaurus.idle": {
       "loop": true,
@@ -45,9 +28,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.pachycephalosaurus.speak": {
-      "animation_length": 1
-    },
     "animation.pachycephalosaurus.swim": {
       "loop": true,
       "animation_length": 4
@@ -56,6 +36,5 @@
       "loop": true,
       "animation_length": 2.6667
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

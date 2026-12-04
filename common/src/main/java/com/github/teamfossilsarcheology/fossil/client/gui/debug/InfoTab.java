@@ -141,9 +141,7 @@ public class InfoTab extends DebugTab<Prehistoric> {
             entity.setGender(gender);
             entity.setScaleOverride(-1);
             MessageHandler.DEBUG_CHANNEL.sendToServer(new SyncDebugInfoMessage(entity.getId(), gender.name(), ageInTicks, matingCooldown, playingCooldown, climbingCooldown, hunger, mood));
-        }, (button, poseStack, i, j) -> {
-            debugScreen.renderTooltip(poseStack, Component.literal("Set the info above on the server"), i, j);
-        }));
+        }, (button, poseStack, i, j) -> debugScreen.renderTooltip(poseStack, Component.literal("Set the info above on the server"), i, j)));
     }
 
     @Override

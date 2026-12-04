@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_walliserops"
+  },
+  "outputs": [
+    {
+      "item": "fossil:walliserops_dna",
+      "weight": 100.0
+    }
+  ]
+}

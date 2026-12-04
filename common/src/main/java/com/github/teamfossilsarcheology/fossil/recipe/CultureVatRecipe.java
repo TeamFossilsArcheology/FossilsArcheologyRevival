@@ -9,8 +9,13 @@ import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 
 public class CultureVatRecipe extends WithFuelRecipe {
-    protected CultureVatRecipe(ResourceLocation location, Ingredient input, Ingredient fuel, ItemStack output, int duration, int fuelDuration) {
-        super(location, input, fuel, output, duration, fuelDuration);
+    protected CultureVatRecipe(ResourceLocation location, Ingredient input, Ingredient fuel, ItemStack output, int duration) {
+        super(location, input, fuel, output, duration);
+    }
+
+    @Override
+    public RecipeType<MachineFuel> getFuelType() {
+        return ModRecipes.CULTURE_VAT_FUEL_TYPE.get();
     }
 
     @Override
@@ -34,17 +39,7 @@ public class CultureVatRecipe extends WithFuelRecipe {
         public static final Serializer INSTANCE = new Serializer(CultureVatRecipe::new);
 
         public Serializer(Constructor<CultureVatRecipe> constructor) {
-            super(constructor);
-        }
-
-        @Override
-        int defaultDuration() {
-            return CultureVatMenu.CULTIVATION_DURATION;
-        }
-
-        @Override
-        int defaultFuelDuration() {
-            return CultureVatMenu.DEFAULT_FUEL_DURATION;
+            super(constructor, CultureVatMenu.DEFAULT_DURATION, false);
         }
     }
 }

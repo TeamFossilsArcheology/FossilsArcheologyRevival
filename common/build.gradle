@@ -9,21 +9,20 @@ loom {
 dependencies {
     mappings loom.layered() {
         officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-$parchment_mc_version:$parchment_date@zip")
+        parchment("org.parchmentmc.data:parchment-$parchment_mc_version:${libs.versions.parchment.get()}@zip")
     }
     // We depend on Fabric Loader here to use the Fabric @Environment annotations,
     // which get remapped to the correct annotations on each platform.
     // Do NOT use other classes from Fabric Loader.
-    modImplementation "net.fabricmc:fabric-loader:$fabric_loader_version"
+    modImplementation libs.fabric.loader
     // Remove the next line if you don't want to depend on the API
-    modApi "dev.architectury:architectury:$architectury_version"
+    modApi libs.architectury.common
 
-    modCompileOnly "software.bernie.geckolib:geckolib-forge-1.19:$gecko_lib_version"
-    modCompileOnly "com.github.darkpred.morehitboxes:morehitboxes-common-$minecraft_version:$more_hitboxes_version"
+    modCompileOnly libs.geckolib.forge
+    modCompileOnly libs.morehitboxes.common
 
     //Optional
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api:$rei_version"
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin:$rei_version"
-    modCompileOnly "mezz.jei:jei-$minecraft_version-common-api:$jei_version"
-    modCompileOnly "dev.emi:emi-xplat-intermediary:$emi_version+$minecraft_version:api"
+    modCompileOnly libs.bundles.rei.common
+    modCompileOnly libs.jei.common.api
+    modCompileOnly variantOf(libs.emi.xplat) { classifier("api") }
 }

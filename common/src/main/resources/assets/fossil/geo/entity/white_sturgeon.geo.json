@@ -1,0 +1,172 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.sturgeon",
+				"texture_width": 128,
+				"texture_height": 64,
+				"visible_bounds_width": 5,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "pitch_root",
+					"pivot": [0, 3.9, -4.1]
+				},
+				{
+					"name": "Body",
+					"parent": "pitch_root",
+					"pivot": [0, 3.6, -10.5],
+					"cubes": [
+						{"origin": [-3.5, 0.6, -10.5], "size": [7, 7, 11], "uv": [89, 32]}
+					]
+				},
+				{
+					"name": "Neck",
+					"parent": "Body",
+					"pivot": [0, 3.9, -9.8],
+					"rotation": [1, 0, 0],
+					"cubes": [
+						{"origin": [-3, 0.9, -14.8], "size": [6, 6, 5], "uv": [103, 16]}
+					]
+				},
+				{
+					"name": "Head",
+					"parent": "Neck",
+					"pivot": [0, 3.3, -14.3],
+					"rotation": [1, 0, 0],
+					"cubes": [
+						{"origin": [-2.5, 1.3, -19.3], "size": [5, 4, 5], "uv": [107, 3]}
+					]
+				},
+				{
+					"name": "UpperJaw",
+					"parent": "Head",
+					"pivot": [0, 2.7, -19.3],
+					"cubes": [
+						{"origin": [-1.5, 1.7, -22.3], "size": [3, 2, 3], "uv": [90, 5]}
+					]
+				},
+				{
+					"name": "barbL1",
+					"parent": "UpperJaw",
+					"pivot": [1.3, 2.4, -20.9],
+					"rotation": [22, 0, -18.7],
+					"cubes": [
+						{"origin": [1.3, -0.6, -20.9], "size": [0, 3, 1], "uv": [80, 10], "mirror": true}
+					]
+				},
+				{
+					"name": "barbL2",
+					"parent": "UpperJaw",
+					"pivot": [1.2, 2.4, -21.3],
+					"rotation": [4, 0, -28],
+					"cubes": [
+						{"origin": [1.2, -0.6, -21.3], "size": [0, 3, 1], "uv": [80, 10], "mirror": true}
+					]
+				},
+				{
+					"name": "barbR1",
+					"parent": "UpperJaw",
+					"pivot": [-1.3, 2.4, -20.9],
+					"rotation": [22, 0, 18.7],
+					"cubes": [
+						{"origin": [-1.3, -0.6, -20.9], "size": [0, 3, 1], "uv": [80, 10]}
+					]
+				},
+				{
+					"name": "barbR2",
+					"parent": "UpperJaw",
+					"pivot": [-1.2, 2.4, -21.3],
+					"rotation": [4, 0, 28],
+					"cubes": [
+						{"origin": [-1.2, -0.6, -21.3], "size": [0, 3, 1], "uv": [80, 10]}
+					]
+				},
+				{
+					"name": "LeftPectoralFin",
+					"parent": "Neck",
+					"pivot": [2.2, 3, -12.8],
+					"rotation": [30, 0, -30],
+					"cubes": [
+						{"origin": [2.2, -5, -14.3], "size": [0, 7, 4], "uv": [60, 32], "mirror": true}
+					]
+				},
+				{
+					"name": "RightPectoralFin",
+					"parent": "Neck",
+					"pivot": [-2.2, 3, -12.8],
+					"rotation": [30, 0, 30],
+					"cubes": [
+						{"origin": [-2.2, -5, -14.3], "size": [0, 7, 4], "uv": [60, 32]}
+					]
+				},
+				{
+					"name": "Tail",
+					"parent": "Body",
+					"pivot": [0, 3.9, 0],
+					"rotation": [-1, 0, 0],
+					"cubes": [
+						{"origin": [-2.5, 0.9, 0], "size": [5, 6, 7], "uv": [67, 48]}
+					]
+				},
+				{
+					"name": "Tail2",
+					"parent": "Tail",
+					"pivot": [0, 3.5, 6.6],
+					"rotation": [-1, 0, 0],
+					"cubes": [
+						{"origin": [-1.5, 1.5, 6.6], "size": [3, 4, 10], "uv": [37, 47]}
+					]
+				},
+				{
+					"name": "DorsalFin",
+					"parent": "Tail2",
+					"pivot": [0, 5.5, 8.7],
+					"rotation": [-4, 0, 0],
+					"cubes": [
+						{"origin": [0, 5.5, 8.7], "size": [0, 4, 4], "uv": [7, 27]}
+					]
+				},
+				{
+					"name": "VentralFin",
+					"parent": "Tail2",
+					"pivot": [0, 1.5, 11.4],
+					"rotation": [46, 0, 0],
+					"cubes": [
+						{"origin": [0, -2.5, 11.4], "size": [0, 4, 3], "uv": [7, 38]}
+					]
+				},
+				{
+					"name": "MiddleTailFin2",
+					"parent": "Tail2",
+					"pivot": [0, 5.5, 16.4],
+					"rotation": [26, 0, 0],
+					"cubes": [
+						{"origin": [0, -2.5, 14.8], "size": [0, 8, 11], "uv": [7, 41]}
+					]
+				},
+				{
+					"name": "LeftBackFlipper",
+					"parent": "Tail",
+					"pivot": [2.4, 2.5, 4.6],
+					"rotation": [4, 0, -15],
+					"cubes": [
+						{"origin": [2.4, -1.5, 3.6], "size": [0, 4, 4], "uv": [40, 34], "mirror": true}
+					]
+				},
+				{
+					"name": "RightBackFlipper",
+					"parent": "Tail",
+					"pivot": [-2.4, 2.5, 4.6],
+					"rotation": [4, 0, 15],
+					"cubes": [
+						{"origin": [-2.4, -1.5, 3.6], "size": [0, 4, 4], "uv": [40, 34]}
+					]
+				}
+			]
+		}
+	]
+}

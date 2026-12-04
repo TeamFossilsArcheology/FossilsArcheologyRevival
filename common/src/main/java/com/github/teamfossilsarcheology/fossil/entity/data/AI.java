@@ -13,23 +13,14 @@ import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Pr
  * AI Behaviour records
  */
 public record AI(Activity activity, Attacking attacking, Climbing climbing, Response response, Taming taming, Moving moving) {
-    public static <T extends Enum<T>> T getInstance(Class<T> enumClass, JsonObject jsonObject, String fallback) {
-        try {
-            return Enum.valueOf(enumClass, GsonHelper.getAsString(jsonObject, enumClass.getSimpleName().toLowerCase(Locale.ROOT), fallback).toUpperCase());
-        } catch (IllegalArgumentException e) {
-            return Enum.valueOf(enumClass, fallback.toUpperCase());
-        }
-
-    }
 
     public static AI readBuf(FriendlyByteBuf buf) {
-        return new AI(Activity.valueOf(buf.readUtf()), Attacking.valueOf(buf.readUtf()), Climbing.valueOf(buf.readUtf()),
-                Response.valueOf(buf.readUtf()), Taming.valueOf(buf.readUtf()), Moving.valueOf(buf.readUtf()));
+        return new AI(buf.readEnum(Activity.class), buf.readEnum(Attacking.class), buf.readEnum(Climbing.class),
+                buf.readEnum(Response.class), buf.readEnum(Taming.class), buf.readEnum(Moving.class));
     }
 
     public static void writeBuf(FriendlyByteBuf buf, AI ai) {
-        buf.writeUtf(ai.activity.name()).writeUtf(ai.attacking.name()).writeUtf(ai.climbing.name())
-                .writeUtf(ai.response.name()).writeUtf(ai.taming.name()).writeUtf(ai.moving.name());
+        buf.writeEnum(ai.activity).writeEnum(ai.attacking).writeEnum(ai.climbing).writeEnum(ai.response).writeEnum(ai.taming).writeEnum(ai.moving);
     }
 
     public static class Deserializer implements JsonDeserializer<AI> {
@@ -37,13 +28,23 @@ public record AI(Activity activity, Attacking attacking, Climbing climbing, Resp
         @Override
         public AI deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
             JsonObject jsonobject = json.getAsJsonObject();
-            Activity activity = getInstance(Activity.class, jsonobject, Activity.BOTH.name());
-            Attacking attacking = getInstance(Attacking.class, jsonobject, Attacking.BASIC.name());
-            Climbing climbing = getInstance(Climbing.class, jsonobject, Climbing.NONE.name());
-            Response response = getInstance(Response.class, jsonobject, Response.CALM.name());
-            Taming taming = getInstance(Taming.class, jsonobject, Taming.NONE.name());
-            Moving moving = getInstance(Moving.class, jsonobject, Moving.WALK.name());
+            Activity activity = getInstance(Activity.class, jsonobject, Activity.BOTH);
+            Attacking attacking = getInstance(Attacking.class, jsonobject, Attacking.BASIC);
+            Climbing climbing = getInstance(Climbing.class, jsonobject, Climbing.NONE);
+            Response response = getInstance(Response.class, jsonobject, Response.CALM);
+            Taming taming = getInstance(Taming.class, jsonobject, Taming.NONE);
+            Moving moving = getInstance(Moving.class, jsonobject, Moving.WALK);
             return new AI(activity, attacking, climbing, response, taming, moving);
+        }
+
+        private static <T extends Enum<T>> T getInstance(Class<T> enumClass, JsonObject jsonObject, T fallback) {
+            String key = enumClass.getSimpleName().toLowerCase(Locale.ROOT);
+            String value = GsonHelper.getAsString(jsonObject, key, fallback.name());
+            try {
+                return Enum.valueOf(enumClass, value.toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException e) {
+                return fallback;
+            }
         }
     }
 }

@@ -31,6 +31,10 @@ public class AnuBarrierRenderer implements BlockEntityRenderer<AnuBarrierBlockEn
 
     }
 
+    @Override
+    public boolean shouldRenderOffScreen(AnuBarrierBlockEntity blockEntity) {
+        return true;
+    }
 
     @Override
     public void render(AnuBarrierBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {

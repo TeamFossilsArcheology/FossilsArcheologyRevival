@@ -1,14 +1,17 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.monster.FriendlyPiglin;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 
 public class FriendlyPiglinModel extends PlayerModel<FriendlyPiglin> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("friendly_piglin"), "main");
     private final ModelPart rightEar;
     private final ModelPart leftEar;
     private final PartPose bodyDefault;
@@ -16,8 +19,8 @@ public class FriendlyPiglinModel extends PlayerModel<FriendlyPiglin> {
     private final PartPose leftArmDefault;
     private final PartPose rightArmDefault;
 
-    public FriendlyPiglinModel() {
-        super(createBodyLayer().bakeRoot(), false);
+    public FriendlyPiglinModel(ModelPart root) {
+        super(root, false);
         rightEar = head.getChild("right_ear");
         leftEar = head.getChild("left_ear");
         bodyDefault = body.storePose();

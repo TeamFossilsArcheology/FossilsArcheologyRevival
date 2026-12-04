@@ -6,7 +6,9 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.data.EntityDataLoader;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import com.github.teamfossilsarcheology.fossil.item.DinoBoneItem;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
+import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import dev.architectury.extensions.network.EntitySpawnExtension;
 import dev.architectury.networking.NetworkManager;
@@ -80,7 +82,13 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
     @Override
     protected void readAdditionalSaveData(CompoundTag compound) {
         setAge(compound.getInt("Age"));
-        entityData.set(INFO_TYPE, compound.getString("Type"));
+        String type = compound.getString("Type");
+        try {
+            valueOf(type);
+            entityData.set(INFO_TYPE, type);
+        } catch (IllegalArgumentException e) {
+            entityData.set(INFO_TYPE, PrehistoricEntityInfo.TRICERATOPS.name());
+        }
     }
 
     @Override
@@ -131,6 +139,12 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
                 stack.shrink(1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
+        } else if (stack.is(ModItemTags.UNIQUE_BONES) && stack.getItem() instanceof DinoBoneItem boneItem && boneItem.getInfo() instanceof PrehistoricEntityInfo info) {
+            if (!level.isClientSide) {
+                setInfoType(info);
+                playSound(SoundEvents.SKELETON_AMBIENT, 0.8f, 1);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return super.interact(player, hand);
     }
@@ -151,7 +165,7 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
                     spawnAtLocation(new ItemStack(Items.BONE, Math.min(getAge(), data().adultAgeDays())), 1);
                     droppedBiofossil = true;
                 }
-                discard();
+                kill();
             }
             return true;
         }

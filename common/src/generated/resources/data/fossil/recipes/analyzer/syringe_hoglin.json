@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:syringe_hoglin"
+  },
+  "outputs": [
+    {
+      "item": "fossil:hoglin_dna",
+      "weight": 100.0
+    }
+  ]
+}

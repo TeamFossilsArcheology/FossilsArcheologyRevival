@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_longnose_gar"
+  },
+  "outputs": [
+    {
+      "item": "fossil:longnose_gar_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -4,11 +4,13 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategor
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
 import com.github.teamfossilsarcheology.fossil.food.Diet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 import java.util.EnumSet;
 
@@ -20,25 +22,28 @@ public class PassiveFoodGoal extends MoveToFoodGoal {
 
     @Override
     public boolean canUse() {
-        if (entity.isOnGround() && entity.data().diet() == Diet.PASSIVE && entity.getHunger() < entity.getMaxHunger()) {
+        if (entity.data().diet() != Diet.PASSIVE || entity.getHunger() >= entity.getMaxHunger()) {
+            return false;
+        }
+        if (entity.isOnGround()) {
             BlockState state = entity.level.getBlockState(entity.blockPosition().below());
             return state.is(BlockTags.SAND) || state.is(BlockTags.DIRT);
         }
-        return false;
+        return entity.isInWater() && entity.data().ai().moving() == PrehistoricEntityInfoAI.Moving.AQUATIC;
     }
 
     @Override
     public void tick() {
-        feedingTicks++;
         if (entity.getHunger() < entity.getMaxHunger()) {
             //Prevent overfeeding when goal is not done due to the running animation
-            entity.feed(5);
+            entity.feed(1);
         }
         entity.heal(0.1f);
         if (entity.level.getGameTime() > animEndTick) {
             AnimationInfo animationInfo = entity.nextEatingAnimation();
-            entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+            entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
             animEndTick = (long) (entity.level.getGameTime() + animationInfo.animation.animationLength);
+            entity.gameEvent(GameEvent.EAT);
         }
     }
 

@@ -26,7 +26,7 @@ public abstract class EnergyContainerBlockEntityMixin extends MachineContainerBl
     private LazyOptional<IEnergyStorage> fossilsArcheologyRevival$lazyEnergyStorage = LazyOptional.empty();
 
     private EnergyContainerBlockEntityMixin(BlockEntityType<?> blockEntityType, BlockPos blockPos, BlockState blockState) {
-        super(blockEntityType, blockPos, blockState);
+        super(blockEntityType, blockPos, blockState, 0);
     }
 
     @Override

@@ -139,6 +139,18 @@
 					]
 				},
 				{
+					"name": "tail2_hitbox",
+					"parent": "tail2",
+					"pivot": [0, 8.98445, 20.20423],
+					"cubes": []
+				},
+				{
+					"name": "tail_hitbox",
+					"parent": "tail1",
+					"pivot": [0, 8.62449, 12.90328],
+					"cubes": []
+				},
+				{
 					"name": "leftUpperLeg",
 					"parent": "postosuchus",
 					"pivot": [2.5, 11.9, 3.9],
@@ -189,6 +201,18 @@
 					"cubes": [
 						{"origin": [-4, -0.1, -0.5], "size": [3, 1, 6], "uv": [40, 50]}
 					]
+				},
+				{
+					"name": "body2_hitbox",
+					"parent": "postosuchus",
+					"pivot": [0, 0, -7],
+					"cubes": []
+				},
+				{
+					"name": "body_hitbox",
+					"parent": "postosuchus",
+					"pivot": [0, 0, 3],
+					"cubes": []
 				}
 			]
 		}

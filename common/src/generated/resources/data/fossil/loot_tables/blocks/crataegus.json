@@ -13,7 +13,8 @@
           "block": "fossil:crataegus",
           "condition": "minecraft:block_state_property",
           "properties": {
-            "age": "2"
+            "age": "2",
+            "half": "lower"
           }
         }
       ],
@@ -51,7 +52,8 @@
           "block": "fossil:crataegus",
           "condition": "minecraft:block_state_property",
           "properties": {
-            "age": "3"
+            "age": "3",
+            "half": "lower"
           }
         }
       ],

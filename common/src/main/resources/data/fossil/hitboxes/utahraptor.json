@@ -1,0 +1,25 @@
+{
+	"elements": [
+		{
+			"name": "head",
+			"pos": [0, 18.4, 16.8],
+			"width": 11.2,
+			"height": 8,
+			"ref": "head_hitbox"
+		},
+		{
+			"name": "body",
+			"pos": [0, 0, 0],
+			"width": 17,
+			"height": 21.8,
+			"ref": "body_hitbox"
+		},
+		{
+			"name": "tail",
+			"pos": [0, 10.4, -14.6],
+			"width": 11.2,
+			"height": 8,
+			"ref": "tail_hitbox"
+		}
+	]
+}

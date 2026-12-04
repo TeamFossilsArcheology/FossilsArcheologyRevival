@@ -12,20 +12,24 @@
     "damageMax": 14.0,
     "healthBase": 25.0,
     "healthMax": 70.0,
-    "speedBase": 0.2,
-    "speedMax": 0.25,
+    "speedBase": 0.15,
+    "speedMax": 0.20,
     "armorBase": 10.0,
     "armorMax": 30.0,
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": false
+  },
   "adultAgeDays": 12,
   "teenAgeDays": 5,
   "breaksBlocks": true,
-  "canBeRidden": true,
   "diet": "HERBIVORE",
   "maxHunger": 175,
   "maxPopulation": 6,
-  "scaleBase": 0.25,
-  "scaleMax": 1.45
+  "scaleBase": 0.3,
+  "scaleMax": 1.45,
+  "orderItem": "minecraft:bone"
 }

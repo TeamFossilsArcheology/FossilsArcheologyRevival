@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.ceratosaurus.run": {
+      "blocks_per_second": 3.875
+    },
+    "animation.ceratosaurus.walk": {
+      "blocks_per_second": 1.6
+    }
+  }
+}

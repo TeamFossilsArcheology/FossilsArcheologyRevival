@@ -1,0 +1,19 @@
+{
+  "textureName": "april",
+  "conditions": [
+    {
+      "type": "date",
+      "month": 6,
+      "day": 14,
+      "chance": 0.25,
+      "permanent": false
+    },
+    {
+      "type": "date",
+      "month": 4,
+      "day": 1,
+      "chance": 0.25,
+      "permanent": false
+    }
+  ]
+}
