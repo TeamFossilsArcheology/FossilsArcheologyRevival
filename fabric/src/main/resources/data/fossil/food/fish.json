@@ -1,5 +1,99 @@
 {
   "blocks": [],
+  "entities": [
+    {
+      "entity": "betteranimalsplus:barracuda",
+      "value": 15
+    },
+    {
+      "entity": "betteranimalsplus:crab",
+      "value": 5
+    },
+    {
+      "entity": "betteranimalsplus:eel_freshwater",
+      "value": 20
+    },
+    {
+      "entity": "betteranimalsplus:eel_saltwater",
+      "value": 20
+    },
+    {
+      "entity": "betteranimalsplus:flying_fish",
+      "value": 5
+    },
+    {
+      "entity": "betteranimalsplus:horseshoecrab",
+      "value": 7
+    },
+    {
+      "entity": "betteranimalsplus:jellyfish",
+      "value": 8
+    },
+    {
+      "entity": "betteranimalsplus:lamprey",
+      "value": 5
+    },
+    {
+      "entity": "betteranimalsplus:nautilus",
+      "value": 10
+    },
+    {
+      "entity": "betteranimalsplus:octopus",
+      "value": 25
+    },
+    {
+      "entity": "betteranimalsplus:shark",
+      "value": 40
+    },
+    {
+      "entity": "betteranimalsplus:squid_colossal",
+      "value": 40
+    },
+    {
+      "entity": "betteranimalsplus:squid_giant",
+      "value": 40
+    },
+    {
+      "entity": "betteranimalsplus:whale",
+      "value": 60
+    },
+    {
+      "entity": "minecraft:cod",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:dolphin",
+      "value": 17
+    },
+    {
+      "entity": "minecraft:glow_squid",
+      "value": 20
+    },
+    {
+      "entity": "minecraft:guardian",
+      "value": 65
+    },
+    {
+      "entity": "minecraft:pufferfish",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:salmon",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:squid",
+      "value": 20
+    },
+    {
+      "entity": "minecraft:tropical_fish",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:turtle",
+      "value": 5
+    }
+  ],
   "items": [
     {
       "item": "betteranimalsplus:calamari_cooked"
@@ -18,6 +112,9 @@
     },
     {
       "item": "betteranimalsplus:eel_meat_raw"
+    },
+    {
+      "item": "brewinandchewin:kippers"
     },
     {
       "tag": "c:foods/cooked_fish"
@@ -131,6 +228,9 @@
       "item": "oceansdelight:cooked_guardian_tail"
     },
     {
+      "item": "oceansdelight:cooked_stuffed_cod"
+    },
+    {
       "item": "oceansdelight:cut_tentacles"
     },
     {
@@ -155,104 +255,13 @@
       "item": "oceansdelight:squid_rings"
     },
     {
+      "item": "oceansdelight:stuffed_cod"
+    },
+    {
       "item": "oceansdelight:tentacle_on_a_stick"
     },
     {
       "item": "oceansdelight:tentacles"
-    }
-  ],
-  "entities": [
-    {
-      "entity": "betteranimalsplus:barracuda",
-      "value": 15
-    },
-    {
-      "entity": "betteranimalsplus:crab",
-      "value": 5
-    },
-    {
-      "entity": "betteranimalsplus:eel_freshwater",
-      "value": 20
-    },
-    {
-      "entity": "betteranimalsplus:eel_saltwater",
-      "value": 20
-    },
-    {
-      "entity": "betteranimalsplus:flying_fish",
-      "value": 5
-    },
-    {
-      "entity": "betteranimalsplus:horseshoecrab",
-      "value": 7
-    },
-    {
-      "entity": "betteranimalsplus:jellyfish",
-      "value": 8
-    },
-    {
-      "entity": "betteranimalsplus:lamprey",
-      "value": 5
-    },
-    {
-      "entity": "betteranimalsplus:nautilus",
-      "value": 10
-    },
-    {
-      "entity": "betteranimalsplus:octopus",
-      "value": 25
-    },
-    {
-      "entity": "betteranimalsplus:shark",
-      "value": 40
-    },
-    {
-      "entity": "betteranimalsplus:squid_colossal",
-      "value": 40
-    },
-    {
-      "entity": "betteranimalsplus:squid_giant",
-      "value": 40
-    },
-    {
-      "entity": "betteranimalsplus:whale",
-      "value": 60
-    },
-    {
-      "entity": "minecraft:cod",
-      "value": 5
-    },
-    {
-      "entity": "minecraft:dolphin",
-      "value": 17
-    },
-    {
-      "entity": "minecraft:glow_squid",
-      "value": 20
-    },
-    {
-      "entity": "minecraft:guardian",
-      "value": 65
-    },
-    {
-      "entity": "minecraft:pufferfish",
-      "value": 5
-    },
-    {
-      "entity": "minecraft:salmon",
-      "value": 5
-    },
-    {
-      "entity": "minecraft:squid",
-      "value": 20
-    },
-    {
-      "entity": "minecraft:tropical_fish",
-      "value": 5
-    },
-    {
-      "entity": "minecraft:turtle",
-      "value": 5
     }
   ]
 }

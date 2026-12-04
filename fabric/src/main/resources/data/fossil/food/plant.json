@@ -17,6 +17,10 @@
       "value": 15
     },
     {
+      "block": "festive_delight:cinnamon_bush",
+      "value": 15
+    },
+    {
       "block": "fossil:bennettitales_large",
       "value": 30
     },
@@ -217,7 +221,29 @@
       "value": 5
     }
   ],
+  "entities": [],
   "items": [
+    {
+      "item": "brewinandchewin:cheesy_pasta"
+    },
+    {
+      "item": "brewinandchewin:cocoa_fudge"
+    },
+    {
+      "item": "brewinandchewin:creamy_onion_soup"
+    },
+    {
+      "item": "brewinandchewin:kimchi"
+    },
+    {
+      "item": "brewinandchewin:kimchi"
+    },
+    {
+      "item": "brewinandchewin:pickled_pickles"
+    },
+    {
+      "item": "brewinandchewin:quiche_slice"
+    },
     {
       "tag": "c:foods/berry"
     },
@@ -420,6 +446,9 @@
       "item": "ends_delight:chorus_fruit_popsicle"
     },
     {
+      "item": "ends_delight:chorus_sauce"
+    },
+    {
       "item": "ends_delight:chorus_succulent"
     },
     {
@@ -431,9 +460,6 @@
     },
     {
       "item": "ends_delight:end_mixed_salad"
-    },
-    {
-      "item": "ends_delight:ender_sauce"
     },
     {
       "item": "ends_delight:stuffed_rice_cake"
@@ -687,6 +713,52 @@
       "value": 5
     },
     {
+      "item": "festive_delight:cinnamon_powder",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:cinnamon_sticks",
+      "value": 2
+    },
+    {
+      "item": "festive_delight:gingerbread"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_block"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_creeper"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_dough_block",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_dough_creeper",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_dough_star",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_star"
+    },
+    {
+      "item": "festive_delight:gingerbread_dough",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_man"
+    },
+    {
+      "item": "festive_delight:gingerbread_man_base"
+    },
+    {
+      "item": "festive_delight:gingerbread_man_dough",
+      "value": 10
+    },
+    {
       "item": "fossil:fern_seed",
       "value": 5
     },
@@ -764,6 +836,12 @@
       "item": "oceansdelight:braised_sea_pickle"
     },
     {
+      "item": "oceansdelight:honey_fried_kelp"
+    },
+    {
+      "item": "oceansdelight:seagrass_salad"
+    },
+    {
       "item": "pineapple_delight:pineapple"
     },
     {
@@ -778,6 +856,5 @@
     {
       "item": "pineapple_delight:pineapple_side"
     }
-  ],
-  "entities": []
+  ]
 }

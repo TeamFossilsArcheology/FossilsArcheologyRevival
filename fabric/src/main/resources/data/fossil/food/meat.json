@@ -1,331 +1,12 @@
 {
-  "blocks": [],
-  "items": [
+  "blocks": [
     {
-      "item": "betteranimalsplus:pheasantcooked"
-    },
-    {
-      "item": "betteranimalsplus:pheasantraw"
-    },
-    {
-      "item": "betteranimalsplus:turkey_cooked"
-    },
-    {
-      "item": "betteranimalsplus:turkey_leg_cooked"
-    },
-    {
-      "item": "betteranimalsplus:turkey_leg_raw"
-    },
-    {
-      "item": "betteranimalsplus:turkey_raw"
-    },
-    {
-      "tag": "c:foods/cooked_meat"
-    },
-    {
-      "tag": "c:foods/raw_meat"
-    },
-    {
-      "item": "casualness_delight:beef_noodles"
-    },
-    {
-      "item": "casualness_delight:bobo_chicken"
-    },
-    {
-      "item": "casualness_delight:bowl_of_fried_dumpling"
-    },
-    {
-      "item": "casualness_delight:chicken_bobo_chicken"
-    },
-    {
-      "item": "casualness_delight:cooked_donkey_meat"
-    },
-    {
-      "item": "casualness_delight:donkey_burger"
-    },
-    {
-      "item": "casualness_delight:fried_chicken_chip"
-    },
-    {
-      "item": "casualness_delight:fried_dumpling"
-    },
-    {
-      "item": "casualness_delight:phantom_dumplings"
-    },
-    {
-      "item": "casualness_delight:quiche_lorraine_slice"
-    },
-    {
-      "item": "casualness_delight:raw_chicken_bobo_chicken",
-      "value": 14
-    },
-    {
-      "item": "casualness_delight:raw_donkey_meat"
-    },
-    {
-      "item": "casualness_delight:raw_fried_dumpling"
-    },
-    {
-      "item": "casualness_delight:raw_spring_roll",
-      "value": 42
-    },
-    {
-      "item": "casualness_delight:spring_roll"
-    },
-    {
-      "item": "casualness_delight:spring_roll_medley",
-      "value": 252
-    },
-    {
-      "item": "casualness_delight:tonkatsu"
-    },
-    {
-      "item": "culturaldelights:beef_burrito"
-    },
-    {
-      "item": "culturaldelights:chicken_roll"
-    },
-    {
-      "item": "culturaldelights:chicken_roll_slice"
-    },
-    {
-      "item": "culturaldelights:chicken_taco"
-    },
-    {
-      "item": "culturaldelights:mutton_sandwich"
-    },
-    {
-      "item": "culturaldelights:pork_wrap"
-    },
-    {
-      "item": "culturaldelights:spicy_curry"
-    },
-    {
-      "item": "ends_delight:dragon_leg"
-    },
-    {
-      "item": "ends_delight:dragon_leg_with_sauce"
-    },
-    {
-      "item": "ends_delight:dragon_meat_stew"
-    },
-    {
-      "item": "ends_delight:dried_endermite_meat"
-    },
-    {
-      "item": "ends_delight:end_barbecue_stick"
-    },
-    {
-      "item": "ends_delight:ender_congee"
-    },
-    {
-      "item": "ends_delight:grilled_shulker"
-    },
-    {
-      "item": "ends_delight:raw_dragon_meat"
-    },
-    {
-      "item": "ends_delight:raw_dragon_meat_cuts"
-    },
-    {
-      "item": "ends_delight:raw_ender_mite_meat"
-    },
-    {
-      "item": "ends_delight:roasted_dragon_meat"
-    },
-    {
-      "item": "ends_delight:roasted_dragon_meat_cuts"
-    },
-    {
-      "item": "ends_delight:roasted_dragon_steak"
-    },
-    {
-      "item": "ends_delight:roasted_shulker_meat"
-    },
-    {
-      "item": "ends_delight:roasted_shulker_meat_slice"
-    },
-    {
-      "item": "ends_delight:shulker_meat"
-    },
-    {
-      "item": "ends_delight:shulker_meat_slice"
-    },
-    {
-      "item": "ends_delight:smoked_dragon_leg"
-    },
-    {
-      "item": "ends_delight:stir_fried_shulker_meat"
-    },
-    {
-      "item": "farmersdelight:bacon"
-    },
-    {
-      "item": "farmersdelight:bacon_and_eggs"
-    },
-    {
-      "item": "farmersdelight:bacon_sandwich"
-    },
-    {
-      "item": "farmersdelight:barbecue_stick"
-    },
-    {
-      "item": "farmersdelight:beef_patty"
-    },
-    {
-      "item": "farmersdelight:beef_stew"
-    },
-    {
-      "item": "farmersdelight:bone_broth"
-    },
-    {
-      "item": "farmersdelight:cabbage_rolls"
-    },
-    {
-      "item": "farmersdelight:chicken_cuts"
-    },
-    {
-      "item": "farmersdelight:chicken_sandwich"
-    },
-    {
-      "item": "farmersdelight:chicken_soup"
-    },
-    {
-      "item": "farmersdelight:cooked_bacon"
-    },
-    {
-      "item": "farmersdelight:cooked_chicken_cuts"
-    },
-    {
-      "item": "farmersdelight:dumplings"
-    },
-    {
-      "item": "farmersdelight:ham"
-    },
-    {
-      "item": "farmersdelight:hamburger"
-    },
-    {
-      "item": "farmersdelight:minced_beef"
-    },
-    {
-      "item": "farmersdelight:mutton_wrap"
-    },
-    {
-      "item": "farmersdelight:noodle_soup"
-    },
-    {
-      "item": "farmersdelight:pasta_with_meatballs"
-    },
-    {
-      "item": "farmersdelight:pasta_with_mutton_chop"
-    },
-    {
-      "item": "farmersdelight:roast_chicken"
-    },
-    {
-      "item": "farmersdelight:roasted_mutton_chops"
-    },
-    {
-      "item": "farmersdelight:roasted_mutton_chops"
-    },
-    {
-      "item": "farmersdelight:roasted_mutton_chops"
-    },
-    {
-      "item": "farmersdelight:roasted_mutton_chops"
-    },
-    {
-      "item": "farmersdelight:smoked_ham"
-    },
-    {
-      "item": "farmersdelight:steak_and_potatoes"
-    },
-    {
-      "item": "farmersdelight:stuffed_potato"
-    },
-    {
-      "item": "farmersrespite:blazing_chili"
-    },
-    {
-      "item": "fossil:failuresaurus_flesh",
+      "block": "brewinandchewin:quiche",
       "value": 21
     },
     {
-      "item": "minecraft:beef"
-    },
-    {
-      "item": "minecraft:chicken"
-    },
-    {
-      "item": "minecraft:cooked_beef"
-    },
-    {
-      "item": "minecraft:cooked_chicken"
-    },
-    {
-      "item": "minecraft:cooked_mutton"
-    },
-    {
-      "item": "minecraft:cooked_porkchop"
-    },
-    {
-      "item": "minecraft:cooked_rabbit"
-    },
-    {
-      "item": "minecraft:mutton"
-    },
-    {
-      "item": "minecraft:porkchop"
-    },
-    {
-      "item": "minecraft:rabbit"
-    },
-    {
-      "item": "minecraft:rabbit_foot",
-      "value": 7
-    },
-    {
-      "item": "naturalist:cooked_venison"
-    },
-    {
-      "item": "naturalist:venison"
-    },
-    {
-      "item": "nethersdelight:grilled_strider"
-    },
-    {
-      "item": "nethersdelight:ground_strider"
-    },
-    {
-      "item": "nethersdelight:hoglin_ear"
-    },
-    {
-      "item": "nethersdelight:hoglin_loin"
-    },
-    {
-      "item": "nethersdelight:hoglin_sirloin"
-    },
-    {
-      "item": "nethersdelight:nether_skewer"
-    },
-    {
-      "item": "nethersdelight:plate_of_stuffed_hoglin_ham"
-    },
-    {
-      "item": "nethersdelight:plate_of_stuffed_hoglin_roast"
-    },
-    {
-      "item": "nethersdelight:plate_of_stuffed_hoglin_snout"
-    },
-    {
-      "item": "nethersdelight:strider_moss_stew"
-    },
-    {
-      "item": "nethersdelight:strider_slice"
-    },
-    {
-      "item": "nethersdelight:warped_moldy_meat"
+      "block": "casualness_delight:quiche_lorraine",
+      "value": 140
     }
   ],
   "entities": [
@@ -603,6 +284,397 @@
     {
       "entity": "twilightforest:squirrel",
       "value": 3
+    }
+  ],
+  "items": [
+    {
+      "item": "betteranimalsplus:pheasantcooked"
+    },
+    {
+      "item": "betteranimalsplus:pheasantraw"
+    },
+    {
+      "item": "betteranimalsplus:turkey_cooked"
+    },
+    {
+      "item": "betteranimalsplus:turkey_leg_cooked"
+    },
+    {
+      "item": "betteranimalsplus:turkey_leg_raw"
+    },
+    {
+      "item": "betteranimalsplus:turkey_raw"
+    },
+    {
+      "item": "brewinandchewin:fiery_fondue"
+    },
+    {
+      "item": "brewinandchewin:ham_and_cheese_sandwich"
+    },
+    {
+      "item": "brewinandchewin:horror_lasagna"
+    },
+    {
+      "item": "brewinandchewin:jerky"
+    },
+    {
+      "item": "brewinandchewin:pizza_slice"
+    },
+    {
+      "item": "brewinandchewin:quiche_slice"
+    },
+    {
+      "item": "brewinandchewin:scarlet_pierogies"
+    },
+    {
+      "tag": "c:foods/cooked_meat"
+    },
+    {
+      "tag": "c:foods/raw_meat"
+    },
+    {
+      "item": "casualness_delight:beef_noodles"
+    },
+    {
+      "item": "casualness_delight:bobo_chicken"
+    },
+    {
+      "item": "casualness_delight:bowl_of_fried_dumpling"
+    },
+    {
+      "item": "casualness_delight:chicken_bobo_chicken"
+    },
+    {
+      "item": "casualness_delight:cooked_donkey_meat"
+    },
+    {
+      "item": "casualness_delight:donkey_burger"
+    },
+    {
+      "item": "casualness_delight:fried_chicken_chip"
+    },
+    {
+      "item": "casualness_delight:fried_dumpling"
+    },
+    {
+      "item": "casualness_delight:phantom_dumplings"
+    },
+    {
+      "item": "casualness_delight:quiche_lorraine_slice"
+    },
+    {
+      "item": "casualness_delight:raw_chicken_bobo_chicken",
+      "value": 14
+    },
+    {
+      "item": "casualness_delight:raw_donkey_meat"
+    },
+    {
+      "item": "casualness_delight:raw_fried_dumpling"
+    },
+    {
+      "item": "casualness_delight:raw_spring_roll",
+      "value": 42
+    },
+    {
+      "item": "casualness_delight:spring_roll"
+    },
+    {
+      "item": "casualness_delight:spring_roll_medley",
+      "value": 252
+    },
+    {
+      "item": "casualness_delight:tonkatsu"
+    },
+    {
+      "item": "culturaldelights:beef_burrito"
+    },
+    {
+      "item": "culturaldelights:chicken_roll"
+    },
+    {
+      "item": "culturaldelights:chicken_roll_slice"
+    },
+    {
+      "item": "culturaldelights:chicken_taco"
+    },
+    {
+      "item": "culturaldelights:mutton_sandwich"
+    },
+    {
+      "item": "culturaldelights:pork_wrap"
+    },
+    {
+      "item": "culturaldelights:spicy_curry"
+    },
+    {
+      "item": "ends_delight:dragon_leg"
+    },
+    {
+      "item": "ends_delight:dragon_leg_with_sauce"
+    },
+    {
+      "item": "ends_delight:dragon_meat_stew"
+    },
+    {
+      "item": "ends_delight:dried_endermite_meat"
+    },
+    {
+      "item": "ends_delight:end_barbecue_stick"
+    },
+    {
+      "item": "ends_delight:ender_bamboo_rice"
+    },
+    {
+      "item": "ends_delight:ender_congee"
+    },
+    {
+      "item": "ends_delight:ender_noodle"
+    },
+    {
+      "item": "ends_delight:ender_sausage"
+    },
+    {
+      "item": "ends_delight:enderman_gristle"
+    },
+    {
+      "item": "ends_delight:enderman_gristle_stew"
+    },
+    {
+      "item": "ends_delight:grilled_shulker"
+    },
+    {
+      "item": "ends_delight:raw_dragon_meat"
+    },
+    {
+      "item": "ends_delight:raw_dragon_meat_cuts"
+    },
+    {
+      "item": "ends_delight:raw_ender_mite_meat"
+    },
+    {
+      "item": "ends_delight:raw_ender_sausage"
+    },
+    {
+      "item": "ends_delight:roasted_dragon_meat"
+    },
+    {
+      "item": "ends_delight:roasted_dragon_meat_cuts"
+    },
+    {
+      "item": "ends_delight:roasted_dragon_steak"
+    },
+    {
+      "item": "ends_delight:roasted_shulker_meat"
+    },
+    {
+      "item": "ends_delight:roasted_shulker_meat_slice"
+    },
+    {
+      "item": "ends_delight:shulker_meat"
+    },
+    {
+      "item": "ends_delight:shulker_meat_slice"
+    },
+    {
+      "item": "ends_delight:shulker_soup"
+    },
+    {
+      "item": "ends_delight:smoked_dragon_leg"
+    },
+    {
+      "item": "ends_delight:stir_fried_shulker_meat"
+    },
+    {
+      "item": "farmersdelight:bacon"
+    },
+    {
+      "item": "farmersdelight:bacon_and_eggs"
+    },
+    {
+      "item": "farmersdelight:bacon_sandwich"
+    },
+    {
+      "item": "farmersdelight:barbecue_stick"
+    },
+    {
+      "item": "farmersdelight:beef_patty"
+    },
+    {
+      "item": "farmersdelight:beef_stew"
+    },
+    {
+      "item": "farmersdelight:bone_broth"
+    },
+    {
+      "item": "farmersdelight:cabbage_rolls"
+    },
+    {
+      "item": "farmersdelight:chicken_cuts"
+    },
+    {
+      "item": "farmersdelight:chicken_sandwich"
+    },
+    {
+      "item": "farmersdelight:chicken_soup"
+    },
+    {
+      "item": "farmersdelight:cooked_bacon"
+    },
+    {
+      "item": "farmersdelight:cooked_chicken_cuts"
+    },
+    {
+      "item": "farmersdelight:dumplings"
+    },
+    {
+      "item": "farmersdelight:ham"
+    },
+    {
+      "item": "farmersdelight:hamburger"
+    },
+    {
+      "item": "farmersdelight:minced_beef"
+    },
+    {
+      "item": "farmersdelight:mutton_wrap"
+    },
+    {
+      "item": "farmersdelight:noodle_soup"
+    },
+    {
+      "item": "farmersdelight:pasta_with_meatballs"
+    },
+    {
+      "item": "farmersdelight:pasta_with_mutton_chop"
+    },
+    {
+      "item": "farmersdelight:roast_chicken"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:smoked_ham"
+    },
+    {
+      "item": "farmersdelight:steak_and_potatoes"
+    },
+    {
+      "item": "farmersdelight:stuffed_potato"
+    },
+    {
+      "item": "farmersrespite:blazing_chili"
+    },
+    {
+      "item": "festive_delight:festive_chiken"
+    },
+    {
+      "item": "fossil:failuresaurus_flesh",
+      "value": 21
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "minecraft:cooked_mutton"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:cooked_rabbit"
+    },
+    {
+      "item": "minecraft:mutton"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:rabbit"
+    },
+    {
+      "item": "minecraft:rabbit_foot",
+      "value": 7
+    },
+    {
+      "item": "naturalist:bass"
+    },
+    {
+      "item": "naturalist:cooked_bass"
+    },
+    {
+      "item": "naturalist:cooked_duck"
+    },
+    {
+      "item": "naturalist:cooked_lizard_tail"
+    },
+    {
+      "item": "naturalist:cooked_venison"
+    },
+    {
+      "item": "naturalist:duck"
+    },
+    {
+      "item": "naturalist:lizard_tail"
+    },
+    {
+      "item": "naturalist:venison"
+    },
+    {
+      "item": "nethersdelight:grilled_strider"
+    },
+    {
+      "item": "nethersdelight:ground_strider"
+    },
+    {
+      "item": "nethersdelight:hoglin_ear"
+    },
+    {
+      "item": "nethersdelight:hoglin_loin"
+    },
+    {
+      "item": "nethersdelight:hoglin_sirloin"
+    },
+    {
+      "item": "nethersdelight:nether_skewer"
+    },
+    {
+      "item": "nethersdelight:plate_of_stuffed_hoglin_ham"
+    },
+    {
+      "item": "nethersdelight:plate_of_stuffed_hoglin_roast"
+    },
+    {
+      "item": "nethersdelight:plate_of_stuffed_hoglin_snout"
+    },
+    {
+      "item": "nethersdelight:strider_moss_stew"
+    },
+    {
+      "item": "nethersdelight:strider_slice"
+    },
+    {
+      "item": "nethersdelight:warped_moldy_meat"
     }
   ]
 }

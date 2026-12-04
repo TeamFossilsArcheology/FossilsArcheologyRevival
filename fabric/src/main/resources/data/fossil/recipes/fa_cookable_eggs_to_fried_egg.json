@@ -1,11 +1,7 @@
 {
   "type": "minecraft:smelting",
-  "ingredient": {
-    "tag": "fossil:cookable_eggs"
-  },
-  "result": "farmersdelight:fried_egg",
-  "experience": 0.5,
   "cookingtime": 200,
+  "experience": 0.5,
   "fabric:load_conditions": [
     {
       "condition": "fabric:any_mod_loaded",
@@ -13,5 +9,9 @@
         "farmersdelight"
       ]
     }
-  ]
+  ],
+  "ingredient": {
+    "tag": "fossil:cookable_eggs"
+  },
+  "result": "farmersdelight:fried_egg"
 }
