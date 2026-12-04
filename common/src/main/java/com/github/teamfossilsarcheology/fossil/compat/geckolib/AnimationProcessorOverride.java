@@ -1,7 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
 import it.unimi.dsi.fastutil.doubles.Double2DoubleFunction;
 import org.apache.commons.lang3.tuple.Pair;
 import software.bernie.geckolib3.core.IAnimatable;
@@ -154,8 +154,8 @@ public class AnimationProcessorOverride {
             }
         }
         //FA: Procedural head and tail rotations on top of the animations
-        if (event.getAnimatable() instanceof Prehistoric prehistoric) {
-            ProceduralBoneRotations.apply(prehistoric, event.getPartialTick(), modelRendererList, modelTracker, boneSnapshots);
+        if (event.getAnimatable() instanceof PrehistoricAnimatable<?> animatable) {
+            ProceduralBoneRotations.apply(animatable, event.getPartialTick(), modelRendererList, modelTracker, boneSnapshots);
         }
     }
 

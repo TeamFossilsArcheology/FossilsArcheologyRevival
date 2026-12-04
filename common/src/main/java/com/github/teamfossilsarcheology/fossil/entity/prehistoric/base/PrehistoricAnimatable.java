@@ -28,6 +28,12 @@ public interface PrehistoricAnimatable<T extends Mob & PrehistoricAnimatable<T>>
 
     AnimationLogic<T> getAnimationLogic();
 
+    ProceduralTurnAnimation getProceduralTurnAnimation();
+
+    default boolean canRotateHeadProcedurally() {
+        return true;
+    }
+
     default @NotNull AnimationInfo nextEatingAnimation() {
         return getAnimation(AnimationCategory.EAT);
     }

@@ -1,7 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -16,8 +18,6 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -43,6 +43,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
     private final ResourceLocation animationLocation;
     private final AnimationLogic<PrehistoricFish> animationLogic = new AnimationLogic<>(this);
+    private final ProceduralTurnAnimation proceduralTurnAnimation = new ProceduralTurnAnimation(this);
 
     private int absoluteEggCooldown = random.nextInt(12000) + 12000;
     private int age;
@@ -50,8 +51,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     protected PrehistoricFish(EntityType<? extends PrehistoricFish> entityType, Level level) {
         super(entityType, level);
         this.animationLocation = FossilMod.location("animations/" + EntityType.getKey(entityType).getPath() + ".animation.json");
-        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.2f, 0.1f, true);
-        this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        this.moveControl = new FishMoveControl(this);
     }
 
     public static AttributeSupplier.@NotNull Builder createAttributes() {
@@ -179,10 +179,16 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         setSprinting(getMoveControl().getSpeedModifier() >= 1.25);
     }
 
+    public float getMaxTurnDistancePerTick() {
+        return Util.turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.665f);
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (!level.isClientSide) {
+        if (level.isClientSide) {
+            proceduralTurnAnimation.tick();
+        } else {
             if (absoluteEggCooldown > 0) {
                 absoluteEggCooldown--;
             }
@@ -271,6 +277,11 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     @Override
     public AnimationLogic<PrehistoricFish> getAnimationLogic() {
         return animationLogic;
+    }
+
+    @Override
+    public ProceduralTurnAnimation getProceduralTurnAnimation() {
+        return proceduralTurnAnimation;
     }
 
     public @NotNull AnimationInfo nextBeachedAnimation() {

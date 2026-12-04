@@ -1752,16 +1752,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             return (float) Mth.lerp(percent, data().turnSpeedBase(), data().turnSpeedMax());
         }
         if (getEntityHitboxData().hasCustomParts()) {
-            return turnSpeedForSize(getEntityHitboxData().getLength() * getScale(), 3.5f);
+            return Util.turnSpeedForSize(getEntityHitboxData().getLength() * getScale(), 3.5f);
         }
-        return turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.665f);
-    }
-
-    /**
-     * @param referenceSize the size at which the mob turns 15 degrees per tick
-     */
-    private static float turnSpeedForSize(float size, float referenceSize) {
-        return Mth.clamp(90 * (float) Math.pow(15 / 90d, size / referenceSize), 5, 90);
+        return Util.turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.665f);
     }
 
     public float getProximityToNextPathSkip() {
@@ -1936,6 +1929,16 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
     public AnimationLogic<Prehistoric> getAnimationLogic() {
         return animationLogic;
+    }
+
+    @Override
+    public ProceduralTurnAnimation getProceduralTurnAnimation() {
+        return proceduralTurnAnimation;
+    }
+
+    @Override
+    public boolean canRotateHeadProcedurally() {
+        return !isSleeping() && !isWeak();
     }
 
     public InstructionSystem getInstructionSystem() {

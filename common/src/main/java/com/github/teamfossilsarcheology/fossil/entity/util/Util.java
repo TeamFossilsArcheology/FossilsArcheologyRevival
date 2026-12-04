@@ -102,6 +102,13 @@ public class Util {
         return 43.1718061674 * Mth.square(speed);
     }
 
+    /**
+     * @param referenceSize the size at which the mob turns 15 degrees per tick
+     */
+    public static float turnSpeedForSize(float size, float referenceSize) {
+        return Mth.clamp(90 * (float) Math.pow(15 / 90d, size / referenceSize), 5, 90);
+    }
+
     public static double calculateSpeed(EntityDataLoader.Data data, float scale, boolean swim) {
         Attribute attributes = data.attributes();
         double baseSpeed = swim ? attributes.baseSwimSpeed() : attributes.baseSpeed();

@@ -1,7 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.compat.geckolib;
 
 import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import org.apache.commons.lang3.tuple.Pair;
@@ -38,8 +38,8 @@ public class ProceduralBoneRotations {
     /**
      * Applies the procedural segments to the bones
      */
-    public static void apply(Prehistoric mob, float partialTick, List<IBone> modelRenderList, Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
-        ProceduralTurnAnimation turnAnimation = mob.proceduralTurnAnimation;
+    public static void apply(PrehistoricAnimatable<?> mob, float partialTick, List<IBone> modelRenderList, Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
+        ProceduralTurnAnimation turnAnimation = mob.getProceduralTurnAnimation();
         if (modelRenderList.isEmpty()) {
             return;
         }
@@ -48,7 +48,7 @@ public class ProceduralBoneRotations {
             bones = BoneChains.create(modelRenderList);
             CACHE.put(modelRenderList, bones);
         }
-        if (!mob.isSleeping() && !mob.isWeak() && bones.head != null) {
+        if (mob.canRotateHeadProcedurally() && bones.head != null) {
             float headYRot = turnAnimation.getHeadYRot(partialTick);
             if (!bones.frontBody.isEmpty()) {
                 float frontYRot = headYRot * FRONT_BODY_SHARE / bones.frontBody.size();

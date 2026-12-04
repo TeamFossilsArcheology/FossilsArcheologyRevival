@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -20,14 +21,14 @@ public class ProceduralTurnAnimation {
     /** Max angle between segments in degrees */
     private static final float MAX_TAIL_SEGMENT_ANGLE = 15;
 
-    private final Prehistoric mob;
+    private final Mob mob;
     private final float[] tailWorldYRot = new float[TAIL_SEGMENTS];
     /** yRot of each tail segment relative to the body. Index 0 is the base of the tail */
     private final float[] tailOffset = new float[TAIL_SEGMENTS];
     private final float[] tailOffsetPrev = new float[TAIL_SEGMENTS];
     private boolean initialized;
 
-    public ProceduralTurnAnimation(Prehistoric mob) {
+    public ProceduralTurnAnimation(Mob mob) {
         this.mob = mob;
     }
 
@@ -71,11 +72,14 @@ public class ProceduralTurnAnimation {
      * @return xRot of the head in degrees, positive is looking down
      */
     public float getHeadXRot(float partialTick) {
+        if (!(mob instanceof Prehistoric prehistoric)) {
+            return 0;
+        }
         if (mob instanceof PrehistoricSwimming && mob.isInWater() || mob instanceof PrehistoricFlying flying && (flying.isFlying() || flying.isFallFlying())) {
             //These mobs use x rot to rotate the body
             return 0;
         }
-        if (mob.getControllingPassenger() instanceof Player || mob.isClimbing()) {
+        if (mob.getControllingPassenger() instanceof Player || prehistoric.isClimbing()) {
             return 0;
         }
         float maxRotation = 45;
