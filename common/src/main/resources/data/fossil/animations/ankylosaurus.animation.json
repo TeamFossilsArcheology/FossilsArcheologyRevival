@@ -34,7 +34,7 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.ankylosaurus.ride_rotation": {
+    "animation.ankylosaurus.rotation": {
       "loop": true
     },
     "animation.ankylosaurus.run": {

@@ -26,9 +26,6 @@
       "loop": true,
       "animation_length": 3
     },
-    "animation.megaloceros.ride_rotation": {
-      "loop": true
-    },
     "animation.megaloceros.run": {
       "loop": true,
       "animation_length": 1

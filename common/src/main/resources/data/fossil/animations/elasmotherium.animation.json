@@ -14,9 +14,6 @@
       "loop": true,
       "animation_length": 3.3333
     },
-    "animation.elasmotherium.ride_rotation": {
-      "loop": true
-    },
     "animation.elasmotherium.sit/sleep": {
       "loop": true,
       "animation_length": 3.125

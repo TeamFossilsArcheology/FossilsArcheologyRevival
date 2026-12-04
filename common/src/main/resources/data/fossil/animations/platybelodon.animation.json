@@ -18,9 +18,6 @@
       "loop": true,
       "animation_length": 4
     },
-    "animation.platybelodon.ride_rotation": {
-      "loop": true
-    },
     "animation.platybelodon.run": {
       "loop": true,
       "animation_length": 1.65

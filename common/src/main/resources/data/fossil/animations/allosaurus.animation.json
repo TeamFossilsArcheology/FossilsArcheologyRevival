@@ -14,9 +14,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.allosaurus.ride_rotation": {
-      "loop": true
-    },
     "animation.allosaurus.run": {
       "loop": true,
       "animation_length": 0.75

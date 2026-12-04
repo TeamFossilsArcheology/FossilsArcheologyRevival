@@ -14,9 +14,6 @@
       "loop": true,
       "animation_length": 8
     },
-    "animation.parasaurolophus.ride_rotation": {
-      "loop": true
-    },
     "animation.parasaurolophus.run": {
       "loop": true,
       "animation_length": 1

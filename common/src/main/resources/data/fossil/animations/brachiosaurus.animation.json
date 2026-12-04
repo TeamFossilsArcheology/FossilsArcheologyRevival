@@ -14,8 +14,9 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.brachiosaurus.ride_rotation": {
-      "loop": true
+    "animation.brachiosaurus.run": {
+      "loop": true,
+      "animation_length": 1.5
     },
     "animation.brachiosaurus.sit": {
       "loop": true,
@@ -25,17 +26,13 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.brachiosaurus.sprint": {
-      "loop": true,
-      "animation_length": 2.8333
-    },
     "animation.brachiosaurus.swim": {
       "loop": true,
       "animation_length": 15.7083
     },
     "animation.brachiosaurus.walk": {
       "loop": true,
-      "animation_length": 4.4583
+      "animation_length": 2.5
     }
   }
 }

@@ -14,12 +14,9 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.ceratosaurus.ride_rotation": {
-      "loop": true
-    },
     "animation.ceratosaurus.run": {
       "loop": true,
-      "animation_length": 0.75
+      "animation_length": 0.83
     },
     "animation.ceratosaurus.sit": {
       "loop": true,
@@ -35,7 +32,7 @@
     },
     "animation.ceratosaurus.walk": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.25
     }
   }
 }

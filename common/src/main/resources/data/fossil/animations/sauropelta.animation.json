@@ -28,7 +28,7 @@
       "loop": true,
       "animation_length": 4.5
     },
-    "animation.sauropelta.ride_rotation": {
+    "animation.sauropelta.rotation": {
       "loop": true
     },
     "animation.sauropelta.run": {

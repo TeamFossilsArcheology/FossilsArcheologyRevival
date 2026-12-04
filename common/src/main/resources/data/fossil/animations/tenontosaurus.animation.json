@@ -14,9 +14,6 @@
       "loop": true,
       "animation_length": 4.6667
     },
-    "animation.tenontosaurus.ride_rotation": {
-      "loop": true
-    },
     "animation.tenontosaurus.run": {
       "loop": true,
       "animation_length": 1

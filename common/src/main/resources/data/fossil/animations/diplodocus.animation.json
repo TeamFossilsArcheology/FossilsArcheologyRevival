@@ -14,9 +14,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.diplodocus.ride_rotation": {
-      "loop": true
-    },
     "animation.diplodocus.run": {
       "loop": true,
       "animation_length": 2.25

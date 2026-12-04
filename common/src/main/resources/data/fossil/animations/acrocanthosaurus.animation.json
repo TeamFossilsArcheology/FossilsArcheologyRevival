@@ -24,9 +24,6 @@
       "loop": true,
       "animation_length": 8
     },
-    "animation.acrocanthosaurus.ride_rotation": {
-      "loop": true
-    },
     "animation.acrocanthosaurus.run": {
       "loop": true,
       "animation_length": 1.25

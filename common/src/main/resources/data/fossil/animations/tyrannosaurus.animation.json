@@ -24,9 +24,6 @@
       "loop": true,
       "animation_length": 8
     },
-    "animation.tyrannosaurus.ride_rotation": {
-      "loop": true
-    },
     "animation.tyrannosaurus.run": {
       "loop": true,
       "animation_length": 1.25

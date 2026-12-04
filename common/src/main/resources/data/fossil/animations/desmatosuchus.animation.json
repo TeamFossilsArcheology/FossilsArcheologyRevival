@@ -20,9 +20,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.desmatosuchus.ride_rotation": {
-      "loop": true
-    },
     "animation.desmatosuchus.run": {
       "loop": true,
       "animation_length": 0.83

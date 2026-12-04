@@ -16,7 +16,7 @@
     },
     "animation.edaphosaurus.run": {
       "loop": true,
-      "animation_length": 1
+      "animation_length": 0.86
     },
     "animation.edaphosaurus.sleep/sit": {
       "loop": true,
@@ -28,7 +28,7 @@
     },
     "animation.edaphosaurus.walk": {
       "loop": true,
-      "animation_length": 2.1667
+      "animation_length": 1.25
     }
   }
 }
