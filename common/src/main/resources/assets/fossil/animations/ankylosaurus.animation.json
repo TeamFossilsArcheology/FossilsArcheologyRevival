@@ -2019,45 +2019,12 @@
 				}
 			}
 		},
-		"animation.ankylosaurus.ride_rotation": {
+		"animation.ankylosaurus.rotation": {
 			"loop": true,
 			"bones": {
-				"upperBody": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", 0]
-					}
-				},
-				"neck1": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*10", 0]
-					}
-				},
 				"neck": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*10", "head_delta_y*5"]
-					},
 					"position": {
 						"vector": ["-head_delta_y", 0, 0]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", "head_delta_y*-5"]
-					}
-				},
-				"tail1": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-10", 0]
-					}
-				},
-				"tail2": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-15", 0]
-					}
-				},
-				"tail3": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-15", 0]
 					}
 				}
 			}

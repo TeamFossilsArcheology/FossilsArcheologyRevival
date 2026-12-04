@@ -522,31 +522,6 @@
 				}
 			}
 		},
-		"animation.megaloceros.ride_rotation": {
-			"loop": true,
-			"bones": {
-				"lower_body": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-5", 0]
-					}
-				},
-				"neck1": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"neck2": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				}
-			}
-		},
 		"animation.megaloceros.run": {
 			"loop": true,
 			"animation_length": 1,

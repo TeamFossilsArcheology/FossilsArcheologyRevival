@@ -1123,31 +1123,6 @@
 				}
 			}
 		},
-		"animation.mammoth.ride_rotation": {
-			"loop": true,
-			"bones": {
-				"chest": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", 0]
-					}
-				},
-				"neck": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"bodyhair": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-5", 0]
-					}
-				}
-			}
-		},
 		"animation.mammoth.run": {
 			"loop": true,
 			"animation_length": 1.4167,

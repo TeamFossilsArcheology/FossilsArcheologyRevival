@@ -1616,31 +1616,6 @@
 				}
 			}
 		},
-		"animation.kelenken.ride_rotation": {
-			"loop": true,
-			"bones": {
-				"tail1": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-15", 5]
-					}
-				},
-				"chest1": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*10", 0]
-					}
-				},
-				"neck1": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*10", "head_delta_y*5"]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*7.5", "head_delta_y*2.5"]
-					}
-				}
-			}
-		},
 		"animation.kelenken.run": {
 			"loop": true,
 			"animation_length": 0.9583,

@@ -188,36 +188,6 @@
 				}
 			}
 		},
-		"animation.elasmotherium.ride_rotation": {
-			"loop": true,
-			"bones": {
-				"body": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-5", 0]
-					}
-				},
-				"basin": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-5", 0]
-					}
-				},
-				"neck1": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", 0]
-					}
-				},
-				"bodyhair": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-5", 0]
-					}
-				}
-			}
-		},
 		"animation.elasmotherium.sit/sleep": {
 			"loop": true,
 			"animation_length": 3.125,

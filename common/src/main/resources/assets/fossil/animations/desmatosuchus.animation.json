@@ -4780,36 +4780,6 @@
 				}
 			}
 		},
-		"animation.desmatosuchus.ride_rotation": {
-			"loop": true,
-			"bones": {
-				"upperBody": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", 0]
-					}
-				},
-				"neck": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*15", "head_delta_y*5"]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", "head_delta_y*-5"]
-					}
-				},
-				"tail1": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-10", 0]
-					}
-				},
-				"tail2": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-15", 0]
-					}
-				}
-			}
-		},
 		"animation.desmatosuchus.run": {
 			"loop": true,
 			"animation_length": 0.83,
@@ -13157,26 +13127,6 @@
 				},
 				"1.5": {
 					"effect": "step"
-				}
-			}
-		},
-		"animation.desmatosuchus.walkspeeddemo": {
-			"loop": true,
-			"bones": {
-				"root": {
-					"position": {
-						"vector": [0, 0, "50-query.anim_time*16*0.5"]
-					}
-				}
-			}
-		},
-		"animation.desmatosuchus.runspeeddemo": {
-			"loop": true,
-			"bones": {
-				"root": {
-					"position": {
-						"vector": [0, 0, "50-query.anim_time*16*1.8"]
-					}
 				}
 			}
 		}

@@ -1140,56 +1140,6 @@
 				}
 			}
 		},
-		"animation.dilophosaurus.ride_rotation": {
-			"loop": true,
-			"bones": {
-				"upperBody": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*10", 0]
-					}
-				},
-				"neck": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*10", "head_delta_y*5"]
-					}
-				},
-				"head": {
-					"rotation": {
-						"vector": [0, "-head_delta_y*5", "head_delta_y*-10"]
-					}
-				},
-				"rightUpperArm": {
-					"rotation": {
-						"vector": ["-head_delta_y*5", 0, 0]
-					}
-				},
-				"rightLowerArm": {
-					"rotation": {
-						"vector": ["-head_delta_y*-5", 0, 0]
-					}
-				},
-				"tail1": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-15", 5]
-					}
-				},
-				"tail2": {
-					"rotation": {
-						"vector": [0, "-tail_delta_y*-20", 5]
-					}
-				},
-				"leftUpperArm": {
-					"rotation": {
-						"vector": ["-head_delta_y*-5", 0, 0]
-					}
-				},
-				"leftLowerArm": {
-					"rotation": {
-						"vector": ["-head_delta_y*-5", 0, 0]
-					}
-				}
-			}
-		},
 		"animation.dilophosaurus.run": {
 			"loop": true,
 			"animation_length": 0.75,
