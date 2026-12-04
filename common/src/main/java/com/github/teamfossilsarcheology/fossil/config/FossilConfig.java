@@ -36,8 +36,8 @@ public class FossilConfig {
     public static final String NAUTILUS_SPAWN_WEIGHT = "nautilusSpawnWeight";
     public static final String SPAWN_SHOVELNOSE_STURGEON = "spawnShovelnoseSturgeon";
     public static final String SHOVELNOSE_STURGEON_SPAWN_WEIGHT = "shovelnoseSturgeonSpawnWeight";
-    public static final String SPAWN_STURGEON = "spawnSturgeon";
-    public static final String STURGEON_SPAWN_WEIGHT = "sturgeonSpawnWeight";
+    public static final String SPAWN_WHITE_STURGEON = "spawnSturgeon";
+    public static final String WHITE_STURGEON_SPAWN_WEIGHT = "sturgeonSpawnWeight";
     public static final String SPAWN_TAR_SLIMES = "spawnTarSlimes";
     public static final String TAR_SLIMES_SPAWN_RATE = "tarSlimesSpawnRate";
 
