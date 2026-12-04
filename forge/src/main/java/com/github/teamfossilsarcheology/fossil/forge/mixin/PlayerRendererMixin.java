@@ -21,7 +21,7 @@ public abstract class PlayerRendererMixin {
     @Inject(method = "render(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At(value = "HEAD"))
     private void modifyPlayerModelOrientation(AbstractClientPlayer entity, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight, CallbackInfo ci) {
-        if (!(entity.getVehicle() instanceof Prehistoric prehistoric)) {
+        if (!(entity.getVehicle() instanceof Prehistoric prehistoric) || !RidingPlayerRenderer.shouldApplyRidePose(prehistoric, entity)) {
             return;
         }
 
@@ -31,7 +31,7 @@ public abstract class PlayerRendererMixin {
     @WrapOperation(method = "setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;setupRotations(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V"))
     private void disablePlayerRotation(PlayerRenderer instance, LivingEntity entity, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTicks, Operation<Void> original) {
-        if (entity instanceof Player player && player.getVehicle() instanceof Prehistoric prehistoric) {
+        if (entity instanceof Player player && player.getVehicle() instanceof Prehistoric prehistoric && RidingPlayerRenderer.shouldApplyRidePose(prehistoric, player)) {
             //Disable player model rotation
             original.call(instance, entity, poseStack, ageInTicks, RidingPlayerRenderer.getRotation(partialTicks, prehistoric, rotationYaw), partialTicks);
         } else {

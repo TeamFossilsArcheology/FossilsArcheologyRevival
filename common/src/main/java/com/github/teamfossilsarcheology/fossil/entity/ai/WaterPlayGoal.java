@@ -85,10 +85,11 @@ public class WaterPlayGoal<T extends Prehistoric & SwimmingAnimal> extends PlayG
                 attackEndTick = (long) (currentTime + animationInfo.animation.animationLength);
                 if (attackDamageTick > attackEndTick) attackDamageTick = attackEndTick;
             } else {
-                attackType = GRAB;
-                swimming.startGrabAttack(target);
-                attackEndTick = 1;
-                grabStartTick = currentTime;
+                if (swimming.startGrabAttack(target)) {
+                    attackType = GRAB;
+                    attackEndTick = 1;
+                    grabStartTick = currentTime;
+                }
             }
         }
     }

@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Matrix4f;
 import com.mojang.math.Vector3f;
@@ -24,6 +25,16 @@ public class RidingPlayerRenderer {
 
     public static void addBone(Entity entity, GeoBone bone) {
         bones.put(entity, bone);
+    }
+
+    /**
+     * @return whether the player model should be attached to the rider_pos bone
+     */
+    public static boolean shouldApplyRidePose(Prehistoric prehistoric, Player player) {
+        if (prehistoric instanceof PrehistoricSwimming swimming && swimming.isDoingGrabAttack()) {
+            return false;
+        }
+        return prehistoric.getRidingPlayer() == player;
     }
 
     /**

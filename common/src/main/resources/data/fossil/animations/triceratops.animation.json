@@ -20,6 +20,9 @@
       "loop": true,
       "animation_length": 12
     },
+    "animation.triceratops.rotation": {
+      "loop": true
+    },
     "animation.triceratops.run": {
       "loop": true,
       "animation_length": 1

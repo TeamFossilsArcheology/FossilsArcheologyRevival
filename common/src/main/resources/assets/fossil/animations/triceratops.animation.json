@@ -655,6 +655,21 @@
 				}
 			}
 		},
+		"animation.triceratops.rotation": {
+			"loop": true,
+			"bones": {
+				"leftUpperArm": {
+					"position": {
+						"vector": ["head_delta_y*1.75", 0, 0]
+					}
+				},
+				"rightUpperArm": {
+					"position": {
+						"vector": ["head_delta_y*1.75", 0, 0]
+					}
+				}
+			}
+		},
 		"animation.triceratops.run": {
 			"loop": true,
 			"animation_length": 1,
@@ -713,31 +728,31 @@
 					},
 					"position": {
 						"0.0": {
-							"vector": [0, -0.75, 0.25]
+							"vector": [1, -0.75, 0.25]
 						},
 						"0.1667": {
 							"vector": [0, -0.25, 0.5]
 						},
 						"0.3333": {
-							"vector": [0, 0, 0.5]
+							"vector": [-1, 0, 0.5]
 						},
 						"0.5": {
-							"vector": [0, 0, 0.25]
+							"vector": [-1, 0, 0.25]
 						},
 						"0.625": {
-							"vector": [0, -0.75, -0.5]
+							"vector": [-1, -0.75, -0.5]
 						},
 						"0.7083": {
 							"vector": [0, "-0.37+math.sin(query.anim_time*720/0.25)*0.1", -0.37]
 						},
 						"0.7917": {
-							"vector": [0, -0.25, -0.25]
+							"vector": [1, -0.25, -0.25]
 						},
 						"0.875": {
-							"vector": [0, "-0.5+math.sin(query.anim_time*720/0.25)*0.1", 0]
+							"vector": [1, "-0.5+math.sin(query.anim_time*720/0.25)*0.1", 0]
 						},
 						"1.0": {
-							"vector": [0, -0.75, 0.25]
+							"vector": [1, -0.75, 0.25]
 						}
 					}
 				},
@@ -1065,31 +1080,31 @@
 					},
 					"position": {
 						"0.0": {
-							"vector": [0, 0, 0.25]
+							"vector": [1, 0, 0.25]
 						},
 						"0.125": {
-							"vector": [0, -0.75, -0.5]
+							"vector": [1, -0.75, -0.5]
 						},
 						"0.2083": {
 							"vector": [0, "-0.37+math.sin(query.anim_time*720/0.25)*0.1", -0.37]
 						},
 						"0.2917": {
-							"vector": [0, -0.25, -0.25]
+							"vector": [-1, -0.25, -0.25]
 						},
 						"0.375": {
-							"vector": [0, "-0.5+math.sin(query.anim_time*720/0.25)*0.1", 0]
+							"vector": [-1, "-0.5+math.sin(query.anim_time*720/0.25)*0.1", 0]
 						},
 						"0.5": {
-							"vector": [0, -0.75, 0.25]
+							"vector": [-1, -0.75, 0.25]
 						},
 						"0.6667": {
 							"vector": [0, -0.25, 0.5]
 						},
 						"0.8333": {
-							"vector": [0, 0, 0.5]
+							"vector": [1, 0, 0.5]
 						},
 						"1.0": {
-							"vector": [0, 0, 0.25]
+							"vector": [1, 0, 0.25]
 						}
 					}
 				},

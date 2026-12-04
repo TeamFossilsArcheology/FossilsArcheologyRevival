@@ -105,7 +105,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     protected void updateControlFlags() {
-        boolean bl = !isBeached() && !isSleeping() && !isVehicle() && !isWeak();
+        boolean bl = !isBeached() && !isSleeping() && getControllingPassenger() == null && !isWeak();
         goalSelector.setControlFlag(Goal.Flag.MOVE, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.JUMP, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.LOOK, bl);
@@ -288,9 +288,13 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         return getBbWidth() / 2;
     }
 
-    public void startGrabAttack(Entity target) {
-        target.startRiding(this);
+    @Override
+    public boolean startGrabAttack(Entity target) {
+        if (!target.startRiding(this, true)) {
+            return false;
+        }
         setDoingGrabAttack(true);
+        return true;
     }
 
     public void stopGrabAttack(Entity target) {

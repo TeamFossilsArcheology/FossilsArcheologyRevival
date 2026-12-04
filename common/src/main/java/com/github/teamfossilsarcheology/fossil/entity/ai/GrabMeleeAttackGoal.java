@@ -93,12 +93,13 @@ public class GrabMeleeAttackGoal extends DelayedAttackGoal<PrehistoricSwimming> 
                 attackEndTick = (long) (currentTime + animationInfo.animation.animationLength);
                 attackDamageTick = Math.min(currentTime + animationInfo.actionDelay, attackEndTick);
             } else {
-                attackType = GRAB;
                 mob.destroyBoat(enemy);
-                mob.startGrabAttack(enemy);
-                //TODO: Grab attack needs to be delayed and probably only start when looking at player?
-                attackEndTick = 1;
-                grabStartTick = currentTime;
+                if (mob.startGrabAttack(enemy)) {
+                    attackType = GRAB;
+                    //TODO: Grab attack needs to be delayed and probably only start when looking at player?
+                    attackEndTick = 1;
+                    grabStartTick = currentTime;
+                }
             }
         }
     }
