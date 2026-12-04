@@ -104,6 +104,8 @@ public class FossilConfigImpl extends MidnightConfig {
     public static boolean eggsLikeChickens = false;
     @MidnightConfig.Entry
     public static boolean whipToTameDino = true;
+    @MidnightConfig.Entry
+    public static boolean sneakToRide = false;
     @MidnightConfig.Entry(min = 1, max = 1000000000)
     public static int pregnancyDuration = 10000;
     @MidnightConfig.Entry

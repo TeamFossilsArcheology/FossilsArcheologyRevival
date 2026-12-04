@@ -55,6 +55,7 @@ public class ForgeConfig {
     public static final ForgeConfigSpec.BooleanValue BREEDING_DINOS;
     public static final ForgeConfigSpec.BooleanValue EGGS_LIKE_CHICKENS;
     public static final ForgeConfigSpec.BooleanValue WHIP_TO_TAME_DINO;
+    public static final ForgeConfigSpec.BooleanValue SNEAK_TO_RIDE;
     public static final ForgeConfigSpec.IntValue PREGNANCY_DURATION;
     public static final ForgeConfigSpec.BooleanValue DINOS_EAT_BLOCKS;
     public static final ForgeConfigSpec.BooleanValue DINOS_BREAK_BLOCKS;
@@ -130,6 +131,7 @@ public class ForgeConfig {
         BREEDING_DINOS = COMMON.boolEntry("True if Dinosaurs should breed", FossilConfig.BREEDING_DINOS, true);
         EGGS_LIKE_CHICKENS = COMMON.boolEntry("True if Dinosaurs should create item eggs instead of entities", FossilConfig.EGGS_LIKE_CHICKENS, false);
         WHIP_TO_TAME_DINO = COMMON.boolEntry("True if Whips can be used to tame some dinosaurs", FossilConfig.WHIP_TO_TAME_DINO, true);
+        SNEAK_TO_RIDE = COMMON.boolEntry("True if players have to sneak while right-clicking with an empty hand to ride a mob", FossilConfig.SNEAK_TO_RIDE, false);
         FLYING_TARGET_MAX_HEIGHT = COMMON.intEntry("Maximum height that flying creatures should be able to fly to", FossilConfig.FLYING_TARGET_MAX_HEIGHT, 128, 1, 512);
         PREGNANCY_DURATION = COMMON.intEntry("How long mammal pregnancies last, in ticks", FossilConfig.PREGNANCY_DURATION, 10000, 1, 1000000000);
         DINOS_BREAK_BLOCKS = COMMON.boolEntry("True if certain Dinosaurs can break blocks weaker than the set hardness", FossilConfig.DINOS_BREAK_BLOCKS, true);

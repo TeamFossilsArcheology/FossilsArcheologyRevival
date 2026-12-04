@@ -157,6 +157,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public int prevClimbTick;
     public Direction prevClimbDirection = Direction.UP;
     protected DinoMatingGoal matingGoal;
+    private boolean riderHoldingMountSneak;
     private int fleeTicks = 0;
     private int matingCooldown = random.nextInt(6000) + 6000;
     private int ticksClimbing = 0;
@@ -654,6 +655,14 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
      * Called on the server when the owner tries to ride this mob even though {@link #canBeRidden()} returned false
      */
     protected void onRidingDenied(Player player) {
+    }
+
+    public boolean shouldIgnoreSneakDismount(Player player) {
+        if (riderHoldingMountSneak && getRidingPlayer() == player && player.isShiftKeyDown()) {
+            return true;
+        }
+        riderHoldingMountSneak = false;
+        return false;
     }
 
     @Nullable
@@ -1424,7 +1433,31 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public @NotNull InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.isEmpty()) {
-            return InteractionResult.PASS;
+            if (hand != InteractionHand.MAIN_HAND || !canOwnerTryRiding(player)) {
+                return InteractionResult.PASS;
+            }
+            if (FossilConfig.isEnabled(FossilConfig.SNEAK_TO_RIDE) && !player.isShiftKeyDown()) {
+                showRideHint(player);
+                return InteractionResult.PASS;
+            }
+            if (!canBeRidden()) {
+                if (!level.isClientSide) {
+                    onRidingDenied(player);
+                }
+            } else if (getHunger() < getMaxHunger() * 0.25) {
+                player.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
+                level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
+            } else if (!level.isClientSide && getRidingPlayer() == null) {
+                //Forced because a sneaking player cannot ride otherwise (see Entity#canRide)
+                if (canAddPassenger(player) && player.startRiding(this, true)) {
+                    //Without this, a player still holding sneak would be dismounted on the next tick (see Player#rideTick)
+                    riderHoldingMountSneak = player.isShiftKeyDown();
+                    sitSystem.setSitting(false);
+                    sleepSystem.setSleeping(false);
+                    setCurrentOrder(OrderType.WANDER);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (isWeak() && (aiTameType() == Taming.GEM && stack.is(ModItems.SCARAB_GEM.get()) || aiTameType() == Taming.AQUATIC_GEM && stack.is(ModItems.AQUATIC_SCARAB_GEM.get()))) {
             //Tame with gem
@@ -1503,23 +1536,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
         } else if (stack.is(ModItems.WHIP.get()) && aiTameType() != Taming.NONE && isAdult()) {
-            if (isOwnedBy(player) && canBeRidden()) {
-                if (getHunger() < getMaxHunger() * 0.25) {
-                    player.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
-                    level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
-                } else if (!level.isClientSide && getRidingPlayer() == null) {
-                    player.startRiding(this);
-                    sitSystem.setSitting(false);
-                    sleepSystem.setSleeping(false);
-                    setCurrentOrder(OrderType.WANDER);
-                } else if (getRidingPlayer() == player) {
-                    addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 15, 0, false, false));
-                    moodSystem.increaseMood(-5);
-                }
-            } else if (isOwnedBy(player) && data().riding().canBeRidden() && !canBeRidden()) {
-                if (!level.isClientSide) {
-                    onRidingDenied(player);
-                }
+            if (isOwnedBy(player) && getRidingPlayer() == player) {
+                addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 15, 0, false, false));
+                moodSystem.increaseMood(-5);
+            } else if (canOwnerTryRiding(player)) {
+                showRideHint(player);
             } else if (FossilConfig.isEnabled(FossilConfig.WHIP_TO_TAME_DINO) && !isTame() && aiTameType() != Taming.AQUATIC_GEM && aiTameType() != Taming.GEM) {
                 if (!level.isClientSide) {
                     moodSystem.increaseMood(-5);
@@ -1543,6 +1564,17 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    private boolean canOwnerTryRiding(Player player) {
+        return aiTameType() != Taming.NONE && isAdult() && isOwnedBy(player) && data().riding().canBeRidden() && !player.isPassenger();
+    }
+
+    private void showRideHint(Player player) {
+        if (!level.isClientSide) {
+            String key = FossilConfig.isEnabled(FossilConfig.SNEAK_TO_RIDE) ? "entity.fossil.ride.hint_sneak" : "entity.fossil.ride.hint";
+            player.displayClientMessage(new TranslatableComponent(key, getName()), true);
+        }
     }
 
     private void sendOrderMessage(OrderType orderType) {
