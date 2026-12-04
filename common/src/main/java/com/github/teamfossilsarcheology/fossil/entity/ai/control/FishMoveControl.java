@@ -18,6 +18,14 @@ public class FishMoveControl extends SmoothSwimmingMoveControl {
     }
 
     @Override
+    public void tick() {
+        //The super method sets the head to the body rotation while swimming. Instead, we want FishLookControl to handle it
+        float yHeadRot = mob.yHeadRot;
+        super.tick();
+        mob.yHeadRot = yHeadRot;
+    }
+
+    @Override
     protected float rotlerp(float sourceAngle, float targetAngle, float maximumChange) {
         if (maximumChange == SIZE_BASED_TURN) {
             maximumChange = fish.getMaxTurnDistancePerTick();

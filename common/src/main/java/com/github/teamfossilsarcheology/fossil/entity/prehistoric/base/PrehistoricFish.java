@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
@@ -14,10 +15,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -52,6 +55,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super(entityType, level);
         this.animationLocation = FossilMod.location("animations/" + EntityType.getKey(entityType).getPath() + ".animation.json");
         this.moveControl = new FishMoveControl(this);
+        this.lookControl = new FishLookControl(this);
     }
 
     public static AttributeSupplier.@NotNull Builder createAttributes() {
@@ -181,6 +185,18 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
 
     public float getMaxTurnDistancePerTick() {
         return Util.turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.665f);
+    }
+
+    @Override
+    protected @NotNull BodyRotationControl createBodyControl() {
+        return new BodyRotationControl(this) {
+            @Override
+            public void clientTick() {
+                //Fish always face the direction of yRot. Vanilla would rotate the body towards the head while standing still
+                yBodyRot = getYRot();
+                yHeadRot = Mth.rotateIfNecessary(yHeadRot, yBodyRot, (float) getMaxHeadYRot());
+            }
+        };
     }
 
     @Override
