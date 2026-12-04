@@ -1042,7 +1042,7 @@
   "fossil.midnightconfig.whipToTameDino": "Whip To Tame Dino",
   "fossil.midnightconfig.whipToTameDino.tooltip": "True if Whips can be used to tame some dinosaurs",
   "fossil.midnightconfig.sneakToRide": "Sneak To Ride",
-  "fossil.midnightconfig.sneakToRide.tooltip": "True if players have to sneak while right-clicking with an empty hand to ride a mob",
+  "fossil.midnightconfig.sneakToRide.tooltip": "True if you have to sneak while right-clicking with an empty hand to ride a mob",
   "fossil.midnightconfig.pregnancyDuration": "Pregnancy Duration",
   "fossil.midnightconfig.pregnancyDuration.tooltip": "How long mammal pregnancies last, in ticks",
   "fossil.midnightconfig.dinosBreakBlocks": "Dinos Break Blocks",

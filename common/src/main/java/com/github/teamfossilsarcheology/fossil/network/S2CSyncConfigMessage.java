@@ -39,7 +39,6 @@ public class S2CSyncConfigMessage {
         ints.put(FossilConfig.MACHINE_MAX_ENERGY, FossilConfig.getInt(FossilConfig.MACHINE_MAX_ENERGY));
         bools.put(FossilConfig.HEALING_DINOS, FossilConfig.isEnabled(FossilConfig.HEALING_DINOS));
         bools.put(FossilConfig.WHIP_TO_TAME_DINO, FossilConfig.isEnabled(FossilConfig.WHIP_TO_TAME_DINO));
-        bools.put(FossilConfig.SNEAK_TO_RIDE, FossilConfig.isEnabled(FossilConfig.SNEAK_TO_RIDE));
         bools.put(FossilConfig.MACHINES_REQUIRE_ENERGY, FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY));
     }
 

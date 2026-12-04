@@ -50,7 +50,6 @@ public class FossilConfig {
     public static final String BREEDING_DINOS = "breedingDinos";
     public static final String EGGS_LIKE_CHICKENS = "eggsLikeChickens";
     public static final String WHIP_TO_TAME_DINO = "whipToTameDino";
-    public static final String SNEAK_TO_RIDE = "sneakToRide";
     public static final String PREGNANCY_DURATION = "pregnancyDuration";
     public static final String DINOS_BREAK_BLOCKS = "dinosBreakBlocks";
     public static final String BLOCK_BREAK_HARDNESS = "blockBreakHardness";
@@ -65,6 +64,7 @@ public class FossilConfig {
     public static final String CUSTOM_MAIN_MENU = "customMainMenu";
     public static final String HELMET_OVERLAYS = "helmetOverlays";
     public static final String STATUS_PARTICLES = "statusParticles";
+    public static final String SNEAK_TO_RIDE = "sneakToRide";
     public static final String CULTURE_VAT_FAIL_CHANCE = "cultureVatFailChance";
     public static final String MACHINES_REQUIRE_ENERGY = "machinesRequireEnergy";
     public static final String MACHINE_MAX_ENERGY = "machineMaxEnergy";

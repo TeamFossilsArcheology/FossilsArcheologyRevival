@@ -31,6 +31,7 @@ import com.github.teamfossilsarcheology.fossil.food.Diet;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappings;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.network.C2SHitPlayerMessage;
+import com.github.teamfossilsarcheology.fossil.network.C2SRideRequestMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.debug.C2SDisableAIMessage;
 import com.github.teamfossilsarcheology.fossil.network.debug.SyncDebugInfoMessage;
@@ -1433,31 +1434,16 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public @NotNull InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.isEmpty()) {
-            if (hand != InteractionHand.MAIN_HAND || !canOwnerTryRiding(player)) {
+            //The client decides if this click means "ride" and asks the server, which then runs its own checks in tryRide
+            if (!level.isClientSide || hand != InteractionHand.MAIN_HAND || !canOwnerTryRiding(player)) {
                 return InteractionResult.PASS;
             }
             if (FossilConfig.isEnabled(FossilConfig.SNEAK_TO_RIDE) && !player.isShiftKeyDown()) {
                 showRideHint(player);
                 return InteractionResult.PASS;
             }
-            if (!canBeRidden()) {
-                if (!level.isClientSide) {
-                    onRidingDenied(player);
-                }
-            } else if (getHunger() < getMaxHunger() * 0.25) {
-                player.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
-                level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
-            } else if (!level.isClientSide && getRidingPlayer() == null) {
-                //Forced because a sneaking player cannot ride otherwise (see Entity#canRide)
-                if (canAddPassenger(player) && player.startRiding(this, true)) {
-                    //Without this, a player still holding sneak would be dismounted on the next tick (see Player#rideTick)
-                    riderHoldingMountSneak = player.isShiftKeyDown();
-                    sitSystem.setSitting(false);
-                    sleepSystem.setSleeping(false);
-                    setCurrentOrder(OrderType.WANDER);
-                }
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRideRequestMessage(getId()));
+            return InteractionResult.SUCCESS;
         }
         if (isWeak() && (aiTameType() == Taming.GEM && stack.is(ModItems.SCARAB_GEM.get()) || aiTameType() == Taming.AQUATIC_GEM && stack.is(ModItems.AQUATIC_SCARAB_GEM.get()))) {
             //Tame with gem
@@ -1571,10 +1557,54 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     private void showRideHint(Player player) {
-        if (!level.isClientSide) {
+        if (level.isClientSide) {
             String key = FossilConfig.isEnabled(FossilConfig.SNEAK_TO_RIDE) ? "entity.fossil.ride.hint_sneak" : "entity.fossil.ride.hint";
             player.displayClientMessage(new TranslatableComponent(key, getName()), true);
         }
+    }
+
+    /**
+     * Called on the server when the client asks to ride this mob ({@link C2SRideRequestMessage}). The client already checked the input, this only runs the checks the server is responsible for
+     */
+    public void tryRide(ServerPlayer player) {
+        if (!isAlive() || !canOwnerTryRiding(player) || !isWithinRideReach(player)) {
+            return;
+        }
+        if (!canBeRidden()) {
+            onRidingDenied(player);
+        } else if (getHunger() < getMaxHunger() * 0.25) {
+            player.displayClientMessage(new TranslatableComponent("entity.fossil.ride.too_hungry", getName()), true);
+            level.broadcastEntityEvent(this, ANGRY_VILLAGER_PARTICLES);
+        } else if (getRidingPlayer() == null && canAddPassenger(player) && player.startRiding(this, true)) {
+            //Forced because a sneaking player cannot ride otherwise (see Entity#canRide)
+            //Without this, a player still holding sneak would be dismounted on the next tick (see Player#rideTick)
+            riderHoldingMountSneak = player.isShiftKeyDown();
+            sitSystem.setSitting(false);
+            sleepSystem.setSleeping(false);
+            setCurrentOrder(OrderType.WANDER);
+            player.swing(InteractionHand.MAIN_HAND, true);
+        }
+    }
+
+    private boolean isWithinRideReach(Player player) {
+        Vec3 eye = player.getEyePosition();
+        double maxDistSqr = 64;
+        if (distanceToBoxSqr(getBoundingBox(), eye) <= maxDistSqr) {
+            return true;
+        }
+        for (MultiPart<?> part : getEntityHitboxData().getCustomParts()) {
+            if (distanceToBoxSqr(part.getEntity().getBoundingBox(), eye) <= maxDistSqr) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static double distanceToBoxSqr(AABB box, Vec3 pos) {
+        double x = Math.max(Math.max(box.minX - pos.x, pos.x - box.maxX), 0);
+        double y = Math.max(Math.max(box.minY - pos.y, pos.y - box.maxY), 0);
+        double z = Math.max(Math.max(box.minZ - pos.z, pos.z - box.maxZ), 0);
+        return x * x + y * y + z * z;
     }
 
     private void sendOrderMessage(OrderType orderType) {
