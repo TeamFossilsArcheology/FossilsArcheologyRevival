@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil;
 
+import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.client.particle.ModParticles;
@@ -24,11 +25,16 @@ import com.github.teamfossilsarcheology.fossil.network.S2CSyncEntityVariantsMess
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.villager.ModVillagers;
+import com.github.teamfossilsarcheology.fossil.world.chunk.ModChunkGenerators;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
 import com.github.teamfossilsarcheology.fossil.world.effect.ModEffects;
 import com.github.teamfossilsarcheology.fossil.world.feature.ModFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.ModOreFeatures;
 import com.github.teamfossilsarcheology.fossil.world.feature.configuration.ModConfiguredFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacementTypes;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructureSets;
+import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructureType;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructures;
 import com.github.teamfossilsarcheology.fossil.world.feature.village.ModVillages;
 import dev.architectury.registry.ReloadListenerRegistry;
@@ -63,7 +69,12 @@ public class FossilMod {
         ModBlockEntities.register();
         ModParticles.register();
         ModFeatures.register();
+        ModPlacementTypes.register();
+        ModStructureType.register();
+        ModChunkGenerators.register();
         ModConfiguredFeatures.register();
+        ModOreFeatures.register(); //After ModBlocks
+        ModPlacedFeatures.register(); //After ModOreFeatures
         ModStructureSets.register();
         ModStructures.register();
         ModVillages.register();
@@ -73,6 +84,7 @@ public class FossilMod {
         ModRecipes.register();
         ModEnchantments.register();
         ModVillagers.register();
+        ModTriggers.register();
         ModEvents.init();
         FossilFoodMappings.register();
         MessageHandler.register();
