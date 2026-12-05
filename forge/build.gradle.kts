@@ -62,10 +62,6 @@ dependencies {
 
     modCompileOnly(libs.radium)
 
-    modImplementation(variantOf(libs.create) { classifier("slim") }) { isTransitive = false }
-    modImplementation(libs.flywheel)
-    modImplementation(libs.registrate)
-
     //modRuntimeOnly("curse.maven:configured-457570:4462832")
     //modRuntimeOnly("curse.maven:cyanide-541676:3811793")
 }

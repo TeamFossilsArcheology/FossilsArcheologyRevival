@@ -91,10 +91,6 @@ allprojects {
         maven(url = "https://modmaven.dev/")
         maven(url = "https://dvs1.progwml6.com/files/maven/")//JEI
         maven {
-            name = "tterrag maven"
-            setUrl("https://maven.tterrag.com/")
-        }
-        maven {
             name = "TerraformersMC"
             setUrl("https://maven.terraformersmc.com/")
         }

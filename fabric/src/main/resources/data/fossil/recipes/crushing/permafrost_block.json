@@ -1,0 +1,43 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "fossil:permafrost_block"
+    }
+  ],
+  "results": [
+    {
+      "item": "fossil:frozen_meat",
+      "chance": 0.25
+    },
+    {
+      "item": "minecraft:bone",
+      "chance": 0.35
+    },
+    {
+      "item": "fossil:fossil_seed_fern",
+      "chance": 0.2
+    },
+    {
+      "item": "fossil:skull",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:book",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:ice",
+      "chance": 0.25
+    }
+  ],
+  "processingTime": 250,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ]
+}

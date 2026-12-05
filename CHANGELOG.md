@@ -249,5 +249,7 @@ Both of these changes will not be reversible when downgrading
   - The repo can be found here https://github.com/TeamFossilsArcheology/FossilsArcheologyCompat
   - All Farmer's Delight addons
   - Alex Mobs
+  - Create
+  - Prehistoric Fauna
 - Fixed other mods not being able to set dinos as babys using vanilla methods (For example Mob Control)
 - JEI/REI/EMI now show fuel and recipe duration for our recipes
