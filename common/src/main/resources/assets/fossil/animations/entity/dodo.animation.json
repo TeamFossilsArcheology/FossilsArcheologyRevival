@@ -1127,30 +1127,30 @@
 					"rotation": {
 						"0.0": {
 							"post": {
-								"vector": [0.182, "", -0.02]
+								"vector": [0.182, 0, -0.02]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.21": {
 							"post": {
-								"vector": [-2.904, "", -0.071]
+								"vector": [-2.904, 0, -0.071]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.42": {
 							"post": {
-								"vector": [0.115, "", 0.029]
+								"vector": [0.115, 0, 0.029]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.63": {
 							"post": {
-								"vector": [-2.751, "", 0.047]
+								"vector": [-2.751, 0, 0.047]
 							},
 							"lerp_mode": "catmullrom"
 						},
 						"0.83": {
-							"vector": [0.123, "", -0.029]
+							"vector": [0.123, 0, -0.029]
 						}
 					},
 					"position": {

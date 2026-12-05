@@ -64,6 +64,9 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
             Map<String, ClientAnimationInfo> bakedMap = new Object2ObjectOpenHashMap<>();
             //Copy the animation set so that we can add the new backwards animation during the loop
             for (Map.Entry<String, Animation> animationEntry : new HashSet<>(fileEntry.getValue().animations().entrySet())) {
+                if (animationEntry.getValue() == null) {
+                    continue;
+                }
                 double blocksPerSecond = data.getOrDefault(fileEntry.getKey(), new HashMap<>()).getOrDefault(animationEntry.getKey(), 0.0);
                 bakedMap.put(animationEntry.getKey(), new ClientAnimationInfo(animationEntry.getValue(), blocksPerSecond));
                 if (AnimationCategory.WALK.canMapAnimation(animationEntry.getKey())) {

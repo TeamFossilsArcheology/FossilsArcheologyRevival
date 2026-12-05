@@ -6,7 +6,7 @@ import com.github.teamfossilsarcheology.fossil.compat.geckolib.CurrentFileHolder
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.JsonKeyFrameUtilsOverride;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.mojang.datafixers.util.Pair;
+import it.unimi.dsi.fastutil.doubles.DoubleObjectPair;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -24,7 +24,7 @@ import java.util.Map;
 @Mixin(BakedAnimationsAdapter.class)
 public abstract class BakedAnimationsAdapterMixin {
 
-    @ModifyVariable(method = "getTripletObj", remap = false, at = @At(value = "HEAD"), argsOnly = true)
+    @ModifyVariable(method = "getKeyframes", remap = false, at = @At(value = "HEAD"), argsOnly = true)
     private static JsonElement convertCatmullRomFrames(JsonElement element) {
         ResourceLocation file = CurrentFileHolder.get();
         if (file == null || !file.getNamespace().equals(FossilMod.MOD_ID) || !(element instanceof JsonObject keyFrames)) {
@@ -38,7 +38,7 @@ public abstract class BakedAnimationsAdapterMixin {
     }
 
     @Inject(method = "buildKeyframeStack", remap = false, at = @At(value = "RETURN"))
-    private void addCatmullRomSplineArgs(List<Pair<String, JsonElement>> entries, boolean isForRotation, CallbackInfoReturnable<KeyframeStack<Keyframe<IValue>>> cir) {
+    private void addCatmullRomSplineArgs(List<DoubleObjectPair<JsonElement>> entries, boolean isForRotation, CallbackInfoReturnable<KeyframeStack<Keyframe<IValue>>> cir) {
         ResourceLocation file = CurrentFileHolder.get();
         if (file == null || !file.getNamespace().equals(FossilMod.MOD_ID)) {
             return;

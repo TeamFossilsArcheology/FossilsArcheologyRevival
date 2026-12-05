@@ -25,7 +25,7 @@ import java.util.Map;
 public class JsonKeyFrameUtilsOverride {
 
     /**
-     * Runs at the beginning of {@code BakedAnimationsAdapter#getTripletObj} to modify each keyframe so that GeckoLib 4 can parse it
+     * Runs at the beginning of {@code BakedAnimationsAdapter#getKeyframes} to modify each keyframe so that GeckoLib 4 can parse it
      * <p>
      * Each {@code catmullrom} keyframe gets mapped to a {@link EasingType#CATMULLROM} easing and turned into a {@link CatmullRomKeyFrame} that stores the two neighboring values
      *
