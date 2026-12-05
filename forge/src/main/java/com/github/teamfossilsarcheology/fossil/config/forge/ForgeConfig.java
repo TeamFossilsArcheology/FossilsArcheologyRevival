@@ -101,7 +101,7 @@ public class ForgeConfig {
         SPAWN_LONGNOSE_GAR = COMMON.boolEntry("True if Longnose Gars are to spawn naturally in rivers", FossilConfig.SPAWN_LONGNOSE_GAR, true);
         SPAWN_NAUTILUS = COMMON.boolEntry("True if Nautilus are to spawn naturally in oceans", FossilConfig.SPAWN_NAUTILUS, true);
         SPAWN_SHOVELNOSE_STURGEON = COMMON.boolEntry("True if Shovelnose Sturgeons are to spawn naturally in rivers", FossilConfig.SPAWN_SHOVELNOSE_STURGEON, true);
-        SPAWN_STURGEON = COMMON.boolEntry("True if White Sturgeons are to spawn naturally in rivers", FossilConfig.SPAWN_STURGEON, true);
+        SPAWN_STURGEON = COMMON.boolEntry("True if White Sturgeons are to spawn naturally in rivers", FossilConfig.SPAWN_WHITE_STURGEON, true);
         SPAWN_TAR_SLIMES = COMMON.boolEntry("True if Tar Slimes are to spawn naturally in tar pits", FossilConfig.SPAWN_TAR_SLIMES, true);
         TAR_SLIMES_SPAWN_RATE = COMMON.intEntry("Tar Slime Spawn Rarity. Higher number = more rare", FossilConfig.TAR_SLIMES_SPAWN_RATE, 75, 1, 100000000);
         ALLIGATOR_GAR_SPAWN_WEIGHT = COMMON.intEntry("Alligator Gar Spawn Weight. Higher number = more common", FossilConfig.ALLIGATOR_GAR_SPAWN_WEIGHT, 4, 0, 100000000);
@@ -110,7 +110,7 @@ public class ForgeConfig {
         LONGNOSE_GAR_SPAWN_WEIGHT = COMMON.intEntry("Longnose Gar Spawn Weight. Higher number = more common", FossilConfig.LONGNOSE_GAR_SPAWN_WEIGHT, 4, 0, 100000000);
         NAUTILUS_SPAWN_WEIGHT = COMMON.intEntry("Nautilus Spawn Weight. Higher number = more common", FossilConfig.NAUTILUS_SPAWN_WEIGHT, 2, 0, 100000000);
         SHOVELNOSE_STURGEON_SPAWN_WEIGHT = COMMON.intEntry("Shovelnose Sturgeon Spawn Weight. Higher number = more common", FossilConfig.SHOVELNOSE_STURGEON_SPAWN_WEIGHT, 4, 0, 100000000);
-        STURGEON_SPAWN_WEIGHT = COMMON.intEntry("White Sturgeon Spawn Weight. Higher number = more common", FossilConfig.STURGEON_SPAWN_WEIGHT, 5, 0, 100000000);
+        STURGEON_SPAWN_WEIGHT = COMMON.intEntry("White Sturgeon Spawn Weight. Higher number = more common", FossilConfig.WHITE_STURGEON_SPAWN_WEIGHT, 5, 0, 100000000);
         FISH_ARE_PERSISTENT = COMMON.boolEntry("True if fish spawned via fish egg item should never despawn", FossilConfig.FISH_ARE_PERSISTENT, true);
         COMMON.builder.pop();
         COMMON.builder.push("Mob Config");

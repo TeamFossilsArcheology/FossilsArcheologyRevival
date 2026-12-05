@@ -72,7 +72,7 @@ public class ModPlacedFeatures {
                 addConfigSpawn(mutable, FossilConfig.SPAWN_BELUGA_STURGEON, FossilConfig.BELUGA_STURGEON_SPAWN_WEIGHT, ModEntities.BELUGA_STURGEON.get());
                 addConfigSpawn(mutable, FossilConfig.SPAWN_LONGNOSE_GAR, FossilConfig.LONGNOSE_GAR_SPAWN_WEIGHT, ModEntities.LONGNOSE_GAR.get());
                 addConfigSpawn(mutable, FossilConfig.SPAWN_SHOVELNOSE_STURGEON, FossilConfig.SHOVELNOSE_STURGEON_SPAWN_WEIGHT, ModEntities.SHOVELNOSE_STURGEON.get());
-                addConfigSpawn(mutable, FossilConfig.SPAWN_STURGEON, FossilConfig.STURGEON_SPAWN_WEIGHT, ModEntities.WHITE_STURGEON.get());
+                addConfigSpawn(mutable, FossilConfig.SPAWN_WHITE_STURGEON, FossilConfig.WHITE_STURGEON_SPAWN_WEIGHT, ModEntities.WHITE_STURGEON.get());
             }
         });
     }
