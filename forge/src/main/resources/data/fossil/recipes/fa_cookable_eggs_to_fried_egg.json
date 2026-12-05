@@ -4,18 +4,18 @@
     {
       "conditions": [
         {
-          "modid": "farmersdelight",
-          "type": "forge:mod_loaded"
+          "type": "forge:mod_loaded",
+          "modid": "farmersdelight"
         }
       ],
       "recipe": {
         "type": "minecraft:smelting",
+        "cookingtime": 200,
+        "experience": 0.5,
         "ingredient": {
           "tag": "fossil:cookable_eggs"
         },
-        "result": "farmersdelight:fried_egg",
-        "experience": 0.5,
-        "cookingtime": 200
+        "result": "farmersdelight:fried_egg"
       }
     }
   ]

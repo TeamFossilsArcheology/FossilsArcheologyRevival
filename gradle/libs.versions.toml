@@ -33,9 +33,6 @@ jade-forge = "8.9.2"
 carryon-fabric = "J7qT9hJD"
 carryon-forge = "2.1.2.23"
 radium = "3949703"
-create = "0.5.1.i-59"
-flywheel = "0.6.11-22"
-registrate = "MC1.19-1.1.5"
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
 # fabric.mod.json and mods.toml as a snake_case placeholder, e.g. geckolib-fabric-min -> ${geckolib_fabric_min}
@@ -94,9 +91,6 @@ jade-forge = { module = "maven.modrinth:jade", version.ref = "jade-forge" }
 carryon-fabric = { module = "maven.modrinth:carry-on", version.ref = "carryon-fabric" }
 carryon-forge = { module = "maven.modrinth:carry-on", version.ref = "carryon-forge" }
 radium = { module = "curse.maven:radium-570017", version.ref = "radium" }
-create = { module = "com.simibubi.create:create-1.19.2", version.ref = "create" }
-flywheel = { module = "com.jozufozu.flywheel:flywheel-forge-1.19.2", version.ref = "flywheel" }
-registrate = { module = "com.tterrag.registrate:Registrate", version.ref = "registrate" }
 
 [bundles]
 cardinal-components = ["cardinal-components-base", "cardinal-components-entity"]

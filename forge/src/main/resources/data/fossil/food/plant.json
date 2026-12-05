@@ -9,8 +9,12 @@
       "value": 15
     },
     {
+      "block": "culturaldelights:butterscotch_cinnamon_pie",
+      "value": 15
+    },
+    {
       "block": "farmersrespite:coffee_cake",
-      "value": 60
+      "value": 40
     },
     {
       "block": "farmersrespite:wild_tea_bush",
@@ -18,7 +22,7 @@
     },
     {
       "block": "festive_delight:cinnamon_bush",
-      "value": 5
+      "value": 15
     },
     {
       "block": "fossil:bennettitales_large",
@@ -109,8 +113,24 @@
       "value": 30
     },
     {
-      "block": "honeyexpansion:honey_cake",
-      "value": 70
+      "block": "italian_delight:pizza_dante",
+      "value": 90
+    },
+    {
+      "block": "italian_delight:pizza_funghi",
+      "value": 45
+    },
+    {
+      "block": "italian_delight:pizza_margherita",
+      "value": 60
+    },
+    {
+      "block": "italian_delight:wild_grapes",
+      "value": 30
+    },
+    {
+      "block": "italian_delight:wild_herbs",
+      "value": 15
     },
     {
       "block": "minecraft:beetroots",
@@ -209,10 +229,6 @@
       "value": 5
     },
     {
-      "block": "pineapple_delight:pineapple_cake",
-      "value": 70
-    },
-    {
       "block": "pineapple_delight:pineapple_crop",
       "value": 15
     },
@@ -225,6 +241,7 @@
       "value": 15
     }
   ],
+  "entities": [],
   "items": [
     {
       "item": "alexsdelight:acacia_blossom_soup"
@@ -482,7 +499,19 @@
       "item": "culturaldelights:avocado_toast"
     },
     {
-      "item": "culturaldelights:corn_cob"
+      "item": "culturaldelights:bean_pod"
+    },
+    {
+      "item": "culturaldelights:beans"
+    },
+    {
+      "item": "culturaldelights:butterscotch_cinnamon_pie_slice"
+    },
+    {
+      "item": "culturaldelights:cinnamon"
+    },
+    {
+      "item": "culturaldelights:cinnamon_cracker"
     },
     {
       "item": "culturaldelights:corn_cob"
@@ -523,14 +552,14 @@
       "item": "culturaldelights:eggplant_burger"
     },
     {
+      "item": "culturaldelights:eggplant_parmesan"
+    },
+    {
       "item": "culturaldelights:eggplant_seeds",
       "value": 5
     },
     {
       "item": "culturaldelights:elote"
-    },
-    {
-      "item": "culturaldelights:fried_eggplant_pasta"
     },
     {
       "item": "culturaldelights:hearty_salad"
@@ -545,10 +574,13 @@
       "item": "culturaldelights:pickle"
     },
     {
+      "item": "culturaldelights:poached_eggplants"
+    },
+    {
       "item": "culturaldelights:popcorn"
     },
     {
-      "item": "culturaldelights:smoked_corn"
+      "item": "culturaldelights:refried_beans"
     },
     {
       "item": "culturaldelights:smoked_cut_eggplant"
@@ -561,6 +593,9 @@
     },
     {
       "item": "culturaldelights:smoked_white_eggplant"
+    },
+    {
+      "item": "culturaldelights:tofu"
     },
     {
       "item": "culturaldelights:tortilla"
@@ -680,6 +715,9 @@
       "item": "ends_delight:chorus_fruit_popsicle"
     },
     {
+      "item": "ends_delight:chorus_sauce"
+    },
+    {
       "item": "ends_delight:chorus_succulent"
     },
     {
@@ -691,9 +729,6 @@
     },
     {
       "item": "ends_delight:end_mixed_salad"
-    },
-    {
-      "item": "ends_delight:ender_sauce"
     },
     {
       "item": "ends_delight:stuffed_rice_cake"
@@ -858,28 +893,23 @@
       "value": 10
     },
     {
-      "item": "festive_delight:gingerbread"
+      "item": "festive_delight:gingerbread_cookie_base_flake"
     },
     {
-      "item": "festive_delight:gingerbread_cookie_block"
+      "item": "festive_delight:gingerbread_cookie_base_sword"
     },
     {
       "item": "festive_delight:gingerbread_cookie_creeper"
-    },
-    {
-      "item": "festive_delight:gingerbread_cookie_dough_block",
-      "value": 10
     },
     {
       "item": "festive_delight:gingerbread_cookie_dough_creeper",
       "value": 10
     },
     {
-      "item": "festive_delight:gingerbread_cookie_dough_star",
-      "value": 10
+      "item": "festive_delight:gingerbread_cookie_flake"
     },
     {
-      "item": "festive_delight:gingerbread_cookie_star"
+      "item": "festive_delight:gingerbread_cookie_sword"
     },
     {
       "item": "festive_delight:gingerbread_dough",
@@ -892,6 +922,9 @@
       "item": "festive_delight:gingerbread_man_base"
     },
     {
+      "item": "festive_delight:gingerbread_man_cutter"
+    },
+    {
       "item": "festive_delight:gingerbread_man_dough",
       "value": 10
     },
@@ -900,35 +933,17 @@
       "value": 5
     },
     {
-      "item": "honeyexpansion:honey_berries"
-    },
-    {
-      "item": "honeyexpansion:honey_cookie_sausage"
-    },
-    {
-      "item": "honeyexpansion:honey_pancake"
-    },
-    {
-      "item": "honeyexpansion:pancake"
-    },
-    {
-      "item": "honeyexpansion:slice_of_honey_cake"
-    },
-    {
-      "item": "italian_delight:berrieddelight"
-    },
-    {
-      "item": "italian_delight:dantes_special_slice"
-    },
-    {
-      "item": "italian_delight:grape_bunch"
+      "item": "italian_delight:berry_delight"
     },
     {
       "item": "italian_delight:grape_seeds",
       "value": 5
     },
     {
-      "item": "italian_delight:mozzarella"
+      "item": "italian_delight:grapes"
+    },
+    {
+      "item": "italian_delight:herb_leaves"
     },
     {
       "item": "italian_delight:mozzarella_panini"
@@ -937,25 +952,20 @@
       "item": "italian_delight:mozzarella_salad"
     },
     {
-      "item": "italian_delight:mushroom_pizza_slice"
-    },
-    {
-      "item": "italian_delight:mushroom_risotto"
+      "item": "italian_delight:olives"
     },
     {
       "item": "italian_delight:pandoro",
-      "value": 120
+      "value": 20
     },
     {
-      "item": "italian_delight:pandoro_dough",
-      "value": 40
+      "item": "italian_delight:pandoro_dough"
     },
     {
       "item": "italian_delight:pandoro_slice"
     },
     {
-      "item": "italian_delight:panettone",
-      "value": 120
+      "item": "italian_delight:panettone"
     },
     {
       "item": "italian_delight:panettone_slice"
@@ -964,28 +974,25 @@
       "item": "italian_delight:pasta_al_pesto"
     },
     {
+      "item": "italian_delight:pasta_al_tomato"
+    },
+    {
       "item": "italian_delight:pizza_diavola_slice"
     },
     {
+      "item": "italian_delight:pizza_funghi_slice"
+    },
+    {
       "item": "italian_delight:pizza_margherita_slice"
+    },
+    {
+      "item": "italian_delight:risotto_al_funghi"
     },
     {
       "item": "italian_delight:risotto_al_sugo"
     },
     {
       "item": "italian_delight:tiramisu"
-    },
-    {
-      "item": "italian_delight:tomato_pasta"
-    },
-    {
-      "item": "largemeals:potato_soup"
-    },
-    {
-      "item": "largemeals:red_soup"
-    },
-    {
-      "item": "largemeals:sweet_berry_custard"
     },
     {
       "item": "minecraft:apple"
@@ -1085,9 +1092,6 @@
       "item": "pineapple_delight:pineapple"
     },
     {
-      "item": "pineapple_delight:pineapple_cake_slice"
-    },
-    {
       "item": "pineapple_delight:pineapple_fried_rice"
     },
     {
@@ -1181,6 +1185,5 @@
     {
       "item": "seeddelight:sunflower_seed_toast"
     }
-  ],
-  "entities": []
+  ]
 }

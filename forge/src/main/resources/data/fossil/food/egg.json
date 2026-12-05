@@ -1,5 +1,6 @@
 {
   "blocks": [],
+  "entities": [],
   "items": [
     {
       "item": "betteranimalsplus:fried_egg"
@@ -22,6 +23,9 @@
     },
     {
       "item": "culturaldelights:egg_roll"
+    },
+    {
+      "item": "culturaldelights:pickled_egg"
     },
     {
       "item": "ends_delight:fried_dragon_egg"
@@ -165,6 +169,5 @@
     {
       "item": "miners_delight:silverfish_eggs"
     }
-  ],
-  "entities": []
+  ]
 }

@@ -1,0 +1,29 @@
+{
+  "type": "create:compacting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "fossil:volcanic_ash"
+    },
+    {
+      "item": "fossil:volcanic_ash"
+    },
+    {
+      "item": "fossil:volcanic_ash"
+    },
+    {
+      "item": "fossil:volcanic_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "fossil:volcanic_rock"
+    }
+  ]
+}
