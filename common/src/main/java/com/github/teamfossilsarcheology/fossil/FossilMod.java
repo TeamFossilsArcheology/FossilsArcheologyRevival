@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil;
 
+import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.client.particle.ModParticles;
@@ -24,9 +25,12 @@ import com.github.teamfossilsarcheology.fossil.network.S2CSyncEntityVariantsMess
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.villager.ModVillagers;
+import com.github.teamfossilsarcheology.fossil.world.chunk.ModChunkGenerators;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
 import com.github.teamfossilsarcheology.fossil.world.effect.ModEffects;
 import com.github.teamfossilsarcheology.fossil.world.feature.ModFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructureType;
 import com.github.teamfossilsarcheology.fossil.world.feature.village.ModVillages;
 import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.resources.ResourceLocation;
@@ -63,10 +67,14 @@ public class FossilMod {
         ModRecipes.register();
         ModVillagers.register();
         ModFeatures.register();
+        ModStructureType.register();
+        ModChunkGenerators.register();
+        ModPlacedFeatures.register(); //Biome modifications
         ModVillages.register();
         ModDimensions.register();
         ModEffects.register();
         ModLootItemFunctionTypes.register();
+        ModTriggers.register();
         ModEvents.init();
         FossilFoodMappings.register();
         MessageHandler.register();
