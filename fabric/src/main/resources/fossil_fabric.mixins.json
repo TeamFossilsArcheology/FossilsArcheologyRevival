@@ -9,7 +9,7 @@
   ],
   "mixins": [
     "AbstractArrowMixin", "AbstractFishMixin", "AnimationControllerAccessor", "AnimationFileLoaderMixin", "AnvilMenuMixin", "CatMixin", "ChunkSerializerMixin",
-    "EnchantmentHelperMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin", "JsonKeyFrameUtilsMixin", "LivingEntityMixin", "MidnightConfigMixin", "MobMixin",
+    "EnchantmentHelperMixin", "EntityMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin", "JsonKeyFrameUtilsMixin", "LivingEntityMixin", "MidnightConfigMixin", "MobMixin",
     "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PickupHandlerMixin", "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin", "ServerEntityMixin",
     "ServerPlayerMixin", "WalkNodeEvaluatorMixin"
   ],
