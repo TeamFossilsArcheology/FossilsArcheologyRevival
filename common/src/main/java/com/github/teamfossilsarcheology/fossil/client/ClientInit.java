@@ -13,6 +13,7 @@ import com.github.teamfossilsarcheology.fossil.client.gui.filters.CreativeTabFil
 import com.github.teamfossilsarcheology.fossil.client.model.*;
 import com.github.teamfossilsarcheology.fossil.client.model.block.SarcophagusModel;
 import com.github.teamfossilsarcheology.fossil.client.particle.*;
+import com.github.teamfossilsarcheology.fossil.client.renderer.OverlayRenderer;
 import com.github.teamfossilsarcheology.fossil.client.renderer.blockentity.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.*;
 import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
@@ -354,7 +355,7 @@ public class ClientInit {
         });
         ClientGuiEvent.RENDER_HUD.register((poseStack, v) -> {
             Minecraft mc = Minecraft.getInstance();
-            //OverlayRenderer.renderHelmet(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+            OverlayRenderer.renderHelmet(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
         });
         ClientTickEvent.CLIENT_POST.register(instance -> {
             Minecraft mc = Minecraft.getInstance();

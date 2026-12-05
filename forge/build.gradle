@@ -61,12 +61,7 @@ dependencies {
     modCompileOnly libs.emi.forge
 
     modCompileOnly libs.carryon.forge
-    //modCompileOnly("curse.maven:citadel-331936:3783096") //For alex's delight/alex's mobs
-    //modCompileOnly("curse.maven:curios-309927:4985315") //For ars nouveau
-    //modCompileOnly("curse.maven:patchouli-306770:3846086") //For ars nouveau
-
     //modImplementation "curse.maven:cyanide-541676:4481355"
-
 }
 
 loom {
