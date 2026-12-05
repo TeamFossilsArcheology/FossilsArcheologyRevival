@@ -21,6 +21,7 @@ public class MeganeuraFlyingMoveControl extends MoveControl {
         if (meganeura.getAttachSystem().isAttached()) {
             mob.setNoGravity(true);
         } else if (operation == Operation.MOVE_TO) {
+            operation = Operation.WAIT;
             mob.setNoGravity(true);
             double xDist = wantedX - mob.getX();
             double yDist = wantedY - mob.getY();

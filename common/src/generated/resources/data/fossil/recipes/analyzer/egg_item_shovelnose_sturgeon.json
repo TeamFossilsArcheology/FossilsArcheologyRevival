@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_shovelnose_sturgeon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:shovelnose_sturgeon_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -24,10 +24,14 @@
   "adultAgeDays": 12,
   "teenAgeDays": 5,
   "breaksBlocks": true,
-  "canBeRidden": false,
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "diet": "PISCI_CARNIVORE",
   "maxHunger": 175,
   "maxPopulation": 15,
   "scaleBase": 0.3,
-  "scaleMax": 2.1
+  "scaleMax": 2.1,
+  "orderItem": "fossil:skull_stick"
 }

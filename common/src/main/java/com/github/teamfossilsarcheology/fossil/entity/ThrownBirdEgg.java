@@ -10,6 +10,7 @@ import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -69,6 +70,28 @@ public class ThrownBirdEgg extends ThrowableItemProjectile {
     }
 
     @Override
+    public void addAdditionalSaveData(CompoundTag compound) {
+        super.addAdditionalSaveData(compound);
+        if (info != null) {
+            compound.putString("EntityInfo", info.name());
+        }
+        compound.putBoolean("Cultivated", cultivated);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+        if (compound.contains("EntityInfo")) {
+            try {
+                info = EntityInfo.fromNbt(compound.getString("EntityInfo"));
+            } catch (IllegalArgumentException e) {
+                info = null;
+            }
+        }
+        cultivated = compound.getBoolean("Cultivated");
+    }
+
+    @Override
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         result.getEntity().hurt(damageSources().thrown(this, getOwner()), 0);
@@ -96,6 +119,9 @@ public class ThrownBirdEgg extends ThrowableItemProjectile {
     }
 
     private void spawnAnimal(int amount) {
+        if (info == null) {
+            return;
+        }
         if (info.mobType() != PrehistoricMobType.VANILLA_BIRD) {
             for (int i = 0; i < amount; ++i) {
                 Prehistoric entity = (Prehistoric) info.entityType().create(level);

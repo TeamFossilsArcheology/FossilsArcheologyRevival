@@ -1,0 +1,287 @@
+{
+  "blocks": [],
+  "entities": [
+    {
+      "entity": "minecraft:axolotl",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:bat",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:cat",
+      "value": 10
+    },
+    {
+      "entity": "minecraft:cave_spider",
+      "value": 15
+    },
+    {
+      "entity": "minecraft:chicken",
+      "value": 7
+    },
+    {
+      "entity": "minecraft:cow",
+      "value": 40
+    },
+    {
+      "entity": "minecraft:donkey",
+      "value": 45
+    },
+    {
+      "entity": "minecraft:fox",
+      "value": 15
+    },
+    {
+      "entity": "minecraft:goat",
+      "value": 30
+    },
+    {
+      "entity": "minecraft:hoglin",
+      "value": 55
+    },
+    {
+      "entity": "minecraft:horse",
+      "value": 55
+    },
+    {
+      "entity": "minecraft:llama",
+      "value": 50
+    },
+    {
+      "entity": "minecraft:mooshroom",
+      "value": 40
+    },
+    {
+      "entity": "minecraft:mule",
+      "value": 50
+    },
+    {
+      "entity": "minecraft:ocelot",
+      "value": 4
+    },
+    {
+      "entity": "minecraft:panda",
+      "value": 27
+    },
+    {
+      "entity": "minecraft:parrot",
+      "value": 2
+    },
+    {
+      "entity": "minecraft:pig",
+      "value": 20
+    },
+    {
+      "entity": "minecraft:player",
+      "value": 27
+    },
+    {
+      "entity": "minecraft:polar_bear",
+      "value": 60
+    },
+    {
+      "entity": "minecraft:rabbit",
+      "value": 5
+    },
+    {
+      "entity": "minecraft:sheep",
+      "value": 35
+    },
+    {
+      "entity": "minecraft:spider",
+      "value": 30
+    },
+    {
+      "entity": "minecraft:villager",
+      "value": 27
+    },
+    {
+      "entity": "minecraft:wolf",
+      "value": 15
+    },
+    {
+      "entity": "quark:crab",
+      "value": 5
+    },
+    {
+      "entity": "quark:frog",
+      "value": 3
+    },
+    {
+      "entity": "rats:rat",
+      "value": 5
+    },
+    {
+      "entity": "totemic:bald_eagle",
+      "value": 8
+    },
+    {
+      "entity": "totemic:buffalo",
+      "value": 55
+    },
+    {
+      "entity": "twilightforest:bighorn_sheep",
+      "value": 35
+    },
+    {
+      "entity": "twilightforest:boar",
+      "value": 20
+    },
+    {
+      "entity": "twilightforest:deer",
+      "value": 35
+    },
+    {
+      "entity": "twilightforest:penguin",
+      "value": 10
+    },
+    {
+      "entity": "twilightforest:squirrel",
+      "value": 3
+    }
+  ],
+  "items": [
+    {
+      "tag": "c:foods/cooked_meat"
+    },
+    {
+      "tag": "c:foods/raw_meat"
+    },
+    {
+      "item": "corndelight:classic_corn_dog"
+    },
+    {
+      "item": "corndelight:corn_dog"
+    },
+    {
+      "item": "corndelight:taco"
+    },
+    {
+      "item": "farmersdelight:bacon"
+    },
+    {
+      "item": "farmersdelight:bacon_and_eggs"
+    },
+    {
+      "item": "farmersdelight:bacon_sandwich"
+    },
+    {
+      "item": "farmersdelight:barbecue_stick"
+    },
+    {
+      "item": "farmersdelight:beef_patty"
+    },
+    {
+      "item": "farmersdelight:beef_stew"
+    },
+    {
+      "item": "farmersdelight:bone_broth"
+    },
+    {
+      "item": "farmersdelight:cabbage_rolls"
+    },
+    {
+      "item": "farmersdelight:chicken_cuts"
+    },
+    {
+      "item": "farmersdelight:chicken_sandwich"
+    },
+    {
+      "item": "farmersdelight:chicken_soup"
+    },
+    {
+      "item": "farmersdelight:cooked_bacon"
+    },
+    {
+      "item": "farmersdelight:cooked_chicken_cuts"
+    },
+    {
+      "item": "farmersdelight:dumplings"
+    },
+    {
+      "item": "farmersdelight:ham"
+    },
+    {
+      "item": "farmersdelight:hamburger"
+    },
+    {
+      "item": "farmersdelight:minced_beef"
+    },
+    {
+      "item": "farmersdelight:mutton_wrap"
+    },
+    {
+      "item": "farmersdelight:noodle_soup"
+    },
+    {
+      "item": "farmersdelight:pasta_with_meatballs"
+    },
+    {
+      "item": "farmersdelight:pasta_with_mutton_chop"
+    },
+    {
+      "item": "farmersdelight:roast_chicken"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:roasted_mutton_chops"
+    },
+    {
+      "item": "farmersdelight:smoked_ham"
+    },
+    {
+      "item": "farmersdelight:steak_and_potatoes"
+    },
+    {
+      "item": "farmersdelight:stuffed_potato"
+    },
+    {
+      "item": "fossil:failuresaurus_flesh",
+      "value": 21
+    },
+    {
+      "item": "minecraft:beef"
+    },
+    {
+      "item": "minecraft:chicken"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "minecraft:cooked_chicken"
+    },
+    {
+      "item": "minecraft:cooked_mutton"
+    },
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    {
+      "item": "minecraft:cooked_rabbit"
+    },
+    {
+      "item": "minecraft:mutton"
+    },
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "item": "minecraft:rabbit"
+    },
+    {
+      "item": "minecraft:rabbit_foot",
+      "value": 7
+    }
+  ]
+}

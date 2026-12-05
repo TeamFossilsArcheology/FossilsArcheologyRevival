@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_liopleurodon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:liopleurodon_dna",
+      "weight": 100.0
+    }
+  ]
+}

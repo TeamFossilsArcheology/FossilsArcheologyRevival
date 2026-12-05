@@ -1,7 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.network.debug;
 
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.DebugScreen;
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.core.BlockPos;
@@ -56,9 +56,10 @@ public class S2CMarkMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
-            if (Version.debugEnabled()) {
-                DebugScreen.showPath(contextSupplier.get().getPlayer(), targets, blocks, below);
+            if (!MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                return;
             }
+            DebugScreen.showPath(contextSupplier.get().getPlayer(), targets, blocks, below);
         });
     }
 

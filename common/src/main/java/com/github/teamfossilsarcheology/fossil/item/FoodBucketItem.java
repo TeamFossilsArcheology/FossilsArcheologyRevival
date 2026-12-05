@@ -4,7 +4,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -16,10 +15,16 @@ public class FoodBucketItem extends Item {
 
     @Override
     public @NotNull ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
-        super.finishUsingItem(stack, level, livingEntity);
-        if (livingEntity instanceof Player player) {
-            return ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET));
+        ItemStack result = super.finishUsingItem(stack, level, livingEntity);
+        if (livingEntity instanceof Player player && player.getAbilities().instabuild) {
+            return result;
         }
-        return stack;
+        if (result.isEmpty()) {
+            return new ItemStack(Items.BUCKET);
+        }
+        if (livingEntity instanceof Player player && !player.getInventory().add(new ItemStack(Items.BUCKET))) {
+            player.drop(new ItemStack(Items.BUCKET), false);
+        }
+        return result;
     }
 }

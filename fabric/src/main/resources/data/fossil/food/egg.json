@@ -1,0 +1,16 @@
+{
+  "blocks": [],
+  "entities": [],
+  "items": [
+    {
+      "item": "farmersdelight:egg_sandwich"
+    },
+    {
+      "item": "farmersdelight:fried_egg"
+    },
+    {
+      "item": "minecraft:egg",
+      "value": 7
+    }
+  ]
+}

@@ -8,9 +8,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.event.ModEvents;
 import com.github.teamfossilsarcheology.fossil.forge.capabilities.mammal.MammalCapProvider;
 import com.github.teamfossilsarcheology.fossil.forge.capabilities.player.FirstHatchCapProvider;
-import com.github.teamfossilsarcheology.fossil.forge.tests.HopperTests;
-import com.github.teamfossilsarcheology.fossil.forge.tests.MiscTests;
-import com.github.teamfossilsarcheology.fossil.forge.tests.RecipeTests;
+import com.github.teamfossilsarcheology.fossil.forge.tests.*;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.S2CMammalCapMessage;
 import com.github.teamfossilsarcheology.fossil.util.Version;
@@ -47,7 +45,10 @@ public class ForgeModEvents {
         if (Version.debugEnabled()) {
             event.register(HopperTests.class);
             event.register(MiscTests.class);
-            event.register(RecipeTests.class);
+            event.register(AnalyzerTests.class);
+            event.register(CultureVatTests.class);
+            event.register(SifterTests.class);
+            event.register(WorktableTests.class);
         }
     }
 
@@ -107,7 +108,6 @@ public class ForgeModEvents {
             event.addCapability(MammalCapProvider.IDENTIFIER, mammalProvider);
         } else if (event.getObject() instanceof Player) {
             FirstHatchCapProvider playerProvider = new FirstHatchCapProvider();
-            event.addListener(playerProvider::invalidate);
             event.addCapability(FirstHatchCapProvider.IDENTIFIER, playerProvider);
         }
     }

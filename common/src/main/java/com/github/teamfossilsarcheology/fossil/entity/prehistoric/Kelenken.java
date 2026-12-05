@@ -9,8 +9,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -35,13 +33,18 @@ public class Kelenken extends Prehistoric {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.KELENKEN;
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.95f;
     }
 
     @Override

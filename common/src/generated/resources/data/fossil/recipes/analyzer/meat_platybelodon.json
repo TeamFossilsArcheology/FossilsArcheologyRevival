@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_platybelodon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:platybelodon_dna",
+      "weight": 100.0
+    }
+  ]
+}

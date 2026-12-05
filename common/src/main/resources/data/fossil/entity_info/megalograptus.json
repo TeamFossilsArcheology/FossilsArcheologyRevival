@@ -21,13 +21,17 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.0
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 5,
   "teenAgeDays": 3,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "PISCIVORE",
   "maxHunger": 50,
   "maxPopulation": 15,
   "scaleBase": 0.2,
-  "scaleMax": 0.8
+  "scaleMax": 0.8,
+  "orderItem": "fossil:magic_conch"
 }

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -58,26 +59,34 @@ public abstract class ToyBase extends Entity {
         if (source.getEntity() != null) {
             if (source.getDirectEntity() instanceof Player player) {
                 if (player.getAbilities().instabuild) {
-                    discard();
+                    breakToy();
                     return true;
                 }
                 if (!player.getAbilities().mayBuild) {
                     return false;
                 }
                 Block.popResource(level, blockPosition(), getPickResult());
-                discard();
+                breakToy();
                 playSound(attackNoise, 1, getVoicePitch());
                 return true;
             } else if (source.getEntity() instanceof Prehistoric prehistoric) {
                 prehistoric.moodSystem.useToy(moodBonus);
                 playSound(attackNoise, 1, getVoicePitch());
+                if (!level.isClientSide) {
+                    gameEvent(GameEvent.ENTITY_DAMAGE, prehistoric);
+                }
                 return false;
             } else if (source == level.damageSources().cramming() || source.is(DamageTypeTags.IS_FIRE)) {
                 Block.popResource(level, blockPosition(), getPickResult());
-                discard();
+                breakToy();
             }
         }
         return source != level.damageSources().outOfWorld();
+    }
+
+    protected void breakToy() {
+        gameEvent(GameEvent.ENTITY_DIE);
+        discard();
     }
 
     @Override

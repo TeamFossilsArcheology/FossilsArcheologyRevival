@@ -13,6 +13,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -23,20 +24,18 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
     private final Ingredient fuel;
     private final ItemStack result;
     private final int duration;
-    private final int fuelDuration;
 
-    protected WithFuelRecipe(ResourceLocation location, Ingredient input, Ingredient fuel, ItemStack result, int duration, int fuelDuration) {
+    protected WithFuelRecipe(ResourceLocation location, Ingredient input, Ingredient fuel, ItemStack result, int duration) {
         this.location = location;
         this.input = input;
         this.fuel = fuel;
         this.result = result;
         this.duration = duration;
-        this.fuelDuration = fuelDuration;
     }
 
     @Override
     public boolean matches(ContainerWithAnyFuel container, Level level) {
-        return input.test(container.getItem(0)) && (container.anyFuel || fuel.test(container.getItem(1)));
+        return input.test(container.getItem(0)) && (container.anyFuel || isFuel(container.getItem(1)));
     }
 
     @Override
@@ -78,7 +77,11 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
     }
 
     public boolean isFuel(ItemStack itemStack) {
-        return fuel.test(itemStack);
+        return acceptsAnyFuel() || fuel.test(itemStack);
+    }
+
+    public boolean acceptsAnyFuel() {
+        return fuel.isEmpty();
     }
 
     public Ingredient getInput() {
@@ -89,12 +92,10 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
         return fuel;
     }
 
+    public abstract RecipeType<MachineFuel> getFuelType();
+
     public int getDuration() {
         return duration;
-    }
-
-    public int getFuelDuration() {
-        return fuelDuration;
     }
 
     public static class ContainerWithAnyFuel extends SimpleContainer {
@@ -111,29 +112,31 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
         }
     }
 
-    public static abstract class WithFuelRecipeSerializer<T extends WithFuelRecipe> implements RecipeSerializer<T> {
+    public static class WithFuelRecipeSerializer<T extends WithFuelRecipe> implements RecipeSerializer<T> {
         protected final Constructor<T> constructor;
+        protected final int defaultDuration;
+        protected final boolean hasFuelIngredient;
 
-        protected WithFuelRecipeSerializer(Constructor<T> constructor) {
+        protected WithFuelRecipeSerializer(Constructor<T> constructor, int defaultDuration, boolean hasFuelIngredient) {
             this.constructor = constructor;
+            this.defaultDuration = defaultDuration;
+            this.hasFuelIngredient = hasFuelIngredient;
         }
-
-        abstract int defaultDuration();
-
-        abstract int defaultFuelDuration();
 
         @Override
         public @NotNull T fromJson(ResourceLocation recipeId, JsonObject serializedRecipe) {
             JsonElement jsonElement = GsonHelper.getAsJsonObject(serializedRecipe, "input");
             Ingredient input = Ingredient.fromJson(jsonElement);
-            jsonElement = GsonHelper.getAsJsonObject(serializedRecipe, "fuel");
-            Ingredient fuel = Ingredient.fromJson(jsonElement);
+            Ingredient fuel = Ingredient.EMPTY;
+            if (hasFuelIngredient) {
+                jsonElement = GsonHelper.getAsJsonObject(serializedRecipe, "fuel");
+                fuel = Ingredient.fromJson(jsonElement);
+            }
             String result = GsonHelper.getAsString(serializedRecipe, "result");
             ItemStack output = new ItemStack(
                     BuiltInRegistries.ITEM.getOptional(new ResourceLocation(result)).orElseThrow(() -> new IllegalStateException("Item: " + result + " does not exist")));
-            int duration = GsonHelper.getAsInt(serializedRecipe, "duration", defaultDuration());
-            int fuelDuration = GsonHelper.getAsInt(serializedRecipe, "fuel_duration", defaultFuelDuration());
-            return constructor.construct(recipeId, input, fuel, output, duration, fuelDuration);
+            int duration = GsonHelper.getAsInt(serializedRecipe, "duration", defaultDuration);
+            return constructor.construct(recipeId, input, fuel, output, duration);
         }
 
         @Override
@@ -141,9 +144,8 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
             Ingredient input = Ingredient.fromNetwork(buffer);
             Ingredient fuel = Ingredient.fromNetwork(buffer);
             ItemStack output = buffer.readItem();
-            int duration = buffer.readInt();
-            int fuelDuration = buffer.readInt();
-            return constructor.construct(recipeId, input, fuel, output, duration, fuelDuration);
+            int duration = buffer.readVarInt();
+            return constructor.construct(recipeId, input, fuel, output, duration);
         }
 
         @Override
@@ -151,13 +153,12 @@ public abstract class WithFuelRecipe implements Recipe<WithFuelRecipe.ContainerW
             recipe.input.toNetwork(buffer);
             recipe.fuel.toNetwork(buffer);
             buffer.writeItem(recipe.result);
-            buffer.writeInt(recipe.duration);
-            buffer.writeInt(recipe.fuelDuration);
+            buffer.writeVarInt(recipe.duration);
         }
 
         @FunctionalInterface
         public interface Constructor<R> {
-            R construct(ResourceLocation recipeId, Ingredient input, Ingredient fuel, ItemStack output, int duration, int fuelDuration);
+            R construct(ResourceLocation recipeId, Ingredient input, Ingredient fuel, ItemStack output, int duration);
         }
     }
 }

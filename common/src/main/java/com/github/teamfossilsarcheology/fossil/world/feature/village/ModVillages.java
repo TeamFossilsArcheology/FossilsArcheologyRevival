@@ -38,7 +38,7 @@ public class ModVillages {
         if (pool == null) return;
         Holder<StructureProcessorList> emptyProcessorList = registry.getHolderOrThrow(EMPTY_PROCESSOR_LIST_KEY);
 
-        SinglePoolElement piece = SinglePoolElement.legacy(building.location, emptyProcessorList).apply(StructureTemplatePool.Projection.RIGID);
+        SinglePoolElement piece = StructurePoolElement.legacy(building.location, emptyProcessorList).apply(StructureTemplatePool.Projection.RIGID);
 
         for (int i = 0; i < building.weight; i++) {
             pool.templates.add(piece);

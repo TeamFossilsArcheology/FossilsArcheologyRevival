@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_hybodus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:hybodus_dna",
+      "weight": 100.0
+    }
+  ]
+}

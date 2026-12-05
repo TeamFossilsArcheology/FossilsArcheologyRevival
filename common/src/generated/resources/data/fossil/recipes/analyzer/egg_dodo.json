@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_dodo"
+  },
+  "outputs": [
+    {
+      "item": "fossil:dodo_dna",
+      "weight": 100.0
+    }
+  ]
+}

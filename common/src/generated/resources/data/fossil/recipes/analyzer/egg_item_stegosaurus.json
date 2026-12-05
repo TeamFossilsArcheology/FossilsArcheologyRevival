@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_stegosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:stegosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

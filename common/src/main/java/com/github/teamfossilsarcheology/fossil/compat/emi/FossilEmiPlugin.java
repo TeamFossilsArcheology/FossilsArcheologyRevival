@@ -3,12 +3,10 @@ package com.github.teamfossilsarcheology.fossil.compat.emi;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.recipe.*;
-import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 
 public class FossilEmiPlugin implements EmiPlugin {
@@ -37,10 +35,10 @@ public class FossilEmiPlugin implements EmiPlugin {
 
         RecipeManager recipeManager = registry.getRecipeManager();
         for (WorktableRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.WORKTABLE_TYPE.get())) {
-            registry.addRecipe(new WorktableEmiRecipe(recipe));
+            registry.addRecipe(new WorktableEmiRecipe(recipe, recipeManager));
         }
         for (CultureVatRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.CULTURE_VAT_TYPE.get())) {
-            registry.addRecipe(new CultureVatEmiRecipe(recipe));
+            registry.addRecipe(new CultureVatEmiRecipe(recipe, recipeManager));
         }
         for (AnalyzerRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.ANALYZER_TYPE.get())) {
             registry.addRecipe(new AnalyzerEmiRecipe(recipe));
@@ -48,18 +46,5 @@ public class FossilEmiPlugin implements EmiPlugin {
         for (SifterRecipe recipe : recipeManager.getAllRecipesFor(ModRecipes.SIFTER_TYPE.get())) {
             registry.addRecipe(new SifterEmiRecipe(recipe));
         }
-
-        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.ALL_BONES)
-                .addOutput(Items.BONE_MEAL, 30)
-                .addOutput(Items.BONE, 35)
-                .addOutput(ModItemTags.BONES_DNA, 35).build());
-        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.UNCOOKED_MEAT)
-                .addOutput(ModItemTags.MEAT_DNA, 100).build());
-        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.DINO_EGGS)
-                .addOutput(ModItemTags.DINO_DNA, 100).build());
-        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.FISH_EGGS)
-                .addOutput(ModItemTags.FISH_DNA, 100).build());
-        registry.addRecipe(new AnalyzerEmiRecipe.Builder(ModItemTags.EMBRYOS)
-                .addOutput(ModItemTags.EMBRYO_DNA, 100).build());
     }
 }

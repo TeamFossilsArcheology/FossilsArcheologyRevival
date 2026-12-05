@@ -45,11 +45,11 @@ public class CultureVatScreen extends AbstractContainerScreen<CultureVatMenu> {
         blit(poseStack, x, y, 0, 0, imageWidth, imageHeight);
 
         if (menu.getFuelTime() > 0) {
-            int scaledProgress = menu.getFuelTime() * (FUEL_HEIGHT + 1) / (menu.getTotalFuelTime() + 1);
+            int scaledProgress = menu.getLitProgress(FUEL_HEIGHT + 1);
             blit(poseStack, x + 82, y + 37 + FUEL_HEIGHT - scaledProgress, 176, FUEL_HEIGHT - scaledProgress, FUEL_WIDTH, scaledProgress);
         }
 
-        int scaledProgress = menu.getCultivationTime() * PROGRESS_WIDTH / CultureVatMenu.CULTIVATION_DURATION;
+        int scaledProgress = menu.getBurnProgress(PROGRESS_WIDTH);
         blit(poseStack, x + 78, y + 22, 176, FUEL_HEIGHT, scaledProgress, PROGRESS_HEIGHT);
         if (FossilConfig.isEnabled(FossilConfig.MACHINES_REQUIRE_ENERGY)) {
             int energyProgress = 35 * menu.getStoredEnergy() / FossilConfig.getInt(FossilConfig.MACHINE_MAX_ENERGY);

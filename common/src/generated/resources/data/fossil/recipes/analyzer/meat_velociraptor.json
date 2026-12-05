@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_velociraptor"
+  },
+  "outputs": [
+    {
+      "item": "fossil:velociraptor_dna",
+      "weight": 100.0
+    }
+  ]
+}

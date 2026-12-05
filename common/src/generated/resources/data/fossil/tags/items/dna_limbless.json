@@ -1,7 +1,10 @@
 {
   "values": [
     "fossil:alligator_gar_dna",
+    "fossil:longnose_gar_dna",
     "fossil:coelacanth_dna",
-    "fossil:sturgeon_dna"
+    "fossil:beluga_sturgeon_dna",
+    "fossil:shovelnose_sturgeon_dna",
+    "fossil:white_sturgeon_dna"
   ]
 }

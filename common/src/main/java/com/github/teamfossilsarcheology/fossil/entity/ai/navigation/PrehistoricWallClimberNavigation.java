@@ -43,13 +43,13 @@ public class PrehistoricWallClimberNavigation extends PrehistoricPathNavigation 
                     if (pathToPosition.closerToCenterThan(mob.position(), width) || (mob.getY() > pathToPosition.getY() && (BlockPos.containing(pathToPosition.getX(), mob.getY(), pathToPosition.getZ())).closerToCenterThan(mob.position(), width))) {
                         pathToPosition = null;
                     } else {
-                        mob.getMoveControl().setWantedPosition(pathToPosition.getX(), pathToPosition.getY(), pathToPosition.getZ(), this.speedModifier);
+                        mob.getMoveControl().setWantedPosition(pathToPosition.getX() + 0.5, pathToPosition.getY(), pathToPosition.getZ() + 0.5, this.speedModifier);
                     }
                 } else {
                     if (pathToPosition.distToCenterSqr(mob.position()) < width * 2 || (mob.getY() > pathToPosition.getY() && BlockPos.containing(pathToPosition.getX(), mob.getY(), pathToPosition.getZ()).distToCenterSqr(mob.position()) < width * 2)) {
                         pathToPosition = null;
                     } else {
-                        mob.getMoveControl().setWantedPosition(pathToPosition.getX(), pathToPosition.getY(), pathToPosition.getZ(), this.speedModifier);
+                        mob.getMoveControl().setWantedPosition(pathToPosition.getX() + 0.5, pathToPosition.getY(), pathToPosition.getZ() + 0.5, this.speedModifier);
                     }
                 }
             }

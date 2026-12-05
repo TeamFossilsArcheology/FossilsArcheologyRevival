@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.function.Supplier;
 
 public enum ModToolTiers implements Tier {
-    SCARAB(4, 1861, 9, 5, 25, Ingredient::of),
+    SCARAB(4, 1861, 8, 3, 30, Ingredient::of),
     TOOTH_DAGGER(3, 250, 6.4f, 2, 25, () -> Ingredient.of(PrehistoricEntityInfo.TYRANNOSAURUS.uniqueBoneItem));
 
     private final int level;

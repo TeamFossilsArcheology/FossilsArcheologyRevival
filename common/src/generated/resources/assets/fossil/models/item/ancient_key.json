@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/ancient_key"
+    "layer0": "fossil:item/archeology/ancient_key"
   }
 }

@@ -1,7 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.compat.emi;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.inventory.CultureVatMenu;
 import com.github.teamfossilsarcheology.fossil.recipe.CultureVatRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.render.EmiTexture;
@@ -9,6 +8,7 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.List;
 
@@ -21,8 +21,8 @@ public class CultureVatEmiRecipe extends WithFuelEmiRecipe<CultureVatRecipe> {
     private static final EmiTexture EMPTY_PROGRESS = new EmiTexture(TEXTURE, 78, 22, PROGRESS_WIDTH, PROGRESS_HEIGHT);
     private static final EmiTexture FULL_PROGRESS = new EmiTexture(TEXTURE, 176, FUEL_HEIGHT, PROGRESS_WIDTH, PROGRESS_HEIGHT);
 
-    protected CultureVatEmiRecipe(CultureVatRecipe recipe) {
-        super(recipe);
+    protected CultureVatEmiRecipe(CultureVatRecipe recipe, RecipeManager recipeManager) {
+        super(recipe, recipeManager);
     }
 
     @Override
@@ -34,13 +34,13 @@ public class CultureVatEmiRecipe extends WithFuelEmiRecipe<CultureVatRecipe> {
     public void addWidgets(WidgetHolder widgets) {
         super.addWidgets(widgets);
         widgets.addTexture(EMPTY_FUEL, 41, 20);
-        widgets.addAnimatedTexture(FULL_FUEL, 42, 21, recipe.getFuelDuration(), false, true, true).tooltip((mx, my) -> {
-            return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", recipe.getFuelDuration() / 20f).getVisualOrderText()));
+        widgets.addAnimatedTexture(FULL_FUEL, 42, 21, fuelDuration * 50, false, true, true).tooltip((mx, my) -> {
+            return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", fuelDuration / 20f).getVisualOrderText()));
         });
 
         widgets.addTexture(EMPTY_PROGRESS, 38, 6);
-        widgets.addAnimatedTexture(FULL_PROGRESS, 38, 6, CultureVatMenu.CULTIVATION_DURATION, true, false, false).tooltip((mx, my) -> {
-            return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", CultureVatMenu.CULTIVATION_DURATION / 20f).getVisualOrderText()));
+        widgets.addAnimatedTexture(FULL_PROGRESS, 38, 6, recipe.getDuration() * 50, true, false, false).tooltip((mx, my) -> {
+            return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", recipe.getDuration() / 20f).getVisualOrderText()));
         });
     }
 }

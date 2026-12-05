@@ -19,34 +19,12 @@
         0.58
       ]
     },
-    "animation.dilophosaurus.call": {
-      "animation_length": 3
-    },
-    "animation.dilophosaurus.drink": {
-      "animation_length": 3
-    },
     "animation.dilophosaurus.eat": {
       "animation_length": 3
-    },
-    "animation.dilophosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.dilophosaurus.idle": {
       "loop": true,
       "animation_length": 12
-    },
-    "animation.dilophosaurus.inflate_start": {
-      "loop": "hold_on_last_frame",
-      "animation_length": 2
-    },
-    "animation.dilophosaurus.inflate_hold": {
-      "loop": true,
-      "animation_length": 2
-    },
-    "animation.dilophosaurus.inflate_end": {
-      "loop": "hold_on_last_frame",
-      "animation_length": 1
     },
     "animation.dilophosaurus.run": {
       "loop": true,
@@ -68,9 +46,6 @@
       "loop": true,
       "animation_length": 6
     },
-    "animation.dilophosaurus.speak": {
-      "animation_length": 2
-    },
     "animation.dilophosaurus.swim": {
       "loop": true,
       "animation_length": 4
@@ -79,6 +54,5 @@
       "loop": true,
       "animation_length": 2
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

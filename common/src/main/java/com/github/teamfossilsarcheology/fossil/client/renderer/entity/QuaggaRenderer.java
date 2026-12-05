@@ -15,7 +15,7 @@ public class QuaggaRenderer extends AbstractHorseRenderer<Quagga, HorseModel<Qua
     private static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/quagga/quagga_saddled.png");
 
     public QuaggaRenderer(EntityRendererProvider.Context context) {
-        super(context, new QuaggaModel<>(), 1.1f);
+        super(context, new QuaggaModel<>(context.bakeLayer(QuaggaModel.LAYER)), 1.1f);
     }
 
     @Override

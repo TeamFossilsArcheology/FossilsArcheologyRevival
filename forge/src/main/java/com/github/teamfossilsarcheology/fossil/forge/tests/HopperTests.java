@@ -53,24 +53,22 @@ public class HopperTests {
      */
     @GameTest(batch = "culture_vat", template = "culture_vat_hopper", timeoutTicks = 11)
     public static void cultureVatHopperFuel(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, CultureVatBlock.class);
-        if (blockEntity instanceof CultureVatBlockEntity cultureVatEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            for (int i = 0; i < 4; i++) {
-                BlockPos sidePos = MACHINE_POS.relative(directions[i]);
-                helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
-                BlockEntity hopper = RecipeTests.getBlockEntity(sidePos, helper, HopperBlock.class);
-                if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                    Item fuelItem = ModItems.BIO_GOO.get();
-                    helper.runAtTickTime(i * 2L, () -> hopperBlockEntity.setItem(0, new ItemStack(fuelItem)));
-                    final int expectedCount = i + 1;
-                    helper.runAtTickTime(i * 2L + 1L, () -> {
-                        assertContainerContainsItemInSlot(helper, MACHINE_POS, CultureVatMenu.FUEL_SLOT_ID, fuelItem, expectedCount);
-                    });
-                }
+        helper.assertBlock(MACHINE_POS, CultureVatBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        for (int i = 0; i < 4; i++) {
+            BlockPos sidePos = MACHINE_POS.relative(directions[i]);
+            helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
+            BlockEntity hopper = MachineTests.getBlockEntity(sidePos, helper, HopperBlock.class);
+            if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
+                Item fuelItem = ModItems.BIO_GOO.get();
+                helper.runAtTickTime(i * 2L, () -> hopperBlockEntity.setItem(0, new ItemStack(fuelItem)));
+                final int expectedCount = i + 1;
+                helper.runAtTickTime(i * 2L + 1L, () -> {
+                    assertContainerContainsItemInSlot(helper, MACHINE_POS, CultureVatMenu.FUEL_SLOT_ID, fuelItem, expectedCount);
+                });
             }
-            helper.runAtTickTime(10, helper::succeed);
         }
+        helper.runAtTickTime(10, helper::succeed);
     }
 
     /**
@@ -78,17 +76,15 @@ public class HopperTests {
      */
     @GameTest(batch = "culture_vat", template = "culture_vat_hopper", timeoutTicks = 5)
     public static void cultureVatHopperOutput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, CultureVatBlock.class);
-        if (blockEntity instanceof CultureVatBlockEntity cultureVatEntity) {
-            BlockPos downPos = MACHINE_POS.below();
-            helper.setBlock(downPos, Blocks.HOPPER);
-            helper.assertContainerEmpty(downPos);
-            BlockEntity hopper = RecipeTests.getBlockEntity(downPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity) {
-                cultureVatEntity.setItem(CultureVatMenu.OUTPUT_SLOT_ID, new ItemStack(PrehistoricEntityInfo.ALLOSAURUS.eggItem));
-                helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, PrehistoricEntityInfo.ALLOSAURUS.eggItem));
-                helper.runAtTickTime(4, helper::succeed);
-            }
+        CultureVatBlockEntity cultureVatEntity = MachineTests.getBlockEntity(MACHINE_POS, helper, CultureVatBlock.class, CultureVatBlockEntity.class);
+        BlockPos downPos = MACHINE_POS.below();
+        helper.setBlock(downPos, Blocks.HOPPER);
+        helper.assertContainerEmpty(downPos);
+        BlockEntity hopper = MachineTests.getBlockEntity(downPos, helper, HopperBlock.class);
+        if (hopper instanceof HopperBlockEntity) {
+            cultureVatEntity.setItem(CultureVatMenu.OUTPUT_SLOT_ID, new ItemStack(PrehistoricEntityInfo.ALLOSAURUS.eggItem));
+            helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, PrehistoricEntityInfo.ALLOSAURUS.eggItem));
+            helper.runAtTickTime(4, helper::succeed);
         }
     }
 
@@ -97,17 +93,15 @@ public class HopperTests {
      */
     @GameTest(batch = "culture_vat", template = "culture_vat_hopper", timeoutTicks = 5)
     public static void cultureVatHopperInput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, CultureVatBlock.class);
-        if (blockEntity instanceof CultureVatBlockEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            BlockPos upPos = MACHINE_POS.above();
-            helper.setBlock(upPos, Blocks.HOPPER);
-            BlockEntity hopper = RecipeTests.getBlockEntity(upPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                hopperBlockEntity.setItem(0, new ItemStack(PrehistoricEntityInfo.ALLOSAURUS.dnaItem));
-                helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS, CultureVatMenu.INPUT_SLOT_ID, PrehistoricEntityInfo.ALLOSAURUS.dnaItem, 1));
-                helper.runAtTickTime(2, helper::succeed);
-            }
+        helper.assertBlock(MACHINE_POS, CultureVatBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        BlockPos upPos = MACHINE_POS.above();
+        helper.setBlock(upPos, Blocks.HOPPER);
+        BlockEntity hopper = MachineTests.getBlockEntity(upPos, helper, HopperBlock.class);
+        if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
+            hopperBlockEntity.setItem(0, new ItemStack(PrehistoricEntityInfo.ALLOSAURUS.dnaItem));
+            helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS, CultureVatMenu.INPUT_SLOT_ID, PrehistoricEntityInfo.ALLOSAURUS.dnaItem, 1));
+            helper.runAtTickTime(2, helper::succeed);
         }
     }
 
@@ -116,24 +110,22 @@ public class HopperTests {
      */
     @GameTest(batch = "worktable", template = "worktable_hopper", timeoutTicks = 11)
     public static void worktableHopperFuel(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, WorktableBlock.class);
-        if (blockEntity instanceof WorktableBlockEntity worktableEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            for (int i = 0; i < 4; i++) {
-                BlockPos sidePos = MACHINE_POS.relative(directions[i]);
-                helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
-                BlockEntity hopper = RecipeTests.getBlockEntity(sidePos, helper, HopperBlock.class);
-                if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                    Item fuelItem = ModItems.POTTERY_SHARD.get();
-                    helper.runAtTickTime(i * 2L, () -> hopperBlockEntity.setItem(0, new ItemStack(fuelItem)));
-                    final int expectedCount = i + 1;
-                    helper.runAtTickTime(i * 2L + 1L, () -> {
-                        assertContainerContainsItemInSlot(helper, MACHINE_POS, WorktableMenu.FUEL_SLOT_ID, fuelItem, expectedCount);
-                    });
-                }
+        helper.assertBlock(MACHINE_POS, WorktableBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        for (int i = 0; i < 4; i++) {
+            BlockPos sidePos = MACHINE_POS.relative(directions[i]);
+            helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
+            BlockEntity hopper = MachineTests.getBlockEntity(sidePos, helper, HopperBlock.class);
+            if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
+                Item fuelItem = ModItems.POTTERY_SHARD.get();
+                helper.runAtTickTime(i * 2L, () -> hopperBlockEntity.setItem(0, new ItemStack(fuelItem)));
+                final int expectedCount = i + 1;
+                helper.runAtTickTime(i * 2L + 1L, () -> {
+                    assertContainerContainsItemInSlot(helper, MACHINE_POS, WorktableMenu.FUEL_SLOT_ID, fuelItem, expectedCount);
+                });
             }
-            helper.runAtTickTime(10, helper::succeed);
         }
+        helper.runAtTickTime(10, helper::succeed);
     }
 
     /**
@@ -141,17 +133,15 @@ public class HopperTests {
      */
     @GameTest(batch = "worktable", template = "worktable_hopper", timeoutTicks = 5)
     public static void worktableHopperOutput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, WorktableBlock.class);
-        if (blockEntity instanceof WorktableBlockEntity worktableEntity) {
-            BlockPos downPos = MACHINE_POS.below();
-            helper.setBlock(downPos, Blocks.HOPPER);
-            helper.assertContainerEmpty(downPos);
-            BlockEntity hopper = RecipeTests.getBlockEntity(downPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity) {
-                worktableEntity.setItem(WorktableMenu.OUTPUT_SLOT_ID, new ItemStack(ModBlocks.AMPHORA_VASE_RESTORED.get()));
-                helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, ModBlocks.AMPHORA_VASE_RESTORED.get().asItem()));
-                helper.runAtTickTime(4, helper::succeed);
-            }
+        WorktableBlockEntity worktableEntity = MachineTests.getBlockEntity(MACHINE_POS, helper, WorktableBlock.class, WorktableBlockEntity.class);
+        BlockPos downPos = MACHINE_POS.below();
+        helper.setBlock(downPos, Blocks.HOPPER);
+        helper.assertContainerEmpty(downPos);
+        BlockEntity hopper = MachineTests.getBlockEntity(downPos, helper, HopperBlock.class);
+        if (hopper instanceof HopperBlockEntity) {
+            worktableEntity.setItem(WorktableMenu.OUTPUT_SLOT_ID, new ItemStack(ModBlocks.AMPHORA_VASE_RESTORED.get()));
+            helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, ModBlocks.AMPHORA_VASE_RESTORED.get().asItem()));
+            helper.runAtTickTime(4, helper::succeed);
         }
     }
 
@@ -160,18 +150,16 @@ public class HopperTests {
      */
     @GameTest(batch = "worktable", template = "worktable_hopper", timeoutTicks = 5)
     public static void worktableHopperInput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, WorktableBlock.class);
-        if (blockEntity instanceof WorktableBlockEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            BlockPos upPos = MACHINE_POS.above();
-            helper.setBlock(upPos, Blocks.HOPPER);
-            BlockEntity hopper = RecipeTests.getBlockEntity(upPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                hopperBlockEntity.setItem(0, new ItemStack(ModBlocks.AMPHORA_VASE_DAMAGED.get()));
-                helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS,
-                        WorktableMenu.INPUT_SLOT_ID, ModBlocks.AMPHORA_VASE_DAMAGED.get().asItem(), 1));
-                helper.runAtTickTime(2, helper::succeed);
-            }
+        helper.assertBlock(MACHINE_POS, WorktableBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        BlockPos upPos = MACHINE_POS.above();
+        helper.setBlock(upPos, Blocks.HOPPER);
+        BlockEntity hopper = MachineTests.getBlockEntity(upPos, helper, HopperBlock.class);
+        if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
+            hopperBlockEntity.setItem(0, new ItemStack(ModBlocks.AMPHORA_VASE_DAMAGED.get()));
+            helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS,
+                    WorktableMenu.INPUT_SLOT_ID, ModBlocks.AMPHORA_VASE_DAMAGED.get().asItem(), 1));
+            helper.runAtTickTime(2, helper::succeed);
         }
     }
 
@@ -180,24 +168,20 @@ public class HopperTests {
      */
     @GameTest(batch = "analyzer", template = "analyzer_hopper", timeoutTicks = 11)
     public static void analyzerHopperInputSide(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, AnalyzerBlock.class);
-        if (blockEntity instanceof AnalyzerBlockEntity analyzerEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            for (int i = 0; i < 4; i++) {
-                BlockPos sidePos = MACHINE_POS.relative(directions[i]);
-                helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
-                BlockEntity hopper = RecipeTests.getBlockEntity(sidePos, helper, HopperBlock.class);
-                if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                    Item inputItem = ModItems.BIO_FOSSIL.get();
-                    helper.runAtTickTime(i * 2L, () -> hopperBlockEntity.setItem(0, new ItemStack(inputItem)));
-                    final int expectedCount = i + 1;
-                    helper.runAtTickTime(i * 2L + 1L, () -> {
-                        assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, inputItem, expectedCount);
-                    });
-                }
-            }
-            helper.runAtTickTime(10, helper::succeed);
+        helper.assertBlock(MACHINE_POS, AnalyzerBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        for (int i = 0; i < 4; i++) {
+            BlockPos sidePos = MACHINE_POS.relative(directions[i]);
+            helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
+            HopperBlockEntity hopper = MachineTests.getBlockEntity(sidePos, helper, HopperBlock.class, HopperBlockEntity.class);
+            Item inputItem = ModItems.BIO_FOSSIL.get();
+            helper.runAtTickTime(i * 2L, () -> hopper.setItem(0, new ItemStack(inputItem)));
+            final int expectedCount = i + 1;
+            helper.runAtTickTime(i * 2L + 1L, () -> {
+                assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, inputItem, expectedCount);
+            });
         }
+        helper.runAtTickTime(10, helper::succeed);
     }
 
     /**
@@ -205,18 +189,14 @@ public class HopperTests {
      */
     @GameTest(batch = "analyzer", template = "analyzer_hopper", timeoutTicks = 5)
     public static void analyzerHopperInput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, AnalyzerBlock.class);
-        if (blockEntity instanceof AnalyzerBlockEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            BlockPos upPos = MACHINE_POS.above();
-            helper.setBlock(upPos, Blocks.HOPPER);
-            BlockEntity hopper = RecipeTests.getBlockEntity(upPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                hopperBlockEntity.setItem(0, new ItemStack(ModItems.BIO_FOSSIL.get()));
-                helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, ModItems.BIO_FOSSIL.get(), 1));
-                helper.runAtTickTime(2, helper::succeed);
-            }
-        }
+        helper.assertBlock(MACHINE_POS, AnalyzerBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        BlockPos upPos = MACHINE_POS.above();
+        helper.setBlock(upPos, Blocks.HOPPER);
+        HopperBlockEntity hopper = MachineTests.getBlockEntity(upPos, helper, HopperBlock.class, HopperBlockEntity.class);
+        hopper.setItem(0, new ItemStack(ModItems.BIO_FOSSIL.get()));
+        helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, ModItems.BIO_FOSSIL.get(), 1));
+        helper.runAtTickTime(2, helper::succeed);
     }
 
     /**
@@ -224,17 +204,15 @@ public class HopperTests {
      */
     @GameTest(batch = "analyzer", template = "analyzer_hopper", timeoutTicks = 5)
     public static void analyzerHopperOutput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, AnalyzerBlock.class);
-        if (blockEntity instanceof AnalyzerBlockEntity analyzerEntity) {
-            BlockPos downPos = MACHINE_POS.below();
-            helper.setBlock(downPos, Blocks.HOPPER);
-            helper.assertContainerEmpty(downPos);
-            BlockEntity hopper = RecipeTests.getBlockEntity(downPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity) {
-                analyzerEntity.setItem(9, new ItemStack(PrehistoricEntityInfo.ALLOSAURUS.dnaItem));
-                helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, PrehistoricEntityInfo.ALLOSAURUS.dnaItem));
-                helper.runAtTickTime(4, helper::succeed);
-            }
+        AnalyzerBlockEntity analyzerEntity = MachineTests.getBlockEntity(MACHINE_POS, helper, AnalyzerBlock.class, AnalyzerBlockEntity.class);
+        BlockPos downPos = MACHINE_POS.below();
+        helper.setBlock(downPos, Blocks.HOPPER);
+        helper.assertContainerEmpty(downPos);
+        BlockEntity hopper = MachineTests.getBlockEntity(downPos, helper, HopperBlock.class);
+        if (hopper instanceof HopperBlockEntity) {
+            analyzerEntity.setItem(9, new ItemStack(PrehistoricEntityInfo.ALLOSAURUS.dnaItem));
+            helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, PrehistoricEntityInfo.ALLOSAURUS.dnaItem));
+            helper.runAtTickTime(4, helper::succeed);
         }
     }
 
@@ -243,24 +221,20 @@ public class HopperTests {
      */
     @GameTest(batch = "sifter", template = "sifter_hopper", timeoutTicks = 11)
     public static void sifterHopperInputSide(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, SifterBlock.class);
-        if (blockEntity instanceof SifterBlockEntity sifterEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            for (int i = 0; i < 4; i++) {
-                BlockPos sidePos = MACHINE_POS.relative(directions[i]);
-                helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
-                BlockEntity hopper = RecipeTests.getBlockEntity(sidePos, helper, HopperBlock.class);
-                if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                    Item inputItem = Blocks.SAND.asItem();
-                    helper.runAtTickTime(i * 2L, () -> hopperBlockEntity.setItem(0, new ItemStack(inputItem)));
-                    final int expectedCount = i + 1;
-                    helper.runAtTickTime(i * 2L + 1L, () -> {
-                        assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, inputItem, expectedCount);
-                    });
-                }
-            }
-            helper.runAtTickTime(10, helper::succeed);
+        helper.assertBlock(MACHINE_POS, SifterBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        for (int i = 0; i < 4; i++) {
+            BlockPos sidePos = MACHINE_POS.relative(directions[i]);
+            helper.setBlock(sidePos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, directions[i].getOpposite()));
+            HopperBlockEntity hopper = MachineTests.getBlockEntity(sidePos, helper, HopperBlock.class, HopperBlockEntity.class);
+            Item inputItem = Blocks.SAND.asItem();
+            helper.runAtTickTime(i * 2L, () -> hopper.setItem(0, new ItemStack(inputItem)));
+            final int expectedCount = i + 1;
+            helper.runAtTickTime(i * 2L + 1L, () -> {
+                assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, inputItem, expectedCount);
+            });
         }
+        helper.runAtTickTime(10, helper::succeed);
     }
 
     /**
@@ -268,17 +242,15 @@ public class HopperTests {
      */
     @GameTest(batch = "sifter", template = "sifter_hopper", timeoutTicks = 5)
     public static void sifterHopperOutput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, SifterBlock.class);
-        if (blockEntity instanceof SifterBlockEntity sifterEntity) {
-            BlockPos downPos = MACHINE_POS.below();
-            helper.setBlock(downPos, Blocks.HOPPER);
-            helper.assertContainerEmpty(downPos);
-            BlockEntity hopper = RecipeTests.getBlockEntity(downPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity) {
-                sifterEntity.setItem(1, new ItemStack(ModItems.BIO_FOSSIL.get()));
-                helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, ModItems.BIO_FOSSIL.get()));
-                helper.runAtTickTime(4, helper::succeed);
-            }
+        SifterBlockEntity sifterEntity = MachineTests.getBlockEntity(MACHINE_POS, helper, SifterBlock.class, SifterBlockEntity.class);
+        BlockPos downPos = MACHINE_POS.below();
+        helper.setBlock(downPos, Blocks.HOPPER);
+        helper.assertContainerEmpty(downPos);
+        BlockEntity hopper = MachineTests.getBlockEntity(downPos, helper, HopperBlock.class);
+        if (hopper instanceof HopperBlockEntity) {
+            sifterEntity.setItem(1, new ItemStack(ModItems.BIO_FOSSIL.get()));
+            helper.runAtTickTime(1, () -> helper.assertContainerContains(downPos, ModItems.BIO_FOSSIL.get()));
+            helper.runAtTickTime(4, helper::succeed);
         }
     }
 
@@ -287,17 +259,13 @@ public class HopperTests {
      */
     @GameTest(batch = "sifter", template = "sifter_hopper", timeoutTicks = 5)
     public static void sifterHopperInput(GameTestHelper helper) {
-        BlockEntity blockEntity = RecipeTests.getBlockEntity(MACHINE_POS, helper, SifterBlock.class);
-        if (blockEntity instanceof SifterBlockEntity) {
-            helper.assertContainerEmpty(MACHINE_POS);
-            BlockPos upPos = MACHINE_POS.above();
-            helper.setBlock(upPos, Blocks.HOPPER);
-            BlockEntity hopper = RecipeTests.getBlockEntity(upPos, helper, HopperBlock.class);
-            if (hopper instanceof HopperBlockEntity hopperBlockEntity) {
-                hopperBlockEntity.setItem(0, new ItemStack(Blocks.SAND));
-                helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, Blocks.SAND.asItem(), 1));
-                helper.runAtTickTime(2, helper::succeed);
-            }
-        }
+        helper.assertBlock(MACHINE_POS, SifterBlock.class::isInstance, "Machine block not found");
+        helper.assertContainerEmpty(MACHINE_POS);
+        BlockPos upPos = MACHINE_POS.above();
+        helper.setBlock(upPos, Blocks.HOPPER);
+        HopperBlockEntity hopper = MachineTests.getBlockEntity(upPos, helper, HopperBlock.class, HopperBlockEntity.class);
+        hopper.setItem(0, new ItemStack(Blocks.SAND));
+        helper.runAtTickTime(1, () -> assertContainerContainsItemInSlot(helper, MACHINE_POS, 0, Blocks.SAND.asItem(), 1));
+        helper.runAtTickTime(2, helper::succeed);
     }
 }

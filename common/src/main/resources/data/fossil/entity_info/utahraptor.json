@@ -1,0 +1,36 @@
+{
+  "ai": {
+    "activity": "NOCTURNAL",
+    "attacking": "BASIC",
+    "climbing": "NONE",
+    "moving": "WALK",
+    "response": "TERRITORIAL",
+    "taming": "FEEDING"
+  },
+  "attributes": {
+    "damageBase": 2.0,
+    "damageMax": 10.0,
+    "healthBase": 7.0,
+    "healthMax": 36.0,
+    "speedBase": 0.12,
+    "speedMax": 0.2,
+    "sprintMod": 1.8,
+    "armorBase": 0.0,
+    "armorMax": 4.0,
+    "knockBackResistanceBase": 0.0,
+    "knockBackResistanceMax": 1.0
+  },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
+  "adultAgeDays": 10,
+  "teenAgeDays": 4,
+  "breaksBlocks": false,
+  "diet": "CARNIVORE",
+  "maxHunger": 125,
+  "maxPopulation": 5,
+  "scaleBase": 0.15,
+  "scaleMax": 1.3,
+  "orderItem": "fossil:skull_stick"
+}

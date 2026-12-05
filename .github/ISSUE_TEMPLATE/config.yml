@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://discord.gg/fossils-archaeology-revival-252498968695537664
+    about: Ask questions and get help from the community on our Discord server.
+  - name: How to get log files
+    url: https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki/How-to-get-log-files
+    about: Read this if you don't know where to find your latest.log or crash report.

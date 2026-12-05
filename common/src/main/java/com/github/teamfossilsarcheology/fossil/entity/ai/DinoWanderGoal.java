@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai;
 
+import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.NavUtil;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.OrderType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlocking;
@@ -41,10 +42,18 @@ public class DinoWanderGoal extends RandomStrollGoal {
         int verticalDistance = 7;
 
         if (mob.isInWater()) {
-            randomPos = LandRandomPos.getPos(mob, 30, 8);
-            return randomPos == null ? LandRandomPos.getPos(mob, 10, verticalDistance) : randomPos;
+            randomPos = getLandPos(30, 8);
+            return randomPos == null ? getLandPos(10, verticalDistance) : randomPos;
         }
-        randomPos = mob.getRandom().nextFloat() > 0.001 ? LandRandomPos.getPos(mob, 10, verticalDistance) : DefaultRandomPos.getPos(mob, 10, verticalDistance);
+        randomPos = mob.getRandom().nextFloat() > 0.001 ? getLandPos(10, verticalDistance) : DefaultRandomPos.getPos(mob, 10, verticalDistance);
         return randomPos;
+    }
+
+    /**
+     * Skips positions the mob wouldn't fit into
+     */
+    @Nullable
+    private Vec3 getLandPos(int radius, int yRange) {
+        return LandRandomPos.getPos(mob, radius, yRange, pos -> NavUtil.canFitAt(mob, pos) ? mob.getWalkTargetValue(pos) : Double.NEGATIVE_INFINITY);
     }
 }

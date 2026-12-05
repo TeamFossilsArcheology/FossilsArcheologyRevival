@@ -1,7 +1,7 @@
 {
   "parent": "fossil:fossil/embryos",
   "criteria": {
-    "syringe_bat": {
+    "fossil:syringe_bat": {
       "conditions": {
         "item": {
           "items": [
@@ -11,7 +11,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_camel": {
+    "fossil:syringe_camel": {
       "conditions": {
         "item": {
           "items": [
@@ -21,7 +21,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_cat": {
+    "fossil:syringe_cat": {
       "conditions": {
         "item": {
           "items": [
@@ -31,7 +31,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_cow": {
+    "fossil:syringe_cow": {
       "conditions": {
         "item": {
           "items": [
@@ -41,7 +41,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_dolphin": {
+    "fossil:syringe_dolphin": {
       "conditions": {
         "item": {
           "items": [
@@ -51,7 +51,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_donkey": {
+    "fossil:syringe_donkey": {
       "conditions": {
         "item": {
           "items": [
@@ -61,7 +61,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_elasmotherium": {
+    "fossil:syringe_elasmotherium": {
       "conditions": {
         "item": {
           "items": [
@@ -71,7 +71,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_fox": {
+    "fossil:syringe_fox": {
       "conditions": {
         "item": {
           "items": [
@@ -81,7 +81,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_goat": {
+    "fossil:syringe_goat": {
       "conditions": {
         "item": {
           "items": [
@@ -91,7 +91,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_hoglin": {
+    "fossil:syringe_hoglin": {
       "conditions": {
         "item": {
           "items": [
@@ -101,7 +101,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_horse": {
+    "fossil:syringe_horse": {
       "conditions": {
         "item": {
           "items": [
@@ -111,7 +111,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_llama": {
+    "fossil:syringe_llama": {
       "conditions": {
         "item": {
           "items": [
@@ -121,7 +121,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_mammoth": {
+    "fossil:syringe_mammoth": {
       "conditions": {
         "item": {
           "items": [
@@ -131,7 +131,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_megaloceros": {
+    "fossil:syringe_megaloceros": {
       "conditions": {
         "item": {
           "items": [
@@ -141,7 +141,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_mooshroom": {
+    "fossil:syringe_mooshroom": {
       "conditions": {
         "item": {
           "items": [
@@ -151,7 +151,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_ocelot": {
+    "fossil:syringe_ocelot": {
       "conditions": {
         "item": {
           "items": [
@@ -161,7 +161,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_panda": {
+    "fossil:syringe_panda": {
       "conditions": {
         "item": {
           "items": [
@@ -171,7 +171,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_pig": {
+    "fossil:syringe_pig": {
       "conditions": {
         "item": {
           "items": [
@@ -181,7 +181,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_platybelodon": {
+    "fossil:syringe_platybelodon": {
       "conditions": {
         "item": {
           "items": [
@@ -191,7 +191,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_polar_bear": {
+    "fossil:syringe_polar_bear": {
       "conditions": {
         "item": {
           "items": [
@@ -201,7 +201,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_quagga": {
+    "fossil:syringe_quagga": {
       "conditions": {
         "item": {
           "items": [
@@ -211,7 +211,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_rabbit": {
+    "fossil:syringe_rabbit": {
       "conditions": {
         "item": {
           "items": [
@@ -221,7 +221,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_sheep": {
+    "fossil:syringe_sheep": {
       "conditions": {
         "item": {
           "items": [
@@ -231,7 +231,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_smilodon": {
+    "fossil:syringe_smilodon": {
       "conditions": {
         "item": {
           "items": [
@@ -241,7 +241,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_strider": {
+    "fossil:syringe_strider": {
       "conditions": {
         "item": {
           "items": [
@@ -251,7 +251,7 @@
       },
       "trigger": "fossil:implant_embryo"
     },
-    "syringe_wolf": {
+    "fossil:syringe_wolf": {
       "conditions": {
         "item": {
           "items": [
@@ -279,82 +279,82 @@
   },
   "requirements": [
     [
-      "syringe_elasmotherium"
+      "fossil:syringe_elasmotherium"
     ],
     [
-      "syringe_mammoth"
+      "fossil:syringe_mammoth"
     ],
     [
-      "syringe_megaloceros"
+      "fossil:syringe_megaloceros"
     ],
     [
-      "syringe_platybelodon"
+      "fossil:syringe_platybelodon"
     ],
     [
-      "syringe_quagga"
+      "fossil:syringe_quagga"
     ],
     [
-      "syringe_smilodon"
+      "fossil:syringe_smilodon"
     ],
     [
-      "syringe_bat"
+      "fossil:syringe_bat"
     ],
     [
-      "syringe_cat"
+      "fossil:syringe_cat"
     ],
     [
-      "syringe_camel"
+      "fossil:syringe_camel"
     ],
     [
-      "syringe_cow"
+      "fossil:syringe_cow"
     ],
     [
-      "syringe_dolphin"
+      "fossil:syringe_dolphin"
     ],
     [
-      "syringe_donkey"
+      "fossil:syringe_donkey"
     ],
     [
-      "syringe_fox"
+      "fossil:syringe_fox"
     ],
     [
-      "syringe_goat"
+      "fossil:syringe_goat"
     ],
     [
-      "syringe_hoglin"
+      "fossil:syringe_hoglin"
     ],
     [
-      "syringe_horse"
+      "fossil:syringe_horse"
     ],
     [
-      "syringe_llama"
+      "fossil:syringe_llama"
     ],
     [
-      "syringe_mooshroom"
+      "fossil:syringe_mooshroom"
     ],
     [
-      "syringe_ocelot"
+      "fossil:syringe_ocelot"
     ],
     [
-      "syringe_panda"
+      "fossil:syringe_panda"
     ],
     [
-      "syringe_pig"
+      "fossil:syringe_pig"
     ],
     [
-      "syringe_polar_bear"
+      "fossil:syringe_polar_bear"
     ],
     [
-      "syringe_rabbit"
+      "fossil:syringe_rabbit"
     ],
     [
-      "syringe_sheep"
+      "fossil:syringe_sheep"
     ],
     [
-      "syringe_strider"
+      "fossil:syringe_strider"
     ],
     [
-      "syringe_wolf"
+      "fossil:syringe_wolf"
     ]
   ],
   "rewards": {

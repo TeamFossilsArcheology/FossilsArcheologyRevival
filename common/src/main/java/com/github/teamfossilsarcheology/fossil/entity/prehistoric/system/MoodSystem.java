@@ -93,7 +93,7 @@ public class MoodSystem extends AISystem {
         } else {
             overallMoodAddition -= 50;
         }
-        setMood(getMood() + overallMoodAddition);
+        increaseMood(overallMoodAddition);
     }
 
     public int getPlayingCooldown() {
@@ -111,8 +111,8 @@ public class MoodSystem extends AISystem {
      */
     public void useToy(int playBonus) {
         if (getPlayingCooldown() == 0) {
-            setMood(getMood() + playBonus);
-            mob.level.broadcastEntityEvent(mob, Prehistoric.HAPPY_VILLAGER_PARTICLES);
+            increaseMood(playBonus);
+            mob.level.broadcastEntityEvent(mob, Prehistoric.PLAYING_PARTICLES);
             setPlayingCooldown(mob.getRandom().nextInt(600) + 600);
         }
     }

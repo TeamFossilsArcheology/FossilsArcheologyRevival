@@ -6,10 +6,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.level.pathfinder.NodeEvaluator;
-import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.pathfinder.*;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /*
@@ -21,6 +19,59 @@ public class NavUtil {
 
     //TODO: Could probably move all this to a parent Navigation class/interface as long as its only needed in the Navigators
     static final float EPSILON = 1.0E-8F;
+
+    /*
+     * Changed mob width behavior to prevent many issues with larger bounding boxes
+     *
+     * A mob with a width w occupies k = ceil(w) blocks on each horizontal axis. A node (x, z) describes the mob standing with its center at (x + offset, z + offset)
+     * where the offset is 0.5(block center) if k is odd and 0 (block corner) if k is even.
+     * The blocks it occupies are [x + min, x + min + k - 1] with min = -(k / 2). This is symmetric around the center, so paths have no directional bias and a
+     * mob can fit through a corridor exactly k blocks wide.
+     * Vanilla instead anchors the footprint of floor(w + 1) blocks at the node and extends it only towards +x/+z
+     */
+
+    /**
+     * @return the number of blocks a mob of the given width occupies on each horizontal axis
+     */
+    public static int footprintSize(float width) {
+        return Math.max(1, Mth.ceil(width - Mth.EPSILON));
+    }
+
+    /**
+     * @return the offset of the first occupied block relative to the node coordinate
+     */
+    public static int footprintMin(int size) {
+        return -(size / 2);
+    }
+
+    /**
+     * @return the offset of the mob's center relative to the node coordinate
+     */
+    public static double footprintCenterOffset(int size) {
+        return size % 2 == 1 ? 0.5 : 0;
+    }
+
+    /**
+     * @return the node coordinate on one horizontal axis whose center is closest to the given position
+     */
+    public static int toNodeCoord(double pos, int size) {
+        return Mth.floor(pos - footprintCenterOffset(size) + 0.5);
+    }
+
+    public static boolean canFitAt(Mob mob, BlockPos pos) {
+        int size = footprintSize(mob.getBbWidth());
+        double centerX = pos.getX() + 0.5;
+        double centerZ = pos.getZ() + 0.5;
+        if (footprintCenterOffset(size) == 0) {
+            centerX = mob.getX() > centerX ? pos.getX() + 1 : pos.getX();
+            centerZ = mob.getZ() > centerZ ? pos.getZ() + 1 : pos.getZ();
+        }
+        double halfWidth = mob.getBbWidth() / 2.0;
+        double floor = WalkNodeEvaluator.getFloorLevel(mob.level, pos);
+        double minY = floor + Math.min(mob.maxUpStep(), mob.getBbHeight() * 0.5);
+        AABB aabb = new AABB(centerX - halfWidth, minY, centerZ - halfWidth, centerX + halfWidth, floor + mob.getBbHeight(), centerZ + halfWidth);
+        return mob.level.noCollision(mob, aabb);
+    }
 
     // Based off of https://github.com/andyhall/voxel-aabb-sweep/blob/d3ef85b19c10e4c9d2395c186f9661b052c50dc7/index.js
     public static boolean isNoCollisionOnPath(Vec3 pathVec, Vec3 minBounds, Vec3 maxBounds, PathComputationType type, Mob mob, NodeEvaluator nodeEvaluator) {
@@ -124,6 +175,11 @@ public class NavUtil {
             if (below == BlockPathTypes.WATER || below == BlockPathTypes.LAVA || below == BlockPathTypes.OPEN) {
                 return true;
             }
+            //don't shortcut over one deep holes, the mob could drop into it and land on whatever is at the bottom
+            pos.set(x, minY - 1, z);
+            if (mob.level.getBlockState(pos).getCollisionShape(mob.level, pos).isEmpty()) {
+                return true;
+            }
             return in == BlockPathTypes.DAMAGE_FIRE || in == BlockPathTypes.DANGER_FIRE || in == BlockPathTypes.DAMAGE_OTHER;
         }
         return false;
@@ -150,7 +206,12 @@ public class NavUtil {
 
     public static boolean atElevationChange(Entity mob, Path path) {
         final int curr = path.getNextNodeIndex();
-        final int end = Math.min(path.getNodeCount(), curr + Mth.ceil(mob.getBbWidth() * 0.5F) + 1);
+        // Only look 2 nodes ahead regardless of mob size.
+        // Previously used ceil(getBbWidth() * 0.5) + 1 which for large mobs like
+        // diplodocus meant 4-5 nodes ahead. This caused elevation changes to be
+        // detected too early, requiring the mob to be within getBbWidth()*0.75
+        // horizontally before advancing this would eventually cause issues
+        final int end = Math.min(path.getNodeCount(), curr + 2);
         final int currY = path.getNode(curr).y;
         for (int i = curr + 1; i < end; i++) {
             if (path.getNode(i).y != currY) {

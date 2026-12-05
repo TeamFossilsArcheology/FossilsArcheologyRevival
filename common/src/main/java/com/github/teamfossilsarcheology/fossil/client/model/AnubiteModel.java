@@ -1,9 +1,11 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.monster.Anubite;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -13,7 +15,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 public class AnubiteModel extends EntityModel<Anubite> {
-    private final ModelPart model = createBodyLayer().bakeRoot();
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("anubite"), "main");
+    private final ModelPart model;
     private final ModelPart nose;
     private final ModelPart leftEar;
     private final ModelPart rightEar;
@@ -23,8 +26,8 @@ public class AnubiteModel extends EntityModel<Anubite> {
     private final ModelPart rightArm;
     private final ModelPart leftArm;
 
-    public AnubiteModel() {
-        super();
+    public AnubiteModel(ModelPart root) {
+        model = root;
         head = model.getChild("head");
         nose = model.getChild("nose");
         rightEar = model.getChild("right_ear");
@@ -54,13 +57,13 @@ public class AnubiteModel extends EntityModel<Anubite> {
                 .addBox(-2, 1, -2, 4, 13, 4), PartPose.offsetAndRotation(-2, 10, 0, 0, 0, Mth.DEG_TO_RAD));
         root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0, 15)
                 .addBox(-2, 1, -2, 4, 13, 4), PartPose.offsetAndRotation(2, 10, 0, 0, 0, -Mth.DEG_TO_RAD));
-        PartDefinition right_arm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 15).mirror()
+        PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(40, 15).mirror()
                 .addBox(-3, -2, -2, 4, 13, 4), PartPose.offsetAndRotation(-5, 0, 0, 0, 0, 2 * Mth.DEG_TO_RAD));
         root.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(40, 15).mirror()
                 .addBox(-1, -2, -2, 4, 13, 4), PartPose.offsetAndRotation(5, 0, 0, 0, 0, -2 * Mth.DEG_TO_RAD));
 
 
-        right_arm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(0, 16).mirror()
+        rightArm.addOrReplaceChild("sword", CubeListBuilder.create().texOffs(0, 16).mirror()
                 .addBox(0, -16, -16, 0, 16, 16), PartPose.offsetAndRotation(-1, 12, 5, 27 * Mth.DEG_TO_RAD, 0, 0));
 
 

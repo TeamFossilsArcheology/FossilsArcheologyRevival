@@ -1,0 +1,36 @@
+{
+  "ai": {
+    "activity": "DIURNAL",
+    "attacking": "BASIC",
+    "climbing": "NONE",
+    "moving": "WALK",
+    "response": "TERRITORIAL",
+    "taming": "FEEDING"
+  },
+  "attributes": {
+    "damageBase": 2.0,
+    "damageMax": 12.0,
+    "healthBase": 10.0,
+    "healthMax": 30.0,
+    "speedBase": 0.13,
+    "speedMax": 0.18,
+    "armorBase": 0.0,
+    "armorMax": 2.0,
+    "knockBackResistanceBase": 0.0,
+    "knockBackResistanceMax": 1.0
+  },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
+  "adultAgeDays": 10,
+  "teenAgeDays": 4,
+  "breaksBlocks": false,
+  "diet": "HERBIVORE",
+  "maxHunger": 75,
+  "maxPopulation": 10,
+  "eggScale": 0.9,
+  "scaleBase": 0.2,
+  "scaleMax": 0.85,
+  "orderItem": "minecraft:stick"
+}

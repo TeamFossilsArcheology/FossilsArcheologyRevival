@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/music_disc_discovery"
+    "layer0": "fossil:item/music/music_disc_discovery"
   }
 }

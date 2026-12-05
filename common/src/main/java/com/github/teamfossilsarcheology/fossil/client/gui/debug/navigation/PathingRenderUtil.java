@@ -39,6 +39,16 @@ public class PathingRenderUtil {
         poseStack.popPose();
     }
 
+    public static void renderLineBox(PoseStack poseStack, AABB box, float red, float green, float blue, float alpha) {
+        poseStack.pushPose();
+        Tesselator tesselator = Tesselator.getInstance();
+        BufferBuilder bufferBuilder = tesselator.getBuilder();
+        bufferBuilder.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
+        LevelRenderer.renderLineBox(poseStack, bufferBuilder, box, red, green, blue, alpha);
+        tesselator.end();
+        poseStack.popPose();
+    }
+
     public static void renderLine(PoseStack poseStack, Vec3 start, Vec3 end) {
         renderLine(poseStack, start.x, start.y, start.z, end.x, end.y, end.z, Color.WHITE);
     }

@@ -31,7 +31,7 @@ public class MammalCapProvider implements ICapabilitySerializable<CompoundTag> {
     }
 
     @Override
-    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, Direction Dist) {
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, Direction side) {
         return MAMMAL_CAPABILITY.orEmpty(cap, optional);
     }
 

@@ -44,7 +44,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
 
     @Override
     protected void updateControlFlags() {
-        boolean bl = !leapSystem.isLeaping() && !isSleeping();
+        boolean bl = !leapSystem.isLeaping() && !isSleeping() && !isVehicle();
         goalSelector.setControlFlag(Goal.Flag.MOVE, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.JUMP, bl && !sitSystem.isSitting());
         goalSelector.setControlFlag(Goal.Flag.LOOK, bl);
@@ -82,11 +82,9 @@ public abstract class PrehistoricLeaping extends Prehistoric {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
-        if (hurt && leapSystem.isAttackRiding() && getLastHurtByMob() != null && getLastHurtByMob() == getVehicle()) {
-            if (random.nextInt(2) == 0) {
-                getLeapSystem().stopAttackRiding();
-                stopRiding();
-            }
+        if (hurt && leapSystem.isAttackRiding() && getLastHurtByMob() != null && getLastHurtByMob() == getVehicle() && random.nextInt(2) == 0) {
+            getLeapSystem().stopAttackRiding();
+            stopRiding();
         }
         return hurt;
     }
@@ -138,7 +136,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::leapingPredicate);
-        registerEatingListeners(controller, effect -> {
+        registerGenericListeners(controller, effect -> {
             if ("land".equals(effect) && isOnGround()) {
                 BlockState below = level.getBlockState(BlockPos.containing(getX(), getY() - 0.2, getZ()));
                 if (below.getRenderShape() != RenderShape.INVISIBLE) {
@@ -156,6 +154,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
 
         var attackController = new PausableAnimationController<>(this, AnimationLogic.ATTACK_CTRL, 5, getAnimationLogic()::attackPredicate);
         registerControllerWithTriggers(controllerRegistrar, attackController);
+        registerEatController(controllerRegistrar);
     }
 
     class LeapMoveControl extends SmoothTurningMoveControl {

@@ -1,6 +1,5 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FleeBattleGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
@@ -29,8 +28,6 @@ import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.util.AirAndWaterRandomPos;
 import net.minecraft.world.entity.ai.util.HoverRandomPos;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -79,7 +76,8 @@ public class Arthropleura extends Prehistoric {
 
     @Override
     public void setCustomName(@Nullable Component name) {
-        if (name != null && Objects.equals(ChatFormatting.stripFormatting(name.getString()), "Bee")) {
+        boolean bee = name != null && Objects.equals(ChatFormatting.stripFormatting(name.getString()), "Bee");
+        if (bee && oldMoveControl == null) {
             entityData.set(IS_BEE, true);
             navigation.stop();
             setDeltaMovement(Vec3.ZERO);
@@ -100,12 +98,15 @@ public class Arthropleura extends Prehistoric {
             navigation = flyingPathNavigation;
             goalSelector.addGoal(3, temptGoal);
             goalSelector.addGoal(Util.WANDER - 1, wanderGoal);
-        } else if (Objects.equals(ChatFormatting.stripFormatting(getName().getString()), "Bee")) {
+        } else if (!bee && oldMoveControl != null) {
             navigation.stop();
             setDeltaMovement(Vec3.ZERO);
             entityData.set(IS_BEE, false);
             moveControl = oldMoveControl;
             lookControl = oldLookControl;
+            oldMoveControl = null;
+            oldLookControl = null;
+            setNoGravity(false);
             navigation = createNavigation(level);
             goalSelector.removeGoal(temptGoal);
             goalSelector.removeGoal(wanderGoal);
@@ -132,25 +133,6 @@ public class Arthropleura extends Prehistoric {
     }
 
     @Override
-    public void refreshTexturePath() {
-        if (!level.isClientSide) {
-            return;
-        }
-        StringBuilder builder = new StringBuilder();
-        builder.append("textures/entity/arthropleura/arthropleura");
-        if (isBaby()) builder.append("_baby");
-        if (!hasTeenTexture() && isTeen() || isAdult()) {
-            if (getGender() == Gender.MALE) {
-                builder.append("_male");
-            } else {
-                builder.append("_female");
-            }
-        }
-        builder.append(".png");
-        textureLocation = FossilMod.location(builder.toString());
-    }
-
-    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.ARTHROPLEURA;
     }
@@ -158,11 +140,6 @@ public class Arthropleura extends Prehistoric {
     @Override
     public @NotNull MobType getMobType() {
         return MobType.ARTHROPOD;
-    }
-
-    @Override
-    public Item getOrderItem() {
-        return Items.BONE;
     }
 
     @Override

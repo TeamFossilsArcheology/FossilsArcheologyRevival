@@ -1,0 +1,7 @@
+{
+  "type": "fossil:culture_vat",
+  "input": {
+    "item": "fossil:beluga_sturgeon_dna"
+  },
+  "result": "fossil:egg_item_beluga_sturgeon"
+}

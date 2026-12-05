@@ -7,15 +7,8 @@
         0.46
       ]
     },
-    "animation.megaloceros.drink": {
-      "animation_length": 4
-    },
     "animation.megaloceros.eat": {
       "animation_length": 3
-    },
-    "animation.megaloceros.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.megaloceros.idle_1_80": {
       "loop": true,
@@ -41,9 +34,6 @@
       "loop": true,
       "animation_length": 10
     },
-    "animation.megaloceros.speak": {
-      "animation_length": 1.5
-    },
     "animation.megaloceros.swim": {
       "loop": true,
       "animation_length": 4
@@ -52,6 +42,5 @@
       "loop": true,
       "animation_length": 1.9
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

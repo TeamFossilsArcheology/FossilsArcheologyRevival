@@ -2,41 +2,41 @@
 	"elements": [
 		{
 			"name": "head",
-			"pos": [0.1, 1.05, 20.35],
-			"width": 13.6,
-			"height": 7,
+			"pos": [0, 2, 25],
+			"width": 16,
+			"height": 10,
 			"ref": "head_hitbox"
 		},
 		{
-			"name": "body",
-			"pos": [0, -1, 5],
-			"width": 15.2,
-			"height": 10.8,
-			"ref": "body_hitbox"
+			"name": "upperBody_cube",
+			"pos": [0, -2, 7],
+			"width": 16,
+			"height": 16,
+			"ref": "upperBody_cube_hitbox"
 		},
 		{
-			"name": "body2",
-			"pos": [0, -0.6, -10.6],
-			"width": 15.2,
-			"height": 10,
-			"ref": "body2_hitbox"
+			"name": "lowerBody_cube",
+			"pos": [0, 0, -8],
+			"width": 14,
+			"height": 13,
+			"ref": "lowerBody_cube_hitbox"
 		},
 		{
-			"name": "tail",
-			"pos": [0, 1.4, -25.1],
-			"width": 12.2,
-			"height": 7,
-			"ref": "tail_hitbox"
+			"name": "tail1",
+			"pos": [0, 0, -22],
+			"width": 14,
+			"height": 12,
+			"ref": "tail1_hitbox"
 		},
 		{
 			"name": "rider_pos",
-			"pos": [0, 9, 5],
+			"pos": [0, 13, 3],
 			"ref": "rider_pos",
 			"is_anchor": true
 		},
 		{
 			"name": "grab_pos",
-			"pos": [0, 4, 26],
+			"pos": [0, 8.1, 28.9],
 			"ref": "grab_pos",
 			"is_anchor": true
 		}

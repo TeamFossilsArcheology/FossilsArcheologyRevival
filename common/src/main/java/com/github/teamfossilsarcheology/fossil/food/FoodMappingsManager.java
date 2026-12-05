@@ -5,7 +5,6 @@ import com.github.teamfossilsarcheology.fossil.client.ResourceLoader;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncFoodMappingsMessage;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
-import com.google.common.collect.Sets;
 import com.google.gson.*;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
@@ -21,6 +20,7 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
@@ -35,19 +35,39 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapPair> {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     public static final FoodMappingsManager INSTANCE = new FoodMappingsManager();
+    public static final String BLOCKS = "blocks";
+    public static final String ITEMS = "items";
+    public static final String ENTITIES = "entities";
+    public static final String BLOCK = "block";
+    public static final String ITEM = "item";
+    public static final String ENTITY = "entity";
+    public static final String TAG = "tag";
+    public static final String VALUE = "value";
     private Map<FoodType, Map<TagKey<Block>, Integer>> blockTags = ImmutableMap.of();
     private Map<FoodType, Map<TagKey<Item>, Integer>> itemTags = ImmutableMap.of();
     private Map<FoodType, Set<TagKey<EntityType<?>>>> entityTags = ImmutableMap.of();
+
+    //Maps with tag entries
     private Map<FoodType, Map<Block, Integer>> blockValues = ImmutableMap.of();
     private Map<FoodType, Map<Item, Integer>> itemValues = ImmutableMap.of();
     private Map<FoodType, Map<EntityType<?>, Integer>> entityValues = ImmutableMap.of();
     private Map<Diet, TreeSet<ItemLike>> items;
     private Set<EntityType<?>> entities = ImmutableSet.of();
+
+    //Maps without tag entries
+    private Map<FoodType, Map<Block, Integer>> rawBlockValues = ImmutableMap.of();
+    private Map<FoodType, Map<Item, Integer>> rawItemValues = ImmutableMap.of();
+    private Map<FoodType, Map<EntityType<?>, Integer>> rawEntityValues = ImmutableMap.of();
+    private Set<EntityType<?>> rawEntities = ImmutableSet.of();
+
     private final List<Consumer<FoodMappingsManager>> listeners = new ArrayList<>();
+    /** Tags are loaded lazily */
+    private boolean tagsLoaded;
 
     public FoodMappingsManager() {
         super(PackType.SERVER_DATA, "food", "json");
@@ -63,9 +83,9 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         ImmutableMap.Builder<FoodType, Map<EntityType<?>, Integer>> entityBuilder = new ImmutableMap.Builder<>();
         ImmutableSet.Builder<EntityType<?>> setBuilder = new ImmutableSet.Builder<>();
         for (FoodType type : FoodType.values()) {
-            Map<TagKey<Block>, Integer> blockTags = new Object2IntOpenHashMap<>();
-            Map<TagKey<Item>, Integer> itemTags = new Object2IntOpenHashMap<>();
-            Set<TagKey<EntityType<?>>> entityTags = new ObjectOpenHashSet<>();
+            Map<TagKey<Block>, Integer> innerBlockTags = new Object2IntOpenHashMap<>();
+            Map<TagKey<Item>, Integer> innerItemTags = new Object2IntOpenHashMap<>();
+            Set<TagKey<EntityType<?>>> innerEntityTags = new ObjectOpenHashSet<>();
             Map<Block, Integer> innerBlockBuilder = new Object2IntOpenHashMap<>();
             Map<Item, Integer> innerItemBuilder = new Object2IntOpenHashMap<>();
             Map<EntityType<?>, Integer> innerEntityBuilder = new Object2IntOpenHashMap<>();
@@ -73,83 +93,98 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
             for (Map.Entry<ResourceLocation, Resource> fileEntry : listResources(resourceManager, type.name().toLowerCase() + ".json").entrySet()) {
                 try (InputStream inputStream = fileEntry.getValue().open(); BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
                     JsonElement jsonElement = GsonHelper.fromJson(GSON, reader, JsonElement.class);
-                    JsonObject root = jsonElement.getAsJsonObject();
-                    if (root.has("blocks")) {
-                        JsonArray entries = root.get("blocks").getAsJsonArray();
-                        for (JsonElement entry : entries) {
-                            JsonObject object = entry.getAsJsonObject();
-                            if (object.has("block")) {
-                                BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(object.get("block").getAsString())).ifPresent(block -> {
-                                    if (object.has("value")) {
-                                        innerBlockBuilder.put(block, object.get("value").getAsInt());
-                                    } else {
-                                        innerBlockBuilder.put(block, type.fallback());
-                                    }
-                                });
-                            } else if (object.has("tag")) {
-                                if (object.has("value")) {
-                                    blockTags.put(TagKey.create(Registries.BLOCK, new ResourceLocation(object.get("tag").getAsString())), object.get("value").getAsInt());
-                                } else {
-                                    blockTags.put(TagKey.create(Registries.BLOCK, new ResourceLocation(object.get("tag").getAsString())), -1);
-                                }
-                            }
-                        }
+                    if (jsonElement != null) {
+                        JsonObject root = jsonElement.getAsJsonObject();
+                        loadBlocks(root, innerBlockBuilder, innerBlockTags, type);
+                        loadItems(root, innerItemBuilder, innerItemTags, type);
+                        loadEntities(root, innerEntityBuilder, innerEntityTags, setBuilder);
                     }
-                    if (root.has("items")) {
-                        JsonArray entries = root.get("items").getAsJsonArray();
-                        for (JsonElement entry : entries) {
-                            JsonObject object = entry.getAsJsonObject();
-                            if (object.has("item")) {
-                                BuiltInRegistries.ITEM.getOptional(new ResourceLocation(object.get("item").getAsString())).ifPresent(item -> {
-                                    if (object.has("value")) {
-                                        innerItemBuilder.put(item, object.get("value").getAsInt());
-                                    } else if (item.getFoodProperties() != null) {
-                                        innerItemBuilder.put(item, item.getFoodProperties().getNutrition() * type.multiplier());
-                                    } else {
-                                        innerItemBuilder.put(item, type.fallback());
-                                    }
-                                });
-                            } else if (object.has("tag")) {
-                                if (object.has("value")) {
-                                    itemTags.put(TagKey.create(Registries.ITEM, new ResourceLocation(object.get("tag").getAsString())), object.get("value").getAsInt());
-                                } else {
-                                    itemTags.put(TagKey.create(Registries.ITEM, new ResourceLocation(object.get("tag").getAsString())), -1);
-                                }
-                            }
-                        }
-                    }
-                    if (root.has("entities")) {
-                        JsonArray entries = root.get("entities").getAsJsonArray();
-                        for (JsonElement entry : entries) {
-                            JsonObject object = entry.getAsJsonObject();
-                            if (object.has("entity")) {
-                                BuiltInRegistries.ENTITY_TYPE.getOptional(new ResourceLocation(object.get("entity").getAsString())).ifPresent(entityType -> {
-                                    setBuilder.add(entityType);
-                                    if (object.has("value")) {
-                                        innerEntityBuilder.put(entityType, object.get("value").getAsInt());
-                                    } else {
-                                        //0 means that the value will be calculated at run time
-                                        innerEntityBuilder.put(entityType, 0);
-                                    }
-                                });
-                            } else if (object.has("tag")) {
-                                entityTags.add(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(object.get("tag").getAsString())));
-                            }
-                        }
-                    }
+
                 } catch (IOException e) {
                     FossilMod.LOGGER.error("Failed to load food values in {}: {}", fileEntry.getKey(), e);
                     throw new RuntimeException(e);
                 }
             }
-            blockTagsBuilder.put(type, blockTags);
-            itemTagsBuilder.put(type, itemTags);
-            entityTagsBuilder.put(type, entityTags);
+            blockTagsBuilder.put(type, innerBlockTags);
+            itemTagsBuilder.put(type, innerItemTags);
+            entityTagsBuilder.put(type, innerEntityTags);
             blockBuilder.put(type, innerBlockBuilder);
             itemBuilder.put(type, innerItemBuilder);
             entityBuilder.put(type, innerEntityBuilder);
         }
         return new MapPair(blockBuilder.build(), itemBuilder.build(), entityBuilder.build(), setBuilder.build(), blockTagsBuilder.build(), itemTagsBuilder.build(), entityTagsBuilder.build());
+    }
+
+    private void loadBlocks(JsonObject root, Map<Block, Integer> innerBuilder, Map<TagKey<Block>, Integer> tags, FoodType type) {
+        if (root.has(BLOCKS)) {
+            JsonArray entries = root.get(BLOCKS).getAsJsonArray();
+            for (JsonElement entry : entries) {
+                JsonObject object = entry.getAsJsonObject();
+                if (object.has(BLOCK)) {
+                    BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(object.get(BLOCK).getAsString())).ifPresent(block -> {
+                        if (object.has(VALUE)) {
+                            innerBuilder.put(block, object.get(VALUE).getAsInt());
+                        } else {
+                            innerBuilder.put(block, type.fallback());
+                        }
+                    });
+                } else if (object.has(TAG)) {
+                    if (object.has(VALUE)) {
+                        tags.put(TagKey.create(Registries.BLOCK, new ResourceLocation(object.get(TAG).getAsString())), object.get(VALUE).getAsInt());
+                    } else {
+                        tags.put(TagKey.create(Registries.BLOCK, new ResourceLocation(object.get(TAG).getAsString())), -1);
+                    }
+                }
+            }
+        }
+    }
+
+    private void loadItems(JsonObject root, Map<Item, Integer> innerBuilder, Map<TagKey<Item>, Integer> tags, FoodType type) {
+        if (root.has(ITEMS)) {
+            JsonArray entries = root.get(ITEMS).getAsJsonArray();
+            for (JsonElement entry : entries) {
+                JsonObject object = entry.getAsJsonObject();
+                if (object.has(ITEM)) {
+                    BuiltInRegistries.ITEM.getOptional(new ResourceLocation(object.get(ITEM).getAsString())).ifPresent(item -> {
+                        if (object.has(VALUE)) {
+                            innerBuilder.put(item, object.get(VALUE).getAsInt());
+                        } else if (item.getFoodProperties() != null) {
+                            innerBuilder.put(item, item.getFoodProperties().getNutrition() * type.multiplier());
+                        } else {
+                            innerBuilder.put(item, type.fallback());
+                        }
+                    });
+                } else if (object.has(TAG)) {
+                    if (object.has(VALUE)) {
+                        tags.put(TagKey.create(Registries.ITEM, new ResourceLocation(object.get(TAG).getAsString())), object.get(VALUE).getAsInt());
+                    } else {
+                        tags.put(TagKey.create(Registries.ITEM, new ResourceLocation(object.get(TAG).getAsString())), -1);
+                    }
+                }
+            }
+        }
+    }
+
+    private void loadEntities(JsonObject root, Map<EntityType<?>, Integer> innerBuilder, Set<TagKey<EntityType<?>>> tags, ImmutableSet.Builder<EntityType<?>> setBuilder) {
+        if (root.has(ENTITIES)) {
+            JsonArray entries = root.get(ENTITIES).getAsJsonArray();
+            for (JsonElement entry : entries) {
+                JsonObject object = entry.getAsJsonObject();
+                if (object.has(ENTITY)) {
+                    BuiltInRegistries.ENTITY_TYPE.getOptional(new ResourceLocation(object.get(ENTITY).getAsString())).ifPresent(entityType -> {
+                        setBuilder.add(entityType);
+                        if (object.has(VALUE)) {
+                            innerBuilder.put(entityType, object.get(VALUE).getAsInt());
+                        } else {
+                            //0 means that the value will be calculated at run time
+                            innerBuilder.put(entityType, 0);
+                        }
+                    });
+                } else if (object.has(TAG)) {
+                    tags.add(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation(object.get(TAG).getAsString())));
+                }
+            }
+        }
     }
 
     @Override
@@ -158,9 +193,14 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         itemValues = mapPair.items;
         entityValues = mapPair.entities;
         entities = mapPair.allEntities;
+        rawBlockValues = blockValues;
+        rawItemValues = itemValues;
+        rawEntityValues = entityValues;
+        rawEntities = entities;
         blockTags = mapPair.blockTags;
         itemTags = mapPair.itemTags;
         entityTags = mapPair.entityTags;
+        tagsLoaded = false;
         FossilMod.LOGGER.info("Loaded food values: (blocks: {}) (items: {}) (entities: {}, {}) (Tags: {}, {}, {})",
                 blockValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
                 itemValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
@@ -188,6 +228,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         this.itemValues = itemValues;
         this.entityValues = entityValues;
         this.entities = entities;
+        tagsLoaded = true;
         generateCache();
     }
 
@@ -201,22 +242,32 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         });
         Supplier<TreeSet<ItemLike>> set = () -> new TreeSet<>(byId);
         items = Arrays.stream(Diet.values()).collect(Collectors.toMap(Function.identity(), diet -> diet.flags().stream()
-                .flatMap(type -> Sets.union(itemValues.get(type).keySet(), blockValues.get(type).keySet()).stream()).collect(Collectors.toCollection(set))));
+                .flatMap(type ->
+                        Stream.concat(
+                                itemValues.get(type).keySet().stream(),
+                                blockValues.get(type).keySet().stream().filter(block -> block.asItem() != Items.AIR)//Blocks without BlockItem
+                        )
+                )
+                .collect(Collectors.toCollection(set))));
     }
 
     public Map<Block, Integer> getBlockValues(FoodType type) {
+        ensureTagsLoaded();
         return blockValues.get(type);
     }
 
     public Map<Item, Integer> getItemValues(FoodType type) {
+        ensureTagsLoaded();
         return itemValues.get(type);
     }
 
     public Map<EntityType<?>, Integer> getEntityValues(FoodType type) {
+        ensureTagsLoaded();
         return entityValues.get(type);
     }
 
     public boolean hasEntityEntry(EntityType<?> entityType) {
+        ensureTagsLoaded();
         return entities.contains(entityType);
     }
 
@@ -233,6 +284,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
     }
 
     public Map<Diet, TreeSet<ItemLike>> getItemCache() {
+        ensureTagsLoaded();
         if (items == null) {
             generateCache();
         }
@@ -287,42 +339,51 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         addItem(FoodType.PLANT, item, food);
     }
 
+    private void ensureTagsLoaded() {
+        if (!tagsLoaded && !rawBlockValues.isEmpty()) {
+            loadTags();
+        }
+    }
+
     /**
      * Load items from tags. Tags have lower priority than direct references
      */
     private void loadTags() {
+        tagsLoaded = true;
         ImmutableMap.Builder<FoodType, Map<Block, Integer>> blockBuilder = new ImmutableMap.Builder<>();
         ImmutableMap.Builder<FoodType, Map<Item, Integer>> itemBuilder = new ImmutableMap.Builder<>();
         ImmutableMap.Builder<FoodType, Map<EntityType<?>, Integer>> entityBuilder = new ImmutableMap.Builder<>();
         ImmutableSet.Builder<EntityType<?>> setBuilder = new ImmutableSet.Builder<>();
-        setBuilder.addAll(entities);
+        setBuilder.addAll(rawEntities);
         for (FoodType type : FoodType.values()) {
             Map<Block, Integer> innerBlockBuilder = new Object2IntOpenHashMap<>();
             Map<Item, Integer> innerItemBuilder = new Object2IntOpenHashMap<>();
             Map<EntityType<?>, Integer> innerEntityBuilder = new Object2IntOpenHashMap<>();
-            innerBlockBuilder.putAll(blockValues.get(type));
-            innerItemBuilder.putAll(itemValues.get(type));
-            innerEntityBuilder.putAll(entityValues.get(type));
+            innerBlockBuilder.putAll(rawBlockValues.get(type));
+            innerItemBuilder.putAll(rawItemValues.get(type));
+            innerEntityBuilder.putAll(rawEntityValues.get(type));
             for (Map.Entry<TagKey<Block>, Integer> entry : blockTags.get(type).entrySet()) {
                 for (Holder<Block> itemHolder : BuiltInRegistries.BLOCK.getTagOrEmpty(entry.getKey())) {
                     Block block = itemHolder.value();
                     if (entry.getValue() != -1) {
-                        innerBlockBuilder.put(block, entry.getValue());
+                        innerBlockBuilder.putIfAbsent(block, entry.getValue());
                     } else {
-                        innerBlockBuilder.put(block, type.fallback());
+                        innerBlockBuilder.putIfAbsent(block, type.fallback());
                     }
                 }
             }
             for (Map.Entry<TagKey<Item>, Integer> entry : itemTags.get(type).entrySet()) {
                 for (Holder<Item> itemHolder : BuiltInRegistries.ITEM.getTagOrEmpty(entry.getKey())) {
                     Item item = itemHolder.value();
-                    if (item.getFoodProperties() != null) {
-                        innerItemBuilder.put(item, item.getFoodProperties().getNutrition() * type.multiplier());
-                    } else if (entry.getValue() != -1) {
-                        innerItemBuilder.put(item, entry.getValue());
+                    int value;
+                    if (entry.getValue() != -1) {
+                        value = entry.getValue();
+                    } else if (item.getFoodProperties() != null) {
+                        value = item.getFoodProperties().getNutrition() * type.multiplier();
                     } else {
-                        innerItemBuilder.put(item, type.fallback());
+                        value = type.fallback();
                     }
+                    innerItemBuilder.putIfAbsent(item, value);
                 }
             }
             for (TagKey<EntityType<?>> tagKey : entityTags.get(type)) {
@@ -330,7 +391,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
                     EntityType<?> entityType = entityHolder.value();
                     setBuilder.add(entityType);
                     //0 means that the value will be calculated at run time
-                    innerEntityBuilder.put(entityType, 0);
+                    innerEntityBuilder.putIfAbsent(entityType, 0);
                 }
             }
             blockBuilder.put(type, innerBlockBuilder);

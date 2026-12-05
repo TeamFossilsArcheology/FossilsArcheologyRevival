@@ -11,7 +11,7 @@
     "damageBase": 1.0,
     "damageMax": 8.0,
     "healthBase": 10.0,
-    "healthMax": 36.0,
+    "healthMax": 38.0,
     "speedBase": 0.2,
     "speedMax": 0.25,
     "armorBase": 0.0,
@@ -19,13 +19,17 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.75
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 8,
   "teenAgeDays": 4,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "CARNIVORE",
   "maxHunger": 75,
   "maxPopulation": 3,
   "scaleBase": 0.2,
-  "scaleMax": 0.7
+  "scaleMax": 0.7,
+  "orderItem": "minecraft:bone"
 }

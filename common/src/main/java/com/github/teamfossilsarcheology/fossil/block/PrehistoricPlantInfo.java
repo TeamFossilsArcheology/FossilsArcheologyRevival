@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.block;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.CrataegusBushBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.EphedraBushBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VacciniumBushBlock;
+import com.github.teamfossilsarcheology.fossil.item.BerryItem;
 import com.github.teamfossilsarcheology.fossil.item.FlowerSeedsItem;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.item.ModTabs;
@@ -45,7 +46,7 @@ public enum PrehistoricPlantInfo {
     ZAMITES(Size.DOUBLE, Block.box(3, 0, 3, 13, 32, 13));
 
     private static List<PrehistoricPlantInfo> seedsCache;
-    private final Size size;
+    public final Size size;
     private final String resourceName;
     private final VoxelShape shape;
     private PrehistoricPlantInfo tallPlant;
@@ -83,15 +84,15 @@ public enum PrehistoricPlantInfo {
         for (PrehistoricPlantInfo info : PrehistoricPlantInfo.values()) {
             if (info == CRATAEGUS) {
                 info.plantBlock = ModBlocks.registerBlock(info.resourceName, () -> new CrataegusBushBlock(info));
-                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new Item(new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
+                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new BerryItem(info.plantBlock.get(), new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
                 info.registerPlantSeed(info.resourceName);
             } else if (info == EPHEDRA) {
                 info.plantBlock = ModBlocks.registerBlock(info.resourceName, () -> new EphedraBushBlock(info.shape, info));
-                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new Item(new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
+                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new BerryItem(info.plantBlock.get(), new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
                 info.registerPlantSeed(info.resourceName);
             } else if (info == VACCINIUM) {
                 info.plantBlock = ModBlocks.registerBlock(info.resourceName, () -> new VacciniumBushBlock(info.shape, info));
-                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new Item(new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
+                info.berryItem = ModItems.ITEMS.register("berry_" + info.resourceName, () -> new BerryItem(info.plantBlock.get(), new Item.Properties().arch$tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.SWEET_BERRIES)));
                 info.registerPlantSeed(info.resourceName);
             } else if (info.size == Size.SINGLE) {
                 info.plantBlock = ModBlocks.registerShortFlower(info.resourceName, info.shape);
@@ -132,12 +133,20 @@ public enum PrehistoricPlantInfo {
         return plantBlock.get();
     }
 
+    public RegistrySupplier<? extends BushBlock> getPlantBlockSupplier() {
+        return plantBlock;
+    }
+
     public Item getFossilizedPlantSeedItem() {
         return fossilizedPlantSeedItem.get();
     }
 
     public FlowerSeedsItem getPlantSeedItem() {
         return plantSeedItem.get();
+    }
+
+    public RegistrySupplier<FlowerSeedsItem> getPlantSeedItemSupplier() {
+        return plantSeedItem;
     }
 
     public int berryAge() {
@@ -152,7 +161,7 @@ public enum PrehistoricPlantInfo {
         return berryItem;
     }
 
-    enum Size {
+    public enum Size {
         SINGLE, DOUBLE, SINGLE_GROWABLE, DOUBLE_GROWABLE, FOUR, SINGLE_BERRY, DOUBLE_BERRY
     }
 }

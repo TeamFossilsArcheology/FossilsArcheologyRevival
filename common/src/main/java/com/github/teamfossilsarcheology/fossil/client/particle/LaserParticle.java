@@ -2,9 +2,7 @@ package com.github.teamfossilsarcheology.fossil.client.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.SimpleParticleType;
-import org.jetbrains.annotations.Nullable;
 
 public class LaserParticle extends TextureSheetParticle {
     protected LaserParticle(ClientLevel level, double x, double y, double z) {

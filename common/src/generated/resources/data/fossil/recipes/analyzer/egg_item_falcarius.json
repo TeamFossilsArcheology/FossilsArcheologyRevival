@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_falcarius"
+  },
+  "outputs": [
+    {
+      "item": "fossil:falcarius_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_arthropleura"
+  },
+  "outputs": [
+    {
+      "item": "fossil:arthropleura_dna",
+      "weight": 100.0
+    }
+  ]
+}

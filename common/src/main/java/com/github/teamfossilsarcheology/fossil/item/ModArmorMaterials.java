@@ -26,7 +26,13 @@ public enum ModArmorMaterials implements ArmorMaterial {
         enumMap.put(ArmorItem.Type.LEGGINGS, 7);
         enumMap.put(ArmorItem.Type.CHESTPLATE, 6);
         enumMap.put(ArmorItem.Type.HELMET, 2);
-    }), 15, SoundEvents.ARMOR_EQUIP_CHAIN, 0, 0, () -> Ingredient.of(Items.BONE));
+    }), 15, SoundEvents.ARMOR_EQUIP_CHAIN, 0, 0, () -> Ingredient.of(Items.BONE)),
+    SCARAB("scarab", 35, Util.make(new EnumMap<>(ArmorItem.Type.class), enumMap -> {
+        enumMap.put(ArmorItem.Type.BOOTS, 3);
+        enumMap.put(ArmorItem.Type.LEGGINGS, 6);
+        enumMap.put(ArmorItem.Type.CHESTPLATE, 8);
+        enumMap.put(ArmorItem.Type.HELMET, 3);
+    }), 30, SoundEvents.ARMOR_EQUIP_DIAMOND, 1.5f, 0.0f, () -> Ingredient.of(ModItems.SCARAB_GEM.get()));
 
     private static final EnumMap<ArmorItem.Type, Integer> HEALTH_FUNCTION_FOR_TYPE = Util.make(new EnumMap<>(ArmorItem.Type.class), enumMap -> {
         enumMap.put(ArmorItem.Type.BOOTS, 13);

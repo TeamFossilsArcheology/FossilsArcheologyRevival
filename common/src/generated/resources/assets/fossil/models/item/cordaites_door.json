@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/cordaites_door"
+    "layer0": "fossil:item/wood/cordaites_door"
   }
 }

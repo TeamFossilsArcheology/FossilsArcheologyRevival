@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "fossil:block/fossil_tuff"
+    "all": "fossil:block/paleontology/fossil_tuff"
   }
 }

@@ -5,14 +5,14 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -36,13 +36,13 @@ public class Mosasaurus extends PrehistoricSwimming {
     }
 
     @Override
-    public PrehistoricEntityInfo info() {
-        return PrehistoricEntityInfo.MOSASAURUS;
+    public float getSleepEyeHeightFactor() {
+        return 0.3f;
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
+    public PrehistoricEntityInfo info() {
+        return PrehistoricEntityInfo.MOSASAURUS;
     }
 
     @Override
@@ -53,6 +53,11 @@ public class Mosasaurus extends PrehistoricSwimming {
     @Override
     public @NotNull AnimationInfo nextGrabbingAnimation() {
         return getAllAnimations().get(GRAB);
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.75f;
     }
 
     @Nullable

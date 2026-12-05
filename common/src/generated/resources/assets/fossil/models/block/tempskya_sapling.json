@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "fossil:block/tempskya_sapling"
+    "cross": "fossil:block/wood/tempskya_sapling"
   }
 }

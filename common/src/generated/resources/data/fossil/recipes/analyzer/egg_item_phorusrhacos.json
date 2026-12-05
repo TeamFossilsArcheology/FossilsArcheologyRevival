@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_phorusrhacos"
+  },
+  "outputs": [
+    {
+      "item": "fossil:phorusrhacos_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -7,21 +7,11 @@
         0.58
       ]
     },
-    "animation.ornitholestes.display": {
-      "animation_length": 2.4583
-    },
-    "animation.ornitholestes.call": {
-      "animation_length": 1.2083
-    },
     "animation.ornitholestes.drink": {
       "animation_length": 3
     },
     "animation.ornitholestes.eat": {
       "animation_length": 3
-    },
-    "animation.ornitholestes.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.ornitholestes.idle": {
       "loop": true,
@@ -47,6 +37,5 @@
       "loop": true,
       "animation_length": 1.4167
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

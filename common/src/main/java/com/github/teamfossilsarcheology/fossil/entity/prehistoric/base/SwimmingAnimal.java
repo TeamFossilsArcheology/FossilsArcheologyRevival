@@ -25,7 +25,9 @@ public interface SwimmingAnimal {
         return false;
     }
 
-    default void startGrabAttack(Entity target) {}
+    default boolean startGrabAttack(Entity target) {
+        return false;
+    }
 
     default void stopGrabAttack(Entity target) {}
 }

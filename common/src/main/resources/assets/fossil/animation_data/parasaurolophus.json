@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.parasaurolophus.run": {
+      "blocks_per_second": 4.0
+    },
+    "animation.parasaurolophus.walk": {
+      "blocks_per_second": 0.8
+    }
+  }
+}

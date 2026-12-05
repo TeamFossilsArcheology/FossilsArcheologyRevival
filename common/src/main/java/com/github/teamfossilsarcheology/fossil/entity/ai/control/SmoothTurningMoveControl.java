@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SmoothTurningMoveControl extends MoveControl {
+    protected float yawVelocity;
 
     public SmoothTurningMoveControl(Prehistoric prehistoric) {
         super(prehistoric);
@@ -27,21 +28,24 @@ public class SmoothTurningMoveControl extends MoveControl {
             double horizontalDist = x * x + z * z;
             double dist = horizontalDist + y * y;
             if (dist < 2.500000277905201E-7) {
+                yawVelocity = 0;
                 mob.setZza(0);
                 return;
             }
-            float turnMod = 1;
+            double speed = speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            float velocityMod = 1;
             if (horizontalDist > 0.12) {
                 //Prevents spinning if mob overshoots the wanted position
                 float newYRot = Util.yawToYRot(Mth.atan2(z, x) * Mth.RAD_TO_DEG);
-                float maxTurn = ((Prehistoric) mob).getMaxTurnDistancePerTick();
-                //Turn of 180 becomes 180-maxTurn to speed up smaller mobs
-                float turnDiff = Math.max(0, Mth.degreesDifferenceAbs(mob.getYRot(), newYRot) - maxTurn);
-                //Slow down mob while turning
-                turnMod = Mth.lerp(turnDiff / 180f, 1, 0.1f);
-                mob.setYRot(rotlerp(mob.getYRot(), newYRot, maxTurn));
+                velocityMod = turnTowards(newYRot, Math.sqrt(horizontalDist), speed);
+                if (!mob.getLookControl().isLookingAtTarget()) {
+                    mob.getLookControl().setLookAt(wantedX, wantedY + mob.getEyeHeight(), wantedZ);
+                }
+            } else {
+                yawVelocity = 0;
             }
-            mob.setSpeed((float) (turnMod * speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
+            //Mob velocity scales with speed squared (see Util#attributeToSpeed)
+            mob.setSpeed((float) (Math.sqrt(velocityMod) * speed));
             if (mob.isInWater()) {
                 mob.setSpeed(mob.getSpeed() * 2);
             }
@@ -71,12 +75,42 @@ public class SmoothTurningMoveControl extends MoveControl {
                 operation = Operation.JUMPING;
             }
         } else if (operation == Operation.JUMPING) {
+            yawVelocity = 0;
             mob.setSpeed((float) (speedModifier * mob.getAttributeValue(Attributes.MOVEMENT_SPEED)));
             if (mob.isOnGround()) {
                 operation = Operation.WAIT;
             }
         } else {
+            yawVelocity = 0;
             super.tick();
         }
+    }
+
+    private float turnTowards(float targetYRot, double distance, double speed) {
+        float maxTurn = ((Prehistoric) mob).getMaxTurnDistancePerTick();
+        float diff = Mth.degreesDifference(mob.getYRot(), targetYRot);
+        float absDiff = Math.abs(diff);
+        float acceleration = maxTurn * 0.25f;
+        //Highest turn speed from which the mob can still slow down before overshooting the target rotation
+        float limit = Mth.sqrt(2 * acceleration * absDiff);
+        float desiredVelocity = Math.copySign(Math.min(maxTurn, limit), diff);
+        yawVelocity = Mth.approach(yawVelocity, desiredVelocity, acceleration);
+        if (Math.abs(yawVelocity) > absDiff && Math.signum(yawVelocity) == Math.signum(diff)) {
+            yawVelocity = diff;
+        }
+        mob.setYRot(Mth.wrapDegrees(mob.getYRot() + yawVelocity));
+
+        if (absDiff < 1) {
+            return 1;
+        }
+        //Goal: Find the arc that moves the mob from its current direction to the target and how fast can it move while following it
+
+        double arcRadius = distance / (2 * Math.sin(Math.min(absDiff, 90) * Mth.DEG_TO_RAD));
+        double maxVelocity = maxTurn * Mth.DEG_TO_RAD * arcRadius;
+        double velocity = Util.attributeToSpeed(speed) / 20;
+        if (velocity <= 0) {
+            return 1;
+        }
+        return (float) Mth.clamp(maxVelocity / velocity, 0.05f, 1);
     }
 }

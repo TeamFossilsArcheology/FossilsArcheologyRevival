@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/scarab_gem"
+    "layer0": "fossil:item/paleontology/scarab_gem"
   }
 }

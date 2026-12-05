@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_mosasaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:mosasaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

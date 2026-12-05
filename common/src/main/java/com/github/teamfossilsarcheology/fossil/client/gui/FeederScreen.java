@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.gui;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.block.entity.FeederBlockEntity;
 import com.github.teamfossilsarcheology.fossil.inventory.FeederMenu;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -40,11 +41,11 @@ public class FeederScreen extends AbstractContainerScreen<FeederMenu> {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         blit(poseStack, x, y, 0, 0, imageWidth, imageHeight);
-        int scaledMeat = menu.getMeat() * BAR_HEIGHT / 10000;
+        int scaledMeat = menu.getMeat() * BAR_HEIGHT / FeederBlockEntity.MAX_FOOD_STORED;
         blit(poseStack, x + 73, y + 55 - scaledMeat, imageWidth, BAR_HEIGHT - scaledMeat, BAR_WIDTH, scaledMeat);
-        int scaledVeg = menu.getVeg() * BAR_HEIGHT / 10000;
+        int scaledVeg = menu.getVeg() * BAR_HEIGHT / FeederBlockEntity.MAX_FOOD_STORED;
         blit(poseStack, x + 116, y + 55 - scaledVeg, 176, BAR_HEIGHT - scaledVeg, BAR_WIDTH, scaledVeg);
-        int scaledFish = menu.getFish() * BAR_HEIGHT / 10000;
+        int scaledFish = menu.getFish() * BAR_HEIGHT / FeederBlockEntity.MAX_FOOD_STORED;
         blit(poseStack, x + 158, y + 55 - scaledFish, 176, BAR_HEIGHT - scaledFish, BAR_WIDTH, scaledFish);
     }
 }

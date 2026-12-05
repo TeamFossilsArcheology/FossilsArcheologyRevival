@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[${forge_loader_version_range},)"
+loaderVersion = "[${forge_loader_min},)"
 
 license = "${mod_license}"
 issueTrackerURL = "https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/issues"
@@ -18,7 +18,7 @@ description = "${mod_description}"
 [[dependencies.${mod_id}]]
 modId = "forge"
 mandatory = true
-versionRange = "[${forge_version_range},)"
+versionRange = "[${forge_min},)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -32,55 +32,48 @@ side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "architectury"
 mandatory = true
-versionRange = "[8.1.7.3,)"
+versionRange = "[${architectury_forge_min},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "geckolib"
 mandatory = true
-versionRange = "[4.1,)"
+versionRange = "[${geckolib_forge_min},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "roughlyenoughitems"
 mandatory = false
-versionRange = "[10,)"
+versionRange = "[${rei_min},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "terrablender"
 mandatory = true
-versionRange = "[2.2,)"
+versionRange = "[${terrablender_min},)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${mod_id}]]
 modId = "morehitboxes"
 mandatory = true
-versionRange = "[1.9.2,)"
+versionRange = "[${morehitboxes_min},)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "carryon"
 mandatory = false
-versionRange = "[2.0.5.20,)"
+versionRange = "[${carryon_min},)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.${mod_id}]]
 modId = "emi"
 mandatory = false
-versionRange = "[1.1.22,)"
-ordering = "NONE"
-side = "BOTH"
-
-[[dependencies.${mod_id}]]
-modId = "emi"
-mandatory = false
-versionRange = "[1.1.24,)"
+versionRange = "[${emi_min},)"
 ordering = "NONE"
 side = "BOTH"
 

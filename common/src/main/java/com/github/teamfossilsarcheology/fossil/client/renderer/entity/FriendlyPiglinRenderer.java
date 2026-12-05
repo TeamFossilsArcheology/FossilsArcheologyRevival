@@ -14,7 +14,7 @@ public class FriendlyPiglinRenderer extends HumanoidMobRenderer<FriendlyPiglin, 
     public static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/piglin/zombified_piglin.png");
 
     public FriendlyPiglinRenderer(EntityRendererProvider.Context context) {
-        super(context, new FriendlyPiglinModel(), 0.5f);
+        super(context, new FriendlyPiglinModel(context.bakeLayer(FriendlyPiglinModel.LAYER)), 0.5f);
     }
 
     @Override

@@ -34,12 +34,12 @@ public class FleeBattleGoal extends Goal {
 
     protected boolean tryFindPlaceToFlee(LivingEntity fleeFrom) {
         int yRange = dino instanceof FlyingAnimal ? 25 : 10;
-        Vec3 fleeTo = DefaultRandomPos.getPosAway(dino, 25, yRange, fleeFrom.position());
+        Vec3 newFleeTo = DefaultRandomPos.getPosAway(dino, 25, yRange, fleeFrom.position());
 
-        if (fleeTo == null) {
+        if (newFleeTo == null) {
             return false;
         } else {
-            this.fleeTo = fleeTo;
+            this.fleeTo = newFleeTo;
             return true;
         }
     }

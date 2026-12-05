@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_crassigyrinus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:crassigyrinus_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "fossil:culture_vat",
+  "input": {
+    "item": "fossil:gastonia_dna"
+  },
+  "result": "fossil:egg_item_gastonia"
+}

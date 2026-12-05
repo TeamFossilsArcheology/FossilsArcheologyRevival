@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ToyTetheredLog;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -20,12 +21,18 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ToyTetheredLogModel extends EntityModel<ToyTetheredLog> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("toy_tethered_log"), "main");
     //This should prevent wood types from other mods
     public static final Map<String, ResourceLocation> TEXTURES = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name,
             woodType -> FossilMod.location("textures/entity/toy/log_swing_" + woodType.name() + ".png")));
 
-    private final ModelPart model = createBodyLayer().bakeRoot();
-    private final ModelPart rope1 = model.getChild("rope1");
+    private final ModelPart model;
+    private final ModelPart rope1;
+
+    public ToyTetheredLogModel(ModelPart root) {
+        model = root;
+        rope1 = model.getChild("rope1");
+    }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();

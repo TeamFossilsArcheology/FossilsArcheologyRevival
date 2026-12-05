@@ -6,8 +6,8 @@ import com.github.teamfossilsarcheology.fossil.entity.PrehistoricSkeleton;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.DinosaurEgg;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
-import com.github.teamfossilsarcheology.fossil.util.Version;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
@@ -56,7 +56,10 @@ public class SyncDebugInfoMessage {
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
             Player player = contextSupplier.get().getPlayer();
-            if (Version.debugEnabled() && player != null) {
+            if (!MessageHandler.canUseDebug(player)) {
+                return;
+            }
+            if (player != null) {
                 if (player.level.isClientSide) {
                     if (Minecraft.getInstance().screen instanceof DebugScreen) {
                         if (DebugScreen.entity == null || DebugScreen.entity.getId() != entityId) {

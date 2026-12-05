@@ -7,18 +7,8 @@
         0.42
       ]
     },
-    "animation.compsognathus.call": {
-      "animation_length": 2.25
-    },
-    "animation.compsognathus.drink": {
-      "animation_length": 1.4583
-    },
     "animation.compsognathus.eat": {
       "animation_length": 1.9167
-    },
-    "animation.compsognathus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.compsognathus.idle": {
       "loop": true,
@@ -32,9 +22,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.compsognathus.speak": {
-      "animation_length": 1
-    },
     "animation.compsognathus.swim": {
       "loop": true,
       "animation_length": 2
@@ -43,6 +30,5 @@
       "loop": true,
       "animation_length": 1
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

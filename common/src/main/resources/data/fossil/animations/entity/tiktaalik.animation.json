@@ -21,7 +21,7 @@
     },
     "animation.tiktaalik.swim": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.66
     },
     "animation.tiktaalik.swim_fast": {
       "loop": true,
@@ -29,8 +29,7 @@
     },
     "animation.tiktaalik.walk": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.67
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

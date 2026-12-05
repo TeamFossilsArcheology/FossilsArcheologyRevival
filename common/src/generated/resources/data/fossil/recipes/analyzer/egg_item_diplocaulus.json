@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_diplocaulus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:diplocaulus_dna",
+      "weight": 100.0
+    }
+  ]
+}

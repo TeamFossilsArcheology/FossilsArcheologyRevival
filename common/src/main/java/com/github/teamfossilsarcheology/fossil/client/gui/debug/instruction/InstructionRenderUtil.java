@@ -125,6 +125,78 @@ public class InstructionRenderUtil {
         renderArrow(poseStack, pos, color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, 1, false, 1, yRot, 0);
     }
 
+    public static void renderArrow(PoseStack poseStack, Vec3 pos, Color color, Vec3 vec3) {
+        renderArrow(poseStack, pos, color.getRed() / 255f, color.getGreen() / 255f, color.getBlue() / 255f, 1, vec3,1, 0);
+    }
+
+    public static void renderArrow(PoseStack poseStack, Vec3 pos, float r, float g, float b, float a, Vec3 vec3, float scale, float bounce) {
+        poseStack.pushPose();
+        poseStack.translate(pos.x(), pos.y() + bounce, pos.z());
+        poseStack.scale(scale, scale, scale);
+
+        Vec3 vec4 = vec3.normalize();
+        Vec3 vec5 = vec4.cross(new Vec3(0, -1, 0));
+        poseStack.mulPose(Axis.XP.rotationDegrees((float) -vec4.z * 90));
+        poseStack.mulPose(Axis.ZP.rotationDegrees((float) vec4.x * 90));
+       // poseStack.mulPose(Quaternion.fromXYZ(new Vector3f(vec4)));
+       // poseStack.mulPose(Axis.XP.rotationDegrees(90));
+       /* if (!down) {
+            float i = 0.3f;
+            float o = -0.2f;
+            poseStack.translate(0, i, o);
+            poseStack.mulPose(Axis.XP.rotationDegrees(90));
+            poseStack.scale(0.5f, 0.5f, 0.5f);
+            poseStack.translate(0, -i, -o);
+        }*/
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        Matrix4f matrix4f = poseStack.last().pose();
+        Tesselator tesselator = Tesselator.getInstance();
+        BufferBuilder bufferBuilder = tesselator.getBuilder();
+        bufferBuilder.begin(VertexFormat.Mode.TRIANGLE_FAN, DefaultVertexFormat.POSITION_COLOR);
+        float min = -0.25f;
+        float max = 0.25f;
+        bufferBuilder.vertex(matrix4f, 0, min, 0).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, max, max).color(r * 0.7f, g * 0.7f, b * 0.7f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, max, max).color(r * 0.7f, g * 0.7f, b * 0.7f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, max, min).color(r * 0.7f, g * 0.7f, b * 0.7f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, max, min).color(r * 0.7f, g * 0.7f, b * 0.7f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, max, max).color(r * 0.7f, g * 0.7f, b * 0.7f, a).endVertex();
+        tesselator.end();
+        bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        bufferBuilder.vertex(matrix4f, max, max, min).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, max, min).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, max, max).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, max, max).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        tesselator.end();
+
+        float minY = max;
+        float maxY = minY + 0.5f;
+        min = min / 2;
+        max = max / 2;
+        float minU = min - 0.05f;
+        float maxU = max + 0.05f;
+        bufferBuilder.begin(VertexFormat.Mode.TRIANGLE_STRIP, DefaultVertexFormat.POSITION_COLOR);
+        bufferBuilder.vertex(matrix4f, min, minY, min).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, minY, max).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, minU, maxY, minU).color(r * 0.85f, g * 0.85f, b * 0.85f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, minU, maxY, maxU).color(r * 0.85f, g * 0.85f, b * 0.85f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, maxU, maxY, maxU).color(r * 0.85f, g * 0.85f, b * 0.85f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, minY, max).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, minY, max).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, min, minY, min).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, minY, min).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, minU, maxY, minU).color(r * 0.85f, g * 0.85f, b * 0.85f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, maxU, maxY, minU).color(r * 0.85f, g * 0.85f, b * 0.85f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, maxU, maxY, maxU).color(r * 0.85f, g * 0.85f, b * 0.85f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, minY, min).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        bufferBuilder.vertex(matrix4f, max, minY, max).color(r * 0.6f, g * 0.6f, b * 0.6f, a).endVertex();
+        tesselator.end();
+        RenderSystem.disableBlend();
+        RenderSystem.defaultBlendFunc();
+
+        poseStack.popPose();
+    }
+
     public static void renderArrow(PoseStack poseStack, Vec3 pos, float r, float g, float b, float a, boolean down, float scale, float yRot, float bounce) {
         poseStack.pushPose();
         poseStack.translate(pos.x(), pos.y() + bounce, pos.z());

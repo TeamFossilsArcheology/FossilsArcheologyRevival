@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_meat_acrocanthosaurus": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:meat_acrocanthosaurus"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fossil:cooked_acrocanthosaurus_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_meat_acrocanthosaurus",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fossil:cooked_acrocanthosaurus_from_campfire_cooking"
+    ]
+  }
+}

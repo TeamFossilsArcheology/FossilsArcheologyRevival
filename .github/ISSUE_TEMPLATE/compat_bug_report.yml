@@ -1,0 +1,118 @@
+name: Mod compatibility (bug)
+description: Report a bug that only happens when this mod is installed together with another mod
+type: Bug
+labels:
+  - bug
+  - mod-compatability
+assignees:
+  - DarkPred
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template if a bug only happens when Fossils and Archeology Revival is installed together with a specific other mod.
+
+        **"Exit code 1" on its own tells us nothing.** Please attach your `latest.log` and, if the game crashed, the crash report. 
+        See [How to get log files](https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki/How-to-get-log-files)
+        if you don't know where to find them.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have searched the [existing issues](https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/issues?q=is%3Aissue) and this bug has not been reported yet.
+          required: true
+        - label: I have confirmed the bug does not happen when the other mod is removed.
+          required: true
+  - type: input
+    id: other-mod
+    attributes:
+      label: Other mod
+      description: Name, exact version and a link (CurseForge, Modrinth, etc) of the conflicting mod.
+      placeholder: e.g. Create 0.5.1f – https://modrinth.com/mod/create
+    validations:
+      required: true
+  - type: dropdown
+    id: minecraft-version
+    attributes:
+      label: Minecraft version
+      options:
+        - "1.20.1"
+        - "1.19.4"
+        - "1.19.3"
+        - "1.19.2"
+        - "1.18.2"
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Mod loader
+      options:
+        - Forge
+        - NeoForge
+        - Fabric
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Multiplayer (dedicated server)
+        - Multiplayer (LAN)
+        - Not sure
+  - type: input
+    id: mod-version
+    attributes:
+      label: Fossils and Archeology Revival version
+      placeholder: e.g. 10.0.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we make the bug happen? The more precise, the faster we can fix it.
+      placeholder: |
+        1. Install both mods
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and crash reports
+      description: |
+        Upload your `latest.log` (and crash report, if any) to [mclo.gs](https://mclo.gs) or drag the files into this field.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or videos
+      description: If applicable, add screenshots or videos to help explain the problem.
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Are you playing with other mods? List them, or link your modpack. Write "None" if you tested with only this mod and its dependencies.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Anything else that might help us.

@@ -1,29 +1,43 @@
 {
 	"elements": [
 		{
-			"name": "body",
-			"pos": [-0.2, 0, 3.7],
-			"width": 20.2,
-			"height": 21.8,
-			"ref": "body_hitbox"
+			"name": "lowerBody",
+			"pos": [0, 0, -0.3],
+			"width": 18.2,
+			"height": 28.8,
+			"ref": "lowerBody_hitbox"
+		},
+		{
+			"name": "upperBody",
+			"pos": [0, 11, 16.9],
+			"width": 16.2,
+			"height": 18.8,
+			"ref": "upperBody_hitbox"
 		},
 		{
 			"name": "head",
-			"pos": [0.1, 13.7, 22.6],
-			"width": 15.6,
-			"height": 12,
+			"pos": [0, 21, 32],
+			"width": 14,
+			"height": 11,
 			"ref": "head_hitbox"
 		},
 		{
-			"name": "tail",
-			"pos": [0, 11.4, -12.6],
-			"width": 11.2,
-			"height": 10,
-			"ref": "tail_hitbox"
+			"name": "tail1",
+			"pos": [0, 14.5, -16],
+			"width": 12,
+			"height": 13,
+			"ref": "tail1_hitbox"
+		},
+		{
+			"name": "tail2",
+			"pos": [0, 16.5, -27],
+			"width": 11,
+			"height": 9,
+			"ref": "tail2_hitbox"
 		},
 		{
 			"name": "rider_pos",
-			"pos": [0, 21, 1],
+			"pos": [0, 28.09062, -2.31411],
 			"ref": "rider_pos",
 			"is_anchor": true
 		}

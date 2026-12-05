@@ -8,10 +8,11 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -32,13 +33,23 @@ public class Dimorphodon extends PrehistoricFlying {
     }
 
     @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.DIMORPHODON;
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * (isInWater() ? 0.75f : 0.8f);
+    }
+
+    @Override
+    protected int flyingLoopDuration() {
+        return 10;
     }
 
     @Override
@@ -62,5 +73,10 @@ public class Dimorphodon extends PrehistoricFlying {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.COMPSOGNATHUS_DEATH.get();
+    }
+
+    @Override
+    public void playFlapSound() {
+        level.playLocalSound(getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, getSoundSource(), 2.5f, 2.8f + random.nextFloat() * 0.3f, false);
     }
 }

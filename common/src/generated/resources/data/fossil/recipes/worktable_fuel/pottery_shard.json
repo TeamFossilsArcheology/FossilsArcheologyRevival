@@ -1,0 +1,7 @@
+{
+  "type": "fossil:worktable_fuel",
+  "duration": 300,
+  "fuel": {
+    "item": "fossil:pottery_shard"
+  }
+}

@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StoneTablet extends HangingEntity implements EntitySpawnExtension {
-    public Variant variant;
+    private Variant variant;
 
     public StoneTablet(EntityType<? extends HangingEntity> entityType, Level level) {
         super(entityType, level);
@@ -45,12 +45,6 @@ public class StoneTablet extends HangingEntity implements EntitySpawnExtension {
         setDirection(direction);
     }
 
-    public StoneTablet(Level level, BlockPos blockPos, Direction direction, Variant variant) {
-        this(level, blockPos, direction);
-        this.variant = variant;
-        this.setDirection(direction);
-    }
-
     @Override
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
@@ -64,6 +58,10 @@ public class StoneTablet extends HangingEntity implements EntitySpawnExtension {
         variant = Variant.values()[compound.getInt("Variant")];
         direction = Direction.from2DDataValue(compound.getByte("Facing"));
         setDirection(direction);
+    }
+
+    public Variant getVariant() {
+        return variant;
     }
 
     @Override
@@ -88,10 +86,8 @@ public class StoneTablet extends HangingEntity implements EntitySpawnExtension {
             return;
         }
         playSound(SoundEvents.STONE_BREAK, 1.0f, 1.0f);
-        if (brokenEntity instanceof Player player) {
-            if (player.getAbilities().instabuild) {
-                return;
-            }
+        if (brokenEntity instanceof Player player && player.getAbilities().instabuild) {
+            return;
         }
         spawnAtLocation(ModItems.STONE_TABLET.get());
     }

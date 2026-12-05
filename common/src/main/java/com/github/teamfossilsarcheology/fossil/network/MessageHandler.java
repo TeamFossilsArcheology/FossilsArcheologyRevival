@@ -4,6 +4,8 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.network.debug.*;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import dev.architectury.networking.NetworkChannel;
+import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.Nullable;
 
 public class MessageHandler {
     public static final NetworkChannel DEBUG_CHANNEL;
@@ -44,7 +46,12 @@ public class MessageHandler {
         S2CSyncToyAnimationMessage.register(SYNC_CHANNEL);
         C2SHitPlayerMessage.register(SYNC_CHANNEL);
         C2SRiderForceFlyingMessage.register(SYNC_CHANNEL);
-        C2SVerticalFlightMessage.register(SYNC_CHANNEL);
+        C2SRidingActionMessage.register(SYNC_CHANNEL);
+        C2SRideRequestMessage.register(SYNC_CHANNEL);
         S2CActivateAttackBoxesMessage.register(SYNC_CHANNEL);
+    }
+
+    public static boolean canUseDebug(@Nullable Player player) {
+        return Version.debugEnabled() && player != null && (player.level.isClientSide || player.hasPermissions(2));
     }
 }

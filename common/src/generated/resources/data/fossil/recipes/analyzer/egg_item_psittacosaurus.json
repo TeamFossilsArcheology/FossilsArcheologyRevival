@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_psittacosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:psittacosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -4,11 +4,16 @@
   "package": "com.github.teamfossilsarcheology.fossil.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
-    "CameraMixin", "DebugLevelRendererMixin", "DebugMinecraftMixin", "DebugMouseHandlerMixin", "ParticleAccessor", "PlayerInfoMixin", "TerrainParticleMixin", "TitleScreenMixin"
+    "AbstractClientPlayerMixin", "BakedAnimationsAdapterMixin", "CameraMixin", "DebugLevelRendererMixin", "DebugMinecraftMixin", "DebugMouseHandlerMixin",
+    "FileLoaderMixin", "HotbarManagerMixin",
+    "ItemInHandRendererMixin", "MinecraftMixin", "ParticleAccessor", "PlayerInfoMixin", "PlayerModelMixin", "PlayerRendererMixin", "TerrainParticleMixin",
+    "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractFishMixin", "AnimatableManagerAccessor", "AnimationControllerAccessor", "AnimationControllerMixin", "AnimationProcessorMixin", "CatMixin", "ChunkStatusMixin",
-    "ExplosionMixin", "JigsawPlacementMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "ServerEntityMixin", "SyncedEntityDataMixin"
+    "AbstractArrowMixin", "AbstractFishMixin", "AnimatableManagerAccessor", "AnimationControllerAccessor", "AnimationControllerMixin",
+    "AnimationProcessorMixin", "AnvilMenuMixin", "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "EnchantmentHelperMixin", "ExplosionMixin",
+    "DataFixTypesMixin", "JigsawPlacementMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin",
+    "ServerEntityMixin", "SyncedEntityDataMixin"
   ],
   "injectors": {
     "defaultRequire": 1

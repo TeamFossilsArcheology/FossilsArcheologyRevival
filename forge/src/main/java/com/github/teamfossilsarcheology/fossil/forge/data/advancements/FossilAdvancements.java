@@ -1,15 +1,13 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.advancements;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.advancements.ImplantEmbryoTrigger;
-import com.github.teamfossilsarcheology.fossil.advancements.IncubateEggTrigger;
-import com.github.teamfossilsarcheology.fossil.advancements.OpenSarcophagusTrigger;
-import com.github.teamfossilsarcheology.fossil.advancements.ScarabTameTrigger;
+import com.github.teamfossilsarcheology.fossil.advancements.*;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
+import com.google.common.collect.ImmutableSet;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.critereon.*;
@@ -18,6 +16,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -65,6 +66,8 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement brokenSword = simple(root, consumer, BROKEN_SWORD, BROKEN_HELMET);
         Advancement worktable = simple(brokenSword, consumer, WORKTABLE);
         Advancement ancientSword = simple(worktable, consumer, ANCIENT_SWORD, ANCIENT_HELMET);
+        Advancement friendlyPiglin = other(ancientSword, ANCIENT_HELMET, "tamed_piglin", FriendlyPiglinTrigger.TriggerInstance.tamed(), consumer);
+        Advancement friendlyPiglinBuffed = other(friendlyPiglin, SCARAB_HELMET, "buffed_piglin", FriendlyPiglinTrigger.TriggerInstance.buffed(), consumer);
 
         Advancement dna = tag(TRICERATOPS.dnaItem, ModItemTags.DNA, analyzer, consumer);
         Advancement cultureVat = simple(dna, consumer, CULTURE_VAT);
@@ -74,12 +77,16 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
         Advancement dinoEgg = tag(TRICERATOPS.eggItem, ModItemTags.ALL_EGGS, cultureVat, consumer, "dino_eggs");
         Advancement dinopedia = simple(dinoEgg, consumer, DINOPEDIA);
 
+        Advancement scarabBow = simple(scarabGem, consumer, SCARAB_BOW);
+        itemWithEnchantment(scarabBow, SCARAB_BOW.get(), "scarab_bow_max", Enchantments.POWER_ARROWS, Enchantments.POWER_ARROWS.getMaxLevel() + 1, consumer);
+        other(scarabBow, SCARAB_BOW.get(), "scarab_bow_apex", ScarabBowTrigger.TriggerInstance.scarabBowDefeated(), consumer);
+
         Advancement.Builder builder = Advancement.Builder.advancement().display(TYRANNOSAURUS.eggItem, title("all_eggs"),
                         description("all_eggs"), null, FrameType.CHALLENGE, true, true, false)
                 .parent(dinoEgg).rewards(AdvancementRewards.Builder.experience(1000));
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             if (info.eggItem != null || info.cultivatedBirdEggItem != null) {
-                builder.addCriterion(key(info.entityType()).getPath(), IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()));
+                builder.addCriterion(key(info.entityType()).toString(), IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()));
             }
         }
         builder.save(consumer, FossilMod.MOD_ID + ":fossil/all_eggs");
@@ -89,12 +96,12 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
                 .parent(embryo).rewards(AdvancementRewards.Builder.experience(500));
         for (PrehistoricEntityInfo info : values()) {
             if (info.embryoItem != null) {
-                builder.addCriterion(key(info.embryoItem).getPath(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
+                builder.addCriterion(key(info.embryoItem).toString(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
             }
         }
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             if (info.embryoItem != null) {
-                builder.addCriterion(key(info.embryoItem).getPath(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
+                builder.addCriterion(key(info.embryoItem).toString(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
             }
         }
         builder.save(consumer, FossilMod.MOD_ID + ":fossil/all_embryos");
@@ -102,20 +109,36 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
     }
 
     private Advancement other(Advancement parent, RegistrySupplier<? extends ItemLike> item, String key, CriterionTriggerInstance trigger, Consumer<Advancement> consumer) {
-        return Advancement.Builder.advancement().display(item.get(), title(key), description(key),
-                        null, FrameType.TASK, true, true, false)
-                .parent(parent)
+        return other(parent, item.get(), key, trigger, consumer);
+    }
+
+    private Advancement other(Advancement parent, ItemLike item, String key, CriterionTriggerInstance trigger, Consumer<Advancement> consumer) {
+        return builder(item, parent, key)
                 .addCriterion("requirement", trigger)
                 .save(consumer, FossilMod.MOD_ID + ":fossil/" + key);
     }
 
+    private Advancement.Builder builder(ItemLike item, Advancement parent, String key) {
+        return Advancement.Builder.advancement().display(item, title(key), description(key), null, FrameType.TASK, true, true, false).parent(parent);
+    }
+
+    private Advancement itemWithEnchantment(Advancement parent, Item item, String key, Enchantment enchantment, int level, Consumer<Advancement> consumer) {
+        ItemStack itemStack = new ItemStack(item.asItem());
+        itemStack.enchant(enchantment, level);
+
+        EnchantmentPredicate[] enchantments = new EnchantmentPredicate[]{new EnchantmentPredicate(enchantment, MinMaxBounds.Ints.exactly(level))};
+        ItemPredicate hasItem = new ItemPredicate(null, ImmutableSet.of(item), MinMaxBounds.Ints.ANY, MinMaxBounds.Ints.ANY, enchantments, EnchantmentPredicate.NONE, null, NbtPredicate.ANY);
+
+        return Advancement.Builder.advancement().display(new DisplayInfo(itemStack, title(key), description(key), null, FrameType.CHALLENGE, true, true, false))
+                .parent(parent)
+                .addCriterion(key(item.asItem()).getPath(), InventoryChangeTrigger.TriggerInstance.hasItems(hasItem))
+                .save(consumer, FossilMod.MOD_ID + ":fossil/" + key);
+    }
+
     private Advancement simple(Advancement parent, String key, Consumer<Advancement> consumer, ItemLike... items) {
-        ItemLike item = items[0];
-        Advancement.Builder builder = Advancement.Builder.advancement().display(item, title(key), description(key),
-                        null, FrameType.TASK, true, true, false)
-                .parent(parent).requirements(RequirementsStrategy.OR);
-        for (ItemLike itemLike : items) {
-            builder.addCriterion(key(itemLike.asItem()).getPath(), InventoryChangeTrigger.TriggerInstance.hasItems(itemLike));
+        Advancement.Builder builder = builder(items[0], parent, key).requirements(RequirementsStrategy.OR);
+        for (ItemLike item : items) {
+            builder.addCriterion(key(item.asItem()).getPath(), InventoryChangeTrigger.TriggerInstance.hasItems(item));
         }
         return builder.save(consumer, FossilMod.MOD_ID + ":fossil/" + key);
     }
@@ -131,11 +154,7 @@ public class FossilAdvancements implements Consumer<Consumer<Advancement>> {
     }
 
     private Advancement tag(ItemLike item, TagKey<Item> tag, Advancement parent, Consumer<Advancement> consumer, String key) {
-        return Advancement.Builder.advancement().display(item, title(key), description(key),
-                        null, FrameType.TASK, true, true, false)
-                .parent(parent)
-                .addCriterion("requirement", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(tag).build()))
-                .save(consumer, FossilMod.MOD_ID + ":fossil/" + key);
+        return other(parent, item, key, InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(tag).build()), consumer);
     }
 
     private Advancement tag(ItemLike item, TagKey<Item> tag, Advancement parent, Consumer<Advancement> consumer) {
