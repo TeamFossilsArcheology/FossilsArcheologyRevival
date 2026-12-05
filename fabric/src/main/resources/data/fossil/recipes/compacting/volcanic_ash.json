@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:compacting",
+  "heatRequirement": "heated",
+  "ingredients": [
+    {
+      "item": "fossil:volcanic_ash"
+    },
+    {
+      "item": "fossil:volcanic_ash"
+    },
+    {
+      "item": "fossil:volcanic_ash"
+    },
+    {
+      "item": "fossil:volcanic_ash"
+    }
+  ],
+  "results": [
+    {
+      "item": "fossil:volcanic_rock"
+    }
+  ]
+}

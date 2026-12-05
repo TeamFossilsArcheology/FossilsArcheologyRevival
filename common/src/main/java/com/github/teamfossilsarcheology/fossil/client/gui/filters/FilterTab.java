@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -23,14 +24,17 @@ public class FilterTab {
 
     private final List<FilterButton> buttons = new ArrayList<>();
 
-    public FilterTab(Screen screen, List<Filter> filters) {
+    public FilterTab(CreativeModeInventoryScreen screen, List<Filter> filters) {
         int leftPos = (screen.width - 195) / 2;
         int rightPos = leftPos + 191;
         int topPos = (screen.height - 136) / 2;
         int x = leftPos - 28;
         int y = topPos + 6;
         for (int i = 0; i < filters.size(); i++) {
-            buttons.add(new FilterButton(screen, x, y, i <= 3, filters.get(i), button -> enableButton((FilterButton) button)));
+            buttons.add(new FilterButton(screen, x, y, i <= 3, filters.get(i), button -> {
+                enableButton((FilterButton) button);
+                filterItems(screen);
+            }));
             y += 30;
             if (i == 3) {
                 x = rightPos;
@@ -39,7 +43,7 @@ public class FilterTab {
         }
     }
 
-    public static FilterTab build(Screen screen, List<Filter> filters, ScreenAccess access) {
+    public static FilterTab build(CreativeModeInventoryScreen screen, List<Filter> filters, ScreenAccess access) {
         FilterTab tab = new FilterTab(screen, filters);
         tab.buttons.forEach(access::addWidget);
         return tab;
@@ -55,6 +59,14 @@ public class FilterTab {
             }
         }
         return list;
+    }
+
+    public void filterItems(CreativeModeInventoryScreen screen) {
+        screen.getMenu().items.clear();
+        List<ItemStack> stacks = new ArrayList<>(CreativeModeInventoryScreen.selectedTab.getDisplayItems());
+        var enabledButton = buttons.stream().filter(button -> button.filter.enabled).findFirst();
+        enabledButton.ifPresent(filterButton -> stacks.removeIf(stack -> !stack.is(filterButton.filter.tag)));
+        screen.getMenu().items.addAll(stacks);
     }
 
     public Optional<TagKey<Item>> getTag() {

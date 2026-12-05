@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "fossil:sigillaria_log"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "fossil:stripped_sigillaria_log"
+    }
+  ]
+}

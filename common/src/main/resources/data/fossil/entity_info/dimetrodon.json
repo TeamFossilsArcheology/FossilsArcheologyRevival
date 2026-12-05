@@ -19,13 +19,17 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.75
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 8,
   "teenAgeDays": 2,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "PISCI_CARNIVORE",
   "maxHunger": 80,
   "maxPopulation": 15,
   "scaleBase": 0.4,
-  "scaleMax": 1.3
+  "scaleMax": 1.3,
+  "orderItem": "minecraft:stick"
 }

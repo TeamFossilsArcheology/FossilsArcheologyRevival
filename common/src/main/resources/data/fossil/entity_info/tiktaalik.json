@@ -14,6 +14,7 @@
     "healthMax": 14.0,
     "speedBase": 0.1,
     "speedMax": 0.15,
+    "sprintMod": 1.3,
     "swimSpeedBase": 0.07,
     "swimSpeedMax": 0.1,
     "armorBase": 1.0,
@@ -21,13 +22,17 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.0
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 5,
   "teenAgeDays": 3,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "PISCI_CARNIVORE",
   "maxHunger": 70,
   "maxPopulation": 15,
   "scaleBase": 0.2,
-  "scaleMax": 0.75
+  "scaleMax": 0.75,
+  "orderItem": "fossil:magic_conch"
 }

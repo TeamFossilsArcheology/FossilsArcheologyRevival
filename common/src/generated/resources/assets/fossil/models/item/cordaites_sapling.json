@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:block/cordaites_sapling"
+    "layer0": "fossil:block/wood/cordaites_sapling"
   }
 }

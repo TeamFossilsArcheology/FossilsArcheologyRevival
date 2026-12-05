@@ -7,7 +7,7 @@
     "GeoEntityRendererMixin"
   ],
   "mixins": [
-    "EnergyContainerBlockEntityMixin", "MachineContainerBlockEntityMixin", "PickupHandlerMixin", "WalkNodeEvaluatorMixin"
+    "EnergyContainerBlockEntityMixin", "EntityMixin", "MachineContainerBlockEntityMixin", "PickupHandlerMixin", "WalkNodeEvaluatorMixin"
   ],
   "injectors": {
     "defaultRequire": 1

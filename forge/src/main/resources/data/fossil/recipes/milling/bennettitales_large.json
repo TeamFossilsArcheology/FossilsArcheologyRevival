@@ -1,0 +1,29 @@
+{
+  "type": "create:milling",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "fossil:bennettitales_large"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "chance": 0.5,
+      "item": "minecraft:orange_dye"
+    }
+  ]
+}

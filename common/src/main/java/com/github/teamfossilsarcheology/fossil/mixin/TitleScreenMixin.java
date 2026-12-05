@@ -35,7 +35,7 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/PanoramaRenderer;render(FF)V"))
-    protected void renderCustomTitleScreen(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void renderCustomTitleScreen(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         if (FossilConfig.isEnabled(FossilConfig.CUSTOM_MAIN_MENU)) {
             fossil$layerTick++;
             float u = fossil$initialOffsetBack + ((fossil$layerTick + partialTick) / 2f) + 1;
@@ -47,12 +47,12 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/PanoramaRenderer;render(FF)V"))
-    protected boolean removePanorama(PanoramaRenderer instance, float deltaT, float alpha) {
+    private boolean removePanorama(PanoramaRenderer instance, float deltaT, float alpha) {
         return !FossilConfig.isEnabled(FossilConfig.CUSTOM_MAIN_MENU);
     }
 
     @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;blit(Lnet/minecraft/resources/ResourceLocation;IIIIFFIIII)V"))
-    protected boolean removeOverlay(GuiGraphics instance, ResourceLocation atlasLocation, int x, int y, int width, int height, float uOffset, float vOffset, int uWidth, int vHeight, int textureWidth, int textureHeight) {
+    private boolean removeOverlay(GuiGraphics instance, ResourceLocation atlasLocation, int x, int y, int width, int height, float uOffset, float vOffset, int uWidth, int vHeight, int textureWidth, int textureHeight) {
         return !FossilConfig.isEnabled(FossilConfig.CUSTOM_MAIN_MENU);
     }
 }

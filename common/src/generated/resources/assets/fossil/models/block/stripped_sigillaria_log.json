@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube_column",
   "textures": {
-    "end": "fossil:block/stripped_sigillaria_log_top",
-    "side": "fossil:block/stripped_sigillaria_log"
+    "end": "fossil:block/wood/stripped_sigillaria_log_top",
+    "side": "fossil:block/wood/stripped_sigillaria_log"
   }
 }

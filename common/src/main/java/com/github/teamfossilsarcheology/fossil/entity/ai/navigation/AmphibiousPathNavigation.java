@@ -39,7 +39,8 @@ public class AmphibiousPathNavigation<T extends Prehistoric & SwimmingAnimal> ex
         Path path = Objects.requireNonNull(this.path);
         Vec3 entityPos = getTempMobPos();
         int pathLength = path.getNodeCount();
-        final Vec3 base = entityPos.add(-mob.getBbWidth() * 0.5F, 0, -mob.getBbWidth() * 0.5F);
+        final Vec3 sweepPos = mob.isInWater() ? entityPos : mob.position();
+        final Vec3 base = sweepPos.add(-mob.getBbWidth() * 0.5F, 0, -mob.getBbWidth() * 0.5F);
         final Vec3 max = base.add(mob.getBbWidth(), mob.getBbHeight(), mob.getBbWidth());
         if (!tryShortcut(path, new Vec3(mob.getX(), mob.getY(), mob.getZ()), pathLength, base, max)) {
             if (mob.isInWater() || NavUtil.isAt(mob, path, Math.min(mob.getBbWidth() * 0.75f, 0.5f), 0.5f)) {
@@ -47,7 +48,7 @@ public class AmphibiousPathNavigation<T extends Prehistoric & SwimmingAnimal> ex
                 if (NavUtil.isAt(mob, path, Math.min(mob.getBbWidth() * 0.75f, 0.5f), 1) || NavUtil.atElevationChange(mob, path) && NavUtil.isAt(mob, path, mob.getBbWidth() * 0.75F, 1)) {
                     path.advance();
                     if (!path.isDone()) {
-                        mob.getLookControl().setLookAt(path.getNextEntityPos(mob));
+                        mob.getLookControl().setLookAt(path.getNextEntityPos(mob).add(0, mob.getEyeHeight(), 0));
                     }
                 }
             }

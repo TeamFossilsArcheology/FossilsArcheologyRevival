@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "tag": "fossil:bones_unique"
+    }
+  ],
+  "processingTime": 100,
+  "results": [
+    {
+      "count": 4,
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:white_dye"
+    },
+    {
+      "chance": 0.25,
+      "count": 4,
+      "item": "minecraft:bone_meal"
+    }
+  ]
+}

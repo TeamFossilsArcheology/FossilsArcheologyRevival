@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_meat_tenontosaurus": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:meat_tenontosaurus"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fossil:cooked_tenontosaurus_from_campfire_cooking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_meat_tenontosaurus",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fossil:cooked_tenontosaurus_from_campfire_cooking"
+    ]
+  },
+  "sends_telemetry_event": false
+}

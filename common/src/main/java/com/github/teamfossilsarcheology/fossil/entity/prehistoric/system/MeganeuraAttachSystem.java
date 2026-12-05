@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -130,13 +131,18 @@ public class MeganeuraAttachSystem extends AISystem {
         targetBlockPos = attachBlockPos;
         targetFace = attachFace;
         targetLocation = attachLocation;
-        tryTicks = 0;
+        tryTicks = 1;
     }
 
     /**
      * Finishes the approach. Syncs the attached state to the client
      */
     public void startAttaching() {
+        if (!mob.level().noCollision(mob, mob.getBoundingBox().move(targetLocation.x - mob.getX(), 0, targetLocation.z - mob.getZ()))) {
+            //setPos ignores collisions. Abort instead of moving the mob into a block
+            stopAttaching();
+            return;
+        }
         attachCooldown = 150;
         attachTicks = 0;
         tryTicks = 0;
@@ -232,11 +238,16 @@ public class MeganeuraAttachSystem extends AISystem {
     public void load(CompoundTag tag) {
         attachTicks = tag.getInt("AttachTicks");
         attachCooldown = tag.getInt("AttachCooldown");
-        setAttachmentFace(Direction.from3DDataValue(tag.getInt("AttachFace")));
+        if (tag.contains("AttachFace", Tag.TAG_INT)) {
+            setAttachmentFace(Direction.from3DDataValue(tag.getInt("AttachFace")));
+        }
         setAttached(tag.getBoolean("Attached"));
         setAttachmentPos(new Vec3(tag.getDouble("AttachX"), tag.getDouble("AttachY"), tag.getDouble("AttachZ")));
         if (tag.contains("AttachPos")) {
             targetBlockPos = NbtUtils.readBlockPos(tag.getCompound("AttachPos"));
+        }
+        if (attachStarted() && (!isAttached() || targetBlockPos == null)) {
+            stopAttaching(attachCooldown);
         }
     }
 }

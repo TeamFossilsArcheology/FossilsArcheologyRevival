@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_henodus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:henodus_dna",
+      "weight": 100.0
+    }
+  ]
+}

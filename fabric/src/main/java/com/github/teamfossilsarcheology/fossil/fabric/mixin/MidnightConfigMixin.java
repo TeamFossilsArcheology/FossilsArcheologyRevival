@@ -15,7 +15,7 @@ import java.lang.reflect.Field;
  * Mixin for MidnightLib with version <1.9.0
  */
 @Mixin(MidnightConfig.class)
-public class MidnightConfigMixin {
+public abstract class MidnightConfigMixin {
 
     @Inject(method = "init", remap = false, at = @At(value = "INVOKE", target = "Ljava/util/List;iterator()Ljava/util/Iterator;"))
     private static void initFabricConfig(String modId, Class<?> config, CallbackInfo ci) {

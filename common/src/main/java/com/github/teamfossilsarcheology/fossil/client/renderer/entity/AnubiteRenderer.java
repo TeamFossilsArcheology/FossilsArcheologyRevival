@@ -14,7 +14,7 @@ public class AnubiteRenderer extends MobRenderer<Anubite, AnubiteModel> implemen
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/anubite.png");
 
     public AnubiteRenderer(EntityRendererProvider.Context context) {
-        super(context, new AnubiteModel(), 0.3f);
+        super(context, new AnubiteModel(context.bakeLayer(AnubiteModel.LAYER)), 0.3f);
     }
 
     @Override

@@ -21,7 +21,7 @@ public abstract class ServerPlayerMixin extends Player {
     }
 
     @Inject(method = "stopSleepInBed", at = @At("HEAD"))
-    public void applyMobEffect(boolean wakeImmediatly, boolean updateLevelForSleepingPlayers, CallbackInfo ci) {
+    private void applyMobEffect(boolean wakeImmediatly, boolean updateLevelForSleepingPlayers, CallbackInfo ci) {
         if (ComfyBedEffect.canApply(getSleepingPos(), level())) {
             addEffect(new MobEffectInstance(ModEffects.COMFY_BED.get(), 24000, 0));
         }

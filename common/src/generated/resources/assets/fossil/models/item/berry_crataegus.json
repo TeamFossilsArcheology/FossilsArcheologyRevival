@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/berry_crataegus"
+    "layer0": "fossil:item/food/berry_crataegus"
   }
 }

@@ -9,6 +9,7 @@ import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 /**
  * A Goal that will move the entity to the closest block if the entity is hungry, it can eat the plant and the entity can see it. Afterwards it will
@@ -47,12 +48,13 @@ public class EatBlockGoal extends MoveToFoodGoal {
     public void tick() {
         super.tick();
         if (isReachedTarget() && !done) {
-            int foodAmount = FoodMappings.getFoodAmount(entity.level().getBlockState(targetPos).getBlock(), entity.data().diet());
+            int foodAmount = FoodMappings.getFoodAmount(entity.level().getBlockState(getMoveToTarget()).getBlock(), entity.data().diet());
             entity.feed(foodAmount);
             entity.heal(foodAmount / 10f);
-            entity.level().destroyBlock(targetPos, false);
+            entity.level().destroyBlock(getMoveToTarget(), false);
+            entity.gameEvent(GameEvent.EAT);
             AnimationInfo animationInfo = entity.nextEatingAnimation();
-            entity.getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, animationInfo, AnimationCategory.EAT);
+            entity.getAnimationLogic().triggerAnimation(AnimationLogic.EAT_CTRL, animationInfo, AnimationCategory.EAT);
             animEndTick = (long) (entity.level().getGameTime() + animationInfo.animation.length());
             done = true;
         }

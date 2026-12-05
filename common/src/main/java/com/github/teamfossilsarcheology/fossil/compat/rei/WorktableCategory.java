@@ -2,6 +2,8 @@ package com.github.teamfossilsarcheology.fossil.compat.rei;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
+import com.github.teamfossilsarcheology.fossil.compat.RecipeCompatUtil;
+import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.google.common.collect.Lists;
 import me.shedaniel.math.Point;
 import me.shedaniel.math.Rectangle;
@@ -42,7 +44,6 @@ public class WorktableCategory implements DisplayCategory<WorktableDisplay> {
 
     @Override
     public List<Widget> setupDisplay(WorktableDisplay display, Rectangle bounds) {
-        //TODO: Fuel duration, recipe duration
         Point startPoint = new Point(bounds.getCenterX() - 48, bounds.getCenterY() - 28);
         List<Widget> widgets = Lists.newArrayList();
         widgets.add(Widgets.createRecipeBase(bounds));
@@ -56,8 +57,11 @@ public class WorktableCategory implements DisplayCategory<WorktableDisplay> {
             guiGraphics.blit(texture, startPoint.x + 36, startPoint.y + 4, 176, FUEL_HEIGHT, progress, PROGRESS_HEIGHT);
         }));
         widgets.add(Widgets.createSlot(new Point(startPoint.x + 5, startPoint.y + 5)).entries(display.getInputEntries().get(0)).disableBackground().markInput());
-        widgets.add(Widgets.createSlot(new Point(startPoint.x + 40, startPoint.y + 38)).entries(display.getInputEntries().get(1)).disableBackground().markInput());
+        widgets.add(Widgets.createSlot(new Point(startPoint.x + 40, startPoint.y + 38)).entries(
+                WithFuelDisplay.withFuelDurations(display.getInputEntries().get(1), ModRecipes.WORKTABLE_FUEL_TYPE.get())).disableBackground().markInput());
         widgets.add(Widgets.createSlot(new Point(startPoint.x + 75, startPoint.y + 5)).entries(display.getOutputEntries().get(0)).disableBackground().markOutput());
+        widgets.add(Widgets.createLabel(new Point(startPoint.x + 94, startPoint.y + 46), RecipeCompatUtil.recipeDuration(display.getDuration()))
+                .rightAligned().noShadow().color(0xFF808080, 0xFFBBBBBB));
         return widgets;
     }
 }

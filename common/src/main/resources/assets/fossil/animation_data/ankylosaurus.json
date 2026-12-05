@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.ankylosaurus.run": {
+      "blocks_per_second": 2.334
+    },
+    "animation.ankylosaurus.walk": {
+      "blocks_per_second": 0.725
+    }
+  }
+}

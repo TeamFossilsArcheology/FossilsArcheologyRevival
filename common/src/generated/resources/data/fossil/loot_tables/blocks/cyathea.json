@@ -5,21 +5,141 @@
       "bonus_rolls": 0.0,
       "conditions": [
         {
+          "block": "fossil:cyathea",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "layer": "0"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": 1,
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:cyathea"
+              ],
+              "state": {
+                "layer": "1"
+              }
+            }
+          }
+        },
+        {
           "condition": "minecraft:survives_explosion"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "fossil:cyathea",
-              "condition": "minecraft:block_state_property",
-              "properties": {
+          "name": "fossil:cyathea"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "fossil:cyathea",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "layer": "1"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": -1,
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:cyathea"
+              ],
+              "state": {
                 "layer": "0"
               }
             }
-          ],
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fossil:cyathea"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "fossil:cyathea",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "layer": "2"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": -1,
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:cyathea"
+              ],
+              "state": {
+                "layer": "1"
+              }
+            }
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "fossil:cyathea"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "fossil:cyathea",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "layer": "3"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": -1,
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:cyathea"
+              ],
+              "state": {
+                "layer": "2"
+              }
+            }
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "fossil:cyathea"
         }
       ],

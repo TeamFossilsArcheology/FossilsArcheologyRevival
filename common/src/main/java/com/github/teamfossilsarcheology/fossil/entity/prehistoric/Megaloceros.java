@@ -10,12 +10,13 @@ import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Megaloceros extends Prehistoric {
@@ -41,18 +42,36 @@ public class Megaloceros extends Prehistoric {
     }
 
     @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.6f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.35f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.MEGALOCEROS;
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
+    public double getPassengersRidingOffset() {
+        return super.getPassengersRidingOffset() - 0.35;
     }
 
     @Override
-    public double getPassengersRidingOffset() {
-        return super.getPassengersRidingOffset() - 0.35;
+    public double getFluidJumpThreshold() {
+        return super.getFluidJumpThreshold() * 0.85;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.95f;
     }
 
     @Override
@@ -62,7 +81,7 @@ public class Megaloceros extends Prehistoric {
 
     @Override
     public PrehistoricEntityInfoAI.Response aiResponseType() {
-        return getGender() == Gender.MALE && !isBaby() ? PrehistoricEntityInfoAI.Response.TERRITORIAL : PrehistoricEntityInfoAI.Response.SCARED;
+        return getGender() == Gender.MALE && !isBaby() && !isFleeing() ? PrehistoricEntityInfoAI.Response.TERRITORIAL : PrehistoricEntityInfoAI.Response.SCARED;
     }
 
     @Nullable

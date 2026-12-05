@@ -19,13 +19,17 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.0
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 5,
   "teenAgeDays": 3,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "PASSIVE",
   "maxHunger": 50,
   "maxPopulation": 15,
   "scaleBase": 0.25,
-  "scaleMax": 0.75
+  "scaleMax": 0.75,
+  "orderItem": "fossil:magic_conch"
 }

@@ -20,8 +20,8 @@ public class SarcophagusRenderer implements BlockEntityRenderer<SarcophagusBlock
     private final ModelPart anuModel;
 
     public SarcophagusRenderer(BlockEntityRendererProvider.Context context) {
-        sarcophagusModel = SarcophagusModel.createBodyLayer().bakeRoot();
-        anuModel = AnuBossModel.createBodyLayer().bakeRoot();
+        sarcophagusModel = context.bakeLayer(SarcophagusModel.LAYER);
+        anuModel = context.bakeLayer(AnuBossModel.LAYER);
         anuModel.getChild("left_wing_1").visible = false;
         anuModel.getChild("right_wing_1").visible = false;
     }

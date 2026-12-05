@@ -5,13 +5,13 @@
     "B": {
       "item": "minecraft:bone"
     },
-    "L": {
-      "tag": "fossil:bones_leg"
+    "U": {
+      "tag": "fossil:bones_unique"
     }
   },
   "pattern": [
-    "BBB",
-    "L L",
+    "BUB",
+    "B B",
     "B B"
   ],
   "result": {

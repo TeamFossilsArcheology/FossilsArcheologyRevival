@@ -2,8 +2,11 @@
   "values": [
     "fossil:dodo",
     "fossil:alligator_gar",
+    "fossil:beluga_sturgeon",
     "fossil:coelacanth",
+    "fossil:longnose_gar",
     "fossil:nautilus",
-    "fossil:sturgeon"
+    "fossil:shovelnose_sturgeon",
+    "fossil:white_sturgeon"
   ]
 }

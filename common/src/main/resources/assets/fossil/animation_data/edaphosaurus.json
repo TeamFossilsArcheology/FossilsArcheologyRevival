@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.edaphosaurus.run": {
+      "blocks_per_second": 0.8
+    },
+    "animation.edaphosaurus.walk": {
+      "blocks_per_second": 0.3
+    }
+  }
+}

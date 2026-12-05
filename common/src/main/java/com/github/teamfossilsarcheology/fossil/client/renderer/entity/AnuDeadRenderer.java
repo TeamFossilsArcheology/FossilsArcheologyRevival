@@ -19,7 +19,7 @@ public class AnuDeadRenderer extends EntityRenderer<AnuDead> implements Renderer
 
     public AnuDeadRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.model = new AnuDeadModel();
+        this.model = new AnuDeadModel(context.bakeLayer(AnuDeadModel.LAYER));
     }
 
     @Override

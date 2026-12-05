@@ -46,19 +46,20 @@
     "fossil_common.mixins.json"
   ],
   "depends": {
+    "fabricloader": ">=${fabric_loader_min}",
     "fabric": "*",
     "minecraft": "~${minecraft_version_range_lower}",
     "java": ">=${java_version}",
-    "architectury": ">=9.0.8",
-    "geckolib": ">=4.4.7",
-    "terrablender": ">=3",
-    "cardinal-components-base": ">=5.2.3",
-    "morehitboxes": ">=1.9.2"
+    "architectury": ">=${architectury_min}",
+    "geckolib": ">=${geckolib_min}",
+    "terrablender": ">=${terrablender_min}",
+    "cardinal-components-base": ">=${cardinal_components_min}",
+    "morehitboxes": ">=${morehitboxes_min}"
   },
   "suggests": {
     "cloth_config": ">=10",
-    "roughlyenoughitems": ">=12",
-    "emi": ">=1.1.22"
+    "roughlyenoughitems": ">=${rei_min}",
+    "emi": ">=${emi_min}"
   },
   "custom": {
     "cardinal-components": [

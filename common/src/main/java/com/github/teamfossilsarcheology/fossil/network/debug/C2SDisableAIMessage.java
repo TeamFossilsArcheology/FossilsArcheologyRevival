@@ -1,7 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.network.debug;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricDebug;
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
@@ -32,8 +32,11 @@ public class C2SDisableAIMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
+            if (!MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                return;
+            }
             Entity entity = contextSupplier.get().getPlayer().level().getEntity(id);
-            if (entity instanceof PrehistoricDebug prehistoric && Version.debugEnabled()) {
+            if (entity instanceof PrehistoricDebug prehistoric) {
                 prehistoric.disableCustomAI(type, disableAI);
             }
         });

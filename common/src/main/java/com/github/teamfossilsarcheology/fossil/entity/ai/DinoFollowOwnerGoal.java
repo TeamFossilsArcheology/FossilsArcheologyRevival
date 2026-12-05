@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.entity.ai;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.OrderType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
+import net.minecraft.world.phys.AABB;
 
 import java.util.EnumSet;
 
@@ -51,11 +53,7 @@ public class DinoFollowOwnerGoal extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity currentOwner = dino.getOwner();
-        if (currentOwner == null || currentOwner.isSpectator()) {
-            return false;
-        } else if (dino.getCurrentOrder() != OrderType.FOLLOW) {
-            return false;
-        } else if (dino.distanceToSqr(currentOwner) < startDistanceSqr) {
+        if (currentOwner == null || currentOwner.isSpectator() || dino.getCurrentOrder() != OrderType.FOLLOW || dino.distanceToSqr(currentOwner) < startDistanceSqr) {
             return false;
         }
         this.owner = currentOwner;
@@ -130,8 +128,12 @@ public class DinoFollowOwnerGoal extends Goal {
         Level level = dino.level();
         NodeEvaluator nodeEvaluator = dino.getNavigation().getNodeEvaluator();
         BlockPathTypes type = nodeEvaluator.getBlockPathType(level, teleportPos.getX(), teleportPos.getY(), teleportPos.getZ());
+        AABB targetBox = dino.getBoundingBox().move(teleportPos.getX() + 0.5 - dino.getX(), teleportPos.getY() - dino.getY(), teleportPos.getZ() + 0.5 - dino.getZ());
         if (type == BlockPathTypes.WATER && dino.getPathfindingMalus(type) == 0) {
-            return level.noCollision(dino, dino.getBoundingBox().move(teleportPos.subtract(dino.blockPosition())));
+            return level.noCollision(dino, targetBox);
+        }
+        if (dino instanceof SwimmingAnimal swimmingAnimal && !swimmingAnimal.isAmphibious()) {
+            return false;
         }
         if (type != BlockPathTypes.WALKABLE) {
             return false;
@@ -139,7 +141,7 @@ public class DinoFollowOwnerGoal extends Goal {
         if (!canFly && level.getBlockState(teleportPos).getBlock() instanceof LeavesBlock) {
             return false;
         }
-        return level.noCollision(dino, dino.getBoundingBox().move(teleportPos.subtract(dino.blockPosition())));
+        return level.noCollision(dino, targetBox);
     }
 
     private int randomIntInclusive(int min, int max) {

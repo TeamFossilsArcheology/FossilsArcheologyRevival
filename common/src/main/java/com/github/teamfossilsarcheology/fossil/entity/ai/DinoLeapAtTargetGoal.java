@@ -72,7 +72,7 @@ public class DinoLeapAtTargetGoal extends DelayedAttackGoal<PrehistoricLeaping> 
                 lastAttackType = attackType;
                 ServerAnimationInfo animation = mob.startAttack();
                 attackEndTick = (long) (currentTime + animation.animation.length());
-                attackDamageTick = Math.min((long) (currentTime + animation.actionDelay), attackEndTick);
+                attackDamageTick = Math.min(currentTime + animation.actionDelay, attackEndTick);
             } else if (attack == LEAP) {
                 attackType = LEAP;
                 lastAttackType = attackType;

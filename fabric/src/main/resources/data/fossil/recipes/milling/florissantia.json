@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "fossil:florissantia"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:yellow_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:yellow_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:white_dye"
+    }
+  ]
+}

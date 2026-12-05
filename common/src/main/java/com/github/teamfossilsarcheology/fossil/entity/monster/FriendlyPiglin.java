@@ -1,9 +1,12 @@
 package com.github.teamfossilsarcheology.fossil.entity.monster;
 
+import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
+import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -11,6 +14,8 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -18,7 +23,6 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Ghast;
@@ -34,8 +38,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class FriendlyPiglin extends TamableAnimal {
-    public static final Component KILLED = Component.translatable("entity.fossil.friendly_piglin.kill");
-    public static final Component SUMMONED = Component.translatable("entity.fossil.friendly_piglin.summon");
+    public static final Component HAS_KILLED = Component.translatable("entity.fossil.friendly_piglin.kill");
+    public static final Component WAS_SUMMONED = Component.translatable("entity.fossil.friendly_piglin.summon");
 
     public FriendlyPiglin(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
@@ -49,7 +53,7 @@ public class FriendlyPiglin extends TamableAnimal {
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason,
                                         @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
-        getAttribute(Attributes.MAX_HEALTH).setBaseValue(isTame() ? 25 : 20);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(isTame() ? 24 : 20);
         populateDefaultEquipmentSlots(level.getRandom(), difficulty);
         return super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
     }
@@ -80,14 +84,39 @@ public class FriendlyPiglin extends TamableAnimal {
         if (getLightLevelDependentMagicValue() > 0.5F) {
             noActionTime += 2;
         }
+        if (!level().isClientSide) {
+            if (getOwner() instanceof ServerPlayer owner && owner.distanceTo(this) < 30 && playerWearingFullScarabArmor(owner)) {
+                if (!hasEffect(MobEffects.REGENERATION)) {
+                    ModTriggers.FRIENDLY_PIGLIN_TRIGGER.trigger(owner, false);
+                    addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 0, false, true));
+                }
+            } else {
+                removeEffect(MobEffects.REGENERATION);
+            }
+        }
         super.aiStep();
+    }
+
+    @Override
+    public boolean canBeAffected(MobEffectInstance effectInstance) {
+        if (getOwner() instanceof Player owner && owner.distanceTo(this) < 30 && playerWearingFullScarabArmor(owner) && effectInstance.getEffect() == MobEffects.REGENERATION) {
+            return true;
+        }
+        return super.canBeAffected(effectInstance);
+    }
+
+    private static boolean playerWearingFullScarabArmor(Player player) {
+        return player.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.SCARAB_HELMET.get()) &&
+                player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.SCARAB_CHESTPLATE.get()) &&
+                player.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.SCARAB_LEGGINGS.get()) &&
+                player.getItemBySlot(EquipmentSlot.FEET).is(ModItems.SCARAB_BOOTS.get());
     }
 
     @Override
     public boolean killedEntity(ServerLevel level, LivingEntity killedEntity) {
         boolean bl = super.killedEntity(level, killedEntity);
         if (bl) {
-            sendMessageToOwner(KILLED);
+            sendMessageToOwner(HAS_KILLED);
         }
         return bl;
     }
@@ -136,11 +165,8 @@ public class FriendlyPiglin extends TamableAnimal {
         if (target instanceof Creeper || target instanceof Ghast) {
             return false;
         }
-        if (target instanceof Wolf wolf) {
-            return !wolf.isTame() || wolf.getOwner() != owner;
-        }
-        if (target instanceof FriendlyPiglin piglin) {
-            return !piglin.isTame() || piglin.getOwner() != owner;
+        if (target instanceof TamableAnimal animal) {
+            return !animal.isTame() || animal.getOwner() != owner;
         }
         if (target instanceof AbstractHorse horse) {
             return horse.isTamed();
@@ -148,7 +174,7 @@ public class FriendlyPiglin extends TamableAnimal {
         if (target instanceof Player && owner instanceof Player && !((Player) owner).canHarmPlayer((Player) target)) {
             return false;
         }
-        return !(target instanceof TamableAnimal) || !((TamableAnimal) target).isTame();
+        return true;
     }
 
     @Nullable

@@ -33,6 +33,7 @@ public class WorktableCategory extends WithFuelCategory<WorktableRecipe> {
     public void draw(@NotNull WorktableRecipe recipe, @NotNull IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
         animatedFuel.draw(guiGraphics, 41, 20);
         animatedProgress.draw(guiGraphics, 36, 4);
+        super.draw(recipe, recipeSlotsView, guiGraphics, mouseX, mouseY);
     }
 
     @Override

@@ -17,13 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
-public class DebugMinecraftMixin {
+public abstract class DebugMinecraftMixin {
 
     @Shadow
     private int rightClickDelay;
 
     @Inject(method = "clearLevel(Lnet/minecraft/client/gui/screens/Screen;)V", at = @At(value = "HEAD"))
-    public void clearDebugEntity(final CallbackInfo ci) {
+    private void clearDebugEntity(final CallbackInfo ci) {
         if (!Version.debugEnabled()) {
             return;
         }
@@ -34,7 +34,7 @@ public class DebugMinecraftMixin {
     }
 
     @Inject(method = "pickBlock", at = @At(value = "HEAD"), cancellable = true)
-    public void debugCancelMiddleClick(final CallbackInfo ci) {
+    private void debugCancelMiddleClick(final CallbackInfo ci) {
         if (!Version.debugEnabled()) {
             return;
         }
@@ -45,7 +45,7 @@ public class DebugMinecraftMixin {
     }
 
     @Inject(method = "startUseItem", at = @At(value = "HEAD"), cancellable = true)
-    public void debugCancelRightClick(final CallbackInfo ci) {
+    private void debugCancelRightClick(final CallbackInfo ci) {
         if (!Version.debugEnabled()) {
             return;
         }
@@ -71,7 +71,7 @@ public class DebugMinecraftMixin {
     }
 
     @Inject(method = "startAttack", at = @At(value = "HEAD"), cancellable = true)
-    public void debugCancelLeftClick(CallbackInfoReturnable<Boolean> cir) {
+    private void debugCancelLeftClick(CallbackInfoReturnable<Boolean> cir) {
         if (!Version.debugEnabled()) {
             return;
         }
@@ -99,7 +99,7 @@ public class DebugMinecraftMixin {
     }
 
     @Inject(method = "continueAttack", at = @At(value = "HEAD"), cancellable = true)
-    public void debugCancelLeftClick(boolean leftClick, CallbackInfo ci) {
+    private void debugCancelLeftClick(boolean leftClick, CallbackInfo ci) {
         if (!Version.debugEnabled()) {
             return;
         }

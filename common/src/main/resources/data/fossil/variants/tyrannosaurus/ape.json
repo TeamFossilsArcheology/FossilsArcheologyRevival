@@ -1,0 +1,9 @@
+{
+  "textureName": "ape",
+  "conditions": [
+    {
+      "type": "nametag",
+      "name": "Ape"
+    }
+  ]
+}

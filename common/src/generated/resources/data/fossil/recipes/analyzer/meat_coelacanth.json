@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_coelacanth"
+  },
+  "outputs": [
+    {
+      "item": "fossil:coelacanth_dna",
+      "weight": 100.0
+    }
+  ]
+}

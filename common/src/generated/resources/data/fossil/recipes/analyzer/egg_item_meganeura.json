@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_meganeura"
+  },
+  "outputs": [
+    {
+      "item": "fossil:meganeura_dna",
+      "weight": 100.0
+    }
+  ]
+}

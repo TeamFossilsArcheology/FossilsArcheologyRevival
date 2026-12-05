@@ -7,20 +7,22 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomFlightBod
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomFlightLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.CustomFlightMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.FlightPathNavigation;
-import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategory;
-import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
-import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
-import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
+import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.FlyingSleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SleepSystem;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.AirTravel;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.GlideTravel;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,18 +36,19 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.animal.FlyingAnimal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -53,18 +56,24 @@ import software.bernie.geckolib.core.animation.AnimatableManager;
 public abstract class PrehistoricFlying extends Prehistoric implements FlyingAnimal {
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> TAKING_OFF = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
-    private static final EntityDataAccessor<Boolean> FLYING_UP = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> BRAKING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    public static final Component FLYING_DISABLED = Component.translatable("entity.fossil.flying.disabled");
+    /** Whether the server allows flight, synced on join */
+    private static boolean clientFlightAllowed = true;
 
-    private int flyingTicks = 0;
+    protected int flyingTicks = 0;
     private int groundTicks = 0;
-    private long takeOffStartTick = 0;
+    private int riddenInWaterTicks;
+    private long liftOffTick = 0;
     private boolean usingStuckNavigation;
-    private boolean flyingDown;
+    private PathNavigation groundNavigation;
+    private FlightPathNavigation flightNavigation;
     public float prevPitch;
     public float currentPitch;
     public float prevYaw;
-    public float autoPitch;
     public float currentYaw;
+    private float brakeDegree;
 
     protected PrehistoricFlying(EntityType<? extends PrehistoricFlying> entityType, Level level) {
         super(entityType, level);
@@ -88,6 +97,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         matingGoal = new DinoMatingGoal(this, 1);
         goalSelector.addGoal(Util.IMMOBILE + 1, new DinoPanicGoal(this, 1.5));
         goalSelector.addGoal(Util.IMMOBILE + 2, new FloatGoal(this));
+        goalSelector.addGoal(Util.IMMOBILE + 3, new FlyingLeaveWaterGoal(this));
         if (aiAttackType() != PrehistoricEntityInfoAI.Attacking.NONE && aiAttackType() != PrehistoricEntityInfoAI.Attacking.JUMP) {
             goalSelector.addGoal(Util.ATTACK + 1, new DelayedAttackGoal<>(this, attributes().sprintMod(), false));
         }
@@ -96,6 +106,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         goalSelector.addGoal(Util.NEEDS + 1, new FlyingEatFromFeederGoal(this));
         goalSelector.addGoal(Util.NEEDS + 2, new FlyingEatItemEntityGoal(this));
         goalSelector.addGoal(Util.NEEDS + 3, new PlayGoal(this, 1));
+        goalSelector.addGoal(Util.NEEDS + 4, new FlyingExhaustedLandGoal(this));
         goalSelector.addGoal(Util.WANDER, new DinoFollowOwnerGoal(this, attributes().sprintMod(), 7, 2, false));
         goalSelector.addGoal(Util.WANDER + 1, new FlyingWanderGoal(this));
         goalSelector.addGoal(Util.WANDER + 1, new DinoWanderGoal(this, 1));
@@ -111,7 +122,8 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         super.defineSynchedData();
         entityData.define(FLYING, false);
         entityData.define(TAKING_OFF, false);
-        entityData.define(FLYING_UP, false);
+        entityData.define(DIVING, false);
+        entityData.define(BRAKING, false);
     }
 
     @Override
@@ -140,7 +152,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     }
 
     protected Pose getTargetPose() {
-        return isFlying() ? Pose.FALL_FLYING : super.getTargetPose();
+        return isFlying() || isFallFlying() ? Pose.FALL_FLYING : super.getTargetPose();
     }
 
     @Override
@@ -153,26 +165,53 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         updatePose();
     }
 
-    /**
-     * If the mob should fly up and look up while being ridden
-     */
-    public boolean isFlyingUp() {
-        return entityData.get(FLYING_UP);
+    public boolean isDiving() {
+        return entityData.get(DIVING);
     }
 
-    public void setFlyingUp(boolean flyingUp) {
-        entityData.set(FLYING_UP, flyingUp);
+    public void setDiving(boolean diving) {
+        entityData.set(DIVING, diving);
     }
 
-    /**
-     * If the mob should fly down and look down while being ridden
-     */
-    public boolean isFlyingDown() {
-        return flyingDown;
+    public boolean isBraking() {
+        return entityData.get(BRAKING);
     }
 
-    public void setFlyingDown(boolean flyingDown) {
-        this.flyingDown = flyingDown;
+    public void setBraking(boolean braking) {
+        entityData.set(BRAKING, braking);
+    }
+
+    public float getBrakeDegree() {
+        return brakeDegree;
+    }
+
+    public void setBrakeDegree(float brakeDegree) {
+        this.brakeDegree = brakeDegree;
+    }
+
+    public void setFallFlying(boolean fallFlying) {
+        setSharedFlag(7, fallFlying);
+    }
+
+    private boolean isFlightAllowed() {
+        if (level().isClientSide) {
+            return clientFlightAllowed;
+        }
+        return level().getServer() == null || level().getServer().isFlightAllowed();
+    }
+
+    public static void setClientFlightAllowed(boolean flightAllowed) {
+        clientFlightAllowed = flightAllowed;
+    }
+
+    @Override
+    public boolean canBeRidden() {
+        return super.canBeRidden() && isFlightAllowed();
+    }
+
+    @Override
+    protected void onRidingDenied(Player player) {
+        player.displayClientMessage(FLYING_DISABLED, true);
     }
 
     public void doStuckNavigation(Vec3 target) {
@@ -182,11 +221,36 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     public void switchNavigator(boolean fly) {
         usingStuckNavigation = fly;
-        if (fly) {
-            navigation = new FlightPathNavigation(this, level());//TODO: Maybe use custom class that works better with our larger mobs
-        } else {
-            navigation = createNavigation(level());
+        if (groundNavigation == null) {
+            groundNavigation = navigation;
         }
+        PathNavigation newNavigation;
+        if (fly) {
+            if (flightNavigation == null) {
+                //TODO: Maybe use custom class that works better with our larger mobs
+                flightNavigation = new FlightPathNavigation(this, level());
+                flightNavigation.setCanFloat(true);
+            }
+            newNavigation = flightNavigation;
+        } else {
+            newNavigation = groundNavigation;
+        }
+        if (newNavigation != navigation) {
+            navigation.stop();
+            navigation = newNavigation;
+        }
+    }
+
+    public boolean canSwim() {
+        var animations = getAnimations();
+        return animations.get(AnimationCategory.SWIM) != animations.get(AnimationCategory.WALK);
+    }
+
+    private boolean isCenterInWater() {
+        double bottom = getBoundingBox().minY;
+        BlockPos pos = BlockPos.containing(getX(), bottom, getZ());
+        FluidState fluid = level().getFluidState(pos);
+        return fluid.is(FluidTags.WATER) && pos.getY() + fluid.getHeight(level(), pos) > bottom;
     }
 
     public boolean isUsingStuckNavigation() {
@@ -205,69 +269,32 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             super.travel(travelVector);
             return;
         }
-        setYRot(rider.getYRot());
-        setXRot(rider.getXRot() * 0.5f);
-        setRot(getYRot(), getXRot());
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
-        float newStrafeMovement = rider.xxa * 0.5f;
-        float newForwardMovement = rider.zza;
 
-        if (isControlledByLocalInstance()) {
-            setSpeed((float) getAttributeValue(Attributes.MOVEMENT_SPEED));
-            Vec3 newMovement = new Vec3(newStrafeMovement, travelVector.y, newForwardMovement).scale(0.5);
-            if (isFlying()) {
-                steering.airTravel(newMovement);
-            } else {
-                super.travel(newMovement);
-            }
-        } else {
-            setDeltaMovement(Vec3.ZERO);
-            calculateEntityAnimation(true);
-        }
-    }
-
-    @Override
-    protected @NotNull MovementEmission getMovementEmission() {
-        return !isFlying() ? super.getMovementEmission() : MovementEmission.NONE;
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
         if (level().isClientSide) {
-            Entity rider = getControllingPassenger();
-            if (rider != null) {
-                if (isFlyingUp()) {
-                    autoPitch = Mth.approach(autoPitch, -70, 5);
-                } else if (isFlyingDown()) {
-                    autoPitch = Mth.approach(autoPitch, 70, 5);
-                } else {
-                    autoPitch = Mth.approach(autoPitch, 0, 2);
-                }
-                prevPitch = currentPitch;
-                currentPitch = Mth.clamp(rider.xRotO + autoPitch, -70, 70);
-                prevYaw = currentYaw;
-                float yawDiff = yRotO - getYRot();
-                if (yawDiff > 1) {
-                    currentYaw = Mth.approach(currentYaw, 10, 3);
-                } else if (yawDiff < -1) {
-                    currentYaw = Mth.approach(currentYaw, -10, 3);
-                } else {
-                    currentYaw = Mth.approach(currentYaw, 0, 3);
-                }
+            ridingSystem.tick(rider);
+            if (isFallFlying() && ridingSystem.isSprinting()) {
+                ridingSystem.setSprinting(false);
             }
+        }
+        if (!level().isClientSide && onGround()) {
+            setFallFlying(false);
         }
     }
 
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!onGround() && getDeltaMovement().y < 0 && !isFlying()) {
+        if (!onGround() && getDeltaMovement().y < 0 && !isFlying() && !isFallFlying()) {
             setDeltaMovement(getDeltaMovement().multiply(1, 0.6, 1));
         }
         if (!level().isClientSide) {
+            Player ridingPlayer = getRidingPlayer();
+            if (ridingPlayer != null && !canBeRidden()) {
+                ridingPlayer.stopRiding();
+                onRidingDenied(ridingPlayer);
+            }
             if (isTakingOff() && isTakeOffAnimationDone()) {
+                //TODO: Consider cancelling takeoff in some situations
                 finishTakeOff();
             }
             if (getNavigation() instanceof FlyingPathNavigation flyingPathNavigation) {
@@ -281,7 +308,15 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
                 groundTicks = 0;
                 flyingTicks = 0;
             }
-            if (flyingTicks > 80 && onGround()) {
+            if (ridingPlayer != null && !canSwim() && isCenterInWater() && (isFlying() || hasToSwim())) {
+                riddenInWaterTicks++;
+                if (riddenInWaterTicks > 40) {
+                    ridingPlayer.stopRiding();
+                }
+            } else {
+                riddenInWaterTicks = 0;
+            }
+            if (flyingTicks > 80 && (onGround() || (isInWater() && canSwim()))) {
                 groundTicks++;
                 if (groundTicks > 80) {
                     setFlying(false);
@@ -289,52 +324,124 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
             } else {
                 groundTicks = 0;
             }
-            boolean debug = false;
-            if (debug || flyingTicks > getMaxExhaustion()) {
-                moveTo(Vec3.atCenterOf(findLandPosition(true)), true, true);
+            if (onGround()) {
+                if (isDiving()) {
+                    setDiving(false);
+                }
+                if (isFlying() && isVehicle() && flyingTicks > 40) {
+                    setFlying(false);
+                }
+                if (isBraking()) {
+                    setBraking(false);
+                }
             }
-            if (isFlyingUp() && (!isFlying() || !isVehicle())) {
-                setFlyingUp(false);
+            if (isInWater() && isFlying() && isVehicle() && flyingTicks > 40 && canSwim()) {
+                setFlying(false);
             }
         }
     }
 
     @Override
-    public boolean eatItem(ItemStack stack) {
-        if (isFlying() || isTakingOff()) {
+    public void updateFallFlying() {
+        boolean fallFlying = false;
+        if (!onGround() && !isFlying() && !hasEffect(MobEffects.LEVITATION)) {
+            boolean canFallFly = true;
+            if (fallFlyTicks == 0) {
+                //Don't start gliding if too close to ground
+                double dist = AirTravel.groundDistance(this, 3);
+                canFallFly = dist > 3;
+            }
+            if (canFallFly) {
+                fallFlying = true;
+                int i = fallFlyTicks + 1;
+                if (!level().isClientSide && i % 10 == 0) {
+                    gameEvent(GameEvent.ELYTRA_GLIDE);
+                }
+            }
+        }
+
+        if (!level().isClientSide) {
+            setFallFlying(fallFlying);
+        }
+    }
+
+    public boolean preventRiderHeadTurn() {
+        if (!isFlying()) {
             return false;
         }
-        return super.eatItem(stack);
+        return ridingSystem != null && !ridingSystem.isUnlockedCamera();
+    }
+
+    @Override
+    public void onPassengerTurned(Entity passenger) {
+        super.onPassengerTurned(passenger);
+        if (isFallFlying()) {
+            passenger.setXRot(Math.max(passenger.getXRot(), GlideTravel.MIN_PITCH));
+        }
+    }
+
+    /**
+     * Searches for a position to land on. Mobs that cant swim may return {@code null}
+     */
+    @Nullable
+    public BlockPos findLandPosition(boolean force) {
+        //Growing radius to find land if above smth like a lake
+        for (int range : new int[]{8, 16, 32}) {
+            BlockPos pos = findLandPosition(force, range);
+            if (pos != null) {
+                return pos;
+            }
+        }
+        return null;
     }
 
     @Nullable
-    @Contract("true -> !null")
-    public BlockPos findLandPosition(boolean force) {
-        Vec3 vec3 = LandRandomPos.getPos(this, 8, 15);
-        BlockPos.MutableBlockPos pos;
+    private BlockPos findLandPosition(boolean force, int range) {
+        Vec3 vec3 = LandRandomPos.getPos(this, range, 15);
+        BlockPos.MutableBlockPos pos = null;
         if (vec3 == null) {
-            int x = blockPosition().getX() - 8 + random.nextInt(16);
-            int z = blockPosition().getZ() - 8 + random.nextInt(16);
-            int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-            pos = new BlockPos.MutableBlockPos(x, y - 1, z);
+            if (!force) {
+                return null;
+            }
+            for (int i = 0; i < 10; i++) {
+                int x = blockPosition().getX() - range + random.nextInt(range * 2);
+                int z = blockPosition().getZ() - range + random.nextInt(range * 2);
+                int y = level().getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+                BlockPos.MutableBlockPos possible = new BlockPos.MutableBlockPos(x, y - 1, z);
+                if (canLandOn(possible)) {
+                    pos = possible;
+                    break;
+                }
+            }
+            if (pos == null) {
+                return null;
+            }
         } else {
             pos = BlockPos.containing(vec3).mutable().move(Direction.DOWN);
         }
         if (force || GoalUtils.isSolid(this, pos)) {
-            BlockHitResult result = level().clip(new ClipContext(position(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
+            BlockHitResult result = level().clip(new ClipContext(position(), Vec3.atCenterOf(pos), ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, this));
             if (result.getType() != HitResult.Type.MISS) {
                 pos = result.getBlockPos().relative(result.getDirection()).mutable();
                 while (level().isEmptyBlock(pos) && pos.getY() > level().getMinBuildHeight()) {
                     pos.move(0, -1, 0);
                 }
             }
-            return pos.immutable();
+            return canLandOn(pos) ? pos.immutable() : null;
         }
         return null;
     }
 
+    public boolean canLandOn(BlockPos pos) {
+        return canSwim() || level().getFluidState(pos).isEmpty();
+    }
+
     private int getMaxExhaustion() {
         return 20 * 60 * 5;
+    }
+
+    public boolean isExhausted() {
+        return flyingTicks > getMaxExhaustion();
     }
 
     public void moveTo(Vec3 pos, boolean shouldLand, boolean shouldFly) {
@@ -370,8 +477,10 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
 
     public void startTakeOff() {
         entityData.set(TAKING_OFF, true);
-        takeOffStartTick = level().getGameTime();
-        getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, nextTakeOffAnimation(), AnimationCategory.NONE);
+        AnimationInfo anim = nextTakeOffAnimation();
+        int flyDelay = anim instanceof ServerAnimationInfo info ? info.actionDelay : 0;
+        liftOffTick = level().getGameTime() + flyDelay;
+        getAnimationLogic().triggerAnimation(AnimationLogic.IDLE_CTRL, anim, AnimationCategory.NONE);
     }
 
     /**
@@ -379,7 +488,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
      */
     public void finishTakeOff() {
         entityData.set(TAKING_OFF, false);
-        takeOffStartTick = -1;
+        liftOffTick = -1;
         setFlying(true);
         if (getMoveControl() instanceof CustomFlightMoveControl control) {
             control.setOperation(Operation.MOVE_TO);
@@ -391,12 +500,11 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
      */
     public void cancelTakeOff() {
         entityData.set(TAKING_OFF, false);
-        takeOffStartTick = -1;
+        liftOffTick = -1;
     }
 
     public boolean isTakeOffAnimationDone() {
-        double flyDelay = getAnimationLogic().getActionDelay(AnimationLogic.IDLE_CTRL);
-        return level().getGameTime() > flyDelay + takeOffStartTick;
+        return level().getGameTime() >= liftOffTick;
     }
 
     public void onReachAirTarget(BlockPos target) {
@@ -449,22 +557,56 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         //If there is no direct path to all the targets we instead look for the one farthest away
         BlockHitResult furthest = null;
         double distance = 5;
-        for (int i = 1; i < results.length; i++) {
-            double g = position().distanceTo(results[i].getLocation());
+        for (BlockHitResult result : results) {
+            double g = position().distanceTo(result.getLocation());
             if (g > distance) {
-                furthest = results[i];
+                furthest = result;
                 distance = g;
             }
         }
         return furthest != null ? Vec3.atCenterOf(furthest.getBlockPos().relative(furthest.getDirection())) : null;
     }
 
+    protected int flyingLoopDuration() {
+        return (int) getAnimation(AnimationCategory.FLY).animation.length();
+    }
+
+    @Override
+    protected boolean isFlapping() {
+        if (!level().isClientSide) {
+            return flyingTicks % flyingLoopDuration() == 0;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean canSpawnSprintParticle() {
+        return !isFlying() && !isFallFlying() && super.canSpawnSprintParticle();
+    }
+
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::flyingPredicate);
+
+        controller.setParticleKeyframeHandler(event -> {
+        });
+        controller.setSoundKeyframeHandler(event -> {
+            if (!isSilent()) {
+                String sound = event.getKeyframeData().getSound();
+                if ("call".equals(sound)) {
+                    playAmbientSound();
+                } else if ("flap".equals(sound)) {
+                    playFlapSound();
+                }
+            }
+        });
         registerControllerWithTriggers(controllerRegistrar, controller);
+        registerEatController(controllerRegistrar);
         registerControllerWithTriggers(controllerRegistrar, new PausableAnimationController<>(
-                this, AnimationLogic.ATTACK_CTRL, 5, getAnimationLogic()::attackPredicate));
+                this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        if (hasRotationAnimation()) {
+            registerControllerWithTriggers(controllerRegistrar, new PausableAnimationController<>(this, AnimationLogic.ROTATION_CTRL, 5, getAnimationLogic()::rotationPredicate));
+        }
     }
 
     public boolean hasTakeOffAnimation() {
@@ -472,4 +614,6 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     }
 
     public abstract @NotNull AnimationInfo nextTakeOffAnimation();
+
+    public abstract void playFlapSound();
 }

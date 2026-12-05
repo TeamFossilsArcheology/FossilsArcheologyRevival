@@ -2,7 +2,6 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.sounds.SoundEvent;
@@ -10,10 +9,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,11 +22,6 @@ public class Megalania extends Prehistoric {
     @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.MEGALANIA;
-    }
-
-    @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
     }
 
     @Override
@@ -55,6 +46,16 @@ public class Megalania extends Prehistoric {
     @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.15f : super.getGenderedScale();
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return (isInWater() ? getBbHeight() * 0.7f : super.getStandingEyeHeight(pose, dimensions));
     }
 
     @Nullable

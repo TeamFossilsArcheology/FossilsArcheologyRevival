@@ -7,18 +7,8 @@
         0.58
       ]
     },
-    "animation.gallimimus.call": {
-      "animation_length": 1.25
-    },
-    "animation.gallimimus.drink": {
-      "animation_length": 2.1
-    },
     "animation.gallimimus.eat": {
       "animation_length": 2.2917
-    },
-    "animation.gallimimus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.gallimimus.idle": {
       "loop": true,
@@ -36,9 +26,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.gallimimus.speak": {
-      "animation_length": 2
-    },
     "animation.gallimimus.swim": {
       "loop": true,
       "animation_length": 4
@@ -47,6 +34,5 @@
       "loop": true,
       "animation_length": 1.3333
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

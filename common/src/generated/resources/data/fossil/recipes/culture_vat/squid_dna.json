@@ -1,9 +1,5 @@
 {
   "type": "fossil:culture_vat",
-  "duration": 6000,
-  "fuel": {
-    "item": "fossil:bio_goo"
-  },
   "input": {
     "item": "fossil:squid_dna"
   },

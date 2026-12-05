@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fossil:poster"
+    },
+    {
+      "item": "fossil:white_sturgeon_dna"
+    }
+  ],
+  "result": {
+    "item": "fossil:poster_white_sturgeon"
+  }
+}

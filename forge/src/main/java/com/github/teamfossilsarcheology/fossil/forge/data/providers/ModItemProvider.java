@@ -32,32 +32,25 @@ public class ModItemProvider extends ItemModelProvider {
         basicItem(FossilMod.location("toy_scratching_post"));
         basicItem(FossilMod.location("toy_tethered_log"));
         for (RegistrySupplier<ToyBallItem> toy : ModItems.TOY_BALLS.values()) {
-            var item = toy.get();
-            var resourceLocation = new ResourceLocation(key(item).getNamespace(), "item/" + key(item).getPath());
-            builder(resourceLocation, key(item));
+            customItem(key(toy.get()), "toy");
         }
         for (RegistrySupplier<ToyScratchingPostItem> toy : ModItems.TOY_SCRATCHING_POSTS.values()) {
-            var item = toy.get();
-            var resourceLocation = new ResourceLocation(key(item).getNamespace(), "item/" + key(item).getPath());
-            builder(resourceLocation, key(item));
+            customItem(key(toy.get()), "toy");
         }
         for (RegistrySupplier<ToyTetheredLogItem> toy : ModItems.TOY_TETHERED_LOGS.values()) {
-            var item = toy.get();
-            var resourceLocation = new ResourceLocation(key(item).getNamespace(), "item/" + key(item).getPath());
-            builder(resourceLocation, key(item));
+            customItem(key(toy.get()), "toy");
         }
-
 
         // Dino Items
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             if (info.dnaItem != null) {
-                dnaItem(Objects.requireNonNull(key(info.dnaItem)));
+                customItem(key(info.dnaItem), "dna");
             }
             if (info.foodItem != null) {
-                foodItem(Objects.requireNonNull(key(info.foodItem)), info, "meat");
+                meatItem(key(info.foodItem), info, "meat");
             }
             if (info.cookedFoodItem != null) {
-                foodItem(Objects.requireNonNull(key(info.cookedFoodItem)), info, "cooked");
+                meatItem(key(info.cookedFoodItem), info, "cooked");
             }
             if (info.eggItem != null) {
                 eggItem(key(info.eggItem));
@@ -74,32 +67,17 @@ public class ModItemProvider extends ItemModelProvider {
             if (info.spawnEggItem != null) {
                 spawnEggItem(info.spawnEggItem);
             }
-            if (info.armBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.armBoneItem)), info, "arm_bone");
-            }
-            if (info.footBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.footBoneItem)), info, "foot");
-            }
-            if (info.legBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.legBoneItem)), info, "leg_bone");
-            }
-            if (info.ribcageBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.ribcageBoneItem)), info, "ribcage");
-            }
             if (info.skullBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.skullBoneItem)), info, "skull");
-            }
-            if (info.tailBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.tailBoneItem)), info, "tail");
+                boneItem(key(info.skullBoneItem), info, "skull");
             }
             if (info.uniqueBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.uniqueBoneItem)), info, "unique");
-            }
-            if (info.vertebraeBoneItem != null) {
-                boneItem(Objects.requireNonNull(key(info.vertebraeBoneItem)), info, "vertebrae");
+                boneItem(key(info.uniqueBoneItem), info, "unique");
             }
             if (info.bucketItem != null) {
-                basicItem(key(info.bucketItem));
+                customItem(key(info.bucketItem), "bucket");
+            }
+            if (info.posterItem != null) {
+                customItem(key(info.posterItem), "poster");
             }
         }
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
@@ -122,16 +100,15 @@ public class ModItemProvider extends ItemModelProvider {
         spawnEggItem(ModItems.SENTRY_PIGLIN_SPAWN_EGG.get());
         spawnEggItem(ModItems.TAR_SLIME_SPAWN_EGG.get());
 
-        basicItem(ModItems.ELASMOTHERIUM_FUR.get());
-        basicItem(ModItems.MAMMOTH_FUR.get());
-        basicItem(ModItems.THERIZINOSAURUS_DOWN.get());
-        basicItem(ModItems.MAGIC_CONCH.get());
+        paleoItem(ModItems.ELASMOTHERIUM_FUR.get());
+        paleoItem(ModItems.MAMMOTH_FUR.get());
+        paleoItem(ModItems.THERIZINOSAURUS_DOWN.get());
+        equipmentItem(ModItems.MAGIC_CONCH.get());
         eggItem(key(ModItems.ARTIFICIAL_HONEYCOMB.get()));
         //Plants
         for (PrehistoricPlantInfo info : PrehistoricPlantInfo.values()) {
             if (info.berryItem() != null) {
-                var resourceLocation = new ResourceLocation(key(info.berryItem().get()).getNamespace(), "item/" + key(info.berryItem().get()).getPath());
-                builder(resourceLocation, key(info.berryItem().get()));
+                foodItem(info.berryItem().get());
             }
         }
         for (PrehistoricPlantInfo info : PrehistoricPlantInfo.plantsWithSeeds()) {
@@ -147,47 +124,52 @@ public class ModItemProvider extends ItemModelProvider {
         basicItem(ModItems.TEMPSKYA_FOSSIL_SAPLING.get());
 
         //Other
-        basicItem(ModItems.MUSIC_DISC_ANU.get());
-        basicItem(ModItems.MUSIC_DISC_BONES.get());
-        basicItem(ModItems.MUSIC_DISC_DISCOVERY.get());
-        basicItem(ModItems.MUSIC_DISC_SCARAB.get());
-        basicItem(ModItems.ANCIENT_CLOCK.get());
-        basicItem(ModItems.ANCIENT_HELMET.get());
-        basicItem(ModItems.ANCIENT_KEY.get());
+        customItem(ModItems.MUSIC_DISC_ANU.get(), "music");
+        customItem(ModItems.MUSIC_DISC_BONES.get(), "music");
+        customItem(ModItems.MUSIC_DISC_DISCOVERY.get(), "music");
+        customItem(ModItems.MUSIC_DISC_SCARAB.get(), "music");
+        archeoItem(ModItems.ANCIENT_CLOCK.get());
+        equipmentItem(ModItems.ANCIENT_HELMET.get());
+        archeoItem(ModItems.ANCIENT_KEY.get());
         handheld(ModItems.ANCIENT_SWORD.get());
-        basicItem(ModItems.BIO_GOO.get());
-        basicItem(ModItems.BONE_BOOTS.get());
-        basicItem(ModItems.BONE_CHESTPLATE.get());
-        basicItem(ModItems.BONE_HELMET.get());
-        basicItem(ModItems.BONE_LEGGINGS.get());
-        basicItem(ModItems.BROKEN_HELMET.get());
-        basicItem(ModItems.BROKEN_SWORD.get());
-        basicItem(ModItems.COOKED_CHICKEN_SOUP.get());
-        basicItem(ModItems.RAW_CHICKEN_SOUP.get());
-        basicItem(ModItems.COOKED_EGG.get());
-        basicItem(ModItems.DINOPEDIA.get());
-        basicItem(ModItems.CHICKEN_ESSENCE.get());
-        basicItem(ModItems.STUNTED_ESSENCE.get());
-        basicItem(ModItems.FAILURESAURUS_FLESH.get());
-        basicItem(ModItems.BIO_FOSSIL.get());
-        basicItem(ModItems.PlANT_FOSSIL.get());
-        basicItem(ModItems.SHALE_FOSSIL.get());
-        basicItem(ModItems.TAR_FOSSIL.get());
+        paleoItem(ModItems.BIO_GOO.get());
+        equipmentItem(ModItems.SCARAB_BOOTS.get());
+        equipmentItem(ModItems.SCARAB_CHESTPLATE.get());
+        equipmentItem(ModItems.SCARAB_HELMET.get());
+        equipmentItem(ModItems.SCARAB_LEGGINGS.get());
+        equipmentItem(ModItems.BONE_BOOTS.get());
+        equipmentItem(ModItems.BONE_CHESTPLATE.get());
+        equipmentItem(ModItems.BONE_HELMET.get());
+        equipmentItem(ModItems.BONE_LEGGINGS.get());
+        archeoItem(ModItems.BROKEN_HELMET.get());
+        archeoItem(ModItems.BROKEN_SWORD.get());
+        foodItem(ModItems.COOKED_CHICKEN_SOUP.get());
+        foodItem(ModItems.RAW_CHICKEN_SOUP.get());
+        foodItem(ModItems.COOKED_EGG.get());
+        paleoItem(ModItems.DINOPEDIA.get());
+        paleoItem(ModItems.CHICKEN_ESSENCE.get());
+        paleoItem(ModItems.STUNTED_ESSENCE.get());
+        paleoItem(ModItems.FAILURESAURUS_FLESH.get());
+        paleoItem(ModItems.BIO_FOSSIL.get());
+        paleoItem(ModItems.PlANT_FOSSIL.get());
+        paleoItem(ModItems.SHALE_FOSSIL.get());
+        paleoItem(ModItems.TAR_FOSSIL.get());
         handheld(ModItems.FROZEN_MEAT.get());
-        basicItem(ModItems.POTTERY_SHARD.get());
-        basicItem(ModItems.POTTERY_SHARD.get());
-        basicItem(ModItems.RELIC_SCRAP.get());
+        archeoItem(ModItems.POTTERY_SHARD.get());
+        archeoItem(ModItems.RELIC_SCRAP.get());
         handheld(ModItems.SCARAB_AXE.get());
         handheld(ModItems.SCARAB_HOE.get());
         handheld(ModItems.SCARAB_PICKAXE.get());
         handheld(ModItems.SCARAB_SHOVEL.get());
         handheld(ModItems.SCARAB_SWORD.get());
-        basicItem(ModItems.SCARAB_GEM.get());
-        basicItem(ModItems.AQUATIC_SCARAB_GEM.get());
-        basicItem(ModItems.SKULL_STICK.get());
-        basicItem(ModItems.STONE_TABLET.get());
-        basicItem(ModItems.TAR_BUCKET.get());
-        basicItem(ModItems.TAR_DROP.get());
+        paleoItem(ModItems.SCARAB_GEM.get());
+        paleoItem(ModItems.AQUATIC_SCARAB_GEM.get());
+        equipmentItem(ModItems.SKULL_STICK.get());
+        archeoItem(ModItems.STONE_TABLET.get());
+        customItem(ModItems.BLANK_POSTER.get(), "poster");
+        customItem(ModItems.FAILURESAURUS_POSTER.get(), "poster");
+        paleoItem(ModItems.TAR_BUCKET.get());
+        paleoItem(ModItems.TAR_DROP.get());
         handheld(ModItems.WHIP.get());
 
         javelinItem(ModItems.WOODEN_JAVELIN.get());
@@ -200,38 +182,56 @@ public class ModItemProvider extends ItemModelProvider {
 
     @Override
     public ItemModelBuilder basicItem(ResourceLocation item) {
-        return builder(new ResourceLocation(item.getNamespace(), "item/" + item.getPath()), item);
+        return builder(key(item, "item"), item);
     }
 
     public void plantSeedItem(ResourceLocation item) {
-        ResourceLocation resourceLocation = new ResourceLocation(item.getNamespace(), "item/seeds/" + item.getPath());
-        builder(resourceLocation, item);
+        customItem(item, "seeds");
     }
 
     public void plantBlockItem(Block block, String suffix) {
-        ResourceLocation resourceLocation = new ResourceLocation(key(block).getNamespace(),
-                "block/plants/plant_" + key(block).getPath() + suffix);
-        builder(resourceLocation, key(block));
+        ResourceLocation key = key(block);
+        builder(key(key, "block", "plants", "plant_" + key.getPath(), suffix), key);
+    }
+
+    public void customItem(Item item, String subFolder) {
+        customItem(key(item), subFolder);
+    }
+
+    public void customItem(ResourceLocation item, String subFolder) {
+        Objects.requireNonNull(item);
+        builder(key(item, "item", subFolder), item);
+    }
+
+    public void customItem(ResourceLocation item, String subFolder, String name) {
+        Objects.requireNonNull(item);
+        builder(key(item, "item", subFolder, name), item);
+    }
+
+    public void equipmentItem(Item item) {
+        customItem(item, "equipment");
     }
 
     public void dnaItem(ResourceLocation item) {
-        ResourceLocation resourceLocation = new ResourceLocation(item.getNamespace(), "item/dna/" + item.getPath());
-        builder(resourceLocation, item);
+        customItem(item, "dna");
     }
 
     public void boneItem(ResourceLocation item, PrehistoricEntityInfo info, String bone) {
-        ResourceLocation resourceLocation = new ResourceLocation(item.getNamespace(), "item/bone/" + info.resourceName + "/" + bone);
-        builder(resourceLocation, item);
+        Objects.requireNonNull(item);
+        builder(key(item, "item", "bone/" + info.resourceName, bone), item);
     }
 
-    public void foodItem(ResourceLocation item, PrehistoricEntityInfo info, String meat) {
-        ResourceLocation resourceLocation = new ResourceLocation(item.getNamespace(), "item/meat/" + info.resourceName + "_" + meat);
-        builder(resourceLocation, item);
+    public void meatItem(ResourceLocation item, PrehistoricEntityInfo info, String meat) {
+        Objects.requireNonNull(item);
+        builder(key(item, "item", "meat", info.resourceName, meat), item);
+    }
+
+    public void foodItem(Item item) {
+        customItem(item, "food");
     }
 
     public void eggItem(ResourceLocation item) {
-        ResourceLocation resourceLocation = new ResourceLocation(item.getNamespace(), "item/eggs/" + item.getPath());
-        builder(resourceLocation, item);
+        customItem(item, "eggs");
     }
 
     public void spawnEggItem(Item item) {
@@ -239,28 +239,64 @@ public class ModItemProvider extends ItemModelProvider {
     }
 
     public void embyroItem(ResourceLocation item) {
-        ResourceLocation resourceLocation = new ResourceLocation(item.getNamespace(), "item/embryo/" + item.getPath());
-        builder(resourceLocation, item);
+        customItem(item, "embryo");
     }
 
-    public void figurineItem(ResourceLocation blockLocation) {
-        ResourceLocation resourceLocation = new ResourceLocation(blockLocation.getNamespace(), "item/figurine/" + blockLocation.getPath());
-        builder(resourceLocation, blockLocation);
+    public void figurineItem(ResourceLocation item) {
+        customItem(item, "figurine");
     }
 
-    public void vaseItem(ResourceLocation blockLocation) {
-        ResourceLocation resourceLocation = new ResourceLocation(blockLocation.getNamespace(), "item/vases/" + blockLocation.getPath());
-        builder(resourceLocation, blockLocation);
+    public void vaseItem(ResourceLocation item) {
+        customItem(item, "vases");
+    }
+
+    public void archeoItem(Item item) {
+        customItem(item, "archeology");
+    }
+
+    public void paleoItem(Item item) {
+        customItem(item, "paleontology");
     }
 
     public void javelinItem(JavelinItem item) {
-        ResourceLocation texture = FossilMod.location("item/" + key(item).getPath());
+        ResourceLocation texture = key(key(item), "item", "equipment");
         builderExisting(texture, key(item), FossilMod.location("item/javelin"));
     }
 
-    public void simpleItem(ResourceLocation location, boolean block) {
-        ResourceLocation resourceLocation = new ResourceLocation(location.getNamespace(), (block ? "block/" : "item/") + location.getPath());
+    public void simpleItem(ResourceLocation location, String folder, String subFolder) {
+        ResourceLocation resourceLocation = key(location, folder, subFolder);
         builder(resourceLocation, location);
+    }
+
+    public ResourceLocation key(ResourceLocation location, String folder) {
+        return key(location, folder, "");
+    }
+
+    public ResourceLocation key(ResourceLocation location, String folder, String subFolder) {
+        return key(location, folder, subFolder, "");
+    }
+
+    public ResourceLocation key(ResourceLocation location, String folder, String subFolder, String item) {
+        return key(location, folder, subFolder, item, "");
+    }
+
+    public ResourceLocation key(ResourceLocation location, String folder, String subFolder, String item, String suffix) {
+        StringBuilder builder = new StringBuilder(folder);
+        builder.append("/");
+        if (!subFolder.isBlank()) {
+            builder.append(subFolder);
+            builder.append("/");
+        }
+        if (item.isBlank()) {
+            builder.append(location.getPath());
+        } else {
+            builder.append(item);
+        }
+        if (!suffix.isBlank()) {
+            builder.append("_");
+            builder.append(suffix);
+        }
+        return new ResourceLocation(location.getNamespace(), builder.toString());
     }
 
     public void blockItem(ResourceLocation blockLocation) {
@@ -268,15 +304,22 @@ public class ModItemProvider extends ItemModelProvider {
     }
 
     public void blockItem(ResourceLocation blockLocation, String suffix) {
-        ResourceLocation resourceLocation = new ResourceLocation(blockLocation.getNamespace(), "item/" + blockLocation.getPath());
+        blockItem(blockLocation, "", suffix);
+    }
+
+    public void blockItem(ResourceLocation blockLocation, String subFolder, String suffix) {
+        ResourceLocation resourceLocation = key(blockLocation, "item", subFolder, "", suffix);
         existingFileHelper.trackGenerated(resourceLocation, TEXTURE);
-        getBuilder(blockLocation.toString())
-                .parent(new ModelFile.UncheckedModelFile(blockLocation.getNamespace() + ":block/" + blockLocation.getPath() + suffix));
+        String parent = blockLocation.getNamespace() + ":block/" + blockLocation.getPath();
+        if (!suffix.isBlank()) {
+            parent += "_" + suffix;
+        }
+        getBuilder(blockLocation.toString()).parent(new ModelFile.UncheckedModelFile(parent));
     }
 
     public ItemModelBuilder handheld(Item item) {
         ResourceLocation location = key(item);
-        return builderUnchecked(new ResourceLocation(location.getNamespace(), "item/" + location.getPath()), location, "item/handheld");
+        return builderUnchecked(key(location, "item", "equipment"), location, "item/handheld");
     }
 
     private ItemModelBuilder builderExisting(ResourceLocation texture, ResourceLocation item, ResourceLocation parent) {

@@ -35,8 +35,33 @@ public class Javelin extends AbstractArrow {
             setTier(tiers);
         }
         entityData.set(ANCIENT, ancient);
-        setPierceLevel((byte) 16);
+        setPierceLevel(getPierceLevel(tier, ancient));
         setBaseDamage(getDamage(tier, ancient));
+    }
+
+    private static byte getPierceLevel(Tier tier, boolean ancient) {
+        if (ancient) {
+            return 16;
+        } else if (tier instanceof Tiers tiers) {
+            switch (tiers) {
+                case WOOD -> {
+                    return 1;
+                }
+                case STONE -> {
+                    return 2;
+                }
+                case GOLD -> {
+                    return 4;
+                }
+                case IRON -> {
+                    return 6;
+                }
+                case DIAMOND -> {
+                    return 8;
+                }
+            }
+        }
+        return 0;
     }
 
     private static double getDamage(Tier tier, boolean ancient) {

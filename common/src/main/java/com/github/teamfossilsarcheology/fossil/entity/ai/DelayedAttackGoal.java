@@ -79,7 +79,6 @@ public class DelayedAttackGoal<T extends Prehistoric> extends Goal {
         }
         LivingEntity target = mob.getTarget();
         if (target == null || !target.isAlive() || mob.getCurrentOrder() == OrderType.STAY) {
-            System.out.println("Cant continue attacking because: " + (target == null));
             return false;
         }
         if (!followingTargetEvenIfNotSeen) {
@@ -168,7 +167,7 @@ public class DelayedAttackGoal<T extends Prehistoric> extends Goal {
                     MessageHandler.SYNC_CHANNEL.sendToPlayers(List.of(player), new S2CActivateAttackBoxesMessage(mob, animationInfo.animation.length()));
                     doingHeavyAttack = true;
                 } else {
-                    attackDamageTick = (long) (currentTime + animationInfo.actionDelay + 5);
+                    attackDamageTick = currentTime + animationInfo.actionDelay + 5;
                 }
                 attackEndTick = (long) (currentTime + animationInfo.animation.length());
                 if (attackDamageTick > attackEndTick) attackDamageTick = attackEndTick;

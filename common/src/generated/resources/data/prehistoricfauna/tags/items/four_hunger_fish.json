@@ -1,8 +1,11 @@
 {
   "values": [
     "fossil:meat_alligator_gar",
+    "fossil:meat_beluga_sturgeon",
     "fossil:meat_coelacanth",
+    "fossil:meat_longnose_gar",
     "fossil:meat_nautilus",
-    "fossil:meat_sturgeon"
+    "fossil:meat_shovelnose_sturgeon",
+    "fossil:meat_white_sturgeon"
   ]
 }

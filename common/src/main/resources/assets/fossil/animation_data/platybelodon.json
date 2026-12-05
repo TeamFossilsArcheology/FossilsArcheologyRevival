@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.platybelodon.run": {
+      "blocks_per_second": 0.8
+    },
+    "animation.platybelodon.walk": {
+      "blocks_per_second": 0.5
+    }
+  }
+}

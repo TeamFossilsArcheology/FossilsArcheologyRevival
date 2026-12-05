@@ -2,8 +2,7 @@
     "ambientocclusion": false,
     "textures": {
         "particle": "fossil:block/small_chain_fence",
-        "bars": "fossil:block/small_chain_fence",
-        "edge": "fossil:block/empty"
+        "bars": "fossil:block/small_chain_fence"
     },
     "elements": [
         {   "from": [ 8, 0, 7 ],

@@ -15,13 +15,17 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.core.animation.*;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 
 import java.util.EnumSet;
@@ -77,13 +81,21 @@ public class Parasaurolophus extends Prehistoric {
     }
 
     @Override
-    public PrehistoricEntityInfo info() {
-        return PrehistoricEntityInfo.PARASAUROLOPHUS;
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.6f);
+        }
+        return super.getDimensions(poseIn);
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
+    public PrehistoricEntityInfo info() {
+        return PrehistoricEntityInfo.PARASAUROLOPHUS;
     }
 
     @Override
@@ -125,10 +137,14 @@ public class Parasaurolophus extends Prehistoric {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, animationLogic::paraPredicate);
-        registerEatingListeners(controller);
-        controllerRegistrar.add(controller);
-        controllerRegistrar.add(new PausableAnimationController<>(
+        registerGenericListeners(controller);
+        registerControllerWithTriggers(controllerRegistrar, controller);
+        registerControllerWithTriggers(controllerRegistrar, new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
+        if (hasRotationAnimation()) {
+            registerControllerWithTriggers(controllerRegistrar, new PausableAnimationController<>(this, AnimationLogic.ROTATION_CTRL, 5, getAnimationLogic()::rotationPredicate));
+        }
+        registerEatController(controllerRegistrar);
     }
 
     @Override
@@ -176,7 +192,7 @@ public class Parasaurolophus extends Prehistoric {
         }
 
         public PlayState paraPredicate(AnimationState<Parasaurolophus> state) {
-            if (isBlocked()) return PlayState.STOP;
+            if (isBlocked()) return fadeOut(state.getController());
             AnimationController<Parasaurolophus> controller = state.getController();
             if (tryNextAnimation(state, controller)) {
                 return PlayState.CONTINUE;

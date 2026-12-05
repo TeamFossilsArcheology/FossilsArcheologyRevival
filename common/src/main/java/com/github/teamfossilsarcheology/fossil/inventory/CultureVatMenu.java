@@ -1,9 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.inventory;
 
+import com.github.teamfossilsarcheology.fossil.block.entity.CultureVatBlockEntity;
 import com.github.teamfossilsarcheology.fossil.recipe.CultureVatRecipe;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.recipe.WithFuelRecipe;
-import com.github.teamfossilsarcheology.fossil.util.Version;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,8 +20,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
     public static final int INPUT_SLOT_ID = 0;
     public static final int FUEL_SLOT_ID = 1;
     public static final int OUTPUT_SLOT_ID = 2;
-    public static final int CULTIVATION_DURATION = Version.debugEnabled() ? 100 : 6000;
-    public static final int DEFAULT_FUEL_DURATION = Version.debugEnabled() ? 1000 : 6000;
+    public static final int DEFAULT_DURATION = 6000;
 
     private final Container container;
     private final ContainerData containerData;
@@ -29,7 +28,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
     private final Level level;
 
     public CultureVatMenu(int id, Inventory playerInventory) {
-        this(id, playerInventory, new SimpleContainer(3), new SimpleContainerData(4));
+        this(id, playerInventory, new SimpleContainer(3), new SimpleContainerData(5));
     }
 
     public CultureVatMenu(int id, Inventory playerInventory, Container container, ContainerData containerData) {
@@ -46,7 +45,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
         addSlot(new Slot(container, FUEL_SLOT_ID, 80, 54) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return super.mayPlace(stack) && getItemFuelTime(stack) > 0;
+                return super.mayPlace(stack) && ModRecipes.isCultureVatFuel(level, stack);
             }
         });
         addSlot(new Slot(container, OUTPUT_SLOT_ID, 115, 21) {
@@ -64,10 +63,6 @@ public class CultureVatMenu extends AbstractContainerMenu {
             addSlot(new Slot(playerInventory, x, 8 + x * 18, 142));
         }
         addDataSlots(containerData);
-    }
-
-    public static int getItemFuelTime(ItemStack stack) {
-        return 40;
     }
 
     public boolean canPutStackInInput(ItemStack stack) {
@@ -102,7 +97,7 @@ public class CultureVatMenu extends AbstractContainerMenu {
                     if (!moveItemStackTo(current, INPUT_SLOT_ID, INPUT_SLOT_ID + 1, false)) {
                         return ItemStack.EMPTY;
                     }
-                } else if (ModRecipes.isCultureVatFuel(current.getItem())) {
+                } else if (ModRecipes.isCultureVatFuel(player.level(), current)) {
                     if (!moveItemStackTo(current, FUEL_SLOT_ID, FUEL_SLOT_ID + 1, false)) {
                         return ItemStack.EMPTY;
                     }
@@ -130,19 +125,28 @@ public class CultureVatMenu extends AbstractContainerMenu {
     }
 
     public int getFuelTime() {
-        return containerData.get(0);
-    }
-
-    public int getTotalFuelTime() {
-        return containerData.get(1);
-    }
-
-    public int getCultivationTime() {
-        return containerData.get(2);
+        return containerData.get(CultureVatBlockEntity.LIT_TIME);
     }
 
     public int getStoredEnergy() {
-        return containerData.get(3);
+        return containerData.get(CultureVatBlockEntity.ENERGY_STORAGE);
+    }
+
+    public int getLitProgress(int guiSize) {
+        int i = containerData.get(CultureVatBlockEntity.LIT_DURATION);
+        if (i == 0) {
+            i = 1;
+        }
+        return containerData.get(CultureVatBlockEntity.LIT_TIME) * guiSize / i;
+    }
+
+    public int getBurnProgress(int guiSize) {
+        int i = containerData.get(CultureVatBlockEntity.COOKING_PROGRESS);
+        int j = containerData.get(CultureVatBlockEntity.COOKING_TOTAL_TIME);
+        if (j == 0 || i == 0) {
+            return 0;
+        }
+        return i * guiSize / j;
     }
 
     @Override

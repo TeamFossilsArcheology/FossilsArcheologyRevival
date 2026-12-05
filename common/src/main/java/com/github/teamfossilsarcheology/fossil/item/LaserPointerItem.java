@@ -18,6 +18,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
+
 import java.util.UUID;
 
 public class LaserPointerItem extends Item {
@@ -39,14 +41,14 @@ public class LaserPointerItem extends Item {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
+    public @NotNull UseAnim getUseAnimation(ItemStack stack) {
         return UseAnim.NONE;
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             LaserPointEntity laserPoint = new LaserPointEntity(ModEntities.LASER_POINT.get(), level);
             laserPoint.setOwner(player);
             laserPoint.setPos(player.getX(), player.getEyeY(), player.getZ());
@@ -62,7 +64,7 @@ public class LaserPointerItem extends Item {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity living, int timeCharged) {
-        if (!level.isClientSide() && living instanceof Player) {
+        if (!level.isClientSide && living instanceof Player) {
             CompoundTag tag = stack.getTag();
             if (tag != null && tag.hasUUID(TAG_LASER_ENTITY_UUID)) {
                 UUID entityUUID = tag.getUUID(TAG_LASER_ENTITY_UUID);
@@ -82,7 +84,7 @@ public class LaserPointerItem extends Item {
                 int damageToApply = (int) (useDuration / 20); // 1 damage per second
 
                 if (damageToApply > 0) {
-                    stack.hurtAndBreak(damageToApply, living, (p) -> p.broadcastBreakEvent(living.getUsedItemHand()));
+                    stack.hurtAndBreak(damageToApply, living, p -> p.broadcastBreakEvent(living.getUsedItemHand()));
                 }
 
                 tag.remove(TAG_USE_START_TIME);
@@ -127,34 +129,27 @@ public class LaserPointerItem extends Item {
         Vec3 lookVec = player.getLookAngle();
         Vec3 endVec = eyePos.add(lookVec.scale(LASER_RANGE));
 
-        BlockHitResult hit = level.clip(new ClipContext(
-                eyePos,
-                endVec,
-                ClipContext.Block.OUTLINE,
-                ClipContext.Fluid.NONE,
-                player
-        ));
-
+        BlockHitResult hit = level.clip(new ClipContext(eyePos, endVec, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
         Vec3 hitPos = hit.getLocation();
 
         // move the laser point entity to raycast hit on the server side
-        if (!level.isClientSide()) {
+        if (!level.isClientSide) {
             CompoundTag tag = stack.getTag();
             if (tag != null && tag.hasUUID(TAG_LASER_ENTITY_UUID)) {
                 Entity entity = ((ServerLevel) level).getEntity(tag.getUUID(TAG_LASER_ENTITY_UUID));
                 if (entity instanceof LaserPointEntity laserPoint) {
-                    laserPoint.updatePosition(hitPos.x(), hitPos.y(), hitPos.z());
+                    if (hit.getType() == HitResult.Type.BLOCK) {
+                        laserPoint.updatePosition(hitPos, hit.getDirection());
+                    } else {
+                        laserPoint.markNoHit();
+                    }
                 }
             }
-        }
+        } else if (hit.getType() == HitResult.Type.BLOCK) {
+            // using the normal so that it doesn't spawn inside the block :)
+            Vec3 normal = Vec3.atLowerCornerOf(hit.getDirection().getNormal());
 
-        if (level.isClientSide) {
-            if (hit.getType() == HitResult.Type.BLOCK) {
-                // using the normal so that it doesn't spawn inside the block :)
-                Vec3 normal = Vec3.atLowerCornerOf(hit.getDirection().getNormal());
-
-                spawnLaserParticles(level, hitPos.add(normal.scale(0.06f)), 3);
-            }
+            spawnLaserParticles(level, hitPos.add(normal.scale(0.06f)), 3);
         }
     }
 
@@ -164,12 +159,7 @@ public class LaserPointerItem extends Item {
             double y = pos.y + (level.random.nextDouble() - 0.5) * 0.05;
             double z = pos.z + (level.random.nextDouble() - 0.5) * 0.05;
 
-            level.addParticle(
-                    ModParticles.LASER_PARTICLE.get(),
-                    true,
-                    x, y, z,
-                    0, 0, 0
-            );
+            level.addParticle(ModParticles.LASER_PARTICLE.get(), true, x, y, z, 0, 0, 0);
         }
     }
 }

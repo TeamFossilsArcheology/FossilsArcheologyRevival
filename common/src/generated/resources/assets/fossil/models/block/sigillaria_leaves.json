@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/leaves",
   "textures": {
-    "all": "fossil:block/sigillaria_leaves"
+    "all": "fossil:block/wood/sigillaria_leaves"
   }
 }

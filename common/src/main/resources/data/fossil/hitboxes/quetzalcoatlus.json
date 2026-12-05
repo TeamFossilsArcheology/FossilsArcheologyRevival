@@ -15,11 +15,11 @@
 			"ref": "head1_hitbox"
 		},
 		{
-			"name": "head2",
+			"name": "head",
 			"pos": [0, 38, 28],
 			"width": 18,
 			"height": 16,
-			"ref": "head2_hitbox"
+			"ref": "head_hitbox"
 		},
 		{
 			"name": "rider_pos",

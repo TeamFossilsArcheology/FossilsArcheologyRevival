@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.sauropelta.run": {
+      "blocks_per_second": 1.8
+    },
+    "animation.sauropelta.walk": {
+      "blocks_per_second": 0.8
+    }
+  }
+}

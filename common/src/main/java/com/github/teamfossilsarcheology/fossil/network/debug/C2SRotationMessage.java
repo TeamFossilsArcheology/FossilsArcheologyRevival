@@ -1,6 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.network.debug;
 
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
@@ -34,21 +34,22 @@ public class C2SRotationMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
-            if (Version.debugEnabled()) {
-                Entity entity = contextSupplier.get().getPlayer().level().getEntity(entityId);
-                switch (flag) {
-                    case 0 -> {
-                        if (entity instanceof LivingEntity) {
-                            entity.setYBodyRot((float) rotation);
-                            entity.setYHeadRot((float) rotation);
-                        } else {
-                            entity.setYRot((float) rotation);
-                        }
+            if (!MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                return;
+            }
+            Entity entity = contextSupplier.get().getPlayer().level().getEntity(entityId);
+            switch (flag) {
+                case 0 -> {
+                    if (entity instanceof LivingEntity) {
+                        entity.setYBodyRot((float) rotation);
+                        entity.setYHeadRot((float) rotation);
+                    } else {
+                        entity.setYRot((float) rotation);
                     }
-                    case 1 -> {
-                        if (entity != null) {
-                            entity.setXRot((float) rotation);
-                        }
+                }
+                case 1 -> {
+                    if (entity != null) {
+                        entity.setXRot((float) rotation);
                     }
                 }
             }

@@ -15,7 +15,6 @@ import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -85,7 +84,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         //https://minecraft.wiki/w/Item_tag_(Java_Edition)
         //Creative Tab Filters
         addTag(ModItemTags.FOSSILS, BIO_FOSSIL, TAR_FOSSIL, SHALE_FOSSIL, PlANT_FOSSIL);
-        addTag(ModItemTags.FILTER_BONES, ModItemTags.ALL_BONES);
+        addTag(ModItemTags.FILTER_BONES, ModItemTags.SKULL_BONES, ModItemTags.UNIQUE_BONES);
         addTag(ModItemTags.FILTER_DNA, ModItemTags.DNA, ModItemTags.EMBRYOS);
         addTag(ModItemTags.FILTER_EGGS, ModItemTags.ALL_EGGS);
         var filterEggs = addTag(ModItemTags.FILTER_EGGS, ANU_BOSS_SPAWN_EGG, FAILURESAURUS_SPAWN_EGG, SENTRY_PIGLIN_SPAWN_EGG, TAR_SLIME_SPAWN_EGG, ARTIFICIAL_HONEYCOMB);
@@ -102,8 +101,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 VOLCANIC_BRICK_SLAB, VOLCANIC_BRICK_STAIRS, VOLCANIC_BRICK_WALL, VOLCANIC_TILES, VOLCANIC_TILE_SLAB,
                 VOLCANIC_TILE_STAIRS, VOLCANIC_TILE_WALL);
         addTag(ModItemTags.FILTER_TOOLS, BROKEN_SWORD, BROKEN_HELMET, ANCIENT_SWORD, ANCIENT_HELMET, FROZEN_MEAT, TOOTH_DAGGER,
-                WOODEN_JAVELIN, STONE_JAVELIN, GOLD_JAVELIN, IRON_JAVELIN, DIAMOND_JAVELIN, ANCIENT_JAVELIN, SCARAB_SWORD,
-                SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_HOE, BONE_HELMET, BONE_CHESTPLATE, BONE_LEGGINGS, BONE_BOOTS);
+                WOODEN_JAVELIN, STONE_JAVELIN, GOLD_JAVELIN, IRON_JAVELIN, DIAMOND_JAVELIN, ANCIENT_JAVELIN, SCARAB_SWORD, SCARAB_BOW,
+                SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_HOE, SCARAB_HELMET, SCARAB_CHESTPLATE, SCARAB_LEGGINGS, SCARAB_BOOTS,
+                BONE_HELMET, BONE_CHESTPLATE, BONE_LEGGINGS, BONE_BOOTS);
         addTag(ModItemTags.FILTER_PARK, BUBBLE_BLOWER, FEEDER, SKULL_STICK, STUNTED_ESSENCE, CHICKEN_ESSENCE,
                 WHIP, DINOPEDIA);
         var filterPark = tag(ModItemTags.FILTER_PARK);
@@ -156,7 +156,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         }
         addTag(ModItemTags.FOSSIL_SAPLINGS, CALAMITES_FOSSIL_SAPLING, CORDAITES_FOSSIL_SAPLING, PALM_FOSSIL_SAPLING, SIGILLARIA_FOSSIL_SAPLING, TEMPSKYA_FOSSIL_SAPLING);
         addTag(ModItemTags.DNA_INSECTS, ARTHROPLEURA.dnaItem, MEGANEURA.dnaItem, NAUTILUS.dnaItem);
-        addTag(ModItemTags.DNA_LIMBLESS, ALLIGATOR_GAR.dnaItem, COELACANTH.dnaItem, STURGEON.dnaItem);
+        addTag(ModItemTags.DNA_LIMBLESS, ALLIGATOR_GAR.dnaItem, LONGNOSE_GAR.dnaItem, COELACANTH.dnaItem, BELUGA_STURGEON.dnaItem, SHOVELNOSE_STURGEON.dnaItem, WHITE_STURGEON.dnaItem);
         addTag(ModItemTags.DNA_PLANTS, ModItemTags.FOSSIL_SEEDS, ModItemTags.FOSSIL_SAPLINGS);
         var allDNA = tag(ModItemTags.DNA);
         var bonesDNA = tag(ModItemTags.BONES_DNA);
@@ -168,14 +168,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         var birdEgg = tag(ModItemTags.BIRD_EGGS);
         var dinoEgg = tag(ModItemTags.DINO_EGGS);
         var fishEgg = tag(ModItemTags.FISH_EGGS);
-        var allArm = tag(ModItemTags.ARM_BONES);
-        var allFoot = tag(ModItemTags.FOOT_BONES);
-        var allLeg = tag(ModItemTags.LEG_BONES);
-        var allRibcage = tag(ModItemTags.RIBCAGE_BONES);
         var allSkull = tag(ModItemTags.SKULL_BONES);
-        var allTails = tag(ModItemTags.TAIL_BONES);
         var allUnique = tag(ModItemTags.UNIQUE_BONES);
-        var allVertebrae = tag(ModItemTags.VERTEBRAE_BONES);
         var uncookedMeat = tag(ModItemTags.UNCOOKED_MEAT);
         var cookedMeat = tag(ModItemTags.COOKED_MEAT);
         var waterBuckets = tag(ModItemTags.C_WATER_BUCKETS);
@@ -202,30 +196,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 fishEgg.add(info.eggItem);
                 if (hasDNA) fishDNA.add(info.dnaItem);
             }
-            if (info.armBoneItem != null) {
-                allArm.add(info.armBoneItem);
-                if (hasDNA) bonesDNA.add(info.dnaItem);
-            }
-            if (info.footBoneItem != null) {
-                allFoot.add(info.footBoneItem);
-            }
-            if (info.legBoneItem != null) {
-                allLeg.add(info.legBoneItem);
-            }
-            if (info.ribcageBoneItem != null) {
-                allRibcage.add(info.ribcageBoneItem);
-            }
             if (info.skullBoneItem != null) {
                 allSkull.add(info.skullBoneItem);
-            }
-            if (info.tailBoneItem != null) {
-                allTails.add(info.tailBoneItem);
+                if (hasDNA) bonesDNA.add(info.dnaItem);
             }
             if (info.uniqueBoneItem != null) {
                 allUnique.add(info.uniqueBoneItem);
-            }
-            if (info.vertebraeBoneItem != null) {
-                allVertebrae.add(info.vertebraeBoneItem);
+                if (hasDNA && info.skullBoneItem == null) bonesDNA.add(info.dnaItem);
             }
             if (info.foodItem != null) {
                 uncookedMeat.add(info.foodItem);
@@ -260,10 +237,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         }
         addTag(ModItemTags.COOKABLE_EGGS, ModItemTags.DINO_EGGS, ModItemTags.BIRD_EGGS).add(Items.EGG);
         addTag(ModItemTags.ALL_EGGS, ModItemTags.DINO_EGGS, ModItemTags.FISH_EGGS, ModItemTags.BIRD_EGGS);
-        addTag(ModItemTags.ALL_BONES, ModItemTags.ARM_BONES, ModItemTags.FOOT_BONES, ModItemTags.LEG_BONES, ModItemTags.RIBCAGE_BONES, ModItemTags.SKULL_BONES, ModItemTags.TAIL_BONES, ModItemTags.UNIQUE_BONES, ModItemTags.VERTEBRAE_BONES);
         addTag(ItemTags.CREEPER_DROP_MUSIC_DISCS, MUSIC_DISC_ANU, MUSIC_DISC_BONES, MUSIC_DISC_DISCOVERY, MUSIC_DISC_SCARAB);
         addTag(ModItemTags.SIFTER_INPUTS, ItemTags.SAND, ItemTags.DIRT).add(DENSE_SAND.get().asItem(),
                 VOLCANIC_ASH.get().asItem(), Blocks.SOUL_SAND.asItem());
+        addTag(ModItemTags.EXTRA_ENCHANT_LEVELS, SCARAB_SWORD, SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_BOW, SCARAB_HELMET, SCARAB_CHESTPLATE, SCARAB_LEGGINGS, SCARAB_BOOTS);
 
         copy(ModBlockTags.C_GLASS_BLOCKS, ModItemTags.C_GLASS_BLOCKS);
         addTag(ModItemTags.C_FOODS, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT);

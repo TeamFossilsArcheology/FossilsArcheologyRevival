@@ -1,0 +1,43 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.desmatosuchus.attack_1": {
+      "animation_length": 0.68,
+      "action_delay": [
+        0.4
+      ]
+    },
+    "animation.desmatosuchus.attack_2": {
+      "animation_length": 0.81,
+      "action_delay": [
+        0.35
+      ]
+    },
+    "animation.desmatosuchus.eat": {
+      "animation_length": 4.17
+    },
+    "animation.desmatosuchus.idle": {
+      "loop": true,
+      "animation_length": 12
+    },
+    "animation.desmatosuchus.run": {
+      "loop": true,
+      "animation_length": 0.83
+    },
+    "animation.desmatosuchus.sit": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.desmatosuchus.sleep": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.desmatosuchus.swim": {
+      "loop": true
+    },
+    "animation.desmatosuchus.walk": {
+      "loop": true,
+      "animation_length": 1.67
+    }
+  }
+}

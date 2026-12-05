@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.brachiosaurus.run": {
+      "blocks_per_second": 0.443
+    },
+    "animation.brachiosaurus.walk": {
+      "blocks_per_second": 0.281
+    }
+  }
+}

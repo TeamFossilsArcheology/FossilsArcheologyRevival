@@ -7,13 +7,13 @@
 				"texture_width": 128,
 				"texture_height": 64,
 				"visible_bounds_width": 6,
-				"visible_bounds_height": 3.5,
-				"visible_bounds_offset": [0, 1.25, 0]
+				"visible_bounds_height": 4,
+				"visible_bounds_offset": [0, 1, 0]
 			},
 			"bones": [
 				{
 					"name": "pitch_root",
-					"pivot": [0, 18.8, 0]
+					"pivot": [0, 5.5, 0]
 				},
 				{
 					"name": "lowerBody",

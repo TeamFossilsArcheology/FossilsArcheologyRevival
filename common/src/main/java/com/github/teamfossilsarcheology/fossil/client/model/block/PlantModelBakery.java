@@ -114,7 +114,7 @@ public class PlantModelBakery {
         for (Direction direction2 : Direction.values()) {
             Vector3f vector3f7 = new Vector3f(direction2.getStepX(), direction2.getStepY(), direction2.getStepZ());
             float g = vector3f6.dot(vector3f7);
-            if (!(g >= 0) || !(g > f)) continue;
+            if (g < 0 || g <= f) continue;
             f = g;
             direction = direction2;
         }

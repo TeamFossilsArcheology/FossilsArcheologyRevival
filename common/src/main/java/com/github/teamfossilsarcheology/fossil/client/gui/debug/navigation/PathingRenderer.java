@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation;
 import com.github.teamfossilsarcheology.fossil.client.ClientInit;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.PathingScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.instruction.InstructionRenderUtil;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -98,6 +99,7 @@ public class PathingRenderer {
         boolean renderLine = true;
         boolean renderOpenSet = false;
         boolean renderClosedSet = true;
+        boolean renderFindNearestBlock = false;
         boolean renderSweep = true;
         boolean renderWantedPos = true;
         if (path != null) {
@@ -145,6 +147,41 @@ public class PathingRenderer {
                     LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES), targetArea, 1, i == PathingScreen.tick ? 1 : 0, 0, 0.5f);
                 }
                 PathingRenderUtil.renderTextBatch(poseStack, mc, path.getClosedSet(), PathingScreen.tick);
+            }
+
+            if (renderFindNearestBlock && pos1 != null) {
+                PathingScreen.tickSlider.setMaxValue(32);
+                BlockPos pos = pos1;
+                BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+                int sX = pos.getX();
+                int sY = pos.getY();
+                int sZ = pos.getZ();
+                int searchRange = PathingScreen.tick;
+                int verticalSearchRange = 1;
+                int maxDistance = 2 * searchRange + verticalSearchRange;
+                int currentTry = 0;
+                for (int dist = 0; dist <= maxDistance; dist++) {
+                    int maxDistY = Math.min(verticalSearchRange, dist);
+                    for (int distY = -maxDistY; distY <= maxDistY; distY++) {
+                        int remaining = dist - Math.abs(distY);
+                        int maxDistX = Math.min(searchRange, remaining);
+                        for (int distX = -maxDistX; distX <= maxDistX; distX++) {
+                            int distZ = remaining - Math.abs(distX);
+                            if (distZ > searchRange) {
+                                continue;
+                            }
+                            if (distX * distX + distY * distY + distZ * distZ > searchRange * searchRange) {
+                                continue;
+                            }
+                            currentTry++;
+                            cursor.set(sX + distX, sY + distY, sZ + distZ);
+                            LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES),  new AABB(cursor), 1, currentTry == PathingScreen.tick ? 1 : 0, 0, 0.5f);
+
+                            cursor.set(sX + distX, sY + distY, sZ - distZ);
+                            LevelRenderer.renderLineBox(poseStack, buffer.getBuffer(RenderType.LINES),  new AABB(cursor), 1, currentTry == PathingScreen.tick ? 1 : 0, 0, 0.5f);
+                        }
+                    }
+                }
             }
 
             if (renderSweep) {
@@ -216,7 +253,7 @@ public class PathingRenderer {
     }
 
     public static void renderOverlay(GuiGraphics guiGraphics) {
-        Minecraft mc = Minecraft.getInstance();
+        Minecraft mc = Minecraft.getInstance();
         int yPosition = (int) (0.2 * mc.getWindow().getGuiScaledHeight());
         /*if (PathingDebug.pathNavigation1 != null) {
             guiGraphics.drawString(mc.font, Component.literal("zza: " + PathingDebug.pathNavigation1.moveControl.zza), 2, yPosition, 0xEEEBF0);
@@ -236,6 +273,21 @@ public class PathingRenderer {
             guiGraphics.drawString(mc.font, Component.translatable("Advance: %s", ClientInit.debugAdvanceKey.getTranslatedKeyMessage()), xPos, yPosition + 220, 0xEEEBF0);
             guiGraphics.drawString(mc.font, Component.translatable("Reverse: %s", ClientInit.debugReverseKey.getTranslatedKeyMessage()), xPos, yPosition + 240, 0xEEEBF0);
         }
+
+        if (mc.player.getVehicle() instanceof Prehistoric dino) {
+            /*double dist = dino.position().subtract(dino.xo, dino.yo, dino.zo).length();
+            double dive = dino.getY() - dino.yo;
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("speed: %.1f dive: %.1f", dist, dive)), 2, yPosition, 16777215);
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("yBodyRot: %.1f = %.1f", dino.yBodyRot, Mth.wrapDegrees(dino.yBodyRot))), 2, yPosition, 16777215);
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("yHeadRot: %.1f = %.1f", dino.yHeadRot, Mth.wrapDegrees(dino.yHeadRot))), 2, yPosition + 20, 16777215);
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("yRot: %.1f = %.1f", dino.getYRot(), Mth.wrapDegrees(dino.getYRot()))), 2, yPosition + 40, 16777215);
+            Vec3 move = dino.getDeltaMovement();
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("x: %.1f norm: %.1f", move.x, move.normalize().x)), 2, yPosition + 60, 16777215);
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("y: %.1f norm: %.1f", move.y, move.normalize().y)), 2, yPosition + 80, 16777215);
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("z: %.1f norm: %.1f", move.z, move.normalize().z)), 2, yPosition + 100, 16777215);
+            guiGraphics.drawString(mc.font, Component.translatable(String.format("%.2f / %.2f", dino.getDeltaMovement().horizontalDistance(), dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * 2 * (dino.isSprinting() ? dino.attributes().sprintMod() : 1))), 2, yPosition + 120, 16777215);
+            */
+        }
     }
 
     public static AABB getBigHitbox() {

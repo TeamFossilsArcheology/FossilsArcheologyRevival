@@ -7,20 +7,12 @@
         0.5
       ]
     },
-    "animation.diplocaulus.burrowed": {
-      "loop": true,
-      "animation_length": 4
-    },
     "animation.diplocaulus.dance": {
       "loop": true,
       "animation_length": 1
     },
     "animation.diplocaulus.eat/drink": {
       "animation_length": 1.375
-    },
-    "animation.diplocaulus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.diplocaulus.idle/beached": {
       "loop": true,
@@ -29,9 +21,6 @@
     "animation.diplocaulus.idle_water": {
       "loop": true,
       "animation_length": 4
-    },
-    "animation.diplocaulus.leaveground": {
-      "animation_length": 1
     },
     "animation.diplocaulus.sleep/sit": {
       "loop": true,
@@ -44,7 +33,10 @@
     "animation.diplocaulus.swim_fast": {
       "loop": true,
       "animation_length": 1
+    },
+    "animation.diplocaulus.walk": {
+      "loop": true,
+      "animation_length": 1.25
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

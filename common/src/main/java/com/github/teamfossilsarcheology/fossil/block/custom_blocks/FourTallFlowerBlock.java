@@ -89,18 +89,17 @@ public class FourTallFlowerBlock extends BushBlock implements BonemealableBlock 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide) {
-            if (player.getAbilities().instabuild) {
-                if (state.getValue(LAYER) == 0) {
-                    for (int i = 0; i < 3; i++) {
-                        if (level.getBlockState(pos.above(i)).getBlock() == this) {
-                            level.destroyBlock(pos.above(i), false);
-                        }
-                    }
-                } else {
-                    level.destroyBlock(pos, false);
-                }
-            } else {
+            if (!player.getAbilities().instabuild) {
                 dropResources(state, level, pos, null, player, player.getMainHandItem());
+            }
+            BlockPos basePos = pos.below(state.getValue(LAYER));
+            for (int i = 3; i >= 0; i--) {
+                BlockPos layerPos = basePos.above(i);
+                BlockState layerState = level.getBlockState(layerPos);
+                if (!layerPos.equals(pos) && layerState.is(this) && layerState.getValue(LAYER) == i) {
+                    level.setBlock(layerPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+                    level.levelEvent(player, 2001, layerPos, Block.getId(layerState));
+                }
             }
         }
         super.playerWillDestroy(level, pos, state, player);

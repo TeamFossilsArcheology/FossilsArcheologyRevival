@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_gastornis"
+  },
+  "outputs": [
+    {
+      "item": "fossil:gastornis_dna",
+      "weight": 100.0
+    }
+  ]
+}

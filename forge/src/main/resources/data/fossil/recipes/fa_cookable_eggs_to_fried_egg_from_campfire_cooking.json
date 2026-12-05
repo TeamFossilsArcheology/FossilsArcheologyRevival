@@ -1,0 +1,23 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "farmersdelight"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:campfire_cooking",
+        "category": "food",
+        "cookingtime": 600,
+        "experience": 0.5,
+        "ingredient": {
+          "tag": "fossil:cookable_eggs"
+        },
+        "result": "farmersdelight:fried_egg"
+      }
+    }
+  ]
+}

@@ -212,11 +212,15 @@ public class Nautilus extends PrehistoricFish {
             if (shouldBeBeached()) {
                 ctrl.setAnimation(RawAnimation.begin().thenPlay(nextBeachedAnimation().animation.name()));
             } else if (isInShell() && isInWater()) {
-                return PlayState.STOP;
+                return AnimationLogic.fadeOut(ctrl);
             } else if (event.isMoving()) {
                 ctrl.setAnimation(RawAnimation.begin().thenPlay(nextWalkingAnimation().animation.name()));
             } else {
-                ctrl.setAnimation(RawAnimation.begin().thenPlay(nextIdleAnimation().animation.name()));
+                var anim = nextIdleAnimation();
+                if (anim == null) {
+                    return AnimationLogic.fadeOut(ctrl);
+                }
+                ctrl.setAnimation(RawAnimation.begin().thenPlay(anim.animation.name()));
             }
             return PlayState.CONTINUE;
         }));

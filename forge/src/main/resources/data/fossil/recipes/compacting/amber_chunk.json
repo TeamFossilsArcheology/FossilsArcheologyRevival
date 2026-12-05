@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    }
+  ],
+  "results": [
+    {
+      "item": "fossil:amber_block"
+    }
+  ]
+}

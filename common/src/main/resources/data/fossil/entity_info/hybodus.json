@@ -1,0 +1,36 @@
+{
+  "ai": {
+    "activity": "BOTH",
+    "attacking": "BASIC",
+    "climbing": "NONE",
+    "moving": "AQUATIC",
+    "response": "SCARED",
+    "taming": "IMPRINTING"
+  },
+  "attributes": {
+    "damageBase": 1.0,
+    "damageMax": 2.0,
+    "healthBase": 5.0,
+    "healthMax": 15.0,
+    "speedBase": 0.1,
+    "speedMax": 0.15,
+    "armorBase": 0.0,
+    "armorMax": 0.0,
+    "knockBackResistanceBase": 0.0,
+    "knockBackResistanceMax": 0.0
+  },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
+  "adultAgeDays": 5,
+  "teenAgeDays": 3,
+  "breaksBlocks": false,
+  "diet": "PISCIVORE",
+  "maxHunger": 75,
+  "maxPopulation": 6,
+  "eggScale": 0.7,
+  "scaleBase": 0.3,
+  "scaleMax": 0.86,
+  "orderItem": "fossil:magic_conch"
+}

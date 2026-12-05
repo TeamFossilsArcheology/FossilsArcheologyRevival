@@ -23,7 +23,7 @@ import net.minecraft.world.phys.AABB;
 
 public class TarFluid {
 
-    private static void animateParticle(Level level, BlockPos pos, FluidState state, RandomSource random) {
+    private static void animateParticle(Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(5) == 0 && level.isEmptyBlock(pos.above())) {
             double posX = pos.getX() + random.nextDouble();
             double posY = pos.getY() + 1.0;
@@ -57,14 +57,19 @@ public class TarFluid {
         }
 
         @Override
-        public void tick(Level level, BlockPos pos, FluidState state) {
-            super.tick(level, pos, state);
+        protected boolean isRandomlyTicking() {
+            return true;
+        }
+
+        @Override
+        protected void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
+            super.randomTick(level, pos, state, random);
             trySpawnTarSlime(level, pos, isSource(state));
         }
 
         @Override
         protected void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
-            animateParticle(level, pos, state, random);
+            animateParticle(level, pos, random);
         }
     }
 
@@ -80,8 +85,13 @@ public class TarFluid {
         }
 
         @Override
-        public void tick(Level level, BlockPos pos, FluidState state) {
-            super.tick(level, pos, state);
+        protected boolean isRandomlyTicking() {
+            return true;
+        }
+
+        @Override
+        protected void randomTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
+            super.randomTick(level, pos, state, random);
             trySpawnTarSlime(level, pos, isSource(state));
         }
 
@@ -92,7 +102,7 @@ public class TarFluid {
                         ModSounds.TAR.get(), SoundSource.BLOCKS, 0.3f, random.nextFloat() * 0.4f + 0.8f, false);
             }
 
-            animateParticle(level, pos, state, random);
+            animateParticle(level, pos, random);
         }
 
 

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.kelenken.run": {
+      "blocks_per_second": 4.0
+    },
+    "animation.kelenken.walk": {
+      "blocks_per_second": 1.4
+    }
+  }
+}

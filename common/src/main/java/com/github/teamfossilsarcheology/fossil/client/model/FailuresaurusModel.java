@@ -38,16 +38,16 @@ public class FailuresaurusModel extends GeoModel<Failuresaurus> {
 
     @Override
     public ResourceLocation getModelResource(Failuresaurus failuresaurus) {
-        return modelLocations.get(failuresaurus.getVariant());
+        return modelLocations.getOrDefault(failuresaurus.getVariant(), modelLocations.get(Failuresaurus.Variant.DODO.name()));
     }
 
     @Override
     public ResourceLocation getTextureResource(Failuresaurus failuresaurus) {
-        return textureLocations.get(failuresaurus.getVariant());
+        return textureLocations.getOrDefault(failuresaurus.getVariant(), modelLocations.get(Failuresaurus.Variant.DODO.name()));
     }
 
     @Override
     public ResourceLocation getAnimationResource(Failuresaurus failuresaurus) {
-        return animationLocations.get(failuresaurus.getVariant());
+        return animationLocations.getOrDefault(failuresaurus.getVariant(), modelLocations.get(Failuresaurus.Variant.DODO.name()));
     }
 }

@@ -23,12 +23,23 @@ public abstract class VariantCondition {
         this.chance = Mth.clamp(chance, 0, 1);
     }
 
+    /**
+     * Returns whether the variant should be added to entity save data. Temporary variants like {@link ConfigCondition} should not be saved
+     *
+     * @return whether the variant should be added to entity save data
+     */
+    public abstract boolean shouldSave();
+
     public static VariantCondition deserialize(JsonObject object) {
         if (!object.has("type")) {
             throw new JsonSyntaxException("Missing type entry");
         }
         String type = object.get("type").getAsString();
-        return VariantRegistry.get(type).fromJson(object);
+        var registryObject = VariantRegistry.get(type);
+        if (registryObject == null) {
+            throw new JsonSyntaxException("Unknown condition type: " + type);
+        }
+        return registryObject.fromJson(object);
     }
 
     public record WithVariant<T extends VariantCondition>(T condition, Variant variant) {

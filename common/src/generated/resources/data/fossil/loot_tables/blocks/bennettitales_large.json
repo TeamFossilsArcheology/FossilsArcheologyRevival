@@ -5,21 +5,69 @@
       "bonus_rolls": 0.0,
       "conditions": [
         {
+          "block": "fossil:bennettitales_large",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "half": "lower"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": 1,
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:bennettitales_large"
+              ],
+              "state": {
+                "half": "upper"
+              }
+            }
+          }
+        },
+        {
           "condition": "minecraft:survives_explosion"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "fossil:bennettitales_large",
-              "condition": "minecraft:block_state_property",
-              "properties": {
+          "name": "fossil:bennettitales_large"
+        }
+      ],
+      "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "fossil:bennettitales_large",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "half": "upper"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": -1,
+          "predicate": {
+            "block": {
+              "blocks": [
+                "fossil:bennettitales_large"
+              ],
+              "state": {
                 "half": "lower"
               }
             }
-          ],
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "fossil:bennettitales_large"
         }
       ],

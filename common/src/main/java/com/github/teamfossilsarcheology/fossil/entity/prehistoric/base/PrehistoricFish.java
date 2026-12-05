@@ -1,9 +1,13 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishMoveControl;
+import com.github.teamfossilsarcheology.fossil.entity.ai.control.SwimmingLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -11,13 +15,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
-import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.animal.AbstractFish;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -38,9 +42,11 @@ import java.util.Map;
 public abstract class PrehistoricFish extends AbstractFish implements PrehistoricAnimatable<PrehistoricFish>, PrehistoricDebug {
     public static final EntityDataAccessor<CompoundTag> DEBUG = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Boolean> BABY = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.FLOAT);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ResourceLocation animationLocation;
     private final AnimationLogic<PrehistoricFish> animationLogic = new AnimationLogic<>(this);
+    private final ProceduralTurnAnimation proceduralTurnAnimation = new ProceduralTurnAnimation(this);
 
     private int absoluteEggCooldown = random.nextInt(12000) + 12000;
     private int age;
@@ -48,8 +54,8 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     protected PrehistoricFish(EntityType<? extends PrehistoricFish> entityType, Level level) {
         super(entityType, level);
         this.animationLocation = FossilMod.location("animations/entity/" + EntityType.getKey(entityType).getPath() + ".animation.json");
-        this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.2f, 0.1f, true);
-        this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        this.moveControl = new FishMoveControl(this);
+        this.lookControl = new SwimmingLookControl(this, 10);
     }
 
     public static AttributeSupplier.@NotNull Builder createAttributes() {
@@ -69,6 +75,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         tag.putBoolean("disableMoveAI", false);
         tag.putBoolean("disableLookAI", false);
         entityData.define(DEBUG, tag);
+        entityData.define(SCALE, 1f);
     }
 
     @NotNull
@@ -79,6 +86,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super.addAdditionalSaveData(compound);
         compound.putInt("AbsoluteEggCooldown", absoluteEggCooldown);
         compound.putInt("Age", age);
+        compound.putFloat("Scale", entityData.get(SCALE));
     }
 
     @Override
@@ -86,6 +94,9 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super.readAdditionalSaveData(compound);
         absoluteEggCooldown = compound.getInt("AbsoluteEggCooldown");
         setAge(compound.getInt("Age"));
+        if (compound.contains("Scale", Tag.TAG_FLOAT)) {
+            setScale(compound.getFloat("Scale"));
+        }
     }
 
     @Override
@@ -99,6 +110,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         CompoundTag tag = bucket.getOrCreateTag();
         tag.putInt("AbsoluteEggCooldown", absoluteEggCooldown);
         tag.putInt("Age", age);
+        tag.putFloat("Scale", entityData.get(SCALE));
     }
 
     @Override
@@ -109,6 +121,9 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         }
         if (tag.contains("Age")) {
             setAge(tag.getInt("Age"));
+        }
+        if (tag.contains("Scale", Tag.TAG_FLOAT)) {
+            setScale(tag.getFloat("Scale"));
         }
     }
 
@@ -132,8 +147,17 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     }
 
     @Override
+    public float getScale() {
+        return entityData.get(SCALE) * super.getScale();
+    }
+
+    public void setScale(float scale) {
+        entityData.set(SCALE, scale);
+    }
+
+    @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        if (BABY.equals(key)) {
+        if (BABY.equals(key) || SCALE.equals(key)) {
             refreshDimensions();
         }
         super.onSyncedDataUpdated(key);
@@ -159,10 +183,28 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         setSprinting(getMoveControl().getSpeedModifier() >= 1.25);
     }
 
+    public float getMaxTurnDistancePerTick() {
+        return Util.turnSpeedForSize(Math.max(getBbWidth(), getBbHeight()), 1.665f);
+    }
+
+    @Override
+    protected @NotNull BodyRotationControl createBodyControl() {
+        return new BodyRotationControl(this) {
+            @Override
+            public void clientTick() {
+                //Fish always face the direction of yRot. Vanilla would rotate the body towards the head while standing still
+                yBodyRot = getYRot();
+                yHeadRot = Mth.rotateIfNecessary(yHeadRot, yBodyRot, (float) getMaxHeadYRot());
+            }
+        };
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide) {
+        if (level().isClientSide) {
+            proceduralTurnAnimation.tick();
+        } else {
             if (absoluteEggCooldown > 0) {
                 absoluteEggCooldown--;
             }
@@ -204,7 +246,12 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         } else {
             setAge(0);
         }
+        setScale(calculateRandomScale());
         return super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
+    }
+
+    protected float calculateRandomScale() {
+        return 1;
     }
 
     @Override
@@ -246,6 +293,16 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     @Override
     public AnimationLogic<PrehistoricFish> getAnimationLogic() {
         return animationLogic;
+    }
+
+    @Override
+    public ProceduralTurnAnimation getProceduralTurnAnimation() {
+        return proceduralTurnAnimation;
+    }
+
+    @Override
+    public float getProceduralBodyXRot() {
+        return isInWater() ? Mth.clamp(getXRot(), -50, 50) : 0;
     }
 
     public @NotNull AnimationInfo nextBeachedAnimation() {

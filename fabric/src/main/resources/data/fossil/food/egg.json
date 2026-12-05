@@ -1,0 +1,56 @@
+{
+  "blocks": [
+    {
+      "block": "naturalist:alligator_egg",
+      "value": 21
+    },
+    {
+      "block": "naturalist:tortoise_egg",
+      "value": 21
+    }
+  ],
+  "entities": [],
+  "items": [
+    {
+      "item": "brewinandchewin:scarlet_pierogies"
+    },
+    {
+      "item": "brewinandchewin:vegetable_omelet"
+    },
+    {
+      "item": "culturaldelights:egg_roll"
+    },
+    {
+      "item": "ends_delight:fried_dragon_egg"
+    },
+    {
+      "item": "ends_delight:liquid_dragon_egg"
+    },
+    {
+      "item": "ends_delight:shulker_omelette"
+    },
+    {
+      "item": "ends_delight:shulker_omelette_mixture"
+    },
+    {
+      "item": "ends_delight:steamed_dragon_egg"
+    },
+    {
+      "item": "farmersdelight:egg_sandwich"
+    },
+    {
+      "item": "farmersdelight:fried_egg"
+    },
+    {
+      "item": "minecraft:egg",
+      "value": 7
+    },
+    {
+      "item": "naturalist:cooked_egg"
+    },
+    {
+      "item": "naturalist:duck_egg",
+      "value": 14
+    }
+  ]
+}

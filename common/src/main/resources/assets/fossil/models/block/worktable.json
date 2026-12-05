@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "bottom": "fossil:block/arch_table_bottom",
-    "top": "fossil:block/arch_table_top_idle",
-    "front": "fossil:block/arch_table_side1",
-    "east": "fossil:block/arch_table_side2",
-    "south": "fossil:block/arch_table_side4",
-    "west": "fossil:block/arch_table_side3"
+    "bottom": "fossil:block/machine/arch_table_bottom",
+    "top": "fossil:block/machine/arch_table_top_idle",
+    "front": "fossil:block/machine/arch_table_side1",
+    "east": "fossil:block/machine/arch_table_side2",
+    "south": "fossil:block/machine/arch_table_side4",
+    "west": "fossil:block/machine/arch_table_side3"
   }
 }

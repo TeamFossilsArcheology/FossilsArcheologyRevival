@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "fossil:amber_ore"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "chance": 0.75,
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "chance": 0.05,
+      "item": "fossil:amber_chunk_mosquito"
+    },
+    {
+      "chance": 0.75,
+      "item": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:cobblestone"
+    }
+  ]
+}

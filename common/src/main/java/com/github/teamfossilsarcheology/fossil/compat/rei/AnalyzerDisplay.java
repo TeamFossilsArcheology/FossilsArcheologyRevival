@@ -25,10 +25,6 @@ public class AnalyzerDisplay extends MultiOutputDisplay {
         super(input, output, location);
     }
 
-    public AnalyzerDisplay(AnalyzerTagRecipe analyzerTagRecipe) {
-        super(EntryIngredients.ofItemTag(analyzerTagRecipe.input()), map(analyzerTagRecipe.weightedOutputs()), null);
-    }
-
     private static NavigableMap<Double, EntryIngredient> map(NavigableMap<Double, Ingredient> outputs) {
         NavigableMap<Double, EntryIngredient> newMap = new TreeMap<>();
         for (Map.Entry<Double, Ingredient> entry : outputs.entrySet()) {

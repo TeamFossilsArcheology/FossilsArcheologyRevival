@@ -15,7 +15,6 @@ import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
 import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 import com.github.teamfossilsarcheology.fossil.recipe.*;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
-import com.github.teamfossilsarcheology.fossil.util.ModConstants;
 import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import com.google.common.collect.Maps;
 import com.mojang.datafixers.util.Pair;
@@ -37,7 +36,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -138,18 +136,21 @@ public class ModRecipeProvider extends RecipeProvider {
             smithing(Items.DIAMOND_PICKAXE, SCARAB_GEM.get(), SCARAB_PICKAXE.get(), RecipeCategory.TOOLS, consumer);
             smithing(Items.DIAMOND_SHOVEL, SCARAB_GEM.get(), SCARAB_SHOVEL.get(), RecipeCategory.TOOLS, consumer);
             smithing(Items.DIAMOND_SWORD, SCARAB_GEM.get(), SCARAB_SWORD.get(), RecipeCategory.COMBAT, consumer);
+            smithing(Items.DIAMOND_HELMET, SCARAB_GEM.get(), SCARAB_HELMET.get(), RecipeCategory.COMBAT, consumer);
+            smithing(Items.DIAMOND_CHESTPLATE, SCARAB_GEM.get(), SCARAB_CHESTPLATE.get(), RecipeCategory.COMBAT, consumer);
+            smithing(Items.DIAMOND_LEGGINGS, SCARAB_GEM.get(), SCARAB_LEGGINGS.get(), RecipeCategory.COMBAT, consumer);
+            smithing(Items.DIAMOND_BOOTS, SCARAB_GEM.get(), SCARAB_BOOTS.get(), RecipeCategory.COMBAT, consumer);
+            smithing(Items.BOW, SCARAB_GEM.get(), SCARAB_BOW.get(), RecipeCategory.COMBAT, consumer);
 
-            var bonesLeg = ModItemTags.LEG_BONES;
-            var bonesFoot = ModItemTags.FOOT_BONES;
-            var bonesVertebrae = ModItemTags.VERTEBRAE_BONES;
-            var bonesRibcage = ModItemTags.RIBCAGE_BONES;
             var bonesSkull = ModItemTags.SKULL_BONES;
-            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_BOOTS.get()).define('L', bonesLeg).define('F', bonesFoot).pattern("L L").pattern("F F").unlockedBy("has_bones", RecipeProvider.has(bonesFoot)).save(consumer);
-            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_CHESTPLATE.get()).define('B', Items.BONE).define('V', bonesVertebrae).define('R', bonesRibcage).pattern("B B").pattern(" V ").pattern("BRB").unlockedBy("has_bones", RecipeProvider.has(bonesRibcage)).save(consumer);
+            var bonesUnique = ModItemTags.UNIQUE_BONES;
+            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_BOOTS.get()).define('B', Items.BONE).define('U', bonesUnique).pattern("U U").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesUnique)).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_CHESTPLATE.get()).define('B', Items.BONE).define('U', bonesUnique).define('S', bonesSkull).pattern("B B").pattern(" S ").pattern("BUB").unlockedBy("has_bones", RecipeProvider.has(bonesUnique)).save(consumer);
             ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_HELMET.get()).define('B', Items.BONE).define('S', bonesSkull).pattern("BSB").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesSkull)).save(consumer);
-            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_LEGGINGS.get()).define('B', Items.BONE).define('L', bonesLeg).pattern("BBB").pattern("L L").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesLeg)).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, BONE_LEGGINGS.get()).define('B', Items.BONE).define('U', bonesUnique).pattern("BUB").pattern("B B").pattern("B B").unlockedBy("has_bones", RecipeProvider.has(bonesUnique)).save(consumer);
             ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL).requires(VOLCANIC_ASH.get(), 4).unlockedBy("has_volcanic_ash", RecipeProvider.has(VOLCANIC_ASH.get())).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_ash");
-            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL).requires(ModItemTags.ALL_BONES).unlockedBy("has_bone", RecipeProvider.has(ModItemTags.ALL_BONES)).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_bone");
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL).requires(ModItemTags.SKULL_BONES).unlockedBy("has_skull_bone", RecipeProvider.has(ModItemTags.SKULL_BONES)).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_skull_bone");
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL).requires(ModItemTags.UNIQUE_BONES).unlockedBy("has_unique_bone", RecipeProvider.has(ModItemTags.UNIQUE_BONES)).save(consumer, FossilMod.MOD_ID + ":bone_meal_from_unique_bone");
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, CHICKEN_ESSENCE.get(), 8).define('G', Items.GLASS_BOTTLE).define('C', COOKED_CHICKEN_SOUP.get()).pattern("GGG").pattern("GCG").pattern("GGG").unlockedBy("has_cooked_chicken_soup", RecipeProvider.has(COOKED_CHICKEN_SOUP.get())).save(consumer);
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, STUNTED_ESSENCE.get()).define('P', Items.POISONOUS_POTATO).define('C', CHICKEN_ESSENCE.get()).pattern(" P ").pattern("PCP").pattern(" P ").unlockedBy("has_chicken_essence", RecipeProvider.has(CHICKEN_ESSENCE.get())).save(consumer);
 
@@ -280,36 +281,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 shaleFossil.addOutput(info.dnaItem, shaleFossilDNAChance);
             }
             shaleFossil.save(consumer);
-            /*for (PrehistoricEntityType type : PrehistoricEntityType.entitiesWithBones()) {
-                analyzed(type.legBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.armBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.footBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.skullBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.ribcageBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.vertebraeBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-                analyzed(type.uniqueBoneItem)
-                        .addOutput(Items.BONE_MEAL, 30)
-                        .addOutput(Items.BONE, 35)
-                        .addOutput(type.dnaItem, 35).save(consumer);
-            }*/
+            for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
+                if (info.skullBoneItem != null) {
+                    analyzed(info.skullBoneItem)
+                            .addOutput(Items.BONE_MEAL, 25)
+                            .addOutput(Items.BONE, 30)
+                            .addOutput(info.dnaItem, 45).save(consumer);
+                }
+                if (info.uniqueBoneItem != null) {
+                    analyzed(info.uniqueBoneItem)
+                            .addOutput(Items.BONE_MEAL, 25)
+                            .addOutput(Items.BONE, 30)
+                            .addOutput(info.dnaItem, 45).save(consumer);
+                }
+            }
             analyzed(TAR_DROP.get())
                     .addOutput(Items.COAL, 20)
                     .addOutput(Items.CHARCOAL, 20)
@@ -340,32 +325,43 @@ public class ModRecipeProvider extends RecipeProvider {
             double failuresaurusDNAChance = 67F / (PrehistoricEntityInfo.values().length + VanillaEntityInfo.values().length);
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
                 failuresaurusFlesh.addOutput(info.dnaItem, failuresaurusDNAChance);
-                /*if (type.foodItem != null) {
-                    analyzed(type.foodItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.foodItem != null) {
+                    analyzed(info.foodItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.eggItem != null) {
-                    analyzed(type.eggItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.eggItem != null) {
+                    analyzed(info.eggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.birdEggItem != null) {
-                    analyzed(type.birdEggItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.birdEggItem != null) {
+                    analyzed(info.birdEggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.cultivatedBirdEggItem != null) {
-                    analyzed(type.cultivatedBirdEggItem).addOutput(type.dnaItem, 100).save(consumer);
+                if (info.cultivatedBirdEggItem != null) {
+                    analyzed(info.cultivatedBirdEggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
-                if (type.embryoItem != null) {
-                    analyzed(type.embryoItem).addOutput(type.dnaItem, 100).save(consumer);
-                }*/
+                if (info.embryoItem != null) {
+                    analyzed(info.embryoItem).addOutput(info.dnaItem, 100).save(consumer);
+                }
+                if (info.posterItem != null && info.dnaItem != null) {
+                    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, info.posterItem).requires(BLANK_POSTER.get()).requires(info.dnaItem).unlockedBy("has_dna",
+                            RecipeProvider.has(info.dnaItem)).save(consumer);
+                }
             }
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, FAILURESAURUS_POSTER.get()).requires(BLANK_POSTER.get()).requires(FAILURESAURUS_FLESH.get()).unlockedBy("has_dna",
+                    RecipeProvider.has(FAILURESAURUS_FLESH.get())).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, BLANK_POSTER.get()).define('R', Items.RED_DYE).define('G', Items.GREEN_DYE).define('B', Items.BLUE_DYE)
+                    .define('C', Items.CLAY_BALL).define('L', Items.LEATHER)
+                    .pattern("CLC")
+                    .pattern("RGB")
+                    .pattern("CLC")
+                    .unlockedBy("has_clay", RecipeProvider.has(Items.CLAY_BALL)).save(consumer);
             for (VanillaEntityInfo info : values()) {
                 failuresaurusFlesh.addOutput(info.dnaItem, failuresaurusDNAChance);
             }
             failuresaurusFlesh.save(consumer);
             MultiOutputAndSlotsRecipeBuilder<AnalyzerRecipeBuilder> frozenMeat = analyzed(FROZEN_MEAT.get())
-                    .addOutput(Items.CHICKEN, 15)
                     .addOutput(Items.MUTTON, 15)
                     .addOutput(Items.BEEF, 15)
                     .addOutput(Items.PORKCHOP, 15)
-                    .addOutput(Items.CHICKEN, 15)
+                    .addOutput(Items.RABBIT, 15)
                     .addOutput(TAR_FOSSIL.get(), 20);
             for (EntityInfo info : tarFossilEntityList) {
                 frozenMeat.addOutput(info.dnaItem(), tarFossilDNAChance);
@@ -463,6 +459,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 if (info.cultivatedBirdEggItem != null) {
                     analyzed(info.cultivatedBirdEggItem).addOutput(info.dnaItem, 100).save(consumer);
                 }
+                if (info.eggItem != null) {
+                    analyzed(info.eggItem).addOutput(info.dnaItem, 100).save(consumer);
+                }
+                if (info.embryoItem != null) {
+                    analyzed(info.embryoItem).addOutput(info.dnaItem, 100).save(consumer);
+                }
             }
             analyzed(Items.NAUTILUS_SHELL).addOutput(PrehistoricEntityInfo.NAUTILUS.dnaItem, 100).save(consumer);
             cultureVat(BEE.dnaItem, ARTIFICIAL_HONEYCOMB.get(), consumer);
@@ -478,9 +480,9 @@ public class ModRecipeProvider extends RecipeProvider {
             for (PrehistoricPlantInfo info : PrehistoricPlantInfo.plantsWithSeeds()) {
                 cultureVat(info.getFossilizedPlantSeedItem(), info.getPlantSeedItem(), consumer);
             }
-        }
-        if (ModList.get().isLoaded(ModConstants.CREATE)) {
-            FossilCreateRecipeProvider.buildCraftingRecipes(consumer);
+            MachineFuelBuilder.cultureVat(FossilMod.MOD_ID, ModItems.BIO_GOO.get(), 6000).save(consumer);
+            MachineFuelBuilder.worktable(FossilMod.MOD_ID, ModItems.POTTERY_SHARD.get(), 300).save(consumer);
+            MachineFuelBuilder.worktable(FossilMod.MOD_ID, ModItems.RELIC_SCRAP.get(), 300).save(consumer);
         }
     }
 

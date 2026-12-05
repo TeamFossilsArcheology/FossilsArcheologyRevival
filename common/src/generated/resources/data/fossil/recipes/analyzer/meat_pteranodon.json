@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_pteranodon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:pteranodon_dna",
+      "weight": 100.0
+    }
+  ]
+}

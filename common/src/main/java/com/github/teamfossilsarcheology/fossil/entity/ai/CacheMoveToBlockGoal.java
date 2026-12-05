@@ -1,20 +1,19 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
-import it.unimi.dsi.fastutil.longs.LongArrayList;
-import it.unimi.dsi.fastutil.longs.LongList;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.Path;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.Comparator;
 import java.util.EnumSet;
 
 /**
@@ -22,11 +21,6 @@ import java.util.EnumSet;
  * cleared after if it is full and a necessary amount of ticks has passed.
  */
 public abstract class CacheMoveToBlockGoal extends Goal {
-    /**
-     * How much distance the entity must have moved since the last time it was stuck for the {@link CacheMoveToBlockGoal#stuckTicks stuckTicks} to be
-     * reset
-     */
-    public static final int STUCK_DISTANCE = 2;
     protected static final int CLEAR_TICKS = 400;
     private static final int GIVE_UP_TICKS = 1200;
     private static final int STAY_TICKS = 1200;
@@ -35,9 +29,10 @@ public abstract class CacheMoveToBlockGoal extends Goal {
     protected final Prehistoric entity;
     protected final int searchRange;
     /**
-     * Cache that contains all block positions that should be avoided
+     * Cache that contains all block positions that should be avoided. Set for O(1) lookups
      */
-    protected final LongList avoidCache = new LongArrayList();
+    protected final LongSet avoidCache = new LongOpenHashSet();
+    protected final StuckTracker stuckTracker;
     private final int verticalSearchRange;
     /**
      * Controls task execution delay
@@ -48,15 +43,13 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      * Controls cache clear delay and task execution delay
      */
     protected int clearTicks;
-    protected int stuckTicks;
     /**
      * Block to move to
      */
-    protected BlockPos targetPos = BlockPos.ZERO;
+    private BlockPos targetPos = BlockPos.ZERO;
     protected Block targetBlock = Blocks.AIR;
     protected boolean reachedTarget;
     protected Path path;
-    private BlockPos lastStuckPos;
 
     protected CacheMoveToBlockGoal(Prehistoric entity, double speedModifier, int searchRange) {
         this(entity, speedModifier, searchRange, 1);
@@ -67,6 +60,7 @@ public abstract class CacheMoveToBlockGoal extends Goal {
         this.speedModifier = speedModifier;
         this.searchRange = searchRange;
         this.verticalSearchRange = verticalSearchRange;
+        this.stuckTracker = new StuckTracker(entity);
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
     }
 
@@ -90,14 +84,21 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             nextStartTick = 40;
             return false;
         }
-        return createPath();
+        if (!createPath()) {
+            nextStartTick = 20;
+            return false;
+        }
+        if (entity.tickCount % 1200 == 0) {
+            clearTicks = CLEAR_TICKS;
+        }
+        return true;
     }
 
     /**
      * Returns an integer that is used to the delay between two goal executions.
      *
      * @return an integer that is used to the delay between two goal executions
-     * @implSpec Returns a random integer between {@link CacheMoveToBlockGoal#INTERVAL_TICKS} and 2x {@link CacheMoveToBlockGoal#INTERVAL_TICKS}
+     * @implSpec Returns a random integer between {@value CacheMoveToBlockGoal#INTERVAL_TICKS} and 2x {@value CacheMoveToBlockGoal#INTERVAL_TICKS}
      */
     protected int nextStartTick() {
         return reducedTickDelay(INTERVAL_TICKS + entity.getRandom().nextInt(INTERVAL_TICKS));
@@ -108,15 +109,15 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      */
     @Override
     public boolean canContinueToUse() {
-        return tryTicks >= -STAY_TICKS && tryTicks < GIVE_UP_TICKS && isValidTarget(entity.level(), targetPos);
+        return tryTicks >= -STAY_TICKS && tryTicks < GIVE_UP_TICKS && isValidTarget(entity.level(), getMoveToTarget());
     }
 
     @Override
     public void start() {
         moveMobToBlock();
         tryTicks = 0;
-        stuckTicks = 0;
-        lastStuckPos = null;
+        stuckTracker.reset();
+        reachedTarget = false;
     }
 
     @Override
@@ -131,7 +132,8 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             return false;
         }
         //Check if the mob can reach it
-        if (path.getNodeCount() < 16 && path.getEndNode().distanceTo(getMoveToTarget()) > acceptedDistance()) {
+        Vec3 endPos = path.getEntityPosAtNode(entity, path.getNodeCount() - 1);
+        if (path.getNodeCount() < 16 && !isInReach(endPos.x, endPos.y, endPos.z)) {
             avoidCache.add(getMoveToTarget().asLong());
             return false;
         }
@@ -181,7 +183,8 @@ public abstract class CacheMoveToBlockGoal extends Goal {
             reachedTarget = true;
             entity.getNavigation().stop();
             --tryTicks;
-        } else if (stuckTicks > getStuckPatience()) {
+        } else if (stuckTracker.isStuck(getStuckPatience())) {
+            reachedTarget = false;
             avoidCache.add(blockPos.asLong());
             tryTicks = GIVE_UP_TICKS;
         } else {
@@ -192,31 +195,39 @@ public abstract class CacheMoveToBlockGoal extends Goal {
                 moveMobToBlock();
             }
         }
-        if ((!isReachedTarget() && entity.getNavigation().isDone()) || entity.getNavigation().isStuck()) {
-            /*
-            Stuck detection based on the following navigation behaviour:
-            If the navigation is done but hasn't reached the target, there is no complete path to the target.
-            If the navigation is stuck, the entity is stuck before reaching the end of the current path.
-            However, we can't reset stuckTicks everytime the above condition is false like we did in the initial commit because any moveTo() call in
-            moveMobToBlock() will set the navigation stuck variable to false.
-             */
-
-            if (lastStuckPos != null && !lastStuckPos.closerToCenterThan(entity.position(), STUCK_DISTANCE)) {
-                stuckTicks = 0;
-            }
-            stuckTicks++;
-            lastStuckPos = entity.blockPosition();
-        }
+        stuckTracker.tick(isReachedTarget());
     }
 
     public boolean shouldRecalculatePath() {
-        return tryTicks % 40 == 0;
+        return tryTicks > 0 && tryTicks % 40 == 0;
     }
 
     protected boolean checkReachedTarget() {
-        double horizontal = Vec3.atBottomCenterOf(targetPos).subtract(entity.position()).horizontalDistanceSqr();
-        double vertical = Mth.square(targetPos.getY() - entity.getY());
-        return horizontal < Mth.square(acceptedDistance()) && vertical < Mth.square(entity.getBbHeight() + 0.1);
+        return isInReach(entity.getX(), entity.getY(), entity.getZ());
+    }
+
+    /**
+     * Distances are measured to the edges of the target block instead of its center. The entity reaches the block if its head reaches it or if its hitbox is at most one block away from it.
+     * This is necessary because the hitbox of small mobs and medium-sized mobs might otherwise never get close enough (they only move on whole blocks)
+     * <p>
+     * Vertically the entity reaches the block if the gap between its hitbox and the block is less than a block. This allows small mobs to eat
+     * from blocks that are slightly above them or that they are standing on.
+     *
+     * @param x the x coordinate of the center of the entity
+     * @param y the y coordinate of the feet of the entity
+     * @param z the z coordinate of the center of the entity
+     */
+    protected boolean isInReach(double x, double y, double z) {
+        BlockPos target = getMoveToTarget();
+        double distX = Math.max(0, Math.abs(target.getX() + 0.5 - x) - 0.5);
+        double distZ = Math.max(0, Math.abs(target.getZ() + 0.5 - z) - 0.5);
+        double reach = Math.max(acceptedDistance() - 0.5, entity.getBbWidth() / 2 + 1);
+        if (Mth.square(distX) + Mth.square(distZ) > Mth.square(reach)) {
+            return false;
+        }
+        double gapBelow = target.getY() - (y + entity.getBbHeight());
+        double gapAbove = y - (target.getY() + 1);
+        return Math.max(gapBelow, gapAbove) < 1;
     }
 
     protected boolean isReachedTarget() {
@@ -231,17 +242,38 @@ public abstract class CacheMoveToBlockGoal extends Goal {
      */
     protected boolean findNearestBlock() {
         BlockPos pos = entity.blockPosition();
-        AABB searchArea = new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ())
-                .inflate(searchRange, verticalSearchRange, searchRange);
-        var target = BlockPos.betweenClosedStream(searchArea)
-                .map(BlockPos::immutable)
-                .filter(pos1 -> isValidTarget(entity.level(), pos1))
-                .sorted(Comparator.comparingInt(value -> value.distManhattan(pos)))
-                .filter(this::canSeeTarget)
-                .findFirst();
-        if (target.isPresent()) {
-            setTargetPos(target.get());
-            return true;
+        Level level = entity.level();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int sX = pos.getX();
+        int sY = pos.getY();
+        int sZ = pos.getZ();
+        //TODO: Maybe some of this could be optimized
+        int maxDistance = searchRange + verticalSearchRange + searchRange;
+        //Search outwards in a circle (-ish more like layer by layer)
+        for (int dist = 0; dist <= maxDistance; dist++) {
+            int maxDistY = Math.min(verticalSearchRange, dist);
+            for (int distY = -maxDistY; distY <= maxDistY; distY++) {
+                //Part of the distance that is remaining after "spending" it on distY
+                int remaining = dist - Math.abs(distY);
+                int maxDistX = Math.min(searchRange, remaining);
+                for (int distX = -maxDistX; distX <= maxDistX; distX++) {
+                    int distZ = remaining - Math.abs(distX);
+                    if (distZ > searchRange || distX * distX + distY * distY + distZ * distZ > searchRange * searchRange) {
+                        //Outside of circle
+                        continue;
+                    }
+                    cursor.set(sX + distX, sY + distY, sZ + distZ);
+                    if (isValidTarget(level, cursor) && canSeeTarget(cursor)) {
+                        setTargetPos(cursor.immutable());
+                        return true;
+                    }
+                    cursor.set(sX + distX, sY + distY, sZ - distZ);
+                    if (distZ != 0 && isValidTarget(level, cursor) && canSeeTarget(cursor)) {
+                        setTargetPos(cursor.immutable());
+                        return true;
+                    }
+                }
+            }
         }
         clearTicks = !avoidCache.isEmpty() ? CLEAR_TICKS : 0;
         return false;

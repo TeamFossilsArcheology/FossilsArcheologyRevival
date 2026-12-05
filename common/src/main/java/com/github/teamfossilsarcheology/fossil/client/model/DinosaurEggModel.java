@@ -1,9 +1,11 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.DinosaurEgg;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -13,11 +15,20 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.util.Mth;
 
 public class DinosaurEggModel extends EntityModel<DinosaurEgg> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("dinosaur_egg"), "main");
 
-    private final ModelPart model = createBodyLayer().bakeRoot();
-    private final float defaultYRot = model.getChild("Egg1").yRot;
-    private final float defaultZRot = model.getChild("Egg1").zRot;
-    private final float defaultY = model.getChild("Egg1").y;
+    private final ModelPart model;
+    private final float defaultYRot;
+    private final float defaultZRot;
+    private final float defaultY;
+
+    public DinosaurEggModel(ModelPart root) {
+        model = root;
+        ModelPart egg = model.getChild("Egg1");
+        defaultYRot = egg.yRot;
+        defaultZRot = egg.zRot;
+        defaultY = egg.y;
+    }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();

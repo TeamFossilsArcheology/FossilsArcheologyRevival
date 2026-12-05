@@ -5,10 +5,11 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Smilodon extends Prehistoric {
@@ -23,13 +24,21 @@ public class Smilodon extends Prehistoric {
     }
 
     @Override
-    public PrehistoricEntityInfo info() {
-        return PrehistoricEntityInfo.SMILODON;
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.6f);
+        }
+        return super.getDimensions(poseIn);
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.BONE;
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
+    public PrehistoricEntityInfo info() {
+        return PrehistoricEntityInfo.SMILODON;
     }
 
     @Override
@@ -37,9 +46,17 @@ public class Smilodon extends Prehistoric {
         return 2;
     }
 
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * (isInWater() ? 0.8f : 0.9f);
+    }
+
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
+        if (random.nextInt(10000) == 0) {
+            return ModSounds.SMILODON_EASTER_EGG.get();
+        }
         return ModSounds.SMILODON_AMBIENT.get();
     }
 

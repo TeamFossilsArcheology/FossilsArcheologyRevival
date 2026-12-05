@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -57,6 +58,7 @@ public class ToyBallItem extends Item {
                 entity.setColor(color);
                 entity.moveTo(Vec3.atBottomCenterOf(hitResult.getBlockPos().relative(hitResult.getDirection())));
                 level.addFreshEntity(entity);
+                entity.gameEvent(GameEvent.ENTITY_PLACE, player);
                 itemStack.shrink(1);
             }
             return InteractionResultHolder.sidedSuccess(itemStack, level.isClientSide());

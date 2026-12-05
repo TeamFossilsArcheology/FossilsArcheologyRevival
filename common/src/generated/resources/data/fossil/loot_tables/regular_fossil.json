@@ -47,43 +47,13 @@
             },
             {
               "type": "minecraft:dynamic",
-              "name": "fossil:bones_leg",
-              "weight": 6
-            },
-            {
-              "type": "minecraft:dynamic",
-              "name": "fossil:bones_arm",
-              "weight": 6
-            },
-            {
-              "type": "minecraft:dynamic",
-              "name": "fossil:bones_foot",
-              "weight": 3
-            },
-            {
-              "type": "minecraft:dynamic",
               "name": "fossil:bones_skull",
-              "weight": 3
-            },
-            {
-              "type": "minecraft:dynamic",
-              "name": "fossil:bones_ribcage",
-              "weight": 3
-            },
-            {
-              "type": "minecraft:dynamic",
-              "name": "fossil:bones_vertebrae",
-              "weight": 3
+              "weight": 15
             },
             {
               "type": "minecraft:dynamic",
               "name": "fossil:bones_unique",
-              "weight": 3
-            },
-            {
-              "type": "minecraft:dynamic",
-              "name": "fossil:bones_tail",
-              "weight": 3
+              "weight": 15
             }
           ]
         }

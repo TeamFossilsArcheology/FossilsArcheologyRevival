@@ -7,19 +7,16 @@
         0.92
       ]
     },
-    "animation.brachiosaurus.drink": {
-      "animation_length": 21.0833
-    },
     "animation.brachiosaurus.eat": {
       "animation_length": 6.8333
-    },
-    "animation.brachiosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.brachiosaurus.idle": {
       "loop": true,
       "animation_length": 12
+    },
+    "animation.brachiosaurus.run": {
+      "loop": true,
+      "animation_length": 1.5
     },
     "animation.brachiosaurus.sit": {
       "loop": true,
@@ -29,21 +26,13 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.brachiosaurus.speak": {
-      "animation_length": 2
-    },
-    "animation.brachiosaurus.sprint": {
-      "loop": true,
-      "animation_length": 2.8333
-    },
     "animation.brachiosaurus.swim": {
       "loop": true,
       "animation_length": 15.7083
     },
     "animation.brachiosaurus.walk": {
       "loop": true,
-      "animation_length": 4.4583
+      "animation_length": 2.5
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

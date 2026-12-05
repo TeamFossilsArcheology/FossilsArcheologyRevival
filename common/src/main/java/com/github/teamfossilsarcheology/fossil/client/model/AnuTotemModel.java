@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.AnuTotem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -14,8 +15,13 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.ResourceLocation;
 
 public class AnuTotemModel extends EntityModel<AnuTotem> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("anu_totem"), "main");
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/anu_totem.png");
-    private final ModelPart model = createBodyLayer().bakeRoot();
+    private final ModelPart model;
+
+    public AnuTotemModel(ModelPart root) {
+        model = root;
+    }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "fossil:block/cordaites_sapling"
+    "cross": "fossil:block/wood/cordaites_sapling"
   }
 }

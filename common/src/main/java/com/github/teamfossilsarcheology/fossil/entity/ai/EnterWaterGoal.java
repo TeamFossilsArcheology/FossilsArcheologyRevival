@@ -5,31 +5,27 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingA
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.MoveToBlockGoal;
 import net.minecraft.world.level.Level;
-
-import java.util.EnumSet;
+import net.minecraft.world.level.LevelReader;
 
 import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming.MAX_TIME_ON_LAND;
 
 /**
  * Will move an amphibious mob to a random spot in water if it has spent too much time on land
  */
-public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal {
+public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends MoveToBlockGoal {
     protected final T dino;
     private final int searchRange;
-    private final float speedModifier;
-    private BlockPos shelterPos;
 
     public EnterWaterGoal(T dino, float speedModifier) {
         this(dino, 20, speedModifier);
     }
 
     public EnterWaterGoal(T dino, int searchRange, float speedModifier) {
+        super(dino, speedModifier, 0);
         this.dino = dino;
         this.searchRange = searchRange;
-        this.speedModifier = speedModifier;
-        setFlags(EnumSet.of(Flag.MOVE));
     }
 
     @Override
@@ -40,7 +36,7 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
         if (dino.timeInWater() != 0 || dino.timeOnLand() <= MAX_TIME_ON_LAND) {
             return false;
         }
-        return findPossibleShelter();
+        return super.canUse();
     }
 
     @Override
@@ -49,23 +45,24 @@ public class EnterWaterGoal<T extends Prehistoric & SwimmingAnimal> extends Goal
     }
 
     @Override
-    public void start() {
-        dino.getNavigation().moveTo(shelterPos.getX(), shelterPos.getY(), shelterPos.getZ(), speedModifier);
-    }
-
-    private boolean findPossibleShelter() {
+    protected boolean findNearestBlock() {
         RandomSource random = dino.getRandom();
         Level level = dino.level();
         BlockPos original = dino.blockPosition();
         BlockPos.MutableBlockPos mutable = original.mutable();
 
         for (int i = 0; i < 10; i++) {
-            mutable.move(random.nextInt(searchRange) - 10, random.nextInt(6) - 3, random.nextInt(searchRange) - 10);
+            mutable.set(original).move(random.nextInt(searchRange) - searchRange / 2, random.nextInt(6) - 3, random.nextInt(searchRange) - searchRange / 2);
             if (level.getFluidState(mutable).is(FluidTags.WATER)) {
-                shelterPos = mutable.immutable();
+                blockPos = mutable.below().immutable();
                 return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    protected boolean isValidTarget(LevelReader level, BlockPos pos) {
         return false;
     }
 }

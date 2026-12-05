@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_dicranurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:dicranurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

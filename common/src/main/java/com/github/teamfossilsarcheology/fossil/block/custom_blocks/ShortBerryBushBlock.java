@@ -14,11 +14,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
@@ -67,7 +69,7 @@ public abstract class ShortBerryBushBlock extends BushBlock implements BerryBush
         }
         if (i >= info.berryAge()) {
             int dropAmount = 1 + level.random.nextInt(2) + i - info.berryAge();
-            SweetBerryBushBlock.popResource(level, pos, new ItemStack(info.berryItem().get(), dropAmount));
+            Block.popResource(level, pos, new ItemStack(info.berryItem().get(), dropAmount));
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1, 0.8f + level.random.nextFloat() * 0.4f);
             updateAge(level, pos, state, info.berryAge() - 1);
             return InteractionResult.sidedSuccess(level.isClientSide);

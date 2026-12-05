@@ -7,29 +7,19 @@
         0.58
       ]
     },
-    "animation.deinonychus.call": {
-      "animation_length": 1
-    },
     "animation.deinonychus.climb": {
       "loop": true,
       "animation_length": 2.5
     },
-    "animation.deinonychus.display": {
-      "animation_length": 2
-    },
-    "animation.deinonychus.drink": {
-      "animation_length": 3
-    },
     "animation.deinonychus.eat": {
       "animation_length": 3
-    },
-    "animation.deinonychus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.deinonychus.idle": {
       "loop": true,
       "animation_length": 12
+    },
+    "animation.deinonychus.land": {
+      "animation_length": 1.1161
     },
     "animation.deinonychus.latched": {
       "loop": true,
@@ -41,9 +31,6 @@
       "action_delay": [
         0.35
       ]
-    },
-    "animation.deinonychus.land": {
-      "animation_length": 1.1161
     },
     "animation.deinonychus.run": {
       "loop": true,
@@ -65,6 +52,5 @@
       "loop": true,
       "animation_length": 1.4167
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

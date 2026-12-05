@@ -1,0 +1,9 @@
+{
+  "textureName": "april",
+  "conditions": [
+    {
+      "type": "nametag",
+      "name": "April"
+    }
+  ]
+}

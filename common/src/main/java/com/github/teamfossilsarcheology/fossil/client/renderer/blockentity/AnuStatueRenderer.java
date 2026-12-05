@@ -15,7 +15,7 @@ public class AnuStatueRenderer implements BlockEntityRenderer<AnuStatueBlockEnti
     private final ModelPart anuModel;
 
     public AnuStatueRenderer(BlockEntityRendererProvider.Context context) {
-        anuModel = AnuTotemModel.createBodyLayer().bakeRoot();
+        anuModel = context.bakeLayer(AnuTotemModel.LAYER);
     }
 
     @Override

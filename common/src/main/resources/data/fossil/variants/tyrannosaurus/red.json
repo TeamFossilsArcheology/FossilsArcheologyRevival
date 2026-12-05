@@ -1,0 +1,9 @@
+{
+  "textureName": "red",
+  "conditions": [
+    {
+      "type": "nametag",
+      "name": "Red"
+    }
+  ]
+}

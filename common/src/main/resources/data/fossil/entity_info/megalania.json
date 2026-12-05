@@ -12,20 +12,25 @@
     "damageMax": 10.0,
     "healthBase": 10.0,
     "healthMax": 38.0,
-    "speedBase": 0.14,
-    "speedMax": 0.2,
+    "speedBase": 0.12,
+    "speedMax": 0.18,
+    "sprintMod": 1.4,
     "armorBase": 2.0,
     "armorMax": 8.0,
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 1.0
   },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": false
+  },
   "adultAgeDays": 10,
   "teenAgeDays": 5,
   "breaksBlocks": false,
-  "canBeRidden": true,
   "diet": "CARNIVORE_EGG",
   "maxHunger": 125,
   "maxPopulation": 5,
   "scaleBase": 0.2,
-  "scaleMax": 1.1
+  "scaleMax": 1.1,
+  "orderItem": "fossil:skull_stick"
 }

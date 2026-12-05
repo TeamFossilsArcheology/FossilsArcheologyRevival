@@ -49,6 +49,10 @@ public class CustomFlightMoveControl extends SmoothTurningMoveControl {
         }
     }
 
+    public boolean isLandingAtTarget() {
+        return shouldLandAtTarget;
+    }
+
     public void setOperation(Operation operation) {
         this.operation = operation;
     }
@@ -62,7 +66,8 @@ public class CustomFlightMoveControl extends SmoothTurningMoveControl {
             mob.setNoGravity(true);
             Vec3 offset = flyingWanted.subtract(mob.position());
             double dist = offset.length();
-            if (dist > Math.min(1.5, mob.getBbWidth())) {
+            double arriveDist = shouldLandAtTarget ? Mth.clamp(mob.getBbWidth(), 1, 1.5) : Math.min(1.5, mob.getBbWidth());
+            if (dist > arriveDist) {
                 float initialYRot = mob.getYRot();
                 float initialXRot = mob.getXRot();
                 float initialYaw = Util.yRotToYaw(initialYRot);
@@ -77,14 +82,17 @@ public class CustomFlightMoveControl extends SmoothTurningMoveControl {
                 mob.yBodyRot = mob.getYRot();
                 mob.setXRot(newPitch);
                 if (Mth.degreesDifferenceAbs(initialYRot, mob.getYRot()) < 3) {
-                    //Slows down before reaching the target to prevent overshooting
+                    //Slow down before reaching the target to prevent overshooting
                     float limit = 1.2f;
                     if (dist > 15) {
                         limit = 2.2f;
                     } else if (dist > 5) {
                         limit = 1.8f;
                     }
-                    limit = shouldLandAtTarget ? limit * 0.8f : limit;
+                    if (shouldLandAtTarget) {
+                        //Slow down even more when close to the landing target
+                        limit = Math.min(limit * 0.8f, Math.max(0.3f, (float) dist * 0.25f));
+                    }
                     speedModifier = Mth.approach((float) speedModifier, limit, (float) (0.05 * (1.8 / speedModifier)));
                 } else {
                     speedModifier = Mth.approach((float) speedModifier, 0.2f, 0.025f);
@@ -97,13 +105,20 @@ public class CustomFlightMoveControl extends SmoothTurningMoveControl {
                 double newX = Mth.approach((float) move.x, (float) targetXMove, 0.01f);
                 double newY = Mth.approach((float) move.y, (float) targetYMove, 0.01f);
                 double newZ = Mth.approach((float) move.z, (float) targetZMove, 0.01f);
+                if (mob.isInWater() && offset.y > 0) {
+                    //Water drag would otherwise make it almost impossible to take off from water
+                    newY = Math.max(newY, 0.15);
+                }
                 mob.setDeltaMovement(newX, newY, newZ);
             } else {
                 if (mob.isUsingStuckNavigation()) {
                     mob.switchNavigator(false);
                 }
                 if (shouldLandAtTarget) {
-                    if (!mob.level().isEmptyBlock(mob.blockPosition().below())) {
+                    BlockPos below = mob.blockPosition().below();
+                    if (!mob.canLandOn(below) || !mob.canLandOn(mob.blockPosition())) {
+                        operation = Operation.WAIT;
+                    } else if (!mob.level().isEmptyBlock(below)) {
                         mob.onReachAirTarget(BlockPos.containing(flyingWanted));//TODO: Maybe onReachGroundTarget?
                         mob.setFlying(false);
                         operation = Operation.WAIT;

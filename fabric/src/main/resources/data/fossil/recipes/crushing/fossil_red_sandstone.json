@@ -1,0 +1,43 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "fossil:fossil_red_sandstone"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "chance": 0.2,
+      "item": "fossil:fossil_bio"
+    },
+    {
+      "chance": 0.1,
+      "item": "fossil:fossil_plant"
+    },
+    {
+      "chance": 0.1,
+      "item": "fossil:relic_scrap"
+    },
+    {
+      "chance": 0.35,
+      "item": "minecraft:bone"
+    },
+    {
+      "chance": 0.125,
+      "item": "fossil:skull"
+    },
+    {
+      "chance": 0.125,
+      "item": "minecraft:red_sandstone"
+    }
+  ]
+}

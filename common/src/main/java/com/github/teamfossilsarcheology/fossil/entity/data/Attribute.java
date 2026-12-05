@@ -7,7 +7,16 @@ import net.minecraft.util.GsonHelper;
 import java.lang.reflect.Type;
 
 /**
- * Entity attributes ranges
+ * Entity attribute ranges. Damage, health, armor and knockback resistance scale with age from their base (newborn) to  their max (adult) value
+ * @see com.github.teamfossilsarcheology.fossil.entity.util.Util#calculateSpeed
+ *
+ * @param sprintMod               speed multiplier while sprinting (fleeing, attacking, following the owner or ridden). Defaults to 1.4
+ * @param baseSpeed               movement speed attribute at a scale of 1
+ * @param minSpeed                movement speed attribute at the smallest scale. Defaults to {@code baseSpeed}
+ * @param maxSpeed                movement speed attribute at the largest scale
+ * @param baseSwimSpeed           swim speed at a scale of 1. Defaults to {@code baseSpeed}
+ * @param minSwimSpeed            swim speed at the smallest scale. Defaults to {@code baseSwimSpeed} if set, otherwise {@code minSpeed}
+ * @param maxSwimSpeed            swim speed at the largest scale. Defaults to {@code maxSpeed}
  */
 public record Attribute(double baseDamage, double maxDamage, double baseHealth, double maxHealth, double sprintMod, double baseSpeed,
                         double minSpeed, double maxSpeed, double baseSwimSpeed, double minSwimSpeed, double maxSwimSpeed,

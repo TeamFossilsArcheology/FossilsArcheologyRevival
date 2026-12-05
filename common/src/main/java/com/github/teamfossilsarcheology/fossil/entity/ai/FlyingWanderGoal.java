@@ -22,12 +22,11 @@ public class FlyingWanderGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        boolean debugLand = false;//TODO: Remove debug
         if (dino.isVehicle() || dino.getCurrentOrder() != OrderType.WANDER || !dino.isAdult()) {
             return false;
         }
         if (dino.isFlying()) {
-            if (debugLand || dino.getRandom().nextInt(50) == 0) {
+            if (dino.getRandom().nextInt(50) == 0) {
                 BlockPos landPosition = dino.findLandPosition(false);
                 if (landPosition != null) {
                     shouldLand = true;
@@ -38,7 +37,7 @@ public class FlyingWanderGoal extends Goal {
             }
             targetPos = findAirTarget();
             return targetPos != null;
-        } else if (dino.onGround()) {
+        } else if (dino.onGround() || dino.isInWater()) {
             boolean debug = false;
             if (debug||dino.getRandom().nextInt(250) == 0) {
                 targetPos = findAirTarget();

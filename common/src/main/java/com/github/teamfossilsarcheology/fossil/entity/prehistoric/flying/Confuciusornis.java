@@ -7,10 +7,11 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,13 +28,13 @@ public class Confuciusornis extends PrehistoricFlying {
     }
 
     @Override
-    public PrehistoricEntityInfo info() {
-        return PrehistoricEntityInfo.CONFUCIUSORNIS;
+    public float getSleepEyeHeightFactor() {
+        return 0.7f;
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.STICK;
+    public PrehistoricEntityInfo info() {
+        return PrehistoricEntityInfo.CONFUCIUSORNIS;
     }
 
     @Override
@@ -49,6 +50,16 @@ public class Confuciusornis extends PrehistoricFlying {
     @Override
     public @NotNull AnimationInfo nextTakeOffAnimation() {
         return getAnimation(AnimationCategory.FLY);
+    }
+
+    @Override
+    public double getFluidJumpThreshold() {
+        return super.getFluidJumpThreshold() * 0.7;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * (isInWater() ? 0.5f : 0.75f); //TODO: isflying (also other flyers)
     }
 
     @Nullable
@@ -67,5 +78,10 @@ public class Confuciusornis extends PrehistoricFlying {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.CONFUCIUSORNIS_DEATH.get();
+    }
+
+    @Override
+    public void playFlapSound() {
+        level().playLocalSound(getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, getSoundSource(), 0.5f, 10.8f + random.nextFloat() * 0.3f, false);
     }
 }

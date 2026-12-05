@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "fossil:bennettitales_small"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:lime_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:orange_dye"
+    }
+  ]
+}

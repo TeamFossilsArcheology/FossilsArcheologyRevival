@@ -37,6 +37,7 @@ public class PermafrostBlock extends Block {
                         continue;
                     }
                     level.setBlock(pos, Blocks.STONE.defaultBlockState(), 3);
+                    return;
                 }
                 level.setBlock(offsetPos, Blocks.ICE.defaultBlockState(), 3);
                 return;
@@ -47,7 +48,7 @@ public class PermafrostBlock extends Block {
     }
 
     @Override
-    public @NotNull SoundType getSoundType(BlockState blockState) {
+    public @NotNull SoundType getSoundType(BlockState state) {
         return SoundType.GRASS;
     }
 }

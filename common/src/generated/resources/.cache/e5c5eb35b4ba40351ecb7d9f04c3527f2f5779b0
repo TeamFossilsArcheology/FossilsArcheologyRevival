@@ -1,6 +1,6 @@
-// 1.20.1	2025-10-28T01:23:52.1480483	Advancements
-7fda05b0383c127f6b691b4d433508036a84515f data/fossil/advancements/fossil/all_eggs.json
-47f656bac15c555f5f0a04c4f30b895cf4775038 data/fossil/advancements/fossil/all_embryos.json
+// 1.20.1	2026-12-05T19:44:45.8795631	Advancements
+dfb89e9c8fd805103f065921220bc51884559d50 data/fossil/advancements/fossil/all_eggs.json
+68c291b3222257c79483ecc65cbdcdb860f25800 data/fossil/advancements/fossil/all_embryos.json
 41e037d89f9b8554ec096ee83ce8a82dab9c474b data/fossil/advancements/fossil/analyzer.json
 2967aebf0e16f1a2c2696bd7b51c93beeef55da2 data/fossil/advancements/fossil/ancient_clock.json
 34c161d0ddff7f01a3c086932cdf88abff6c8c01 data/fossil/advancements/fossil/ancient_sword.json
@@ -8,6 +8,7 @@ c738a83f1d2f8c7b91aaed9e29421ab7e1796549 data/fossil/advancements/fossil/anubite
 157bf4447fcd06c60b1af5a95297bb012cd18db3 data/fossil/advancements/fossil/anu_lair.json
 6625bdb9fde561f9fe0844eb2e280a1d3ae6f2bc data/fossil/advancements/fossil/break_fossil.json
 f0f80b83496aebfb7cb0458c6e90825b762b4ee1 data/fossil/advancements/fossil/broken_sword.json
+461a4c27921027a2f9b67502bbcff96bef0f268d data/fossil/advancements/fossil/buffed_piglin.json
 8eeede117d08b47eb09a7ebd5508dc240f7ced4c data/fossil/advancements/fossil/culture_vat.json
 fa3cdb7cbec9e2febe61b8c03051eb29e3201b6b data/fossil/advancements/fossil/dinopedia.json
 874bcc34fffc0312c0035630de2f06713401fd3a data/fossil/advancements/fossil/dino_eggs.json
@@ -22,8 +23,12 @@ e8b9bc4194171b7cd1b3c6add0b4512de8f52d1e data/fossil/advancements/fossil/fossil_
 c59691e2eac4f3feefd3648866391bb534fdb35b data/fossil/advancements/fossil/restored_seeds.json
 78bf572e92eefe209f583906708bfa8f865d1db5 data/fossil/advancements/fossil/root.json
 24fbe8bea69ca91ee44a21d2e63ef1984cd0f657 data/fossil/advancements/fossil/sarcophagus.json
+8de0e61c726c4397c88f708f2b3ed7881a4aaa79 data/fossil/advancements/fossil/scarab_bow.json
+2b4bf2d8868f591be2c65304897fbc6f5f5fec47 data/fossil/advancements/fossil/scarab_bow_apex.json
+f58b4c4c0e1532a148c85d05774ab60a9f04b801 data/fossil/advancements/fossil/scarab_bow_max.json
 c4dce2d6a4d88ec90ae28325447dd873d01c3552 data/fossil/advancements/fossil/scarab_gem.json
 d829dc3f42c0822ba91f88fe6892f6c72495a275 data/fossil/advancements/fossil/scarab_tame.json
 90a3a48484259eff5b97f0274a6bfc48896b2d92 data/fossil/advancements/fossil/stone_tablet.json
+e4b65e48cce5f686e94dc15d8108b9bc7442839c data/fossil/advancements/fossil/tamed_piglin.json
 10bfa8befc000bef5728f598c6451d367c88f749 data/fossil/advancements/fossil/tar_drop.json
 f94d0786f5cf5edef113999ff6e5c74db71668a1 data/fossil/advancements/fossil/worktable.json

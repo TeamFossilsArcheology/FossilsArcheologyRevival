@@ -10,10 +10,11 @@ import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -34,26 +35,31 @@ public class Pteranodon extends PrehistoricFlying {
     }
 
     @Override
+    protected Pose getTargetPose() {
+        return Pose.SWIMMING;
+    }
+
+    @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SWIMMING) {
+            return super.getDimensions(poseIn).scale(1.4f, 0.5f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.PTERANODON;
     }
 
     @Override
-    public Item getOrderItem() {
-        return Items.ARROW;
-    }
-
-    @Override
     public float getGenderedScale() {
         return getGender() == Gender.MALE ? 1.3f : super.getGenderedScale();
-    }
-
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        if (isInWater() && !isFlying()) {
-            startTakeOff();
-        }
     }
 
     @Override
@@ -103,5 +109,10 @@ public class Pteranodon extends PrehistoricFlying {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.PTERANODON_DEATH.get();
+    }
+
+    @Override
+    public void playFlapSound() {
+        level().playLocalSound(getX(), getY(), getZ(), SoundEvents.PHANTOM_FLAP, getSoundSource(), 5, 0.8f + random.nextFloat() * 0.3f, false);
     }
 }

@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.AnuDead;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -15,11 +16,13 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
 public class AnuDeadModel extends EntityModel<AnuDead> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("anu_dead"), "main");
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/anu_boss.png");
-    private final ModelPart model = createBodyLayer().bakeRoot();
+    private final ModelPart model;
 
-    public AnuDeadModel() {
+    public AnuDeadModel(ModelPart root) {
         super(RenderType::entityTranslucent);
+        model = root;
     }
 
     public static LayerDefinition createBodyLayer() {

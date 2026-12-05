@@ -21,8 +21,11 @@ public enum Diet implements DinopediaInfo {
     HERBIVORE(PLANT),
     OMNIVORE(MEAT, PLANT, FISH),
     PISCIVORE(FISH),
+    /** Eats meat and eggs */
     CARNIVORE_EGG(MEAT, EGG),
+    /** Eats meat. Might be insects in the future */
     INSECTIVORE(MEAT),
+    /** Eats meat and fish */
     PISCI_CARNIVORE(MEAT, FISH),
     PASSIVE;
     private final Component name = Component.translatable("pedia.fossil.diet." + name().toLowerCase(Locale.ROOT));
@@ -52,11 +55,11 @@ public enum Diet implements DinopediaInfo {
     }
 
     public static Diet readBuf(FriendlyByteBuf buf) {
-        return Diet.valueOf(buf.readUtf());
+        return buf.readEnum(Diet.class);
     }
 
     public static void writeBuf(FriendlyByteBuf buf, Diet diet) {
-        buf.writeUtf(diet.name());
+        buf.writeEnum(diet);
     }
 
     public static class Deserializer implements JsonDeserializer<Diet> {

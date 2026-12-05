@@ -1,0 +1,1251 @@
+{
+  "blocks": [
+    {
+      "block": "cookscollection:fruiting_lemon_leaves",
+      "value": 20
+    },
+    {
+      "block": "cookscollection:lemon_leaves",
+      "value": 20
+    },
+    {
+      "block": "cookscollection:lemon_sapling",
+      "value": 15
+    },
+    {
+      "block": "cookscollection:rustic_loaf",
+      "value": 40
+    },
+    {
+      "block": "culturaldelights:avocado_leaves",
+      "value": 20
+    },
+    {
+      "block": "culturaldelights:avocado_sapling",
+      "value": 15
+    },
+    {
+      "block": "culturaldelights:fruiting_avocado_leaves",
+      "value": 20
+    },
+    {
+      "block": "delightful:blueberry_pie",
+      "value": 60
+    },
+    {
+      "block": "delightful:chorus_pie",
+      "value": 60
+    },
+    {
+      "block": "delightful:gloomgourd_pie",
+      "value": 60
+    },
+    {
+      "block": "delightful:green_apple_pie",
+      "value": 60
+    },
+    {
+      "block": "delightful:mulberry_pie",
+      "value": 60
+    },
+    {
+      "block": "delightful:passion_fruit_tart",
+      "value": 60
+    },
+    {
+      "block": "delightful:source_berry_pie",
+      "value": 60
+    },
+    {
+      "block": "farmersrespite:coffee_cake",
+      "value": 40
+    },
+    {
+      "block": "farmersrespite:wild_tea_bush",
+      "value": 5
+    },
+    {
+      "block": "festive_delight:cinnamon_bush",
+      "value": 15
+    },
+    {
+      "block": "fossil:bennettitales_large",
+      "value": 30
+    },
+    {
+      "block": "fossil:bennettitales_small",
+      "value": 15
+    },
+    {
+      "block": "fossil:cephalotaxus",
+      "value": 15
+    },
+    {
+      "block": "fossil:crataegus",
+      "value": 35
+    },
+    {
+      "block": "fossil:cyathea",
+      "value": 60
+    },
+    {
+      "block": "fossil:dictyophyllum",
+      "value": 15
+    },
+    {
+      "block": "fossil:dillhoffia",
+      "value": 15
+    },
+    {
+      "block": "fossil:dipteris",
+      "value": 30
+    },
+    {
+      "block": "fossil:duisbergia",
+      "value": 30
+    },
+    {
+      "block": "fossil:ephedra",
+      "value": 25
+    },
+    {
+      "block": "fossil:florissantia",
+      "value": 15
+    },
+    {
+      "block": "fossil:foozia",
+      "value": 30
+    },
+    {
+      "block": "fossil:horsetail_large",
+      "value": 30
+    },
+    {
+      "block": "fossil:horsetail_small",
+      "value": 15
+    },
+    {
+      "block": "fossil:licopodiophyta",
+      "value": 15
+    },
+    {
+      "block": "fossil:osmunda",
+      "value": 15
+    },
+    {
+      "block": "fossil:plant_ferns",
+      "value": 15
+    },
+    {
+      "block": "fossil:sagenopteris",
+      "value": 15
+    },
+    {
+      "block": "fossil:sarracenia",
+      "value": 30
+    },
+    {
+      "block": "fossil:vaccinium",
+      "value": 35
+    },
+    {
+      "block": "fossil:welwitschia",
+      "value": 15
+    },
+    {
+      "block": "fossil:zamites",
+      "value": 30
+    },
+    {
+      "block": "italian_delight:wild_grape",
+      "value": 30
+    },
+    {
+      "block": "italian_delight:wild_herbs",
+      "value": 15
+    },
+    {
+      "block": "minecraft:beetroots",
+      "value": 10
+    },
+    {
+      "block": "minecraft:brown_mushroom",
+      "value": 15
+    },
+    {
+      "block": "minecraft:cake",
+      "value": 70
+    },
+    {
+      "block": "minecraft:carrots",
+      "value": 75
+    },
+    {
+      "block": "minecraft:chorus_flower",
+      "value": 40
+    },
+    {
+      "block": "minecraft:chorus_plant",
+      "value": 20
+    },
+    {
+      "tag": "minecraft:flowers",
+      "value": 5
+    },
+    {
+      "block": "minecraft:grass",
+      "value": 5
+    },
+    {
+      "block": "minecraft:hay_block",
+      "value": 75
+    },
+    {
+      "block": "minecraft:kelp",
+      "value": 5
+    },
+    {
+      "block": "minecraft:kelp_plant",
+      "value": 5
+    },
+    {
+      "tag": "minecraft:leaves",
+      "value": 20
+    },
+    {
+      "block": "minecraft:lily_pad",
+      "value": 5
+    },
+    {
+      "block": "minecraft:melon",
+      "value": 50
+    },
+    {
+      "block": "minecraft:potatoes",
+      "value": 25
+    },
+    {
+      "block": "minecraft:pumpkin",
+      "value": 40
+    },
+    {
+      "block": "minecraft:red_mushroom",
+      "value": 15
+    },
+    {
+      "tag": "minecraft:saplings",
+      "value": 15
+    },
+    {
+      "block": "minecraft:sugar_cane",
+      "value": 15
+    },
+    {
+      "block": "minecraft:sweet_berry_bush",
+      "value": 30
+    },
+    {
+      "block": "minecraft:tall_grass",
+      "value": 10
+    },
+    {
+      "block": "minecraft:wheat",
+      "value": 15
+    },
+    {
+      "block": "nethersdelight:propelplant_cane",
+      "value": 5
+    },
+    {
+      "block": "nethersdelight:propelplant_stem",
+      "value": 5
+    },
+    {
+      "block": "pineapple_delight:pineapple_crop",
+      "value": 15
+    },
+    {
+      "block": "pineapple_delight:pineapple_pie",
+      "value": 60
+    },
+    {
+      "block": "pineapple_delight:pineapple_wild_crop",
+      "value": 15
+    }
+  ],
+  "entities": [],
+  "items": [
+    {
+      "item": "alexsdelight:acacia_blossom_soup"
+    },
+    {
+      "item": "alexsdelight:gongylidia_bruschetta"
+    },
+    {
+      "item": "alexsmobs:banana"
+    },
+    {
+      "item": "alexsmobs:gongylidia"
+    },
+    {
+      "item": "brewinandchewin:cocoa_fudge"
+    },
+    {
+      "item": "brewinandchewin:kimchi"
+    },
+    {
+      "item": "brewinandchewin:pickled_pickles"
+    },
+    {
+      "tag": "c:foods/berry"
+    },
+    {
+      "tag": "c:foods/bread"
+    },
+    {
+      "tag": "c:foods/fruit"
+    },
+    {
+      "tag": "c:foods/vegetable"
+    },
+    {
+      "item": "casualness_delight:bowl_of_sweet_rice"
+    },
+    {
+      "item": "casualness_delight:cabbage_bobo_chicken"
+    },
+    {
+      "item": "casualness_delight:gluten"
+    },
+    {
+      "item": "casualness_delight:gluten_skewer"
+    },
+    {
+      "item": "casualness_delight:potato_bobo_chicken"
+    },
+    {
+      "item": "casualness_delight:potato_chip"
+    },
+    {
+      "item": "casualness_delight:potato_slice",
+      "value": 5
+    },
+    {
+      "item": "casualness_delight:raw_cabbage_bobo_chicken",
+      "value": 10
+    },
+    {
+      "item": "casualness_delight:raw_gluten"
+    },
+    {
+      "item": "casualness_delight:raw_potato_bobo_chicken",
+      "value": 5
+    },
+    {
+      "item": "casualness_delight:roast_gluten"
+    },
+    {
+      "item": "casualness_delight:yorkshire_pudding"
+    },
+    {
+      "item": "coffee_delight:berries_wafer"
+    },
+    {
+      "item": "coffee_delight:coffee_beans"
+    },
+    {
+      "item": "coffee_delight:coffee_beans_cooked"
+    },
+    {
+      "item": "coffee_delight:coffee_berries",
+      "value": 5
+    },
+    {
+      "item": "coffee_delight:coffee_flour",
+      "value": 5
+    },
+    {
+      "item": "coffee_delight:coffee_pie",
+      "value": 60
+    },
+    {
+      "item": "coffee_delight:coffee_pie_side"
+    },
+    {
+      "item": "coffee_delight:coffee_wafer"
+    },
+    {
+      "item": "coffee_delight:quiche_side"
+    },
+    {
+      "item": "coffee_delight:wafer"
+    },
+    {
+      "item": "cookscollection:chocolate_muffin"
+    },
+    {
+      "item": "cookscollection:fried_potato"
+    },
+    {
+      "item": "cookscollection:lemon"
+    },
+    {
+      "item": "cookscollection:lemon_muffin"
+    },
+    {
+      "item": "cookscollection:rustic_loaf_slice"
+    },
+    {
+      "item": "corn_delight:boiled_corn"
+    },
+    {
+      "item": "corn_delight:caramel_popcorn"
+    },
+    {
+      "item": "corn_delight:corn"
+    },
+    {
+      "item": "corn_delight:corn_popsicle"
+    },
+    {
+      "item": "corn_delight:corn_seeds",
+      "value": 5
+    },
+    {
+      "item": "corn_delight:corn_soup"
+    },
+    {
+      "item": "corn_delight:cornbread"
+    },
+    {
+      "item": "corn_delight:cornbread_batter"
+    },
+    {
+      "item": "corn_delight:cornbread_stuffing"
+    },
+    {
+      "item": "corn_delight:creamed_corn"
+    },
+    {
+      "item": "corn_delight:grilled_corn"
+    },
+    {
+      "item": "corn_delight:popcorn"
+    },
+    {
+      "item": "corn_delight:tortilla"
+    },
+    {
+      "item": "corn_delight:tortilla_chip"
+    },
+    {
+      "item": "corn_delight:tortilla_raw"
+    },
+    {
+      "item": "crabbersdelight:coconut_halve"
+    },
+    {
+      "item": "crabbersdelight:coconut_pudding"
+    },
+    {
+      "item": "culturaldelights:avocado"
+    },
+    {
+      "item": "culturaldelights:avocado_toast"
+    },
+    {
+      "item": "culturaldelights:corn_cob"
+    },
+    {
+      "item": "culturaldelights:corn_dough"
+    },
+    {
+      "item": "culturaldelights:corn_kernels",
+      "value": 5
+    },
+    {
+      "item": "culturaldelights:creamed_corn"
+    },
+    {
+      "item": "culturaldelights:cucumber"
+    },
+    {
+      "item": "culturaldelights:cucumber_seeds",
+      "value": 5
+    },
+    {
+      "item": "culturaldelights:cut_avocado"
+    },
+    {
+      "item": "culturaldelights:cut_cucumber"
+    },
+    {
+      "item": "culturaldelights:cut_eggplant"
+    },
+    {
+      "item": "culturaldelights:cut_pickle"
+    },
+    {
+      "item": "culturaldelights:eggplant"
+    },
+    {
+      "item": "culturaldelights:eggplant_burger"
+    },
+    {
+      "item": "culturaldelights:eggplant_parmesan"
+    },
+    {
+      "item": "culturaldelights:eggplant_seeds",
+      "value": 5
+    },
+    {
+      "item": "culturaldelights:elote"
+    },
+    {
+      "item": "culturaldelights:empanada"
+    },
+    {
+      "item": "culturaldelights:hearty_salad"
+    },
+    {
+      "item": "culturaldelights:midori_roll"
+    },
+    {
+      "item": "culturaldelights:midori_roll_slice"
+    },
+    {
+      "item": "culturaldelights:pickle"
+    },
+    {
+      "item": "culturaldelights:poached_eggplants"
+    },
+    {
+      "item": "culturaldelights:popcorn"
+    },
+    {
+      "item": "culturaldelights:smoked_corn"
+    },
+    {
+      "item": "culturaldelights:smoked_cut_eggplant"
+    },
+    {
+      "item": "culturaldelights:smoked_eggplant"
+    },
+    {
+      "item": "culturaldelights:smoked_tomato"
+    },
+    {
+      "item": "culturaldelights:smoked_white_eggplant"
+    },
+    {
+      "item": "culturaldelights:tortilla"
+    },
+    {
+      "item": "culturaldelights:tortilla_chips"
+    },
+    {
+      "item": "culturaldelights:white_eggplant"
+    },
+    {
+      "item": "delightful:acorn"
+    },
+    {
+      "item": "delightful:baklava",
+      "value": 100
+    },
+    {
+      "item": "delightful:baklava_slice"
+    },
+    {
+      "item": "delightful:blueberry_pie_slice"
+    },
+    {
+      "item": "delightful:cactus_flesh"
+    },
+    {
+      "item": "delightful:cactus_soup"
+    },
+    {
+      "item": "delightful:cactus_soup_cup"
+    },
+    {
+      "item": "delightful:cactus_steak"
+    },
+    {
+      "item": "delightful:cantaloupe_bread"
+    },
+    {
+      "item": "delightful:cantaloupe_popsicle"
+    },
+    {
+      "item": "delightful:cantaloupe_seeds",
+      "value": 5
+    },
+    {
+      "item": "delightful:cantaloupe_slice"
+    },
+    {
+      "item": "delightful:chopped_clover"
+    },
+    {
+      "item": "delightful:chorus_muffin"
+    },
+    {
+      "item": "delightful:chorus_pie_slice"
+    },
+    {
+      "item": "delightful:coconut_curry"
+    },
+    {
+      "item": "delightful:field_salad"
+    },
+    {
+      "item": "delightful:gloomgourd_pie_slice"
+    },
+    {
+      "item": "delightful:glow_jam_cookie"
+    },
+    {
+      "item": "delightful:green_apple_pie_slice"
+    },
+    {
+      "item": "delightful:green_tea_leaf"
+    },
+    {
+      "item": "delightful:honey_glazed_walnut"
+    },
+    {
+      "item": "delightful:matcha"
+    },
+    {
+      "item": "delightful:mulberry_pie_slice"
+    },
+    {
+      "item": "delightful:nut_butter_and_jam_sandwich"
+    },
+    {
+      "item": "delightful:nut_butter_bottle"
+    },
+    {
+      "item": "delightful:nut_dough"
+    },
+    {
+      "item": "delightful:passion_fruit_tart_slice"
+    },
+    {
+      "item": "delightful:roasted_acorn"
+    },
+    {
+      "item": "delightful:salmonberries"
+    },
+    {
+      "item": "delightful:salmonberry_pie",
+      "value": 60
+    },
+    {
+      "item": "delightful:salmonberry_pie_slice"
+    },
+    {
+      "item": "delightful:salmonberry_pips",
+      "value": 5
+    },
+    {
+      "item": "delightful:source_berry_cookie"
+    },
+    {
+      "item": "delightful:source_berry_pie_slice"
+    },
+    {
+      "item": "endersdelight:amberveil_stew"
+    },
+    {
+      "item": "endersdelight:amberveiled_curry"
+    },
+    {
+      "item": "endersdelight:chorus_pie",
+      "value": 60
+    },
+    {
+      "item": "endersdelight:chorus_pie_slice"
+    },
+    {
+      "item": "endersdelight:chorus_stew"
+    },
+    {
+      "item": "endersdelight:pearl_pasta"
+    },
+    {
+      "item": "endersdelight:strange_eclair"
+    },
+    {
+      "item": "endersdelight:stuffed_shulker_bowl"
+    },
+    {
+      "item": "endersdelight:twisted_cereal"
+    },
+    {
+      "item": "endersdelight:veil_of_flames_risotto"
+    },
+    {
+      "item": "ends_delight:assorted_salad"
+    },
+    {
+      "item": "ends_delight:chorus_cookie"
+    },
+    {
+      "item": "ends_delight:chorus_flower_pie"
+    },
+    {
+      "item": "ends_delight:chorus_fruit_grain"
+    },
+    {
+      "item": "ends_delight:chorus_fruit_pie",
+      "value": 60
+    },
+    {
+      "item": "ends_delight:chorus_fruit_pie_slice"
+    },
+    {
+      "item": "ends_delight:chorus_fruit_popsicle"
+    },
+    {
+      "item": "ends_delight:chorus_sauce"
+    },
+    {
+      "item": "ends_delight:chorus_succulent"
+    },
+    {
+      "item": "ends_delight:dragon_breath_and_chorus_soup"
+    },
+    {
+      "item": "ends_delight:dried_chorus_flower",
+      "value": 5
+    },
+    {
+      "item": "ends_delight:end_mixed_salad"
+    },
+    {
+      "item": "ends_delight:stuffed_rice_cake"
+    },
+    {
+      "item": "farmersdelight:apple_pie",
+      "value": 60
+    },
+    {
+      "item": "farmersdelight:apple_pie_slice"
+    },
+    {
+      "item": "farmersdelight:cabbage"
+    },
+    {
+      "item": "farmersdelight:cabbage_leaf"
+    },
+    {
+      "item": "farmersdelight:cabbage_seeds",
+      "value": 5
+    },
+    {
+      "item": "farmersdelight:cake_slice"
+    },
+    {
+      "item": "farmersdelight:chocolate_pie",
+      "value": 60
+    },
+    {
+      "item": "farmersdelight:chocolate_pie_slice"
+    },
+    {
+      "item": "farmersdelight:cooked_rice"
+    },
+    {
+      "item": "farmersdelight:fried_rice"
+    },
+    {
+      "item": "farmersdelight:fruit_salad"
+    },
+    {
+      "item": "farmersdelight:gleaming_salad"
+    },
+    {
+      "item": "farmersdelight:glow_berry_custard"
+    },
+    {
+      "item": "farmersdelight:honey_cookie"
+    },
+    {
+      "item": "farmersdelight:kelp_roll"
+    },
+    {
+      "item": "farmersdelight:kelp_roll_slice"
+    },
+    {
+      "item": "farmersdelight:melon_popsicle"
+    },
+    {
+      "item": "farmersdelight:mixed_salad"
+    },
+    {
+      "item": "farmersdelight:mushroom_rice"
+    },
+    {
+      "item": "farmersdelight:nether_salad"
+    },
+    {
+      "item": "farmersdelight:onion"
+    },
+    {
+      "item": "farmersdelight:onion_soup"
+    },
+    {
+      "item": "farmersdelight:pie_crust"
+    },
+    {
+      "item": "farmersdelight:pumpkin_pie_slice"
+    },
+    {
+      "item": "farmersdelight:pumpkin_slice"
+    },
+    {
+      "item": "farmersdelight:pumpkin_soup"
+    },
+    {
+      "item": "farmersdelight:ratatouille"
+    },
+    {
+      "item": "farmersdelight:raw_pasta"
+    },
+    {
+      "item": "farmersdelight:stuffed_pumpkin"
+    },
+    {
+      "item": "farmersdelight:sweet_berry_cheesecake",
+      "value": 60
+    },
+    {
+      "item": "farmersdelight:sweet_berry_cheesecake_slice"
+    },
+    {
+      "item": "farmersdelight:sweet_berry_cookie"
+    },
+    {
+      "item": "farmersdelight:tomato"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    },
+    {
+      "item": "farmersdelight:tomato_seeds",
+      "value": 5
+    },
+    {
+      "item": "farmersdelight:vegetable_noodles"
+    },
+    {
+      "item": "farmersdelight:vegetable_soup"
+    },
+    {
+      "item": "farmersdelight:wheat_dough"
+    },
+    {
+      "item": "farmersrespite:black_tea_leaves",
+      "value": 5
+    },
+    {
+      "item": "farmersrespite:coffee_berries"
+    },
+    {
+      "item": "farmersrespite:coffee_cake_slice"
+    },
+    {
+      "item": "farmersrespite:green_tea_cookie"
+    },
+    {
+      "item": "farmersrespite:green_tea_leaves",
+      "value": 5
+    },
+    {
+      "item": "farmersrespite:nether_wart_sourdough"
+    },
+    {
+      "item": "farmersrespite:rose_hip_pie",
+      "value": 60
+    },
+    {
+      "item": "farmersrespite:rose_hip_pie_slice"
+    },
+    {
+      "item": "farmersrespite:rose_hips",
+      "value": 5
+    },
+    {
+      "item": "farmersrespite:tea_curry"
+    },
+    {
+      "item": "farmersrespite:tea_seeds",
+      "value": 5
+    },
+    {
+      "item": "farmersrespite:yellow_tea_leaves",
+      "value": 5
+    },
+    {
+      "item": "festive_delight:cinnamon_powder",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_base_flake"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_base_sword"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_creeper"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_dough_creeper",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_flake"
+    },
+    {
+      "item": "festive_delight:gingerbread_cookie_sword"
+    },
+    {
+      "item": "festive_delight:gingerbread_dough",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:gingerbread_man"
+    },
+    {
+      "item": "festive_delight:gingerbread_man_base"
+    },
+    {
+      "item": "festive_delight:gingerbread_man_creeper"
+    },
+    {
+      "item": "festive_delight:gingerbread_man_dough",
+      "value": 10
+    },
+    {
+      "item": "festive_delight:sus_bread"
+    },
+    {
+      "item": "fossil:fern_seed",
+      "value": 5
+    },
+    {
+      "item": "italian_delight:berry_delight"
+    },
+    {
+      "item": "italian_delight:ciambellone",
+      "value": 80
+    },
+    {
+      "item": "italian_delight:ciambellone_slice"
+    },
+    {
+      "item": "italian_delight:grape"
+    },
+    {
+      "item": "italian_delight:grape_seeds",
+      "value": 5
+    },
+    {
+      "item": "italian_delight:herb_leaves"
+    },
+    {
+      "item": "italian_delight:mozzarella_panini"
+    },
+    {
+      "item": "italian_delight:mozzarella_salad"
+    },
+    {
+      "item": "italian_delight:olives"
+    },
+    {
+      "item": "italian_delight:pandoro",
+      "value": 120
+    },
+    {
+      "item": "italian_delight:pandoro_dough"
+    },
+    {
+      "item": "italian_delight:pandoro_slice"
+    },
+    {
+      "item": "italian_delight:panettone",
+      "value": 120
+    },
+    {
+      "item": "italian_delight:panettone_slice"
+    },
+    {
+      "item": "italian_delight:pasta_al_pesto"
+    },
+    {
+      "item": "italian_delight:pizza_dante",
+      "value": 100
+    },
+    {
+      "item": "italian_delight:pizza_dante_slice"
+    },
+    {
+      "item": "italian_delight:pizza_funghi",
+      "value": 60
+    },
+    {
+      "item": "italian_delight:pizza_funghi_slice"
+    },
+    {
+      "item": "italian_delight:pizza_margherita",
+      "value": 100
+    },
+    {
+      "item": "italian_delight:pizza_margherita_slice"
+    },
+    {
+      "item": "italian_delight:risotto_al_funghi"
+    },
+    {
+      "item": "italian_delight:risotto_al_sugo"
+    },
+    {
+      "item": "italian_delight:tiramisu"
+    },
+    {
+      "item": "italian_delight:tomato_pasta"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "minecraft:beetroot_seeds",
+      "value": 5
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "minecraft:cookie"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "item": "minecraft:melon_seeds",
+      "value": 5
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:pumpkin_pie"
+    },
+    {
+      "item": "minecraft:pumpkin_seeds",
+      "value": 5
+    },
+    {
+      "item": "minecraft:sugar",
+      "value": 5
+    },
+    {
+      "item": "minecraft:sugar_cane",
+      "value": 15
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:wheat",
+      "value": 3
+    },
+    {
+      "item": "minecraft:wheat_seeds",
+      "value": 5
+    },
+    {
+      "item": "miners_delight:baked_cave_carrot"
+    },
+    {
+      "item": "miners_delight:beetroot_soup_cup"
+    },
+    {
+      "item": "miners_delight:cave_carrot"
+    },
+    {
+      "item": "miners_delight:cave_soup"
+    },
+    {
+      "item": "miners_delight:cave_soup_cup"
+    },
+    {
+      "item": "miners_delight:copper_carrot"
+    },
+    {
+      "item": "miners_delight:moss"
+    },
+    {
+      "item": "miners_delight:mushroom_stew_cup"
+    },
+    {
+      "item": "miners_delight:onion_soup_cup"
+    },
+    {
+      "item": "miners_delight:pasta_with_veggieballs"
+    },
+    {
+      "item": "miners_delight:plate_of_fake_meatloaf"
+    },
+    {
+      "item": "miners_delight:vegan_hamburger"
+    },
+    {
+      "item": "miners_delight:vegan_patty"
+    },
+    {
+      "item": "miners_delight:vegan_steak_and_potatoes"
+    },
+    {
+      "item": "miners_delight:vegan_wrap"
+    },
+    {
+      "item": "miners_delight:vegetable_soup_cup"
+    },
+    {
+      "item": "nethersdelight:propelpearl"
+    },
+    {
+      "item": "oceansdelight:honey_fried_kelp"
+    },
+    {
+      "item": "oceansdelight:seagrass_salad"
+    },
+    {
+      "item": "pineapple_delight:golden_pineapple"
+    },
+    {
+      "item": "pineapple_delight:pineapple"
+    },
+    {
+      "item": "pineapple_delight:pineapple_cake_slice"
+    },
+    {
+      "item": "pineapple_delight:pineapple_fried_rice"
+    },
+    {
+      "item": "pineapple_delight:pineapple_old"
+    },
+    {
+      "item": "pineapple_delight:pineapple_pie_side"
+    },
+    {
+      "item": "pineapple_delight:pineapple_side"
+    },
+    {
+      "item": "seeddelight:acorn",
+      "value": 5
+    },
+    {
+      "item": "seeddelight:acorn_bread"
+    },
+    {
+      "item": "seeddelight:acorn_kernel"
+    },
+    {
+      "item": "seeddelight:acorn_tofu"
+    },
+    {
+      "item": "seeddelight:cherry"
+    },
+    {
+      "item": "seeddelight:cherry_jam_sandwich"
+    },
+    {
+      "item": "seeddelight:dried_pumpkin_seed"
+    },
+    {
+      "item": "seeddelight:dried_watermelon_seed"
+    },
+    {
+      "item": "seeddelight:fried_sunflower_seed"
+    },
+    {
+      "item": "seeddelight:milk_cherry_mouss"
+    },
+    {
+      "item": "seeddelight:pine_nut_kernel"
+    },
+    {
+      "item": "seeddelight:pinecone",
+      "value": 5
+    },
+    {
+      "item": "seeddelight:pinenut_cake"
+    },
+    {
+      "item": "seeddelight:pinenut_gruel"
+    },
+    {
+      "item": "seeddelight:raw_acorn_noodle"
+    },
+    {
+      "item": "seeddelight:rose_cookie"
+    },
+    {
+      "item": "seeddelight:rosehip"
+    },
+    {
+      "item": "seeddelight:rosehip_cake"
+    },
+    {
+      "item": "seeddelight:rosehip_jam_sandwich"
+    },
+    {
+      "item": "seeddelight:rosehip_pie",
+      "value": 20
+    },
+    {
+      "item": "seeddelight:rosehip_pie_slice"
+    },
+    {
+      "item": "seeddelight:seed_rosehip_pie"
+    },
+    {
+      "item": "seeddelight:seed_tart"
+    },
+    {
+      "item": "seeddelight:stir_fried_cabbage_with_acorn"
+    },
+    {
+      "item": "seeddelight:sunflower_seed",
+      "value": 5
+    },
+    {
+      "item": "seeddelight:sunflower_seed_crisp"
+    },
+    {
+      "item": "seeddelight:sunflower_seed_toast"
+    }
+  ]
+}

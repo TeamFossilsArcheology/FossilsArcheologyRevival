@@ -1,0 +1,31 @@
+{
+  "parent": "fossil:fossil/scarab_bow",
+  "criteria": {
+    "requirement": {
+      "conditions": {},
+      "trigger": "fossil:apex_defeated_by_scarab_bow"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.fossil.scarab_bow_apex.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "fossil:scarab_bow",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.fossil.scarab_bow_apex.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

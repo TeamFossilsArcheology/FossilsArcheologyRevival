@@ -9,13 +9,13 @@ public class ServerAnimationInfo extends AnimationInfo {
     /**
      * x ticks after the start of the animation
      */
-    public final double actionDelay;
+    public final int actionDelay;
     /**
      * whether an attack box should be activated for this animation
      */
     public final boolean usesAttackBox;
 
-    public ServerAnimationInfo(Animation animation, double actionDelay, boolean usesAttackBox) {
+    public ServerAnimationInfo(Animation animation, int actionDelay, boolean usesAttackBox) {
         super(animation);
         this.actionDelay = actionDelay;
         this.usesAttackBox = usesAttackBox;

@@ -1,0 +1,7 @@
+{
+  "type": "fossil:culture_vat",
+  "input": {
+    "item": "fossil:sauropelta_dna"
+  },
+  "result": "fossil:egg_item_sauropelta"
+}

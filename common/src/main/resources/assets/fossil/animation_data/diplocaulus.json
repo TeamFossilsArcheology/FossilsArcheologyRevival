@@ -1,0 +1,7 @@
+{
+  "animations": {
+    "animation.diplocaulus.walk": {
+      "blocks_per_second": 0.5
+    }
+  }
+}

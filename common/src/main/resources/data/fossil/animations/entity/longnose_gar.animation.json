@@ -1,0 +1,21 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.longnose_gar.beached": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.longnose_gar.idle": {
+      "loop": true,
+      "animation_length": 6
+    },
+    "animation.longnose_gar.swim": {
+      "loop": true,
+      "animation_length": 4
+    },
+    "animation.longnose_gar.swim_fast": {
+      "loop": true,
+      "animation_length": 4
+    }
+  }
+}
