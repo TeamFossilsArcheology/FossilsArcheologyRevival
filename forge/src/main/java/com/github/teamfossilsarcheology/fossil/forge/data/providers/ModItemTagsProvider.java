@@ -8,7 +8,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEn
 import com.github.teamfossilsarcheology.fossil.item.*;
 import com.github.teamfossilsarcheology.fossil.tags.ModBlockTags;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
-import com.github.teamfossilsarcheology.fossil.util.ModConstants;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.BlockFamily;
@@ -25,7 +24,6 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -250,9 +248,6 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ModItemTags.C_AXES, SCARAB_AXE);
         addTag(ModItemTags.C_SHOVELS, SCARAB_SHOVEL);
         addTag(ModItemTags.C_HOES, SCARAB_HOE);
-        if (ModList.get().isLoaded(ModConstants.PREHISTORIC_FAUNA)) {
-            PFaunaTagsProvider.addItemTags(this);
-        }
     }
 
     @SafeVarargs

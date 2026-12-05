@@ -65,9 +65,6 @@ dependencies {
     //modCompileOnly("curse.maven:curios-309927:4985315") //For ars nouveau
     //modCompileOnly("curse.maven:patchouli-306770:3846086") //For ars nouveau
 
-    modCompileOnly libs.prehistoric.fauna
-    modLocalRuntime libs.prehistoric.fauna
-
     //modImplementation "curse.maven:cyanide-541676:4481355"
 
 }

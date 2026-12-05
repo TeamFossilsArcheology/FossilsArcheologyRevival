@@ -32,7 +32,6 @@ jade-fabric = "11.13.1+fabric"
 jade-forge = "11.13.1+forge"
 carryon-fabric = "Mkla4B3q"
 carryon-forge = "2.1.2.7"
-prehistoric-fauna = "2.3.3"
 
 # Minimum versions players need at runtime. Every "*-min" entry is exposed to
 # fabric.mod.json and mods.toml as a snake_case placeholder, e.g. geckolib-min -> ${geckolib_min}
@@ -92,7 +91,6 @@ jade-fabric = { module = "maven.modrinth:jade", version.ref = "jade-fabric" }
 jade-forge = { module = "maven.modrinth:jade", version.ref = "jade-forge" }
 carryon-fabric = { module = "maven.modrinth:carry-on", version.ref = "carryon-fabric" }
 carryon-forge = { module = "maven.modrinth:carry-on", version.ref = "carryon-forge" }
-prehistoric-fauna = { module = "maven.modrinth:prehistoric-fauna", version.ref = "prehistoric-fauna" }
 
 [bundles]
 cardinal-components = ["cardinal-components-base", "cardinal-components-entity"]

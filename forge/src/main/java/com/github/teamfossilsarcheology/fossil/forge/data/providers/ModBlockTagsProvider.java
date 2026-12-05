@@ -5,7 +5,6 @@ import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.FigurineBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VaseBlock;
 import com.github.teamfossilsarcheology.fossil.tags.ModBlockTags;
-import com.github.teamfossilsarcheology.fossil.util.ModConstants;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -16,7 +15,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -105,9 +103,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
 
         addTag(ModBlockTags.C_GLASS_BLOCKS, ANCIENT_GLASS, REINFORCED_GLASS);
-        if (ModList.get().isLoaded(ModConstants.PREHISTORIC_FAUNA)) {
-            PFaunaTagsProvider.addBlockTags(this);
-        }
     }
 
     @SafeVarargs

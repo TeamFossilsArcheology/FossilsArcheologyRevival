@@ -38,9 +38,6 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
             }
         }
         addTag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES, ModEntities.MAMMOTH.get(), ModEntities.ELASMOTHERIUM.get());
-        if (ModList.get().isLoaded(ModConstants.PREHISTORIC_FAUNA)) {
-            PFaunaTagsProvider.addEntityTypeTags(this);
-        }
     }
 
     protected IntrinsicTagAppender<EntityType<?>> addTag(TagKey<EntityType<?>> key, EntityType<?>... toAdd) {

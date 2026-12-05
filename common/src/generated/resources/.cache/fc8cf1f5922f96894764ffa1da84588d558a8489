@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-05T19:44:45.8595647	Tags for minecraft:item mod id fossil
+// 1.20.1	2026-12-05T20:23:14.7498422	Tags for minecraft:item mod id fossil
 7a8c6e94e8ad2b59ed83171a301ca362b3acc662 data/c/tags/items/axes.json
 0c22ee6cab0ba8f9b0ee29023f71d919f021cb0e data/c/tags/items/foods.json
 5577d5d63db3b6e3f2dcc9cb41e56407369c7fb2 data/c/tags/items/glass_blocks.json
@@ -78,13 +78,3 @@ cc4bae062be7abc5ff4e6d621993456e1d8d29cb data/minecraft/tags/items/swords.json
 5f6d2a20a819711f37f6003c986f2a88374b1fb8 data/minecraft/tags/items/wooden_slabs.json
 475432a5fefb5c2e73b6f7b79929edb187a21e6b data/minecraft/tags/items/wooden_stairs.json
 aef806cde14350f03e14488957217bfe412a448d data/minecraft/tags/items/wooden_trapdoors.json
-e03290828eb1e04d522c8308ff50a96ed0ad31a7 data/prehistoricfauna/tags/items/fifteen_hunger_eggs.json
-81a52819ef84f33739217e33c95c009ad65d2c28 data/prehistoricfauna/tags/items/five_hunger_eggs.json
-f34b9316b5861eb249f568f87e6f00950e02ba07 data/prehistoricfauna/tags/items/four_hunger_fish.json
-25d4251cff5370b78a92859d262d80135d08a771 data/prehistoricfauna/tags/items/four_hunger_plants.json
-7a7a0898ed4300d10b9f9c8a9edba67733ef40aa data/prehistoricfauna/tags/items/six_hunger_meats.json
-1e0869269630076e6206183ca46c8430a048c04c data/prehistoricfauna/tags/items/six_hunger_plants.json
-1a717d6fd824777a668ad507c0f58308441d35e0 data/prehistoricfauna/tags/items/ten_hunger_eggs.json
-b2a31478e8b616b09e62d16be55273699dbdc6c1 data/prehistoricfauna/tags/items/twelve_hunger_plants.json
-022513323732e673bb4693989b9d967508e8ad75 data/prehistoricfauna/tags/items/twenty_five_hunger_plants.json
-dc59abf114432632c90be07cbd3d6d3e1bb94ef8 data/prehistoricfauna/tags/items/two_hunger_plants.json
