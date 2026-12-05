@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.item;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
+import com.github.teamfossilsarcheology.fossil.entity.Poster;
 import com.github.teamfossilsarcheology.fossil.entity.ToyBase;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
@@ -50,6 +51,8 @@ public class ModItems {
 
     public static final RegistrySupplier<Item> RELIC_SCRAP = ITEMS.register("relic_scrap",
             () -> new Item(new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> BLANK_POSTER = ITEMS.register("poster", () -> new PosterItem(Poster.Variant.BLANK));
+    public static final RegistrySupplier<Item> FAILURESAURUS_POSTER = ITEMS.register("poster_failuresaurus", () -> new PosterItem(Poster.Variant.FAILURESAURUS));
     public static final RegistrySupplier<Item> STONE_TABLET = ITEMS.register("stone_tablet",
             () -> new StoneTabletItem(new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> SKULL_STICK = ITEMS.register("skull_stick",
@@ -74,6 +77,15 @@ public class ModItems {
     public static final RegistrySupplier<AxeItem> SCARAB_AXE = ITEMS.register("scarab_axe", () -> new AxeItem(ModToolTiers.SCARAB, 4, -3, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<ShovelItem> SCARAB_SHOVEL = ITEMS.register("scarab_shovel", () -> new ShovelItem(ModToolTiers.SCARAB, 1.5f, -3, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<HoeItem> SCARAB_HOE = ITEMS.register("scarab_hoe", () -> new HoeItem(ModToolTiers.SCARAB, -2, -1, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<ScarabBowItem> SCARAB_BOW = ITEMS.register("scarab_bow", () -> new ScarabBowItem(new Item.Properties().durability(600).arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> SCARAB_HELMET = ITEMS.register("scarab_helmet",
+            () -> new ArmorItem(ModArmorMaterials.SCARAB, EquipmentSlot.HEAD, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> SCARAB_CHESTPLATE = ITEMS.register("scarab_chestplate",
+            () -> new ArmorItem(ModArmorMaterials.SCARAB, EquipmentSlot.CHEST, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> SCARAB_LEGGINGS = ITEMS.register("scarab_leggings",
+            () -> new ArmorItem(ModArmorMaterials.SCARAB, EquipmentSlot.LEGS, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> SCARAB_BOOTS = ITEMS.register("scarab_boots",
+            () -> new ArmorItem(ModArmorMaterials.SCARAB, EquipmentSlot.FEET, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
 
     public static final RegistrySupplier<Item> BONE_HELMET = ITEMS.register("bone_helmet",
             () -> new ArmorItem(ModArmorMaterials.BONE, EquipmentSlot.HEAD, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));

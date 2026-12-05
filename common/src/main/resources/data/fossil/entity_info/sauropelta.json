@@ -1,0 +1,37 @@
+{
+  "ai": {
+    "activity": "DIURNAL",
+    "attacking": "TAIL_SWING",
+    "climbing": "NONE",
+    "moving": "WALK",
+    "response": "TERRITORIAL",
+    "taming": "IMPRINTING"
+  },
+  "attributes": {
+    "damageBase": 2.0,
+    "damageMax": 12.0,
+    "healthBase": 10.0,
+    "healthMax": 40.0,
+    "speedBase": 0.1,
+    "speedMax": 0.18,
+    "sprintMod": 1.5,
+    "armorBase": 4.0,
+    "armorMax": 15.0,
+    "knockBackResistanceBase": 0.0,
+    "knockBackResistanceMax": 1.0
+  },
+  "riding": {
+    "canBeRidden": true,
+    "moveCamera": false
+  },
+  "adultAgeDays": 10,
+  "teenAgeDays": 5,
+  "breaksBlocks": true,
+  "diet": "HERBIVORE",
+  "maxHunger": 125,
+  "maxPopulation": 5,
+  "eggScale": 1.25,
+  "scaleBase": 0.3,
+  "scaleMax": 1,
+  "orderItem": "minecraft:bone"
+}

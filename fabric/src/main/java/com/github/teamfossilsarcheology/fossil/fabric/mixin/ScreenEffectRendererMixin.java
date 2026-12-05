@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ScreenEffectRenderer.class)
-public class ScreenEffectRendererMixin {
+public abstract class ScreenEffectRendererMixin {
 
     @Inject(method = "renderScreenEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/ScreenEffectRenderer;renderTex(Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;Lcom/mojang/blaze3d/vertex/PoseStack;)V"), cancellable = true)
     private static void renderTarOverlay(Minecraft minecraft, PoseStack poseStack, CallbackInfo ci, @Local BlockState blockState) {

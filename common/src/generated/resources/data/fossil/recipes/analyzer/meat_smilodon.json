@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_smilodon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:smilodon_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -31,7 +31,7 @@ public class FirstHatchCapProvider implements ICapabilitySerializable<CompoundTa
     }
 
     @Override
-    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, Direction Dist) {
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, Direction side) {
         return FIRST_HATCH_CAPABILITY.orEmpty(cap, optional);
     }
 

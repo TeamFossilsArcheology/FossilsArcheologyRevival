@@ -1,11 +1,7 @@
-// 1.19.3	2025-08-29T15:14:03.8810171	Registries
+// 1.19.3	2026-12-05T02:39:00.3810379	Registries
 0a18cb6c39dcc0e3f588b34606cabd656e0c267f data/fossil/dimension_type/anu_lair.json
 0a18cb6c39dcc0e3f588b34606cabd656e0c267f data/fossil/dimension_type/treasure_room.json
-8defbd79b2fd744928d2da7756c7ee3cb334f678 data/fossil/forge/biome_modifier/add_alligator_gar.json
-4a5bc7a538df91d83391439c80aeaaab773f9d00 data/fossil/forge/biome_modifier/add_coelacanth.json
 eefddb2d735ff27de5b9245ab31bce2543e1bb6c data/fossil/forge/biome_modifier/add_moai_statue.json
-381215ff23ac6a2fb7f7da828ca447ee9584cd40 data/fossil/forge/biome_modifier/add_nautilus.json
-f87ca7d090216c3549808acc37903ec9dfe417d9 data/fossil/forge/biome_modifier/add_sturgon.json
 3ad912a243a8c60cf285823ed0c17391e539b410 data/fossil/worldgen/biome/anu_lair.json
 43e0a2a066cdacc72fab8f06343feb10d9906db7 data/fossil/worldgen/biome/treasure_room.json
 c8ac728c71a5b0e69351f51fbdec6e8f42f33e4a data/fossil/worldgen/biome/volcano.json

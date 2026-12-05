@@ -1,16 +1,20 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.monster.SentryPiglin;
 import net.minecraft.client.model.PiglinModel;
 import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
 
 public class SentryPiglinModel extends PiglinModel<SentryPiglin> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("sentry_piglin"), "main");
 
-    public SentryPiglinModel() {
-        super(createBodyLayer().bakeRoot());
+    public SentryPiglinModel(ModelPart root) {
+        super(root);
         leftSleeve.visible = false;
         rightSleeve.visible = false;
         leftPants.visible = false;

@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_triceratops"
+  },
+  "outputs": [
+    {
+      "item": "fossil:triceratops_dna",
+      "weight": 100.0
+    }
+  ]
+}

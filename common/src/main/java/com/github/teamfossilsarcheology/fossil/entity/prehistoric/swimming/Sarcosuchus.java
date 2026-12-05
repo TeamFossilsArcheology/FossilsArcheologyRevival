@@ -4,19 +4,22 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.DinoHurtByTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.DinoOwnerHurtByTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.DinoOwnerHurtTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.LeaveWaterGoal;
+import com.github.teamfossilsarcheology.fossil.entity.animation.SpinePitchSettings;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Sarcosuchus extends PrehistoricSwimming {
+    private static final SpinePitchSettings SPINE_PITCH = new SpinePitchSettings(0.3f, 15, 0.6f);
 
     public Sarcosuchus(EntityType<Sarcosuchus> entityType, Level level) {
         super(entityType, level);
@@ -32,18 +35,36 @@ public class Sarcosuchus extends PrehistoricSwimming {
     }
 
     @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(0.8f, 0.7f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.5f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.SARCOSUCHUS;
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
+    public float getTargetScale() {
+        return 2;
     }
 
     @Override
-    public float getTargetScale() {
-        return 2;
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight() * 0.4f;
+    }
+
+    @Override
+    public SpinePitchSettings getSpinePitchSettings() {
+        return SPINE_PITCH;
     }
 
     @Nullable
@@ -55,12 +76,12 @@ public class Sarcosuchus extends PrehistoricSwimming {
     @Nullable
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.SARCOSUCHUS_HURT.get();
+        return isBaby() ? ModSounds.SARCOSUCHUS_BABY_HURT.get() : ModSounds.SARCOSUCHUS_HURT.get();
     }
 
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.SARCOSUCHUS_DEATH.get();
+        return isBaby() ? ModSounds.SARCOSUCHUS_BABY_DEATH.get() : ModSounds.SARCOSUCHUS_DEATH.get();
     }
 }

@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.ArmedModel;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -17,8 +18,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 
 public class AnuBossModel extends EntityModel<AnuBoss> implements ArmedModel {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("anu_boss"), "main");
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/anu_boss.png");
-    private final ModelPart model = createBodyLayer().bakeRoot();
+    private final ModelPart model;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
     private final ModelPart rightLeg;
@@ -31,7 +33,8 @@ public class AnuBossModel extends EntityModel<AnuBoss> implements ArmedModel {
     private final ModelPart leftWing2;
     private final ModelPart leftWing3;
 
-    public AnuBossModel() {
+    public AnuBossModel(ModelPart root) {
+        model = root;
         rightArm = model.getChild("right_arm");
         leftArm = model.getChild("left_arm");
         rightLeg = model.getChild("right_leg");

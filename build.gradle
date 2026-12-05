@@ -1,9 +1,9 @@
 plugins {
-    id "architectury-plugin" version "3.4-SNAPSHOT"
-    id "dev.architectury.loom" version "1.9-SNAPSHOT" apply false
-    id "com.github.johnrengelman.shadow" version "8.1.1" apply false
-    id "com.modrinth.minotaur" version "2.+" apply false
-    id "net.darkhax.curseforgegradle" version "1.1.25" apply false
+    alias(libs.plugins.architectury)
+    alias(libs.plugins.loom) apply false
+    alias(libs.plugins.shadow) apply false
+    alias(libs.plugins.minotaur) apply false
+    alias(libs.plugins.curseforgegradle) apply false
 }
 
 architectury {
@@ -20,6 +20,12 @@ subprojects {
     dependencies {
         minecraft "com.mojang:minecraft:$minecraft_version"
     }
+}
+
+// Every "*-min" version in libs.versions.toml, keyed in snake_case (geckolib-fabric-min -> geckolib_fabric_min)
+def libsCatalog = extensions.getByType(VersionCatalogsExtension).named("libs")
+def minDependencyVersions = libsCatalog.versionAliases.findAll { it.endsWith(".min") }.collectEntries { alias ->
+    [(alias.replaceAll(/[.-]/, "_")): libsCatalog.findVersion(alias).get().requiredVersion]
 }
 
 allprojects {
@@ -107,16 +113,10 @@ allprojects {
                 "minecraft_version"            : minecraft_version,
                 "minecraft_version_range_lower": minecraft_version_range_lower,
                 "minecraft_version_range_upper": minecraft_version_range_upper,
-                "fabric_version"               : fabric_api_version,
-                "fabric_loader_version"        : fabric_loader_version,
-                "fabric_loader_version_range"  : fabric_loader_version_range,
                 "fabric_mod_authors"           : mod_authors.split(", ").collect { "\"" + it + "\"" },
-                "forge_version"                : forge_version,
-                "forge_version_range"          : forge_version_range,
-                "forge_loader_version_range"   : forge_loader_version_range,
                 "forge_mod_authors"            : mod_authors,
                 "java_version"                 : java_version
-        ]
+        ] + minDependencyVersions
 
         processResources {
             inputs.properties(expandProps)

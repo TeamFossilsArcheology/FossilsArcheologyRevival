@@ -45,13 +45,13 @@ public class AncientChestBlockEntity extends BlockEntity {
             if (blockEntity.lidTimer >= 91) {
                 blockEntity.state = STATE_CLOSING;
                 if (!level.isClientSide) {
-                    ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                    ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1d, pos.getZ() + 0.5,
                             new ItemStack(ModItems.ANCIENT_CLOCK.get()), 0, 0.1, 0);
                     level.addFreshEntity(itemEntity);
-                    itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                    itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1d, pos.getZ() + 0.5,
                             new ItemStack(ModItems.ANCIENT_HELMET.get()), 0, 0.1, 0);
                     level.addFreshEntity(itemEntity);
-                    itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                    itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1d, pos.getZ() + 0.5,
                             new ItemStack(ModItems.ANCIENT_JAVELIN.get()), 0, 0.1, 0);
                     level.addFreshEntity(itemEntity);
                     ExperienceOrb.award((ServerLevel)level, Vec3.atCenterOf(pos), 200);

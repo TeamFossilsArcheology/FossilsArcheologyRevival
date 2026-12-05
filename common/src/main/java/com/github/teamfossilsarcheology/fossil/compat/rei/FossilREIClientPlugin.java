@@ -7,7 +7,6 @@ import com.github.teamfossilsarcheology.fossil.client.gui.SifterScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.WorktableScreen;
 import com.github.teamfossilsarcheology.fossil.item.ModTabs;
 import com.github.teamfossilsarcheology.fossil.recipe.*;
-import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import me.shedaniel.math.Rectangle;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.category.CategoryRegistry;
@@ -16,7 +15,7 @@ import me.shedaniel.rei.api.client.registry.screen.ExclusionZones;
 import me.shedaniel.rei.api.client.registry.screen.ScreenRegistry;
 import me.shedaniel.rei.api.common.util.EntryStacks;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,8 +47,8 @@ public class FossilREIClientPlugin implements REIClientPlugin {
         zones.register(CreativeModeInventoryScreen.class, screen -> {
             if (CreativeModeInventoryScreen.selectedTab == ModTabs.FA_MOB_ITEM_TAB.get() || CreativeModeInventoryScreen.selectedTab == ModTabs.FA_BLOCK_TAB.get()) {
                 int leftPos = (screen.width - 195) / 2;
-                int topPos = (screen.height - 125) / 2;
-                return List.of(new Rectangle(leftPos - 26, topPos, 26, 118), new Rectangle(leftPos + 195, topPos, 28, 118));
+                int topPos = (screen.height - 136) / 2;
+                return List.of(new Rectangle(leftPos - 30, topPos, 30, 120), new Rectangle(leftPos + 200, topPos, 15, 120));
             }
             return new ArrayList<>();
         });
@@ -57,23 +56,10 @@ public class FossilREIClientPlugin implements REIClientPlugin {
 
     @Override
     public void registerDisplays(DisplayRegistry registry) {
-        registry.registerRecipeFiller(WorktableRecipe.class, ModRecipes.WORKTABLE_TYPE.get(), WorktableDisplay::new);
-        registry.registerRecipeFiller(CultureVatRecipe.class, ModRecipes.CULTURE_VAT_TYPE.get(), CultureVatDisplay::new);
+        RecipeManager recipeManager = registry.getRecipeManager();
+        registry.registerRecipeFiller(WorktableRecipe.class, ModRecipes.WORKTABLE_TYPE.get(), recipe -> new WorktableDisplay(recipe, recipeManager));
+        registry.registerRecipeFiller(CultureVatRecipe.class, ModRecipes.CULTURE_VAT_TYPE.get(), recipe -> new CultureVatDisplay(recipe, recipeManager));
         registry.registerRecipeFiller(AnalyzerRecipe.class, ModRecipes.ANALYZER_TYPE.get(), AnalyzerDisplay::new);
         registry.registerRecipeFiller(SifterRecipe.class, ModRecipes.SIFTER_TYPE.get(), SifterDisplay::new);
-        registry.registerFiller(AnalyzerTagRecipe.class, AnalyzerDisplay::new);
-
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.ALL_BONES)
-                .addOutput(Items.BONE_MEAL, 30)
-                .addOutput(Items.BONE, 35)
-                .addOutput(ModItemTags.BONES_DNA, 35).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.UNCOOKED_MEAT)
-                .addOutput(ModItemTags.MEAT_DNA, 100).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.DINO_EGGS)
-                .addOutput(ModItemTags.DINO_DNA, 100).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.FISH_EGGS)
-                .addOutput(ModItemTags.FISH_DNA, 100).build());
-        registry.add(new AnalyzerTagRecipe.Builder(ModItemTags.EMBRYOS)
-                .addOutput(ModItemTags.EMBRYO_DNA, 100).build());
     }
 }

@@ -42,6 +42,9 @@ public class FlockWanderGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (entity.getCurrentOrder() != OrderType.WANDER || entity.getTarget() != null) {
+            return false;
+        }
         return entity.hasGroupLeader() && entity.inRangeOfGroupLeader();
     }
 

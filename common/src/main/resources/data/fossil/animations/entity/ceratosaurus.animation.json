@@ -7,15 +7,8 @@
         0.58
       ]
     },
-    "animation.ceratosaurus.drink": {
-      "animation_length": 3
-    },
     "animation.ceratosaurus.eat": {
       "animation_length": 3
-    },
-    "animation.ceratosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.ceratosaurus.idle": {
       "loop": true,
@@ -23,7 +16,7 @@
     },
     "animation.ceratosaurus.run": {
       "loop": true,
-      "animation_length": 0.75
+      "animation_length": 0.83
     },
     "animation.ceratosaurus.sit": {
       "loop": true,
@@ -33,17 +26,13 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.ceratosaurus.speak": {
-      "animation_length": 1.5
-    },
     "animation.ceratosaurus.swim": {
       "loop": true,
       "animation_length": 2
     },
     "animation.ceratosaurus.walk": {
       "loop": true,
-      "animation_length": 2
+      "animation_length": 1.25
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

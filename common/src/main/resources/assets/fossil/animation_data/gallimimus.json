@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.gallimimus.run": {
+      "blocks_per_second": 5.0
+    },
+    "animation.gallimimus.walk": {
+      "blocks_per_second": 1.9
+    }
+  }
+}

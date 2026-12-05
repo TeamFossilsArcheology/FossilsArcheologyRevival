@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.diplodocus.run": {
+      "blocks_per_second": 0.5
+    },
+    "animation.diplodocus.walk": {
+      "blocks_per_second": 0.33
+    }
+  }
+}

@@ -2,7 +2,6 @@
   "format_version": "1.8.0",
   "animations": {
     "animation.elasmotherium.attack": {
-      "loop": true,
       "animation_length": 1.25,
       "action_delay": [
         0.42
@@ -10,10 +9,6 @@
     },
     "animation.elasmotherium.eat/drink": {
       "animation_length": 3
-    },
-    "animation.elasmotherium.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.elasmotherium.idle": {
       "loop": true,
@@ -35,6 +30,5 @@
       "loop": true,
       "animation_length": 3.3333
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

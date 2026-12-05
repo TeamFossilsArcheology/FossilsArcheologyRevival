@@ -1,9 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.block;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.block.custom_blocks.*;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.SkullBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
-import com.github.teamfossilsarcheology.fossil.block.custom_blocks.*;
 import com.github.teamfossilsarcheology.fossil.item.*;
 import com.github.teamfossilsarcheology.fossil.material.ModFluids;
 import com.github.teamfossilsarcheology.fossil.util.Version;
@@ -84,6 +84,8 @@ public class ModBlocks {
                     .requiresCorrectToolForDrops().noOcclusion()));
     public static final RegistrySupplier<VolcanoAshVent> ASH_VENT = blockWithDebugItem("ash_vent",
             VolcanoAshVent::new);
+    public static final RegistrySupplier<InvisibleLeavesBlock> INVISIBLE_LEAVES = blockWithDebugItem("invisible_leaves",
+            InvisibleLeavesBlock::new);
 
     public static final RegistrySupplier<DrumBlock> DRUM = registerBlock("drum",
             () -> new DrumBlock(Properties.of(Material.WOOD).sound(SoundType.WOOD).strength(2.5f)));
@@ -166,7 +168,7 @@ public class ModBlocks {
     public static final RegistrySupplier<Block> TARRED_DIRT = registerBlock("tarred_dirt",
             () -> new Block(Properties.copy(Blocks.DIRT)));
     public static final RegistrySupplier<Block> PERMAFROST_BLOCK = registerBlock("permafrost_block",
-            () -> new PermafrostBlock(Properties.of(Material.STONE, MaterialColor.COLOR_BLUE).strength(2f).requiresCorrectToolForDrops()));
+            () -> new PermafrostBlock(Properties.of(Material.STONE, MaterialColor.COLOR_BLUE).randomTicks().strength(2f).requiresCorrectToolForDrops()));
     public static final RegistrySupplier<Block> VOLCANIC_ASH = registerBlock("volcanic_ash",
             () -> new Block(Properties.of(Material.DIRT, MaterialColor.COLOR_BLACK).strength(0.2f).requiresCorrectToolForDrops().sound(SoundType.GRAVEL)));
     public static final RegistrySupplier<Block> VOLCANIC_ROCK = registerBlock("volcanic_rock",

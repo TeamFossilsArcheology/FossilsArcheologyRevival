@@ -46,7 +46,7 @@ public class BubbleBlowerBlock extends BaseEntityBlock {
             if (bl) {
                 level.scheduleTick(pos, this, 4);
             } else {
-                level.setBlock(pos, state.setValue(ACTIVE, true), 2);
+                level.setBlock(pos, state.setValue(ACTIVE, true), Block.UPDATE_CLIENTS);
             }
         }
     }
@@ -54,7 +54,7 @@ public class BubbleBlowerBlock extends BaseEntityBlock {
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (Boolean.TRUE.equals(state.getValue(ACTIVE)) && !level.hasNeighborSignal(pos)) {
-            level.setBlock(pos, state.setValue(ACTIVE, false), 2);
+            level.setBlock(pos, state.setValue(ACTIVE, false), Block.UPDATE_CLIENTS);
         }
     }
 

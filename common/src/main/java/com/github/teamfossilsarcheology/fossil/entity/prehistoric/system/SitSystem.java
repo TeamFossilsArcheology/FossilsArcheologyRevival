@@ -27,10 +27,8 @@ public class SitSystem extends AISystem {
         }
         if (isSitting()) {
             ticksSat++;
-            if (mob.getCurrentOrder() != OrderType.STAY) {
-                if (ticksSat > 300 && mob.getRandom().nextInt(100) == 0 || !canSit()) {
-                    setSitting(false);
-                }
+            if (mob.getCurrentOrder() != OrderType.STAY && (ticksSat > 300 && mob.getRandom().nextInt(100) == 0 || !canSit())) {
+                setSitting(false);
             }
         }
     }
@@ -50,7 +48,7 @@ public class SitSystem extends AISystem {
         } else if (mob.aiMovingType() == Moving.SEMI_AQUATIC) {
             return mob.isInWater() || mob.isOnGround();
         } else {
-            return mob.isOnGround();
+            return !mob.isInWater() && mob.isOnGround();
         }
     }
 
@@ -60,6 +58,7 @@ public class SitSystem extends AISystem {
 
     public void setSitting(boolean sitting) {
         mob.getEntityData().set(Prehistoric.SITTING, sitting);
+        mob.updatePose();
         if (sitting) {
             ticksSat = 0;
             mob.getNavigation().stop();

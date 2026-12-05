@@ -1,0 +1,105 @@
+[versions]
+# Gradle plugins
+architectury-plugin = "3.4-SNAPSHOT"
+loom = "1.9-SNAPSHOT"
+shadow = "8.1.1"
+minotaur = "2.+"
+curseforgegradle = "1.1.25"
+
+# Platform
+fabric-loader = "0.16.7"
+fabric-api = "0.76.1+1.19.3"
+forge = "1.19.3-44.1.23"
+parchment = "2023.06.25"
+architectury = "7.1.86"
+
+# Required
+geckolib-forge = "4.0.6"
+geckolib-fabric = "4.0.6"
+mclib = "20"
+terrablender = "1.19.3-2.1.0.153"
+morehitboxes = "1.10.0"
+mixinextras = "0.4.1"
+cardinal-components = "5.1.0"
+energy = "2.3.0"
+midnightlib = "1.1.0-fabric"
+structurized-reborn = "1.19.3-01"
+
+# Optional integrations
+rei = "10.0.646"
+jei = "12.4.0.22"
+emi = "1.1.22+1.19.3"
+jade-fabric = "HIL9jJQF"
+jade-forge = "9.4.1"
+carryon-fabric = "o4LGtvUQ"
+carryon-forge = "2.0.5.17"
+
+# Minimum versions players need at runtime. Every "*-min" entry is exposed to
+# fabric.mod.json and mods.toml as a snake_case placeholder, e.g. geckolib-fabric-min -> ${geckolib_fabric_min}
+forge-min = "44"
+forge-loader-min = "44"
+architectury-fabric-min = "7"
+architectury-forge-min = "7"
+geckolib-fabric-min = "4.0.0"
+geckolib-forge-min = "4"
+terrablender-min = "2"
+morehitboxes-min = "1.10.0"
+cardinal-components-min = "5.1"
+rei-min = "10"
+emi-min = "1.1.22"
+carryon-min = "2.0.1.9"
+
+[libraries]
+# Platform
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+forge = { module = "net.minecraftforge:forge", version.ref = "forge" }
+architectury-common = { module = "dev.architectury:architectury", version.ref = "architectury" }
+architectury-fabric = { module = "dev.architectury:architectury-fabric", version.ref = "architectury" }
+architectury-forge = { module = "dev.architectury:architectury-forge", version.ref = "architectury" }
+
+# Required
+geckolib-fabric = { module = "software.bernie.geckolib:geckolib-fabric-1.19.3", version.ref = "geckolib-fabric" }
+geckolib-forge = { module = "software.bernie.geckolib:geckolib-forge-1.19.3", version.ref = "geckolib-forge" }
+mclib = { module = "com.eliotlash.mclib:mclib", version.ref = "mclib" }
+terrablender-fabric = { module = "com.github.glitchfiend:TerraBlender-fabric", version.ref = "terrablender" }
+terrablender-forge = { module = "com.github.glitchfiend:TerraBlender-forge", version.ref = "terrablender" }
+morehitboxes-common = { module = "com.github.darkpred.morehitboxes:morehitboxes-common-1.19.3", version.ref = "morehitboxes" }
+morehitboxes-fabric = { module = "com.github.darkpred.morehitboxes:morehitboxes-fabric-1.19.3", version.ref = "morehitboxes" }
+morehitboxes-forge = { module = "com.github.darkpred.morehitboxes:morehitboxes-forge-1.19.3", version.ref = "morehitboxes" }
+mixinextras-common = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixinextras" }
+mixinextras-forge = { module = "io.github.llamalad7:mixinextras-forge", version.ref = "mixinextras" }
+cardinal-components-base = { module = "dev.onyxstudios.cardinal-components-api:cardinal-components-base", version.ref = "cardinal-components" }
+cardinal-components-entity = { module = "dev.onyxstudios.cardinal-components-api:cardinal-components-entity", version.ref = "cardinal-components" }
+energy = { module = "teamreborn:energy", version.ref = "energy" }
+midnightlib = { module = "maven.modrinth:midnightlib", version.ref = "midnightlib" }
+structurized-reborn = { module = "maven.modrinth:sructurized-reborn", version.ref = "structurized-reborn" }
+
+# Optional
+rei-api = { module = "me.shedaniel:RoughlyEnoughItems-api", version.ref = "rei" }
+rei-default-plugin = { module = "me.shedaniel:RoughlyEnoughItems-default-plugin", version.ref = "rei" }
+rei-fabric = { module = "me.shedaniel:RoughlyEnoughItems-fabric", version.ref = "rei" }
+rei-forge = { module = "me.shedaniel:RoughlyEnoughItems-forge", version.ref = "rei" }
+jei-common-api = { module = "mezz.jei:jei-1.19.3-common-api", version.ref = "jei" }
+jei-fabric-api = { module = "mezz.jei:jei-1.19.3-fabric-api", version.ref = "jei" }
+jei-forge-api = { module = "mezz.jei:jei-1.19.3-forge-api", version.ref = "jei" }
+jei-fabric = { module = "mezz.jei:jei-1.19.3-fabric", version.ref = "jei" }
+jei-forge = { module = "mezz.jei:jei-1.19.3-forge", version.ref = "jei" }
+emi-xplat = { module = "dev.emi:emi-xplat-intermediary", version.ref = "emi" }
+emi-fabric = { module = "dev.emi:emi-fabric", version.ref = "emi" }
+emi-forge = { module = "dev.emi:emi-forge", version.ref = "emi" }
+jade-fabric = { module = "maven.modrinth:jade", version.ref = "jade-fabric" }
+jade-forge = { module = "maven.modrinth:jade", version.ref = "jade-forge" }
+carryon-fabric = { module = "maven.modrinth:carry-on", version.ref = "carryon-fabric" }
+carryon-forge = { module = "maven.modrinth:carry-on", version.ref = "carryon-forge" }
+
+[bundles]
+cardinal-components = ["cardinal-components-base", "cardinal-components-entity"]
+rei-common = ["rei-api", "rei-default-plugin"]
+
+[plugins]
+architectury = { id = "architectury-plugin", version.ref = "architectury-plugin" }
+loom = { id = "dev.architectury.loom", version.ref = "loom" }
+shadow = { id = "com.github.johnrengelman.shadow", version.ref = "shadow" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
+curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "curseforgegradle" }

@@ -1,0 +1,32 @@
+{
+  "parent": "fossil:fossil/ancient_sword",
+  "criteria": {
+    "requirement": {
+      "conditions": {
+        "tamed": true
+      },
+      "trigger": "fossil:friendly_piglin_interaction"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.fossil.tamed_piglin.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "fossil:ancient_helmet",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.fossil.tamed_piglin.title"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ]
+}

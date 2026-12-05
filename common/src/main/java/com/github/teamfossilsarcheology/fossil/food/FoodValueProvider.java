@@ -54,11 +54,11 @@ public abstract class FoodValueProvider implements DataProvider {
 
     protected abstract void buildFoodValues();
 
-    protected FoodAppender type(FoodType type) {
+    public FoodAppender type(FoodType type) {
         return builders.get(type);
     }
 
-    protected static class FoodAppender {
+    public static class FoodAppender {
         private final FoodType type;
         private final List<Entry> blocks = new ObjectArrayList<>();
         private final List<Entry> items = new ObjectArrayList<>();
@@ -69,7 +69,7 @@ public abstract class FoodValueProvider implements DataProvider {
         }
 
         public void blockTag(TagKey<Block> tag, int value) {
-            blocks.add(new Entry(tag.location(), value, "tag"));
+            blocks.add(new Entry(tag.location(), value * type.multiplier(), FoodMappingsManager.TAG));
         }
 
         public void itemTag(TagKey<Item> tag) {
@@ -77,7 +77,7 @@ public abstract class FoodValueProvider implements DataProvider {
         }
 
         public void itemTag(TagKey<Item> tag, int value) {
-            items.add(new Entry(tag.location(), value, "tag"));
+            items.add(new Entry(tag.location(), value, FoodMappingsManager.TAG));
         }
 
         /**
@@ -87,26 +87,58 @@ public abstract class FoodValueProvider implements DataProvider {
             item(item, -1);
         }
 
+        public void item(ResourceLocation key) {
+            item(key, -1);
+        }
+
         /**
-         * Adds the given item to the list with the given value
+         * Adds the given item to the list with the given nutrition multiplied by the {@link FoodType#multiplier()}
          */
-        public void item(Item item, int value) {
+        public void item(Item item, int nutrition) {
+            item(item, nutrition, type.multiplier());
+        }
+
+        /**
+         * Adds the given item to the list with the given nutrition multiplied by the {@link FoodType#multiplier()}
+         */
+        public void item(ResourceLocation key, int nutrition) {
+            item(key, nutrition, type.multiplier());
+        }
+
+        /**
+         * Adds the given item to the list with the given nutrition multiplied by the multiplier
+         */
+        public void item(ResourceLocation key, int nutrition, int multiplier) {
+            items.add(new Entry(key, nutrition * multiplier, FoodMappingsManager.ITEM));
+        }
+
+        /**
+         * Adds the given item to the list with the given nutrition multiplied by the multiplier
+         */
+        public void item(Item item, int nutrition, int multiplier) {
             if (item != Items.AIR) {
-                items.add(new Entry(BuiltInRegistries.ITEM.getKey(item.asItem()), value, "item"));
+                item(BuiltInRegistries.ITEM.getKey(item.asItem()), nutrition, multiplier);
             }
         }
 
         /**
          * Adds the given block to the list with the given value multiplied by the {@link FoodType#multiplier()}
          */
-        public void block(Block block, int value) {
+        public void block(Block block, int nutrition) {
             if (block != Blocks.AIR) {
-                blocks.add(new Entry(BuiltInRegistries.BLOCK.getKey(block), value * type.multiplier(), "block"));
+                block(BuiltInRegistries.BLOCK.getKey(block), nutrition);
             }
         }
 
+        /**
+         * Adds the given block to the list with the given value multiplied by the {@link FoodType#multiplier()}
+         */
+        public void block(ResourceLocation key, int nutrition) {
+            blocks.add(new Entry(key, nutrition * type.multiplier(), FoodMappingsManager.BLOCK));
+        }
+
         public void entityTag(TagKey<EntityType<?>> tag) {
-            entities.add(new Entry(tag.location(), -1, "tag"));
+            entities.add(new Entry(tag.location(), -1, FoodMappingsManager.TAG));
         }
 
         /**
@@ -127,7 +159,7 @@ public abstract class FoodValueProvider implements DataProvider {
          * Adds the given entity to the list with the given value
          */
         public void entity(ResourceLocation location, int value) {
-            entities.add(new Entry(location, value, "entity"));
+            entities.add(new Entry(location, value, FoodMappingsManager.ENTITY));
         }
 
         public JsonObject serializeToJson() {
@@ -135,18 +167,12 @@ public abstract class FoodValueProvider implements DataProvider {
             JsonArray blockArray = new JsonArray();
             JsonArray itemArray = new JsonArray();
             JsonArray entityArray = new JsonArray();
-            root.add("blocks", blockArray);
-            root.add("items", itemArray);
-            root.add("entities", entityArray);
-            blocks.stream().sorted(FoodAppender::compare).forEach(entry -> {
-                blockArray.add(entry.serialize());
-            });
-            items.stream().sorted(FoodAppender::compare).forEach(entry -> {
-                itemArray.add(entry.serialize());
-            });
-            entities.stream().sorted(FoodAppender::compare).forEach(entry -> {
-                entityArray.add(entry.serialize());
-            });
+            root.add(FoodMappingsManager.BLOCKS, blockArray);
+            root.add(FoodMappingsManager.ITEMS, itemArray);
+            root.add(FoodMappingsManager.ENTITIES, entityArray);
+            blocks.stream().sorted(FoodAppender::compare).forEach(entry -> blockArray.add(entry.serialize()));
+            items.stream().sorted(FoodAppender::compare).forEach(entry -> itemArray.add(entry.serialize()));
+            entities.stream().sorted(FoodAppender::compare).forEach(entry -> entityArray.add(entry.serialize()));
             return root;
         }
 
@@ -163,7 +189,7 @@ public abstract class FoodValueProvider implements DataProvider {
                 JsonObject object = new JsonObject();
                 object.addProperty(key, id.toString());
                 if (value >= 0) {
-                    object.addProperty("value", value);
+                    object.addProperty(FoodMappingsManager.VALUE, value);
                 }
                 return object;
             }

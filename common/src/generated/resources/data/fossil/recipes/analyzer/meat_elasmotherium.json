@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_elasmotherium"
+  },
+  "outputs": [
+    {
+      "item": "fossil:elasmotherium_dna",
+      "weight": 100.0
+    }
+  ]
+}

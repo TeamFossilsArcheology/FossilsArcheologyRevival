@@ -7,19 +7,8 @@
         0.38
       ]
     },
-    "animation.gastornis.drink": {
-      "animation_length": 3
-    },
     "animation.gastornis.eat": {
       "animation_length": 4.4583
-    },
-    "animation.gastornis.jump/fall_1": {
-      "loop": true,
-      "animation_length": 2
-    },
-    "animation.gastornis.jump/fall_2": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.gastornis.idle_1": {
       "loop": true,
@@ -41,9 +30,6 @@
       "loop": true,
       "animation_length": 24.0833
     },
-    "animation.gastornis.speak": {
-      "animation_length": 1
-    },
     "animation.gastornis.swim": {
       "loop": true,
       "animation_length": 2
@@ -52,6 +38,5 @@
       "loop": true,
       "animation_length": 2
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

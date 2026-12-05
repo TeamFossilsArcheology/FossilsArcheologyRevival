@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_white_sturgeon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:white_sturgeon_dna",
+      "weight": 100.0
+    }
+  ]
+}

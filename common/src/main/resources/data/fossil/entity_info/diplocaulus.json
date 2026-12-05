@@ -3,7 +3,7 @@
     "activity": "DIURNAL",
     "attacking": "BASIC",
     "climbing": "NONE",
-    "moving": "AQUATIC",
+    "moving": "SEMI_AQUATIC",
     "response": "WATER_AGGRESSIVE",
     "taming": "FEEDING"
   },
@@ -19,13 +19,17 @@
     "knockBackResistanceBase": 0.0,
     "knockBackResistanceMax": 0.0
   },
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "adultAgeDays": 6,
   "teenAgeDays": 3,
   "breaksBlocks": false,
-  "canBeRidden": false,
   "diet": "PISCIVORE",
   "maxHunger": 50,
   "maxPopulation": 15,
   "scaleBase": 0.15,
-  "scaleMax": 0.35
+  "scaleMax": 0.35,
+  "orderItem": "fossil:magic_conch"
 }

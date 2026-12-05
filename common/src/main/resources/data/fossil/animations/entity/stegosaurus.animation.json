@@ -1,22 +1,16 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.stegosaurus.attack_back_right": {
-      "animation_length": 1,
-      "action_delay": [
-        0.58
-      ]
-    },
     "animation.stegosaurus.attack_back_left": {
       "animation_length": 1,
       "action_delay": [
         0.58
       ]
     },
-    "animation.stegosaurus.attack_front_right": {
+    "animation.stegosaurus.attack_back_right": {
       "animation_length": 1,
       "action_delay": [
-        0.54
+        0.58
       ]
     },
     "animation.stegosaurus.attack_front_left": {
@@ -25,10 +19,10 @@
         0.54
       ]
     },
-    "animation.stegosaurus.attack_front_strong_right": {
-      "animation_length": 3,
+    "animation.stegosaurus.attack_front_right": {
+      "animation_length": 1,
       "action_delay": [
-        1.5
+        0.54
       ]
     },
     "animation.stegosaurus.attack_front_strong_left": {
@@ -37,21 +31,14 @@
         1.5
       ]
     },
-    "animation.stegosaurus.call_1": {
-      "animation_length": 3
-    },
-    "animation.stegosaurus.call_2": {
-      "animation_length": 3
-    },
-    "animation.stegosaurus.drink": {
-      "animation_length": 3
+    "animation.stegosaurus.attack_front_strong_right": {
+      "animation_length": 3,
+      "action_delay": [
+        1.5
+      ]
     },
     "animation.stegosaurus.eat": {
       "animation_length": 3
-    },
-    "animation.stegosaurus.jump/fall": {
-      "loop": true,
-      "animation_length": 2
     },
     "animation.stegosaurus.idle": {
       "loop": true,
@@ -81,9 +68,6 @@
       "loop": true,
       "animation_length": 12
     },
-    "animation.stegosaurus.speak": {
-      "animation_length": 2
-    },
     "animation.stegosaurus.swim": {
       "loop": true,
       "animation_length": 6
@@ -92,6 +76,5 @@
       "loop": true,
       "animation_length": 2
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

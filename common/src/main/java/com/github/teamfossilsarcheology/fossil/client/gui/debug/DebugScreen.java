@@ -8,6 +8,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricDebug;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.debug.*;
+import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -46,6 +47,7 @@ public class DebugScreen extends Screen {
     private final List<DebugTab<? extends Entity>> tabs = new ArrayList<>();
     private DebugTab<? extends Entity> currentTab;
     private double speedMod = 0.5;
+    private double prevGuiScale;
 
     //TODO: Embryo, etc helper
     public DebugScreen(@Nullable Entity newEntity) {
@@ -115,7 +117,27 @@ public class DebugScreen extends Screen {
     }
 
     @Override
+    public void onClose() {
+        super.onClose();
+        minecraft.getWindow().setGuiScale(prevGuiScale);
+    }
+
+    private void fixGuiScale() {
+        Window window = minecraft.getWindow();
+        prevGuiScale = window.getGuiScale();
+        while (height < 340) {
+            if (window.getGuiScale() == 1) {
+                break;
+            }
+            window.setGuiScale(Math.max(1, window.getGuiScale() - 1));
+            width = window.getGuiScaledWidth();
+            height = window.getGuiScaledHeight();
+        }
+    }
+
+    @Override
     protected void init() {
+        fixGuiScale();
         var builder = CycleButton.onOffBuilder();
         if (entity instanceof Prehistoric prehistoric) {
             tabs.add(new InfoTab(this, prehistoric));

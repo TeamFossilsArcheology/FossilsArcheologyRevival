@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_item_pachyrhinosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:pachyrhinosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

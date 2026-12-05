@@ -9,9 +9,11 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -53,6 +55,14 @@ public class AnuBarrierBlockEntity extends BlockEntity {
                 blockEntity.setChanged();
             }
         }
+    }
+
+    /**
+     * Overrides a Forge method
+     */
+    @SuppressWarnings("unused")
+    public AABB getRenderBoundingBox() {
+        return new AABB(getBlockPos()).inflate( radius * 2 + 1d, 0,  radius * 2 + 1d).expandTowards(0, height, 0);
     }
 
     @Override
@@ -142,13 +152,13 @@ public class AnuBarrierBlockEntity extends BlockEntity {
         }
         state = STATE_GROWING;
         barrierTimer = 0;
-        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 18);
+        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     public void disable() {
         state = STATE_SHRINKING;
         destroyBarrier(getBlockPos(), getBlockState());
-        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 18);
+        level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
     }
 
     public int getState() {

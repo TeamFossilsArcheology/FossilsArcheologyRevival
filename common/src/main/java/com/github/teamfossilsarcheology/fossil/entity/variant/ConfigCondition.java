@@ -26,6 +26,11 @@ public class ConfigCondition extends VariantCondition {
         this.configKey = configKey;
     }
 
+    @Override
+    public boolean shouldSave() {
+        return false;
+    }
+
     /**
      * @return {@code true} if the config option is enabled
      */

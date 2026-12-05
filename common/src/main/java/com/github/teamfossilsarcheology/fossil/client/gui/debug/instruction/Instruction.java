@@ -35,7 +35,7 @@ public abstract class Instruction {
         try {
             Type type = Type.valueOf(tag.getString("Type"));
             return switch (type) {
-                case MOVE_TO -> MoveTo.decodeTag(tag);
+                case MOVE_TO -> WalkTo.decodeTag(tag);
                 case FLY_TO -> FlyTo.decodeTag(tag);
                 case FLY_LAND -> FlyLand.decodeTag(tag);
                 case TELEPORT_TO -> TeleportTo.decodeTag(tag);
@@ -45,6 +45,7 @@ public abstract class Instruction {
                 case PLAY_ANIM -> PlayAnim.decodeTag(tag);
                 case IDLE -> Idle.decodeTag(tag);
                 case SLEEP -> Sleep.decodeTag(tag);
+                case SPRINT_TO -> SprintTo.decodeTag(tag);
             };
         } catch (RuntimeException e) {
             FossilMod.LOGGER.error("Could not read Instruction enum from tag: ", e);
@@ -69,26 +70,23 @@ public abstract class Instruction {
         return list;
     }
 
-    public static class TeleportTo extends Instruction {
+    public abstract static class MoveTo extends Instruction {
         public final BlockPos target;
-        public final int rotation;
 
-        public TeleportTo(BlockPos target, int rotation) {
-            super(Type.TELEPORT_TO);
+        protected MoveTo(Instruction.Type type, BlockPos target) {
+            super(type);
             this.target = target;
-            this.rotation = rotation;
         }
 
         @Override
         public CompoundTag encodeTag() {
             CompoundTag tag = super.encodeTag();
             tag.put("Target", NbtUtils.writeBlockPos(target));
-            tag.putInt("Rotation", rotation);
             return tag;
         }
 
-        protected static Instruction decodeTag(CompoundTag tag) {
-            return new TeleportTo(NbtUtils.readBlockPos(tag.getCompound("Target")), tag.getInt("Rotation"));
+        protected static BlockPos decode(CompoundTag tag) {
+            return NbtUtils.readBlockPos(tag.getCompound("Target"));
         }
 
         @Override
@@ -97,14 +95,32 @@ public abstract class Instruction {
         }
     }
 
-    public static class AttachTo extends Instruction {
-        public final BlockPos target;
+    public static class TeleportTo extends MoveTo {
+        public final int rotation;
+
+        public TeleportTo(BlockPos target, int rotation) {
+            super(Type.TELEPORT_TO, target);
+            this.rotation = rotation;
+        }
+
+        @Override
+        public CompoundTag encodeTag() {
+            CompoundTag tag = super.encodeTag();
+            tag.putInt("Rotation", rotation);
+            return tag;
+        }
+
+        protected static Instruction decodeTag(CompoundTag tag) {
+            return new TeleportTo(decode(tag), tag.getInt("Rotation"));
+        }
+    }
+
+    public static class AttachTo extends MoveTo {
         public final Direction direction;
         public final Vec3 location;
 
         public AttachTo(BlockPos target, Direction direction, Vec3 location) {
-            super(Type.ATTACH_TO);
-            this.target = target;
+            super(Type.ATTACH_TO, target);
             this.direction = direction;
             this.location = location;
         }
@@ -112,7 +128,6 @@ public abstract class Instruction {
         @Override
         public CompoundTag encodeTag() {
             CompoundTag tag = super.encodeTag();
-            tag.put("Target", NbtUtils.writeBlockPos(target));
             tag.putInt("Direction", direction.ordinal());
             tag.putDouble("LocationX", location.x);
             tag.putDouble("LocationY", location.y);
@@ -121,87 +136,56 @@ public abstract class Instruction {
         }
 
         protected static Instruction decodeTag(CompoundTag tag) {
-            return new AttachTo(NbtUtils.readBlockPos(tag.getCompound("Target")), Direction.values()[tag.getInt("Direction")], new Vec3(tag.getDouble("LocationX"), tag.getDouble("LocationY"), tag.getDouble("LocationZ")));
+            return new AttachTo(decode(tag), Direction.values()[tag.getInt("Direction")], new Vec3(tag.getDouble("LocationX"), tag.getDouble("LocationY"), tag.getDouble("LocationZ")));
         }
 
         @Override
         public String toString() {
-            return type.name() + ": " + target.getX() + " " + target.getY() + " " + target.getZ() + " " + direction.name();
+            return super.toString() + " " + direction.name();
         }
     }
 
-    public static class MoveTo extends Instruction {
-        public final BlockPos target;
+    public static class WalkTo extends MoveTo {
 
-        public MoveTo(BlockPos target) {
-            super(Type.MOVE_TO);
-            this.target = target;
-        }
-
-        @Override
-        public CompoundTag encodeTag() {
-            CompoundTag tag = super.encodeTag();
-            tag.put("Target", NbtUtils.writeBlockPos(target));
-            return tag;
+        public WalkTo(BlockPos target) {
+            super(Type.MOVE_TO, target);
         }
 
         protected static Instruction decodeTag(CompoundTag tag) {
-            return new MoveTo(NbtUtils.readBlockPos(tag.getCompound("Target")));
-        }
-
-        @Override
-        public String toString() {
-            return type.name() + ": " + target.getX() + " " + target.getY() + " " + target.getZ();
+            return new WalkTo(decode(tag));
         }
     }
 
-    public static class FlyTo extends Instruction {
-        public final BlockPos target;
+    public static class SprintTo extends MoveTo {
+
+        public SprintTo(BlockPos target) {
+            super(Type.SPRINT_TO, target);
+        }
+
+        protected static Instruction decodeTag(CompoundTag tag) {
+            return new SprintTo(decode(tag));
+        }
+    }
+
+    public static class FlyTo extends MoveTo {
 
         public FlyTo(BlockPos target) {
-            super(Type.FLY_TO);
-            this.target = target;
-        }
-
-        @Override
-        public CompoundTag encodeTag() {
-            CompoundTag tag = super.encodeTag();
-            tag.put("Target", NbtUtils.writeBlockPos(target));
-            return tag;
+            super(Type.FLY_TO, target);
         }
 
         protected static Instruction decodeTag(CompoundTag tag) {
-            return new FlyTo(NbtUtils.readBlockPos(tag.getCompound("Target")));
-        }
-
-        @Override
-        public String toString() {
-            return type.name() + ": " + target.getX() + " " + target.getY() + " " + target.getZ();
+            return new FlyTo(decode(tag));
         }
     }
 
-    public static class FlyLand extends Instruction {
-        public final BlockPos target;
+    public static class FlyLand extends MoveTo {
 
         public FlyLand(BlockPos target) {
-            super(Type.FLY_LAND);
-            this.target = target;
-        }
-
-        @Override
-        public CompoundTag encodeTag() {
-            CompoundTag tag = super.encodeTag();
-            tag.put("Target", NbtUtils.writeBlockPos(target));
-            return tag;
+            super(Type.FLY_LAND, target);
         }
 
         protected static Instruction decodeTag(CompoundTag tag) {
-            return new FlyLand(NbtUtils.readBlockPos(tag.getCompound("Target")));
-        }
-
-        @Override
-        public String toString() {
-            return type.name() + ": " + target.getX() + " " + target.getY() + " " + target.getZ();
+            return new FlyLand(decode(tag));
         }
     }
 
@@ -357,6 +341,6 @@ public abstract class Instruction {
     }
 
     public enum Type {
-        MOVE_TO, FLY_TO, FLY_LAND, PLAY_ANIM, IDLE, TELEPORT_TO, LEAP_ATTACK, LEAP_LAND, ATTACH_TO, SLEEP
+        MOVE_TO, FLY_TO, FLY_LAND, PLAY_ANIM, IDLE, TELEPORT_TO, LEAP_ATTACK, LEAP_LAND, ATTACH_TO, SLEEP, SPRINT_TO;
     }
 }

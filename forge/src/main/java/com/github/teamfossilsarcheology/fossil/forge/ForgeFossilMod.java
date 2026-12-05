@@ -2,6 +2,7 @@ package com.github.teamfossilsarcheology.fossil.forge;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
+import com.github.teamfossilsarcheology.fossil.block.custom_blocks.ComposterRegistry;
 import com.github.teamfossilsarcheology.fossil.client.ClientInit;
 import com.github.teamfossilsarcheology.fossil.client.model.block.PlantBlockModel;
 import com.github.teamfossilsarcheology.fossil.config.forge.ForgeConfig;
@@ -9,13 +10,9 @@ import com.github.teamfossilsarcheology.fossil.config.forge.ForgeConfigFix;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.fish.Coelacanth;
-import com.github.teamfossilsarcheology.fossil.food.FoodMappingsManager;
 import com.github.teamfossilsarcheology.fossil.forge.capabilities.mammal.IMammalCap;
 import com.github.teamfossilsarcheology.fossil.forge.client.model.PlantModelLoader;
-import com.github.teamfossilsarcheology.fossil.forge.compat.alexsmobs.AlexsMobsCompat;
-import com.github.teamfossilsarcheology.fossil.forge.compat.farmers.FarmersDelightCompat;
 import com.github.teamfossilsarcheology.fossil.forge.world.biome.ForgeFossilRegion;
-import com.github.teamfossilsarcheology.fossil.util.ModConstants;
 import com.github.teamfossilsarcheology.fossil.world.chunk.AnuLairChunkGenerator;
 import com.github.teamfossilsarcheology.fossil.world.chunk.TreasureChunkGenerator;
 import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
@@ -32,7 +29,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -64,28 +60,28 @@ public class ForgeFossilMod {
     }
 
     public void onClient(FMLClientSetupEvent event) {
-        ClientInit.later();
+        event.enqueueWork(() -> {
+            ClientInit.later();
+        });
     }
 
     public void onCommon(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
-            if (ModList.get().isLoaded(ModConstants.FARMERS)) {
-                FoodMappingsManager.INSTANCE.listen(FarmersDelightCompat::registerFoodMappings);
-            }
-            if (ModList.get().isLoaded(ModConstants.ALEXS_MOBS)) {
-                FoodMappingsManager.INSTANCE.listen(AlexsMobsCompat::register);
-            }
             ModPlacedFeatures.register();
             ModStructureType.register();
             ModTriggers.register();
+            ComposterRegistry.register();
             Regions.register(new ForgeFossilRegion("overworld", RegionType.OVERWORLD, 4));
             SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, FossilMod.MOD_ID, ModSurfaceRules.VOLCANIC_SURFACE_RULE);
             Registry.register(BuiltInRegistries.CHUNK_GENERATOR, FossilMod.location("treasure_room"), TreasureChunkGenerator.CODEC);
             Registry.register(BuiltInRegistries.CHUNK_GENERATOR, FossilMod.location("anu_lair"), AnuLairChunkGenerator.CODEC);
             SpawnPlacements.register(ModEntities.ALLIGATOR_GAR.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
+            SpawnPlacements.register(ModEntities.BELUGA_STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
             SpawnPlacements.register(ModEntities.COELACANTH.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Coelacanth::canCoelacanthSpawn);
+            SpawnPlacements.register(ModEntities.LONGNOSE_GAR.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
             SpawnPlacements.register(ModEntities.NAUTILUS.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
-            SpawnPlacements.register(ModEntities.STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
+            SpawnPlacements.register(ModEntities.SHOVELNOSE_STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
+            SpawnPlacements.register(ModEntities.WHITE_STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
         });
     }
 

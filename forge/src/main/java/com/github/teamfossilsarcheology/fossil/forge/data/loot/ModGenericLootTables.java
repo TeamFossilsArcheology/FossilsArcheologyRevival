@@ -32,23 +32,22 @@ public class ModGenericLootTables implements LootTableSubProvider {
     private int bone;
 
     protected void addTables() {
-        //lol this is so bad but I like it
         //All adds up to ~1095
         var defaultList = scarab(1).broken(5).skullBlock(34).mobFossil(BIO_FOSSIL, 275).plant(110).relic(200).bone(440)
-                .group(6, 6, 3, 3, 3, 3, 3, 3);
-        var archList1 = scarab(6).broken(9).skullBlock(64).mobFossil(BIO_FOSSIL, 225).plant(85).relic(475).bone(200)
-                .group(3, 3, 3, 3, 3, 3, 3, 3);
-        var archList2 = scarab(11).broken(11).skullBlock(110).mobFossil(BIO_FOSSIL, 132).plant(50).relic(715).bone(36).
-                group(3, 3, 3, 3, 3, 3, 3, 3);
-        var archList3 = scarab(16).broken(13).skullBlock(144).mobFossil(BIO_FOSSIL, 50).plant(20).relic(820).bone(0).
-                group(3, 3, 3, 3, 3, 3, 3, 3);
+                .group(15, 15);
+        var archList1 = scarab(6).broken(9).skullBlock(64).mobFossil(BIO_FOSSIL, 225).plant(92).relic(475).bone(200)
+                .group(12, 12);//1095
+        var archList2 = scarab(11).broken(11).skullBlock(110).mobFossil(BIO_FOSSIL, 138).plant(50).relic(715).bone(36).
+                group(12, 12);//1095
+        var archList3 = scarab(16).broken(16).skullBlock(144).mobFossil(BIO_FOSSIL, 50).plant(25).relic(820).bone(0).
+                group(12, 12);//1095
 
         var paleList1 = scarab(1).broken(5).skullBlock(55).mobFossil(BIO_FOSSIL, 375).plant(145).relic(20).bone(440)
-                .group(9, 9, 6, 6, 6, 6, 6, 6);
+                .group(15, 15);//1071
         var paleList2 = scarab(1).broken(5).skullBlock(30).mobFossil(BIO_FOSSIL, 470).plant(175).relic(0).bone(326)
-                .group(13, 13, 10, 10, 12, 10, 10, 10);
+                .group(30, 30);//1067
         var paleList3 = scarab(1).broken(5).skullBlock(36).mobFossil(BIO_FOSSIL, 510).plant(205).relic(0).bone(210)
-                .group(18, 18, 15, 15, 17, 15, 15, 15);
+                .group(40, 40);//1047
 
         map.put(FossilMod.location("regular_fossil"), basic(defaultList));
         map.put(FossilMod.location("regular_fossil_arch_1"), basic(archList1));
@@ -136,15 +135,9 @@ public class ModGenericLootTables implements LootTableSubProvider {
                 lootItem(BROKEN_HELMET.get(), broken), lootItem(SKULL_BLOCK.get(), skullBlock),
                 lootItem(mobFossilItem, mobFossil), lootItem(RELIC_SCRAP.get(), relic),
                 lootItem(Items.BONE, bone), lootItem(PlANT_FOSSIL.get(), plantFossil));
-        if (weights.length == 8) {
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.LEG_BONES.location()).setWeight(weights[0]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.ARM_BONES.location()).setWeight(weights[1]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.FOOT_BONES.location()).setWeight(weights[2]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.SKULL_BONES.location()).setWeight(weights[3]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.RIBCAGE_BONES.location()).setWeight(weights[4]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.VERTEBRAE_BONES.location()).setWeight(weights[5]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.UNIQUE_BONES.location()).setWeight(weights[6]));
-            builder.append(DynamicLoot.dynamicEntry(ModItemTags.TAIL_BONES.location()).setWeight(weights[7]));
+        if (weights.length == 2) {
+            builder.append(DynamicLoot.dynamicEntry(ModItemTags.SKULL_BONES.location()).setWeight(weights[0]));
+            builder.append(DynamicLoot.dynamicEntry(ModItemTags.UNIQUE_BONES.location()).setWeight(weights[1]));
         }
         return builder;
     }

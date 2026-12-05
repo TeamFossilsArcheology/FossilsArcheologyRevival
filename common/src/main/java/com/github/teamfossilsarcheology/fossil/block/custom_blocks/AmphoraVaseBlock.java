@@ -78,18 +78,21 @@ public class AmphoraVaseBlock extends VaseBlock {
 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && player.isCreative()) {
-            preventCreativeDropFromBottomPart(level, pos, state, player);
+        if (!level.isClientSide) {
+            removeBottomPart(level, pos, state, player);
         }
         super.playerWillDestroy(level, pos, state, player);
     }
 
-    protected static void preventCreativeDropFromBottomPart(Level level, BlockPos pos, BlockState state, Player player) {
+    protected static void removeBottomPart(Level level, BlockPos pos, BlockState state, Player player) {
         DoubleBlockHalf half = state.getValue(HALF);
         if (half == DoubleBlockHalf.UPPER) {
             BlockPos belowPos = pos.below();
             BlockState belowState = level.getBlockState(belowPos);
             if (belowState.is(state.getBlock()) && belowState.getValue(HALF) == DoubleBlockHalf.LOWER) {
+                if (!player.isCreative() && player.hasCorrectToolForDrops(belowState)) {
+                    Block.dropResources(belowState, level, belowPos, null, player, player.getMainHandItem());
+                }
                 level.setBlock(belowPos, Blocks.AIR.defaultBlockState(), 35);
                 level.levelEvent(player, 2001, belowPos, Block.getId(belowState));
             }

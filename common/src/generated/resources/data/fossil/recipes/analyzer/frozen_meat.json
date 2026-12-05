@@ -25,10 +25,6 @@
       "weight": 1.0869565217391304
     },
     {
-      "item": "minecraft:chicken",
-      "weight": 15.0
-    },
-    {
       "item": "fossil:dodo_dna",
       "weight": 1.0869565217391304
     },
@@ -99,6 +95,10 @@
     {
       "item": "fossil:quagga_dna",
       "weight": 1.0869565217391304
+    },
+    {
+      "item": "minecraft:rabbit",
+      "weight": 15.0
     },
     {
       "item": "fossil:smilodon_dna",

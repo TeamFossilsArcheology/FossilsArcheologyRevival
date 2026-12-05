@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.megalania.run": {
+      "blocks_per_second": 2
+    },
+    "animation.megalania.walk": {
+      "blocks_per_second": 1
+    }
+  }
+}

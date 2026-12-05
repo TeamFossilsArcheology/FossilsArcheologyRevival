@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_megalania"
+  },
+  "outputs": [
+    {
+      "item": "fossil:megalania_dna",
+      "weight": 100.0
+    }
+  ]
+}

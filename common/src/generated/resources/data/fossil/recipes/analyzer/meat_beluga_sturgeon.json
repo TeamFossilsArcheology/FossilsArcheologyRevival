@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_beluga_sturgeon"
+  },
+  "outputs": [
+    {
+      "item": "fossil:beluga_sturgeon_dna",
+      "weight": 100.0
+    }
+  ]
+}

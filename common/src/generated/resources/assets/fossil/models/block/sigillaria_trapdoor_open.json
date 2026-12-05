@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_orientable_trapdoor_open",
   "textures": {
-    "texture": "fossil:block/sigillaria_trapdoor"
+    "texture": "fossil:block/wood/sigillaria_trapdoor"
   }
 }

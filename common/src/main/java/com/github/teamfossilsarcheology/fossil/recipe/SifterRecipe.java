@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.inventory.SifterMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -14,8 +15,8 @@ import java.util.TreeMap;
 
 public class SifterRecipe extends MultiOutputAndSlotsRecipe {
 
-    public SifterRecipe(ResourceLocation resourceLocation, Ingredient input, NavigableMap<Double, ItemStack> weightedOutputs) {
-        super(resourceLocation, input, weightedOutputs);
+    public SifterRecipe(ResourceLocation resourceLocation, Ingredient input, NavigableMap<Double, ItemStack> weightedOutputs, int duration) {
+        super(resourceLocation, input, weightedOutputs, duration);
     }
 
     @Override
@@ -39,7 +40,7 @@ public class SifterRecipe extends MultiOutputAndSlotsRecipe {
         public static final SifterRecipe.Serializer INSTANCE = new SifterRecipe.Serializer(SifterRecipe::new);
 
         public Serializer(Constructor<SifterRecipe> constructor) {
-            super(constructor);
+            super(constructor, SifterMenu.DEFAULT_DURATION);
         }
     }
 
@@ -48,6 +49,7 @@ public class SifterRecipe extends MultiOutputAndSlotsRecipe {
         public final ItemLike item;
         private final NavigableMap<Double, ItemStack> map = new TreeMap<>();
         public double total;
+        private int duration = SifterMenu.DEFAULT_DURATION;
 
         public Builder(ItemLike item) {
             this.item = item;
@@ -59,8 +61,13 @@ public class SifterRecipe extends MultiOutputAndSlotsRecipe {
             return this;
         }
 
+        public Builder duration(int duration) {
+            this.duration = duration;
+            return this;
+        }
+
         public SifterRecipe build() {
-            return new SifterRecipe(FossilMod.location(item.toString()), Ingredient.of(item), map);
+            return new SifterRecipe(FossilMod.location(item.toString()), Ingredient.of(item), map, duration);
         }
     }
 }

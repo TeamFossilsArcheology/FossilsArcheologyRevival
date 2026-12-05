@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.compat.geckolib.CatmullRomKeyFrame;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -14,10 +15,16 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.core.animation.Animation;
+import software.bernie.geckolib.core.keyframe.BoneAnimation;
+import software.bernie.geckolib.core.keyframe.Keyframe;
+import software.bernie.geckolib.core.keyframe.KeyframeStack;
+import software.bernie.geckolib.core.keyframe.event.data.CustomInstructionKeyframeData;
+import software.bernie.geckolib.core.keyframe.event.data.ParticleKeyframeData;
+import software.bernie.geckolib.core.keyframe.event.data.SoundKeyframeData;
 import software.bernie.geckolib.loading.object.BakedAnimations;
+import software.bernie.shadowed.eliotlash.mclib.math.IValue;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Loads dino animation server information from data/animations files
@@ -28,7 +35,7 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
     private Map<ResourceLocation, BakedAnimationInfo<ClientAnimationInfo>> clientAnimationInfos = ImmutableMap.of();
 
     public ClientAnimationInfoLoader(Gson gson) {
-        super(gson, "animations/entity/data");
+        super(gson, "animation_data");
     }
 
     @Override
@@ -55,9 +62,15 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
                 continue;
             }
             Map<String, ClientAnimationInfo> bakedMap = new Object2ObjectOpenHashMap<>();
-            for (Map.Entry<String, Animation> animationEntry : fileEntry.getValue().animations().entrySet()) {
+            //Copy the animation set so that we can add the new backwards animation during the loop
+            for (Map.Entry<String, Animation> animationEntry : new HashSet<>(fileEntry.getValue().animations().entrySet())) {
                 double blocksPerSecond = data.getOrDefault(fileEntry.getKey(), new HashMap<>()).getOrDefault(animationEntry.getKey(), 0.0);
                 bakedMap.put(animationEntry.getKey(), new ClientAnimationInfo(animationEntry.getValue(), blocksPerSecond));
+                if (AnimationCategory.WALK.canMapAnimation(animationEntry.getKey())) {
+                    Animation backwards = createBackwardsWalk(animationEntry.getValue());
+                    fileEntry.getValue().animations().put(backwards.name(), backwards);
+                    bakedMap.put(backwards.name(), new ClientAnimationInfo(backwards, blocksPerSecond));
+                }
             }
             builder.put(fileEntry.getKey(), new BakedAnimationInfo<>(bakedMap));
         }
@@ -79,5 +92,59 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
      */
     public BakedAnimationInfo<ClientAnimationInfo> getAnimations(ResourceLocation animationFile) {
         return clientAnimationInfos.getOrDefault(animationFile, EMPTY);
+    }
+
+    private Animation createBackwardsWalk(Animation walk) {
+        List<BoneAnimation> bones = new ArrayList<>();
+        for (BoneAnimation boneAnimation : walk.boneAnimations()) {
+            var xKeyFrames = reverseKeyFrames(boneAnimation.positionKeyFrames().xKeyframes());
+            var yKeyFrames = reverseKeyFrames(boneAnimation.positionKeyFrames().yKeyframes());
+            var zKeyFrames = reverseKeyFrames(boneAnimation.positionKeyFrames().zKeyframes());
+            KeyframeStack<Keyframe<IValue>> pos = new KeyframeStack<>(xKeyFrames, yKeyFrames, zKeyFrames);
+
+            xKeyFrames = reverseKeyFrames(boneAnimation.rotationKeyFrames().xKeyframes());
+            yKeyFrames = reverseKeyFrames(boneAnimation.rotationKeyFrames().yKeyframes());
+            zKeyFrames = reverseKeyFrames(boneAnimation.rotationKeyFrames().zKeyframes());
+            KeyframeStack<Keyframe<IValue>> rot = new KeyframeStack<>(xKeyFrames, yKeyFrames, zKeyFrames);
+
+            xKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames().xKeyframes());
+            yKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames().yKeyframes());
+            zKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames().zKeyframes());
+            KeyframeStack<Keyframe<IValue>> scale = new KeyframeStack<>(xKeyFrames, yKeyFrames, zKeyFrames);
+            BoneAnimation newBoneAnimation = new BoneAnimation(boneAnimation.boneName(), pos, rot, scale);
+
+            bones.add(newBoneAnimation);
+        }
+        var keyframes = new Animation.Keyframes(reverseKeyFrames(walk.keyFrames().sounds()), reverseKeyFrames(walk.keyFrames().particles()), reverseKeyFrames(walk.keyFrames().customInstructions()));
+        return new Animation(walk.name() + "_backwards", walk.length(), walk.loopType(), bones.toArray(BoneAnimation[]::new), keyframes);
+    }
+
+    private List<Keyframe<IValue>> reverseKeyFrames(List<Keyframe<IValue>> list) {
+        return reverseList(list).stream().map(this::reverseKeyFrame).toList();
+    }
+
+    private Keyframe<IValue> reverseKeyFrame(Keyframe<IValue> keyFrame) {
+        if (CatmullRomKeyFrame.isCatmullRom(keyFrame)) {
+            return CatmullRomKeyFrame.reversed(keyFrame);
+        }
+        return new Keyframe<>(keyFrame.length(), keyFrame.endValue(), keyFrame.startValue(), keyFrame.easingType(), keyFrame.easingArgs());
+    }
+
+    private SoundKeyframeData[] reverseKeyFrames(SoundKeyframeData[] array) {
+        return reverseList(Arrays.stream(array).toList()).stream().map(f -> new SoundKeyframeData(f.getStartTick(), f.getSound())).toArray(SoundKeyframeData[]::new);
+    }
+
+    private ParticleKeyframeData[] reverseKeyFrames(ParticleKeyframeData[] array) {
+        return reverseList(Arrays.stream(array).toList()).stream().map(f -> new ParticleKeyframeData(f.getStartTick(), f.getEffect(), f.getLocator(), f.script())).toArray(ParticleKeyframeData[]::new);
+    }
+
+    private CustomInstructionKeyframeData[] reverseKeyFrames(CustomInstructionKeyframeData[] array) {
+        return reverseList(Arrays.stream(array).toList()).stream().map(f -> new CustomInstructionKeyframeData(f.getStartTick(), f.getInstructions())).toArray(CustomInstructionKeyframeData[]::new);
+    }
+
+    private <T> List<T> reverseList(List<T> list) {
+        var newList = new ArrayList<>(list);
+        Collections.reverse(newList);
+        return newList;
     }
 }

@@ -2,12 +2,10 @@ package com.github.teamfossilsarcheology.fossil.forge.data.loot;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
-import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.*;
-import net.minecraft.advancements.critereon.EnchantmentPredicate;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.MinMaxBounds;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
+import net.minecraft.advancements.critereon.*;
+import net.minecraft.core.BlockPos;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.packs.VanillaBlockLoot;
 import net.minecraft.world.flag.FeatureFlags;
@@ -45,7 +43,7 @@ import static com.github.teamfossilsarcheology.fossil.item.ModItems.FROZEN_MEAT;
  */
 public class ModBlockLootTables extends BlockLootSubProvider {
 
-    private static final List<Block> NO_TABLE = List.of(ASH_VENT.get(), HOME_PORTAL.get(), ANU_PORTAL.get(), SARCOPHAGUS.get(), TAR.get(),
+    private static final List<Block> NO_TABLE = List.of(ASH_VENT.get(), INVISIBLE_LEAVES.get(), HOME_PORTAL.get(), ANU_PORTAL.get(), SARCOPHAGUS.get(), TAR.get(),
             ANU_STATUE.get(), ANUBITE_STATUE.get(), ANCIENT_CHEST.get(), ANU_BARRIER_ORIGIN.get(), ANU_BARRIER_FACE.get(),
             MUTANT_TREE_TUMOR.get());
     private static final Set<Item> EXPLOSION_RESISTANT = Set.of();
@@ -86,16 +84,30 @@ public class ModBlockLootTables extends BlockLootSubProvider {
             if (info.berryAge() != 0 && info.maxAge() != 0) {
                 addCustom(flower, berryBlock(info));
             } else {
-                var condition = LootItem.lootTableItem(flower);
                 if (flower instanceof TallFlowerBlock) {
-                    condition.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(flower).setProperties(
-                            StatePropertiesPredicate.Builder.properties().hasProperty(TallFlowerBlock.HALF, DoubleBlockHalf.LOWER)));
+                    addCustom(flower, LootTable.lootTable()
+                            .withPool(multiBlockPlantPool(flower,
+                                    StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER),
+                                    StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER), 1))
+                            .withPool(multiBlockPlantPool(flower,
+                                    StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER),
+                                    StatePropertiesPredicate.Builder.properties().hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER), -1))
+                            .setParamSet(LootContextParamSets.BLOCK));
                 } else if (flower instanceof FourTallFlowerBlock) {
-                    condition.when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(flower).setProperties(
-                            StatePropertiesPredicate.Builder.properties().hasProperty(FourTallFlowerBlock.LAYER, 0)));
+                    var lootTable = LootTable.lootTable();
+                    for (int layer = 0; layer <= 3; layer++) {
+                        //Bottom layer checks the layer above, every other layer checks the layer below
+                        int neighbourLayer = layer == 0 ? 1 : layer - 1;
+                        lootTable.withPool(multiBlockPlantPool(flower,
+                                StatePropertiesPredicate.Builder.properties().hasProperty(FourTallFlowerBlock.LAYER, layer),
+                                StatePropertiesPredicate.Builder.properties().hasProperty(FourTallFlowerBlock.LAYER, neighbourLayer),
+                                neighbourLayer - layer));
+                    }
+                    addCustom(flower, lootTable.setParamSet(LootContextParamSets.BLOCK));
+                } else {
+                    addCustom(flower, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(flower))
+                            .when(ExplosionCondition.survivesExplosion())).setParamSet(LootContextParamSets.BLOCK));
                 }
-                addCustom(flower, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(condition)
-                        .when(ExplosionCondition.survivesExplosion())).setParamSet(LootContextParamSets.BLOCK));
             }
         }
         var fossils = AlternativesEntry.alternatives(
@@ -145,6 +157,14 @@ public class ModBlockLootTables extends BlockLootSubProvider {
         tableDone.add(block);
     }
 
+    private LootPool.Builder multiBlockPlantPool(Block flower, StatePropertiesPredicate.Builder state, StatePropertiesPredicate.Builder neighbourState, int neighbourOffset) {
+        //Like vanilla tall grass:. The part that was broken drops the plant, but only if the neighbouring part is still present
+        return LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(flower))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(flower).setProperties(state))
+                .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(flower).setProperties(neighbourState.build()).build()), new BlockPos(0, neighbourOffset, 0)))
+                .when(ExplosionCondition.survivesExplosion());
+    }
+
     private LootTable.Builder randomItem(Item item, float chance) {
         return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(item).when(LootItemRandomChanceCondition.randomChance(chance))).when(ExplosionCondition.survivesExplosion())).setParamSet(LootContextParamSets.BLOCK);
     }
@@ -171,11 +191,15 @@ public class ModBlockLootTables extends BlockLootSubProvider {
     private LootTable.Builder berryBlock(PrehistoricPlantInfo info) {
         if (info.getPlantBlock() instanceof BerryBushBlock block) {
             var lootTable = LootTable.lootTable();
-            for (int i = info.berryAge(); i <= info.maxAge() ; i++) {
+            for (int i = info.berryAge(); i <= info.maxAge(); i++) {
+                var properties = StatePropertiesPredicate.Builder.properties().hasProperty(block.ageProperty(), i);
+                if (block instanceof TallBerryBushBlock) {
+                    properties.hasProperty(DoublePlantBlock.HALF, DoubleBlockHalf.LOWER);
+                }
                 lootTable = lootTable.withPool(
                         LootPool.lootPool()
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(info.getPlantBlock())
-                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(block.ageProperty(), i)))
+                                        .setProperties(properties))
                                 .add(LootItem.lootTableItem(info.berryItem().get()))
                                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1 + (i - info.berryAge()), 2 + (i - info.berryAge()))))
                                 .apply(ApplyBonusCount.addUniformBonusCount(Enchantments.BLOCK_FORTUNE))

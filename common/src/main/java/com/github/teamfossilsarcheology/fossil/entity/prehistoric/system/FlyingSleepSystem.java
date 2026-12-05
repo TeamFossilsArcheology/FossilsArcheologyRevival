@@ -37,9 +37,18 @@ public class FlyingSleepSystem extends SleepSystem {
                     trySleepingOrLanding();
                 }
             }
-        } else if (nextTryTick == mob.level.getGameTime()) {
-            trySleepingOrLanding();
+        } else if (mob.level.getGameTime() >= nextTryTick) {
+            if (wantsToSleep() && canSleep()) {
+                trySleepingOrLanding();
+            } else {
+                cancelLanding();
+            }
         }
+    }
+
+    private void cancelLanding() {
+        nextTryTick = -1;
+        landingPos = null;
     }
 
     private void trySleepingOrLanding() {
@@ -74,6 +83,9 @@ public class FlyingSleepSystem extends SleepSystem {
     @Override
     public void serverTick() {
         super.serverTick();
+        if (landingPos != null && mob.tickCount % 20 == 0 && !(wantsToSleep() && canSleep())) {
+            cancelLanding();
+        }
         if (landingPos != null) {
             if (mob.isFlying()) {
                 mob.moveTo(Vec3.atCenterOf(landingPos), true, true);
@@ -92,11 +104,12 @@ public class FlyingSleepSystem extends SleepSystem {
     }
 
     private BlockPos findGroundTarget() {
-        if (!mob.level.isEmptyBlock(mob.blockPosition().below())) {
-            return mob.blockPosition().below();
+        BlockPos below = mob.blockPosition().below();
+        if (!mob.level.isEmptyBlock(below) && mob.canLandOn(below)) {
+            return below;
         }
-        if (!mob.level.isEmptyBlock(mob.blockPosition().below(2))) {
-            return mob.blockPosition().below(2);
+        if (mob.level.isEmptyBlock(below) && !mob.level.isEmptyBlock(below.below()) && mob.canLandOn(below.below())) {
+            return below.below();
         }
         BlockPos sleepPos = findTreePosition(16);
         if (sleepPos == null) {
@@ -113,7 +126,7 @@ public class FlyingSleepSystem extends SleepSystem {
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos mutable2 = new BlockPos.MutableBlockPos();
         //Check each block in a spiral movement
-        for (int i = 0, x = 0, z = 0; i < Math.pow(radius * 2, 2); i++) {
+        for (int i = 0, x = 0, z = 0; i < Math.pow(radius * 2d, 2); i++) {
             if (-radius < x && x <= radius && -radius < z && z <= radius) {
                 int bX = x + mob.blockPosition().getX();
                 int bZ = z + mob.blockPosition().getZ();

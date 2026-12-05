@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/toy_ball_magenta"
+    "layer0": "fossil:item/toy/toy_ball_magenta"
   }
 }

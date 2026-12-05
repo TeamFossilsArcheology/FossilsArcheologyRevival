@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_megaloceros"
+  },
+  "outputs": [
+    {
+      "item": "fossil:megaloceros_dna",
+      "weight": 100.0
+    }
+  ]
+}

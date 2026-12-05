@@ -1,12 +1,19 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
-
-import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
+import software.bernie.geckolib.core.animatable.model.CoreGeoModel;
 import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.state.BoneSnapshot;
 
-public class PausableAnimationController<T extends GeoEntity> extends AnimationController<T> {
+import java.util.HashMap;
+import java.util.Map;
+
+public class PausableAnimationController<T extends GeoAnimatable> extends AnimationController<T> {
     private boolean paused;
     private double lastTick;
+    private final Map<String, BoneSnapshot> transitionSnapshot = new HashMap<>();
 
     public PausableAnimationController(T animatable, String name, int transitionTickTime, AnimationStateHandler<T> animationHandler) {
         super(animatable, name, transitionTickTime, animationHandler);
@@ -68,5 +75,25 @@ public class PausableAnimationController<T extends GeoEntity> extends AnimationC
             tickOffset = animationTick - timeInAnim * mult;
             setAnimationSpeed(animationSpeed);
         }
+    }
+
+    @Override
+    public void process(CoreGeoModel<T> model, AnimationState<T> state, Map<String, CoreGeoBone> bones, Map<String, BoneSnapshot> snapshots,
+                        double seekTime, boolean crashWhenCantFindBone) {
+        initializeBoneSnapshots(bones);
+        super.process(model, state, bones, snapshots, seekTime, crashWhenCantFindBone);
+    }
+
+    private void initializeBoneSnapshots(Map<String, CoreGeoBone> bones) {
+        for (CoreGeoBone bone : bones.values()) {
+            transitionSnapshot.computeIfAbsent(bone.getName(), name -> BoneSnapshot.copy(bone.getInitialSnapshot()));
+        }
+    }
+
+    /**
+     * @see com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationControllerOverride#saveSnapshotPerController
+     */
+    public Map<String, BoneSnapshot> getTransitionSnapshot() {
+        return transitionSnapshot;
     }
 }

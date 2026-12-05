@@ -3,15 +3,11 @@ package com.github.teamfossilsarcheology.fossil.entity.ai.navigation;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.util.profiling.metrics.MetricCategory;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.PathNavigationRegion;
 import net.minecraft.world.level.pathfinder.*;
-import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -46,13 +42,13 @@ public class PrehistoricPathFinder extends PathFinder {
         this.nodeEvaluator.prepare(region, mob);
         Node node = nodeEvaluator.getStart();
         Map<Target, BlockPos> map = targetPositions.stream().collect(Collectors.toMap(blockPos -> nodeEvaluator.getGoal(blockPos.getX(), blockPos.getY(), blockPos.getZ()), Function.identity()));
-        PatchedPath path = findPatchedPath(region.getProfiler(), node, map, maxRange, accuracy, searchDepthMultiplier);
+        Path path = findPatchedPath(region.getProfiler(), node, map, maxRange, accuracy, searchDepthMultiplier);
         if (DEBUG && path != null) path.setDebug(openSet.getHeap(), closedSet.toArray(Node[]::new), map.keySet());
         this.nodeEvaluator.done();
         return path;
     }
 
-    protected PatchedPath findPatchedPath(ProfilerFiller profiler, Node start, Map<Target, BlockPos> targetPos, float maxRange, int accuracy, float searchDepthMultiplier) {
+    protected Path findPatchedPath(ProfilerFiller profiler, Node start, Map<Target, BlockPos> targetPos, float maxRange, int accuracy, float searchDepthMultiplier) {
         profiler.push("find_path");
         profiler.markForCharting(MetricCategory.PATH_FINDING);
         Set<Target> set = targetPos.keySet();
@@ -92,8 +88,8 @@ public class PrehistoricPathFinder extends PathFinder {
             }
             i++;
         }
-        Optional<PatchedPath> path = set.stream().map(target -> reconstructPath(target, targetPos.get(target), false))
-                .min(Comparator.comparingDouble(PatchedPath::getDistToTarget).thenComparingInt(PatchedPath::getNodeCount));
+        Optional<Path> path = set.stream().map(target -> reconstructPath(target, targetPos.get(target), false))
+                .min(Comparator.comparingDouble(Path::getDistToTarget).thenComparingInt(Path::getNodeCount));
         profiler.pop();
         return path.orElse(null);
     }
@@ -111,7 +107,7 @@ public class PrehistoricPathFinder extends PathFinder {
     /**
      * Converts a recursive path point structure into a path
      */
-    private PatchedPath reconstructPath(Target target, BlockPos targetPos, boolean reachesTarget) {
+    private Path reconstructPath(Target target, BlockPos targetPos, boolean reachesTarget) {
         Node end = target.getBestNode();
         ArrayList<Node> list = Lists.newArrayList();
         Node node = end;
@@ -124,21 +120,16 @@ public class PrehistoricPathFinder extends PathFinder {
         if (mob.getBbWidth() < 1 && reachesTarget) {
             list.add(target);
         }
-        return new PatchedPath(list, targetPos, reachesTarget);
+        return createPath(list, targetPos, reachesTarget);
     }
 
-    public static class PatchedPath extends Path {
-        public PatchedPath(List<Node> list, BlockPos blockPos, boolean bl) {
-            super(list, blockPos, bl);
+    /**
+     * Creates a path whose entity positions match the footprint convention of the node evaluator
+     */
+    protected Path createPath(List<Node> nodes, BlockPos targetPos, boolean reachesTarget) {
+        if (nodeEvaluator instanceof CenteredNodeEvaluator evaluator) {
+            return new CenteredPath(nodes, targetPos, reachesTarget, evaluator.getCenterOffset());
         }
-
-        @Override
-        public @NotNull Vec3 getEntityPosAtNode(Entity entity, int index) {
-            Node point = getNode(index);
-            double d0 = point.x + Mth.floor(entity.getBbWidth() + 1) * 0.5;
-            double d1 = point.y;
-            double d2 = point.z + Mth.floor(entity.getBbWidth() + 1) * 0.5;
-            return new Vec3(d0, d1, d2);
-        }
+        return new Path(nodes, targetPos, reachesTarget);
     }
 }

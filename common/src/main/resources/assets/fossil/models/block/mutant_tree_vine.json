@@ -1,8 +1,8 @@
 {
   "ambientocclusion": false,
   "textures": {
-    "particle": "fossil:block/mutant_tree_vine",
-    "vine": "fossil:block/mutant_tree_vine"
+    "particle": "fossil:block/wood/mutant_tree_vine",
+    "vine": "fossil:block/wood/mutant_tree_vine"
   },
   "elements": [
     {

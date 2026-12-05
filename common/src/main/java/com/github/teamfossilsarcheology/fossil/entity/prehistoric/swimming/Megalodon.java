@@ -5,13 +5,11 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.damagesource.ModDamageSources;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
-import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -26,7 +24,6 @@ public class Megalodon extends PrehistoricSwimming {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        //goalSelector.addGoal(Util.ATTACK + 1, new BreachAttackGoal(this, 1));
         targetSelector.addGoal(3, new DinoHurtByTargetGoal(this));
     }
 
@@ -44,13 +41,13 @@ public class Megalodon extends PrehistoricSwimming {
     }
 
     @Override
-    public PrehistoricEntityInfo info() {
-        return PrehistoricEntityInfo.MEGALODON;
+    public float getSleepEyeHeightFactor() {
+        return 0.9f;
     }
 
     @Override
-    public Item getOrderItem() {
-        return ModItems.SKULL_STICK.get();
+    public PrehistoricEntityInfo info() {
+        return PrehistoricEntityInfo.MEGALODON;
     }
 
     @Override

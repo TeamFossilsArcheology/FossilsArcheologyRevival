@@ -16,6 +16,11 @@ public class FAEnergyStorage extends SimpleEnergyStorage implements CommonEnergy
     }
 
     @Override
+    public void insertEnergy(int maxInsert) {
+        amount += maxInsert;
+    }
+
+    @Override
     public void extractEnergy(int maxExtract) {
         amount -= maxExtract;
     }

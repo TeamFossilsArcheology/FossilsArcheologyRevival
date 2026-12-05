@@ -28,20 +28,15 @@ public class FossilBlock extends Block {
         List<ItemStack> items = new ArrayList<>();
         int idx = builder.getLevel().random.nextInt(PrehistoricEntityInfo.entitiesWithBones().size());
         PrehistoricEntityInfo info = PrehistoricEntityInfo.entitiesWithBones().get(idx);
-        builder = builder
-                .withDynamicDrop(ModItemTags.ARM_BONES.location(), (a, c) -> c.accept(new ItemStack(info.armBoneItem)))
-                .withDynamicDrop(ModItemTags.FOOT_BONES.location(), (a, c) -> c.accept(new ItemStack(info.footBoneItem)))
-                .withDynamicDrop(ModItemTags.LEG_BONES.location(), (a, c) -> c.accept(new ItemStack(info.legBoneItem)))
-                .withDynamicDrop(ModItemTags.RIBCAGE_BONES.location(), (a, c) -> c.accept(new ItemStack(info.ribcageBoneItem)))
-                .withDynamicDrop(ModItemTags.SKULL_BONES.location(), (a, c) -> c.accept(new ItemStack(info.skullBoneItem)))
-                .withDynamicDrop(ModItemTags.TAIL_BONES.location(), (a, c) -> c.accept(new ItemStack(info.tailBoneItem)))
-                .withDynamicDrop(ModItemTags.UNIQUE_BONES.location(), (a, c) -> c.accept(new ItemStack(info.uniqueBoneItem)))
-                .withDynamicDrop(ModItemTags.VERTEBRAE_BONES.location(), (a, c) -> c.accept(new ItemStack(info.vertebraeBoneItem)));
+        builder = builder.withDynamicDrop(ModItemTags.UNIQUE_BONES.location(), (a, c) -> c.accept(new ItemStack(info.uniqueBoneItem)));
+        if (info.skullBoneItem != null) {
+            builder = builder.withDynamicDrop(ModItemTags.SKULL_BONES.location(), (a, c) -> c.accept(new ItemStack(info.skullBoneItem)));
+        }
         Map<Enchantment, Integer> enchantments = EnchantmentHelper.getEnchantments( builder.getParameter(LootContextParams.TOOL));
         int count = 1;
         int fortune = enchantments.getOrDefault(Enchantments.BLOCK_FORTUNE, 0);
         if (fortune > 0) {
-            count += builder.getLevel().random.nextInt(fortune);
+            count += builder.getLevel().random.nextInt(fortune + 1);
         }
         for (int i = 0; i < count; i++) {
             items.addAll(super.getDrops(state, builder));

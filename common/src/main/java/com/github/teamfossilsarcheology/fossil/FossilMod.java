@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.client.particle.ModParticles;
+import com.github.teamfossilsarcheology.fossil.datafixers.ModDataFixers;
 import com.github.teamfossilsarcheology.fossil.enchantment.ModEnchantments;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ServerAnimationInfoLoader;
@@ -16,11 +17,12 @@ import com.github.teamfossilsarcheology.fossil.inventory.ModMenus;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.loot.ModLootItemFunctionTypes;
 import com.github.teamfossilsarcheology.fossil.material.ModFluids;
-import com.github.teamfossilsarcheology.fossil.network.*;
-import com.github.teamfossilsarcheology.fossil.network.debug.*;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
+import com.github.teamfossilsarcheology.fossil.network.S2CSyncConfigMessage;
+import com.github.teamfossilsarcheology.fossil.network.S2CSyncEntityInfoMessage;
+import com.github.teamfossilsarcheology.fossil.network.S2CSyncEntityVariantsMessage;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
-import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.github.teamfossilsarcheology.fossil.villager.ModVillagers;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
 import com.github.teamfossilsarcheology.fossil.world.effect.ModEffects;
@@ -37,6 +39,7 @@ import org.apache.logging.log4j.Logger;
 public class FossilMod {
     public static final String MOD_ID = "fossil";
     public static final Logger LOGGER = LogManager.getLogger("Fossils Archeology");
+    public static final int DATA_FIXER_VERSION = 3;
 
     public static ResourceLocation location(String path) {
         return new ResourceLocation(MOD_ID, path);
@@ -67,12 +70,13 @@ public class FossilMod {
         ModEvents.init();
         FossilFoodMappings.register();
         MessageHandler.register();
+        ModDataFixers.register();
     }
 
     public static void syncData(ServerPlayer player) {
         MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncEntityInfoMessage(EntityDataLoader.INSTANCE.getEntities()));
         MessageHandler.SYNC_CHANNEL.sendToPlayer(player, FoodMappingsManager.INSTANCE.message());
         MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncEntityVariantsMessage(EntityVariantLoader.INSTANCE.getVariants()));
-        MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncConfigMessage());
+        MessageHandler.SYNC_CHANNEL.sendToPlayer(player, new S2CSyncConfigMessage(player.server.isFlightAllowed()));
     }
 }

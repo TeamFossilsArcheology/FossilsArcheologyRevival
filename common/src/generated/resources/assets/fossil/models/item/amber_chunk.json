@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:item/amber_chunk"
+    "layer0": "fossil:item/paleontology/amber_chunk"
   }
 }

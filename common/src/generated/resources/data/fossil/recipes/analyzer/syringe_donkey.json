@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:syringe_donkey"
+  },
+  "outputs": [
+    {
+      "item": "fossil:donkey_dna",
+      "weight": 100.0
+    }
+  ]
+}

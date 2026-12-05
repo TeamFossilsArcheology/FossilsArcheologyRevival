@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.inventory;
 
+import com.github.teamfossilsarcheology.fossil.block.entity.AnalyzerBlockEntity;
 import com.github.teamfossilsarcheology.fossil.recipe.ModRecipes;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -10,13 +11,13 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class AnalyzerMenu extends AbstractContainerMenu {
-    public static final int ANALYZE_DURATION = 200;
+    public static final int DEFAULT_DURATION = 200;
 
     private final Container container;
     private final ContainerData containerData;
 
     public AnalyzerMenu(int id, Inventory playerInventory) {
-        this(id, playerInventory, new SimpleContainer(13), new SimpleContainerData(4));
+        this(id, playerInventory, new SimpleContainer(13), new SimpleContainerData(5));
     }
 
     public AnalyzerMenu(int id, Inventory playerInventory, Container container, ContainerData containerData) {
@@ -84,12 +85,17 @@ public class AnalyzerMenu extends AbstractContainerMenu {
         return itemStack;
     }
 
-    public int getAnalyzeProgress() {
-        return containerData.get(0);
+    public int getAnalyzeProgress(int guiSize) {
+        int i = containerData.get(AnalyzerBlockEntity.COOKING_PROGRESS);
+        int j = containerData.get(AnalyzerBlockEntity.COOKING_TOTAL_TIME);
+        if (j == 0 || i == 0) {
+            return 0;
+        }
+        return i * guiSize / j;
     }
 
     public int getStoredEnergy() {
-        return containerData.get(1);
+        return containerData.get(AnalyzerBlockEntity.ENERGY_STORAGE);
     }
 
     @Override

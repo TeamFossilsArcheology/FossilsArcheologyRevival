@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.network.debug;
 
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
@@ -28,6 +29,9 @@ public class C2SDiscardMessage {
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
             Player player = contextSupplier.get().getPlayer();
+            if (!MessageHandler.canUseDebug(player)) {
+                return;
+            }
             if (player.level instanceof ServerLevel serverLevel) {
                 if (entityId == -1) {
                     var list = StreamSupport.stream(serverLevel.getAllEntities().spliterator(), false)

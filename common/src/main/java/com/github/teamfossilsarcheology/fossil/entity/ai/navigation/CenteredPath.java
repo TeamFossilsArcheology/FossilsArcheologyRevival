@@ -16,10 +16,19 @@ import java.util.List;
  * @see CenteredNodeEvaluator
  */
 public class CenteredPath extends Path {
-    private boolean stuck;
+    private final double centerOffset;
 
     public CenteredPath(List<Node> nodes, BlockPos blockPos, boolean bl) {
+        this(nodes, blockPos, bl, 0.5);
+    }
+
+    /**
+     * @param centerOffset the offset of the mob center relative to the node coordinates.
+     * @see NavUtil#footprintCenterOffset(int)
+     */
+    public CenteredPath(List<Node> nodes, BlockPos blockPos, boolean bl, double centerOffset) {
         super(nodes, blockPos, bl);
+        this.centerOffset = centerOffset;
     }
 
     public static CenteredPath createFromPath(Path path) {
@@ -36,6 +45,6 @@ public class CenteredPath extends Path {
     @Override
     public @NotNull Vec3 getEntityPosAtNode(Entity entity, int index) {
         Node node = getNode(index);
-        return new Vec3(node.x + 0.5, node.y, node.z + 0.5);
+        return new Vec3(node.x + centerOffset, node.y, node.z + centerOffset);
     }
 }

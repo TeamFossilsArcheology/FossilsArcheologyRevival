@@ -2,7 +2,6 @@
   "format_version": "1.8.0",
   "animations": {
     "animation.liopleurodon.attack": {
-      "loop": true,
       "animation_length": 1.25,
       "action_delay": [
         0.58
@@ -13,14 +12,13 @@
       "animation_length": 8
     },
     "animation.liopleurodon.eat": {
-      "loop": true,
       "animation_length": 1.3333
     },
     "animation.liopleurodon.grab": {
       "loop": true,
       "animation_length": 2.4583
     },
-    "animation.liopleurodon.idle": {
+    "animation.liopleurodon.idle_1_10": {
       "loop": true,
       "animation_length": 1.5
     },
@@ -36,6 +34,5 @@
       "loop": true,
       "animation_length": 1.4583
     }
-  },
-  "geckolib_format_version": 2
+  }
 }

@@ -66,8 +66,14 @@ public class FernsBlock extends BushBlock implements BonemealableBlock {
     }
 
     private void tryAgeUp(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        int age = state.getValue(AGE);
         if (!isUpper(state) && random.nextInt(FossilConfig.getInt(FossilConfig.FERN_TICK_RATE)) == 0) {
+            ageUp(state, level, pos);
+        }
+    }
+
+    private void ageUp(BlockState state, ServerLevel level, BlockPos pos) {
+        int age = state.getValue(AGE);
+        {
             int newAge = Math.min(age + 1, LOWER_MAX_AGE);
             if (age == LOWER_MAX_AGE - 1) {
                 if (!level.isEmptyBlock(pos.above())) {
@@ -85,11 +91,11 @@ public class FernsBlock extends BushBlock implements BonemealableBlock {
                 }
             }
             level.setBlockAndUpdate(pos, state.setValue(AGE, newAge));
-            spread(state, level, pos, newAge);
+            spread(level, pos, newAge);
         }
     }
 
-    private void spread(BlockState state, ServerLevel level, BlockPos pos, int age) {
+    private void spread(ServerLevel level, BlockPos pos, int age) {
         if (age >= LOWER_MAX_AGE) {
             BlockPos.MutableBlockPos mutable = pos.mutable();
             for (int x = -1; x <= 1; x++) {
@@ -116,7 +122,19 @@ public class FernsBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient) {
-        return true;
+        BlockPos lowerPos = isUpper(state) ? pos.below() : pos;
+        BlockState lowerState = level.getBlockState(lowerPos);
+        if (!lowerState.is(this) || isUpper(lowerState)) {
+            return false;
+        }
+        int age = lowerState.getValue(AGE);
+        BlockState upperState = level.getBlockState(lowerPos.above());
+        if (age < LOWER_MAX_AGE - 1) {
+            return true;
+        } else if (age == LOWER_MAX_AGE - 1) {
+            return upperState.isAir();
+        }
+        return upperState.is(this) && upperState.getValue(AGE) < UPPER_MAX_AGE;
     }
 
     @Override
@@ -126,6 +144,10 @@ public class FernsBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-        tryAgeUp(state, level, pos, random);
+        BlockPos lowerPos = isUpper(state) ? pos.below() : pos;
+        BlockState lowerState = level.getBlockState(lowerPos);
+        if (lowerState.is(this) && !isUpper(lowerState)) {
+            ageUp(lowerState, level, lowerPos);
+        }
     }
 }

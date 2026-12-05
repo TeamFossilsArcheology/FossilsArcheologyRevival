@@ -15,6 +15,20 @@ public class FossilConfig {
     public static final String VOLCANO_BIOME_RARITY = "volcanoBiomeRarity";
 
     public static final String FISH_ARE_PERSISTENT = "fishArePersistent";
+    public static final String SPAWN_ALLIGATOR_GAR = "spawnAlligatorGar";
+    public static final String ALLIGATOR_GAR_SPAWN_WEIGHT = "alligatorGarSpawnWeight";
+    public static final String SPAWN_BELUGA_STURGEON = "spawnBelugaSturgeon";
+    public static final String BELUGA_STURGEON_SPAWN_WEIGHT = "belugaSturgeonSpawnWeight";
+    public static final String SPAWN_COELACANTH = "spawnCoelacanth";
+    public static final String COELACANTH_SPAWN_WEIGHT = "coelacanthSpawnWeight";
+    public static final String SPAWN_LONGNOSE_GAR = "spawnLongnoseGar";
+    public static final String LONGNOSE_GAR_SPAWN_WEIGHT = "longnoseGarSpawnWeight";
+    public static final String SPAWN_NAUTILUS = "spawnNautilus";
+    public static final String NAUTILUS_SPAWN_WEIGHT = "nautilusSpawnWeight";
+    public static final String SPAWN_SHOVELNOSE_STURGEON = "spawnShovelnoseSturgeon";
+    public static final String SHOVELNOSE_STURGEON_SPAWN_WEIGHT = "shovelnoseSturgeonSpawnWeight";
+    public static final String SPAWN_WHITE_STURGEON = "spawnSturgeon";
+    public static final String WHITE_STURGEON_SPAWN_WEIGHT = "sturgeonSpawnWeight";
     public static final String SPAWN_TAR_SLIMES = "spawnTarSlimes";
     public static final String TAR_SLIMES_SPAWN_RATE = "tarSlimesSpawnRate";
 
@@ -40,6 +54,8 @@ public class FossilConfig {
 
     public static final String CUSTOM_MAIN_MENU = "customMainMenu";
     public static final String HELMET_OVERLAYS = "helmetOverlays";
+    public static final String STATUS_PARTICLES = "statusParticles";
+    public static final String SNEAK_TO_RIDE = "sneakToRide";
     public static final String CULTURE_VAT_FAIL_CHANCE = "cultureVatFailChance";
     public static final String MACHINES_REQUIRE_ENERGY = "machinesRequireEnergy";
     public static final String MACHINE_MAX_ENERGY = "machineMaxEnergy";
@@ -47,7 +63,8 @@ public class FossilConfig {
     public static final String MACHINE_ENERGY_USAGE = "machineEnergyUsage";
     public static final String FERN_TICK_RATE = "fernTickRate";
     public static final String VERSION = "version";
-    public static final int VERSION_VALUE = 1;
+    //Update when adding a new field, removing a field or changing the default value
+    public static final int VERSION_VALUE = 3;
 
     @ExpectPlatform
     public static boolean isEnabled(String field) {
@@ -66,6 +83,11 @@ public class FossilConfig {
 
     @ExpectPlatform
     public static void overrideEntries(Map<String, Integer> ints, Map<String, Boolean> bools) {
+        throw new NotImplementedException();
+    }
+
+    @ExpectPlatform
+    public static void clearOverrides() {
         throw new NotImplementedException();
     }
 }

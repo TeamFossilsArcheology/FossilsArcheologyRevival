@@ -4,13 +4,15 @@
 			"name": "body1",
 			"pos": [0, 0, -7],
 			"width": 16,
-			"height": 34
+			"height": 34,
+			"ref": "body1_hitbox"
 		},
 		{
 			"name": "body2",
 			"pos": [0, 0, 9],
 			"width": 16,
-			"height": 34
+			"height": 34,
+			"ref": "body2_hitbox"
 		},
 		{
 			"name": "head",

@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity;
 
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,10 +21,15 @@ public class LaserPointEntity extends LivingEntity {
     @Nullable
     private UUID ownerUUID;
     private int lastUpdateTick = 0;
+    /**
+     * Whether the laser currently hits a block. When it isn't the entity is kept alive but mobs won't target it. Only used on the server
+     */
+    private boolean onBlock = false;
 
     public LaserPointEntity(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
         this.noPhysics = true;
+        this.setNoGravity(true);
         this.setHealth(this.getMaxHealth());
     }
 
@@ -41,9 +48,25 @@ public class LaserPointEntity extends LivingEntity {
         }
     }
 
-    public void updatePosition(double x, double y, double z) {
-        this.setPos(x, y, z);
-        this.lastUpdateTick = this.tickCount;
+    public void updatePosition(Vec3 hitPos, Direction face) {
+        Vec3 normal = Vec3.atLowerCornerOf(face.getNormal());
+        Vec3 center = hitPos.add(normal.scale(getBbWidth() / 2 + 0.01));
+        setPos(center.x, center.y - getBbHeight() / 2, center.z);
+        onBlock = true;
+        lastUpdateTick = tickCount;
+    }
+
+    /**
+     * The laser doesn't hit anything. Keeps the entity alive without moving it but stops mobs from targeting it
+     */
+    public void markNoHit() {
+        onBlock = false;
+        lastUpdateTick = tickCount;
+    }
+
+    @Override
+    public boolean canBeSeenAsEnemy() {
+        return onBlock && super.canBeSeenAsEnemy();
     }
 
     public void setOwner(@Nullable Player player) {
@@ -90,7 +113,21 @@ public class LaserPointEntity extends LivingEntity {
 
     @Override
     public boolean isPickable() {
-        return true;
+        return false;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    protected void pushEntities() {
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return false;
     }
 
     @Override

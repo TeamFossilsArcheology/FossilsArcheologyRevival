@@ -14,7 +14,8 @@ import java.util.function.Supplier;
 public enum ModArmorMaterials implements ArmorMaterial {
     ANCIENT("ancient", 15, new int[]{2, 5, 6, 2}, 9, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0f, 0.0f,
             () -> Ingredient.of(ModItems.SCARAB_GEM.get())),
-    BONE("bone", 25, new int[]{2, 5, 6, 2}, 15, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0f, 0.0f, () -> Ingredient.of(Items.BONE));
+    BONE("bone", 25, new int[]{2, 5, 6, 2}, 15, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0f, 0.0f, () -> Ingredient.of(Items.BONE)),
+    SCARAB("scarab", 35, new int[]{3, 6, 8, 3}, 30, SoundEvents.ARMOR_EQUIP_DIAMOND, 1.5f, 0.0f, () -> Ingredient.of(ModItems.SCARAB_GEM.get()));
 
     private static final int[] HEALTH_PER_SLOT;
 
@@ -31,14 +32,14 @@ public enum ModArmorMaterials implements ArmorMaterial {
     private final float knockbackResistance;
     private final LazyLoadedValue<Ingredient> repairIngredient;
 
-    ModArmorMaterials(String string2, int j, int[] is, int k, SoundEvent soundEvent, float f, float g, Supplier<Ingredient> supplier) {
+    ModArmorMaterials(String string2, int durability, int[] is, int enchant, SoundEvent soundEvent, float toughness, float knockback, Supplier<Ingredient> supplier) {
         this.name = string2;
-        this.durabilityMultiplier = j;
+        this.durabilityMultiplier = durability;
         this.slotProtections = is;
-        this.enchantmentValue = k;
+        this.enchantmentValue = enchant;
         this.sound = soundEvent;
-        this.toughness = f;
-        this.knockbackResistance = g;
+        this.toughness = toughness;
+        this.knockbackResistance = knockback;
         this.repairIngredient = new LazyLoadedValue<>(supplier);
     }
 

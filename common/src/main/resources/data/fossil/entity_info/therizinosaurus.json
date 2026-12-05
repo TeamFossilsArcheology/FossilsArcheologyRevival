@@ -23,10 +23,14 @@
   "adultAgeDays": 13,
   "teenAgeDays": 5,
   "breaksBlocks": true,
-  "canBeRidden": false,
+  "riding": {
+    "canBeRidden": false,
+    "moveCamera": false
+  },
   "diet": "HERBIVORE",
   "maxHunger": 175,
   "maxPopulation": 6,
   "scaleBase": 0.25,
-  "scaleMax": 2.15
+  "scaleMax": 2.15,
+  "orderItem": "minecraft:stick"
 }

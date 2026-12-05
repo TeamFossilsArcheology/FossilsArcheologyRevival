@@ -1,0 +1,20 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:bone_unique_titanis"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:bone",
+      "weight": 30.0
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "weight": 25.0
+    },
+    {
+      "item": "fossil:titanis_dna",
+      "weight": 45.0
+    }
+  ]
+}

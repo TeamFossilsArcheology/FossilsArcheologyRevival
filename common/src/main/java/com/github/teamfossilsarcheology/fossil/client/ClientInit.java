@@ -10,18 +10,19 @@ import com.github.teamfossilsarcheology.fossil.client.gui.debug.DebugScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.PathingScreen;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.navigation.*;
 import com.github.teamfossilsarcheology.fossil.client.gui.filters.CreativeTabFilters;
+import com.github.teamfossilsarcheology.fossil.client.model.*;
+import com.github.teamfossilsarcheology.fossil.client.model.block.SarcophagusModel;
 import com.github.teamfossilsarcheology.fossil.client.particle.*;
-import com.github.teamfossilsarcheology.fossil.client.renderer.OverlayRenderer;
 import com.github.teamfossilsarcheology.fossil.client.renderer.blockentity.*;
 import com.github.teamfossilsarcheology.fossil.client.renderer.entity.*;
+import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.Quagga;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ClientAnimationInfoLoader;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.inventory.ModMenus;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
-import com.github.teamfossilsarcheology.fossil.network.C2SRiderForceFlyingMessage;
-import com.github.teamfossilsarcheology.fossil.network.C2SVerticalFlightMessage;
+import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -33,6 +34,7 @@ import dev.architectury.event.events.common.EntityEvent;
 import dev.architectury.event.events.common.InteractionEvent;
 import dev.architectury.registry.ReloadListenerRegistry;
 import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
+import dev.architectury.registry.client.level.entity.EntityModelLayerRegistry;
 import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
 import dev.architectury.registry.client.particle.ParticleProviderRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
@@ -68,13 +70,12 @@ public class ClientInit {
     public static KeyMapping debugReverseKey;
     public static KeyMapping debugHelpKey;
 
-    public static final KeyMapping flyUpKey = new KeyMapping("key.fossil.fly_up", InputConstants.Type.KEYSYM, InputConstants.KEY_SPACE,
-            "category.fossil.controls");
-    public static final KeyMapping flyDownKey = new KeyMapping("key.fossil.fly_down", InputConstants.Type.KEYSYM, InputConstants.KEY_LALT,
+    public static final KeyMapping flyCameraUnlock = new KeyMapping("key.fossil.fly_camera_unlock", InputConstants.Type.KEYSYM, InputConstants.KEY_LALT,
             "category.fossil.controls");
 
     private static boolean jumpLastTick;
     private static int jumpTriggerTime;
+    private static boolean unlockedCamera;
 
 
     public static void immediate() {
@@ -105,13 +106,12 @@ public class ClientInit {
             ReloadListenerRegistry.register(PackType.CLIENT_RESOURCES, OptionalTextureLoader.INSTANCE);
         }
         registerEntityRenderers();
+        registerEntityModelLayers();
         ParticleProviderRegistry.register(ModParticles.VOLCANO_VENT_ASH, VolcanoVentAshParticle.Provider::new);
         ParticleProviderRegistry.register(ModParticles.VOLCANO_VENT_ASH_EMITTER, new VolcanoVentAshEmitterParticle.Provider());
         ParticleProviderRegistry.register(ModParticles.BUBBLE, BubbleParticle.Provider::new);
         ParticleProviderRegistry.register(ModParticles.TAR_BUBBLE, TarBubbleParticle.Provider::new);
         ParticleProviderRegistry.register(ModParticles.LASER_PARTICLE, LaserParticle.Provider::new);
-        KeyMappingRegistry.register(flyUpKey);
-        KeyMappingRegistry.register(flyDownKey);
     }
 
     public static void later() {
@@ -166,6 +166,7 @@ public class ClientInit {
                 localPlayer.sendSystemMessage(Component.translatable("chat.fossil.alpha").withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
             });
         }
+        KeyMappingRegistry.register(flyCameraUnlock);
         registerBlockRenderers();
         registerEventHandlers();
         registerItemProperties();
@@ -180,69 +181,90 @@ public class ClientInit {
     private static void registerItemProperties() {
         ItemPropertiesRegistry.register(ModItems.LASER_POINTER.get(),
                 new ResourceLocation("using"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0);
+        ItemPropertiesRegistry.register(ModItems.SCARAB_BOW.get(),
+                new ResourceLocation("pull"), (stack, level, entity, seed) -> {
+                    if (entity == null || entity.getUseItem() != stack) {
+                        return 0;
+                    } else {
+                        return (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 20;
+                    }
+                });
+        ItemPropertiesRegistry.register(ModItems.SCARAB_BOW.get(),
+                new ResourceLocation("pulling"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0);
     }
 
     private static void registerEntityRenderers() {
-        registerFish(ModEntities.ALLIGATOR_GAR, "alligator_gar");
-        registerDino(ModEntities.ALLOSAURUS, "allosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.ANKYLOSAURUS, "ankylosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.AQUILOLAMNA, "aquilolamna", RenderType::entityCutout);
-        registerDino(ModEntities.ARTHROPLEURA, "arthropleura");
-        registerDino(ModEntities.BRACHIOSAURUS, "brachiosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.CERATOSAURUS, "ceratosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.CITIPATI, "citipati");
-        registerFish(ModEntities.COELACANTH, "coelacanth");
-        registerDino(ModEntities.COMPSOGNATHUS, "compsognathus");
-        registerDino(ModEntities.CONFUCIUSORNIS, "confuciusornis");
-        registerDino(ModEntities.CRASSIGYRINUS, "crassigyrinus");
-        registerDino(ModEntities.DEINONYCHUS, "deinonychus", RenderType::entityCutout);
-        registerDino(ModEntities.DILOPHOSAURUS, "dilophosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.DIMETRODON, "dimetrodon", RenderType::entityCutout);
-        registerDino(ModEntities.DIMORPHODON, "dimorphodon");
-        registerDino(ModEntities.DIPLOCAULUS, "diplocaulus");
-        registerDino(ModEntities.DIPLODOCUS, "diplodocus", RenderType::entityCutout);
-        registerDino(ModEntities.DODO, "dodo");
-        registerDino(ModEntities.DRYOSAURUS, "dryosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.EDAPHOSAURUS, "edaphosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.ELASMOTHERIUM, "elasmotherium");
-        registerDino(ModEntities.GALLIMIMUS, "gallimimus");
-        registerDino(ModEntities.GASTORNIS, "gastornis");
-        registerDino(ModEntities.HENODUS, "henodus");
-        registerDino(ModEntities.ICHTHYOSAURUS, "ichthyosaurus");
-        registerDino(ModEntities.KELENKEN, "kelenken");
-        registerDino(ModEntities.LIOPLEURODON, "liopleurodon");
-        registerDino(ModEntities.MAMMOTH, "mammoth");
-        registerDino(ModEntities.MEGALANIA, "megalania");
-        registerDino(ModEntities.MEGALOCEROS, "megaloceros");
-        registerDino(ModEntities.MEGALODON, "megalodon");
-        registerDino(ModEntities.MEGALOGRAPTUS, "megalograptus");
+        registerDino(ModEntities.ACROCANTHOSAURUS, RenderType::entityCutout);
+        registerFish(ModEntities.ALLIGATOR_GAR);
+        registerDino(ModEntities.ALLOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.ANKYLOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.AQUILOLAMNA, RenderType::entityCutout);
+        registerDino(ModEntities.ARTHROPLEURA);
+        registerDino(ModEntities.BRACHIOSAURUS, RenderType::entityCutout);
+        registerFish(ModEntities.BELUGA_STURGEON);
+        registerDino(ModEntities.CERATOSAURUS);
+        registerDino(ModEntities.CITIPATI);
+        registerFish(ModEntities.COELACANTH);
+        registerDino(ModEntities.COMPSOGNATHUS);
+        registerDino(ModEntities.CONFUCIUSORNIS);
+        registerDino(ModEntities.CRASSIGYRINUS);
+        registerDino(ModEntities.DEINONYCHUS, RenderType::entityCutout);
+        registerDino(ModEntities.DESMATOSUCHUS, RenderType::entityCutout);
+        registerDino(ModEntities.DILOPHOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.DIMETRODON, RenderType::entityCutout);
+        registerDino(ModEntities.DIMORPHODON);
+        registerDino(ModEntities.DIPLOCAULUS);
+        registerDino(ModEntities.DIPLODOCUS, RenderType::entityCutout);
+        registerDino(ModEntities.DODO);
+        registerDino(ModEntities.DRYOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.EDAPHOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.ELASMOTHERIUM);
+        registerDino(ModEntities.FALCARIUS);
+        registerDino(ModEntities.GALLIMIMUS);
+        registerDino(ModEntities.GASTONIA, RenderType::entityCutout);
+        registerDino(ModEntities.GASTORNIS);
+        registerDino(ModEntities.HENODUS);
+        registerDino(ModEntities.HYBODUS);
+        registerDino(ModEntities.ICHTHYOSAURUS);
+        registerDino(ModEntities.KELENKEN);
+        registerDino(ModEntities.LIOPLEURODON);
+        registerFish(ModEntities.LONGNOSE_GAR);
+        registerDino(ModEntities.MAMMOTH);
+        registerDino(ModEntities.MEGALANIA);
+        registerDino(ModEntities.MEGALOCEROS);
+        registerDino(ModEntities.MEGALODON);
+        registerDino(ModEntities.MEGALOGRAPTUS);
         EntityRendererRegistry.register(ModEntities.MEGANEURA, MeganeuraRenderer::new);
-        registerDino(ModEntities.MOSASAURUS, "mosasaurus", RenderType::entityCutout);
-        registerFish(ModEntities.NAUTILUS, "nautilus");
-        registerDino(ModEntities.ORNITHOLESTES, "ornitholestes");
-        registerDino(ModEntities.PACHYCEPHALOSAURUS, "pachycephalosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.PACHYRHINOSAURUS, "pachyrhinosaurus");
-        registerDino(ModEntities.PARASAUROLOPHUS, "parasaurolophus", RenderType::entityCutout);
-        registerDino(ModEntities.PHORUSRHACOS, "phorusrhacos");
-        registerDino(ModEntities.PLATYBELODON, "platybelodon");
-        registerDino(ModEntities.PLESIOSAURUS, "plesiosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.POSTOSUCHUS, "postosuchus");
-        registerDino(ModEntities.PROTOCERATOPS, "protoceratops", RenderType::entityCutout);
-        registerDino(ModEntities.PSITTACOSAURUS, "psittacosaurus");
-        registerDino(ModEntities.PTERANODON, "pteranodon");
+        registerDino(ModEntities.MOSASAURUS, RenderType::entityCutout);
+        registerFish(ModEntities.NAUTILUS);
+        registerDino(ModEntities.ORNITHOLESTES);
+        registerDino(ModEntities.PACHYCEPHALOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.PACHYRHINOSAURUS);
+        registerDino(ModEntities.PARASAUROLOPHUS, RenderType::entityCutout);
+        registerDino(ModEntities.PHORUSRHACOS);
+        registerDino(ModEntities.PLATYBELODON);
+        registerDino(ModEntities.PLESIOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.POSTOSUCHUS, RenderType::entityCutout);
+        registerDino(ModEntities.PROTOCERATOPS, RenderType::entityCutout);
+        registerDino(ModEntities.PSITTACOSAURUS);
+        registerDino(ModEntities.PTERANODON);
         EntityRendererRegistry.register(ModEntities.QUAGGA, QuaggaRenderer::new);
-        registerDino(ModEntities.QUETZALCOATLUS, "quetzalcoatlus");
-        registerDino(ModEntities.SARCOSUCHUS, "sarcosuchus");
-        registerDino(ModEntities.SMILODON, "smilodon");
-        registerDino(ModEntities.SPINOSAURUS, "spinosaurus");
-        registerDino(ModEntities.STEGOSAURUS, "stegosaurus", RenderType::entityCutout);
-        registerFish(ModEntities.STURGEON, "sturgeon");
-        registerDino(ModEntities.THERIZINOSAURUS, "therizinosaurus");
-        registerDino(ModEntities.TIKTAALIK, "tiktaalik");
-        registerDino(ModEntities.TITANIS, "titanis");
-        registerDino(ModEntities.TRICERATOPS, "triceratops", RenderType::entityCutout);
-        registerDino(ModEntities.TYRANNOSAURUS, "tyrannosaurus", RenderType::entityCutout);
-        registerDino(ModEntities.VELOCIRAPTOR, "velociraptor", RenderType::entityCutout);
+        registerDino(ModEntities.QUETZALCOATLUS);
+        registerDino(ModEntities.SARCOSUCHUS);
+        registerDino(ModEntities.SAUROPELTA, RenderType::entityCutout);
+        registerFish(ModEntities.SHOVELNOSE_STURGEON);
+        registerDino(ModEntities.SMILODON);
+        registerDino(ModEntities.SPINOSAURUS);
+        registerDino(ModEntities.STEGOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.TENONTOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.THERIZINOSAURUS);
+        registerDino(ModEntities.TIKTAALIK);
+        registerDino(ModEntities.TITANIS);
+        registerDino(ModEntities.TRICERATOPS, RenderType::entityCutout);
+        registerDino(ModEntities.TYRANNOSAURUS, RenderType::entityCutout);
+        registerDino(ModEntities.UTAHRAPTOR, RenderType::entityCutout);
+        registerDino(ModEntities.VELOCIRAPTOR, RenderType::entityCutout);
+        registerFish(ModEntities.WHITE_STURGEON);
 
         registerTrilobite(ModEntities.DICRANURUS);
         registerTrilobite(ModEntities.LONCHODOMAS);
@@ -260,6 +282,7 @@ public class ClientInit {
         EntityRendererRegistry.register(ModEntities.FAILURESAURUS, FailuresaurusRenderer::new);
         EntityRendererRegistry.register(ModEntities.SENTRY_PIGLIN, SentryPiglinRenderer::new);
         EntityRendererRegistry.register(ModEntities.STONE_TABLET, StoneTabletRenderer::new);
+        EntityRendererRegistry.register(ModEntities.POSTER, PosterRenderer::new);
         EntityRendererRegistry.register(ModEntities.TAR_SLIME, TarSlimeRenderer::new);
         EntityRendererRegistry.register(ModEntities.TOY_BALL, ToyBallRenderer::new);
         EntityRendererRegistry.register(ModEntities.TOY_TETHERED_LOG, ToyTetheredLogRenderer::new);
@@ -270,23 +293,48 @@ public class ClientInit {
         EntityRendererRegistry.register(ModEntities.SKELETON, SkeletonRenderer::new);
     }
 
+    private static void registerEntityModelLayers() {
+        EntityModelLayerRegistry.register(AnuBossModel.LAYER, AnuBossModel::createBodyLayer);
+        EntityModelLayerRegistry.register(AnuDeadModel.LAYER, AnuDeadModel::createBodyLayer);
+        EntityModelLayerRegistry.register(AnuTotemModel.LAYER, AnuTotemModel::createBodyLayer);
+        EntityModelLayerRegistry.register(AnubiteModel.LAYER, AnubiteModel::createBodyLayer);
+        EntityModelLayerRegistry.register(DinosaurEggModel.LAYER, DinosaurEggModel::createBodyLayer);
+        EntityModelLayerRegistry.register(FriendlyPiglinModel.LAYER, FriendlyPiglinModel::createBodyLayer);
+        EntityModelLayerRegistry.register(QuaggaModel.LAYER, QuaggaModel::createBodyLayer);
+        EntityModelLayerRegistry.register(SentryPiglinModel.LAYER, SentryPiglinModel::createBodyLayer);
+        EntityModelLayerRegistry.register(ToyBallModel.LAYER, ToyBallModel::createBodyLayer);
+        EntityModelLayerRegistry.register(ToyScratchingPostModel.LAYER, ToyScratchingPostModel::createBodyLayer);
+        EntityModelLayerRegistry.register(ToyTetheredLogModel.LAYER, ToyTetheredLogModel::createBodyLayer);
+
+        EntityModelLayerRegistry.register(AncientChestRenderer.LAYER, AncientChestRenderer::createBodyLayer);
+        EntityModelLayerRegistry.register(EmbryoGenericModel.LAYER, EmbryoGenericModel::createBodyLayer);
+        EntityModelLayerRegistry.register(EmbryoPlantModel.LAYER, EmbryoPlantModel::createBodyLayer);
+        EntityModelLayerRegistry.register(SarcophagusModel.LAYER, SarcophagusModel::createBodyLayer);
+    }
+
     private static <T extends Prehistoric> void registerTrilobite(RegistrySupplier<EntityType<T>> type) {
         EntityRendererRegistry.register(type, context -> new PrehistoricGeoRenderer<>(context, "trilobite", RenderType::entityCutoutNoCull));
     }
 
-    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, String name, Function<ResourceLocation, RenderType> renderType) {
-        EntityRendererRegistry.register(type, context -> new PrehistoricGeoRenderer<>(context, name, renderType));
+    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, Function<ResourceLocation, RenderType> renderType) {
+        String name = type.getId().getPath();
+        EntityRendererRegistry.register(type, context -> new SleepingGeoRenderer<>(context, name, renderType));
     }
 
-    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type, String name) {
-        registerDino(type, name, RenderType::entityCutoutNoCull);
+    private static <T extends Prehistoric> void registerDino(RegistrySupplier<EntityType<T>> type) {
+        registerDino(type, RenderType::entityCutoutNoCull);
     }
 
-    private static <T extends PrehistoricFish> void registerFish(RegistrySupplier<EntityType<T>> type, String name) {
+    private static <T extends PrehistoricFish> void registerFish(RegistrySupplier<EntityType<T>> type) {
+        String name = type.getId().getPath();
         EntityRendererRegistry.register(type, context -> new PrehistoricFishGeoRenderer<>(context, name));
     }
 
     private static void registerEventHandlers() {
+        ClientPlayerEvent.CLIENT_PLAYER_QUIT.register(player -> {
+            FossilConfig.clearOverrides();
+            PrehistoricFlying.setClientFlightAllowed(true);
+        });
         InteractionEvent.INTERACT_ENTITY.register((player, entity, hand) -> {
             if (player.getItemInHand(hand).is(ModItems.DINOPEDIA.get())) {
                 if (player.level.isClientSide) {
@@ -306,41 +354,30 @@ public class ClientInit {
         });
         ClientGuiEvent.RENDER_HUD.register((poseStack, v) -> {
             Minecraft mc = Minecraft.getInstance();
-            OverlayRenderer.renderHelmet(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
+            //OverlayRenderer.renderHelmet(mc.getWindow().getGuiScaledWidth(), mc.getWindow().getGuiScaledHeight());
         });
         ClientTickEvent.CLIENT_POST.register(instance -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.isPaused()) return;
             if (mc.player != null && mc.player.getVehicle() instanceof PrehistoricFlying flying) {
+                if (flyCameraUnlock.isDown() && !unlockedCamera) {
+                    flying.ridingSystem.setUnlockedCamera(true);
+                    //MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.START_CAMERA_UNLOCK));
+                } else if (!flyCameraUnlock.isDown() && unlockedCamera) {
+                    flying.ridingSystem.setUnlockedCamera(false);
+                    //MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.STOP_CAMERA_UNLOCK));
+                }
+                unlockedCamera = flyCameraUnlock.isDown();
                 if (!jumpLastTick && mc.options.keyJump.isDown()) {
                     boolean isFlying = flying.isFlying();
                     if (jumpTriggerTime == 0) {
                         jumpTriggerTime = 7;
                     } else {
                         if (!flying.isTakingOff() && !isFlying) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRiderForceFlyingMessage(flying.getId(), true));
+                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.START_FLYING));
                         } else if (isFlying) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRiderForceFlyingMessage(flying.getId(), false));
+                            MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.STOP_FLYING));
                         }
-                    }
-                }
-                if (flying.isFlying()) {
-                    if (mc.player.input.jumping) {
-                        if (!flying.isFlyingUp()) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(C2SVerticalFlightMessage.flyUp(flying.getId()));
-                        }
-                        flying.setFlyingUp(true);
-                    } else if (flyDownKey.isDown()) {
-                        if (!flying.isFlyingDown()) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(C2SVerticalFlightMessage.flyDown(flying.getId()));
-                        }
-                        flying.setFlyingDown(true);
-                    } else {
-                        if (flying.isFlyingUp() || flying.isFlyingDown()) {
-                            MessageHandler.SYNC_CHANNEL.sendToServer(C2SVerticalFlightMessage.stop(flying.getId()));
-                        }
-                        flying.setFlyingUp(false);
-                        flying.setFlyingDown(false);
                     }
                 }
             }

@@ -34,7 +34,7 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/PanoramaRenderer;render(FF)V"))
-    protected void renderCustomTitleScreen(PoseStack poseStack, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void renderCustomTitleScreen(PoseStack poseStack, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         if (FossilConfig.isEnabled(FossilConfig.CUSTOM_MAIN_MENU)) {
             fossil$layerTick++;
             RenderSystem.setShader(GameRenderer::getPositionTexShader);
@@ -52,12 +52,12 @@ public abstract class TitleScreenMixin extends Screen {
     }
 
     @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/PanoramaRenderer;render(FF)V"))
-    protected boolean removePanorama(PanoramaRenderer instance, float deltaT, float alpha) {
+    private boolean removePanorama(PanoramaRenderer instance, float deltaT, float alpha) {
         return !FossilConfig.isEnabled(FossilConfig.CUSTOM_MAIN_MENU);
     }
 
     @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/TitleScreen;blit(Lcom/mojang/blaze3d/vertex/PoseStack;IIIIFFIIII)V"))
-    protected boolean removeOverlay(PoseStack poseStack, int a, int b, int c, int d, float e, float f, int g, int h, int i, int j) {
+    private boolean removeOverlay(PoseStack poseStack, int a, int b, int c, int d, float e, float f, int g, int h, int i, int j) {
         return !FossilConfig.isEnabled(FossilConfig.CUSTOM_MAIN_MENU);
     }
 }

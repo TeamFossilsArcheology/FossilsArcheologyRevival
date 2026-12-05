@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/template_fence_gate",
   "textures": {
-    "texture": "fossil:block/palm_planks"
+    "texture": "fossil:block/wood/palm_planks"
   }
 }

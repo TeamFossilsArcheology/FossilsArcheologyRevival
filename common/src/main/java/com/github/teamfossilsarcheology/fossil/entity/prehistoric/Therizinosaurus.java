@@ -1,13 +1,11 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 
-import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ai.FleeBattleGoal;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricShearable;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
-import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -19,7 +17,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -42,27 +39,10 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
         goalSelector.addGoal(Util.IMMOBILE + 3, new FleeBattleGoal(this, 1.0D));
     }
 
-    @Override
-    public void refreshTexturePath() {
-        if (!level.isClientSide) {
-            return;
-        }
-        StringBuilder builder = new StringBuilder();
-        builder.append("textures/entity/therizinosaurus/therizinosaurus");
-        if (isBaby()) builder.append("_baby");
-        if (isTeen()) builder.append("_teen");
-        if (isAdult()) {
-            if (getGender() == Gender.MALE) {
-                builder.append("_male");
-            } else {
-                builder.append("_female");
-            }
-        }
-        if (isSleeping()) builder.append("_sleeping");
-        //if (isSheared()) builder.append("_shaved");
-        builder.append(".png");
-        textureLocation = FossilMod.location(builder.toString());
-    }
+    /*@Override
+    protected String appendTexturePath() {
+        return isSheared() ? "_shaved" : super.appendTexturePath();
+    }*/
 
     @Override
     protected void defineSynchedData() {
@@ -90,6 +70,11 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
         super.readAdditionalSaveData(compound);
         setSheared(compound.getBoolean("Sheared"));
         woolRegenTicks = compound.getInt("WoolRegenTicks");
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 0.4f;
     }
 
     @Override
@@ -138,7 +123,9 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
 
     @Override
     public boolean readyForShearing() {
-        return !isSheared() && !isBaby();
+        //Disabled because of missing texture
+        //return !isSheared() && !isBaby();
+        return false;
     }
 
     @Override
@@ -149,11 +136,6 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
     @Override
     public void setSheared(boolean sheared) {
         entityData.set(SHEARED, sheared);
-    }
-
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
     }
 
     @Nullable

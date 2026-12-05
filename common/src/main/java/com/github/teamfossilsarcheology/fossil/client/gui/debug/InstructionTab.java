@@ -51,7 +51,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
     @Override
     protected void init(int width, int height) {
         super.init(width, height);
-        instructions = addWidget(new InstructionsList(INSTRUCTIONS.computeIfAbsent(entity.getUUID(), id -> new Pair(entity.getId(), new ArrayList<>())), minecraft));
+        instructions = addWidget(new InstructionsList(debugScreen, INSTRUCTIONS.computeIfAbsent(entity.getUUID(), id -> new Pair(entity.getId(), new ArrayList<>())).instructions(), minecraft));
 
         addWidget(Button.builder(Component.literal("Start"), button -> {
             MessageHandler.DEBUG_CHANNEL.sendToServer(new InstructionMessage(entity.getId(), true, INSTRUCTIONS.get(entity.getUUID()).instructions));
@@ -79,44 +79,49 @@ public class InstructionTab extends DebugTab<Prehistoric> {
             MessageHandler.DEBUG_CHANNEL.sendToServer(new InstructionMessage(entity.getId(), true, INSTRUCTIONS.get(entity.getUUID()).instructions));
         }).bounds(135, 340, 50, 20).tooltip(Tooltip.create(Component.literal("Starts Instruction without closing the debug menu"))).build());
 
+        int y = 5;
         addWidget(Button.builder(Component.literal("Walk Builder"), button -> {
             positionMode = Instruction.Type.MOVE_TO;
             debugScreen.onClose();
             //TODO: Custom icons next to crosshair for walk/teleport
-        }).bounds(220, 5, 100, 20).tooltip(Tooltip.create(Component.literal("Left click to place, Right click to cancel"))).build());
+        }).bounds(220, y, 100, 20).tooltip(Tooltip.create(Component.literal("Left click to place, Right click to cancel"))).build());
+        addWidget(Button.builder(Component.literal("Sprint Builder"), button -> {
+            positionMode = Instruction.Type.SPRINT_TO;
+            debugScreen.onClose();
+        }).bounds(220, y += 25, 100, 20).tooltip(Tooltip.create(Component.literal("Left click to place, Right click to cancel"))).build());
 
         addWidget(Button.builder(Component.literal("Teleport Builder"), button -> {
             positionMode = Instruction.Type.TELEPORT_TO;
             teleportRotation = 0;
             debugScreen.onClose();
-        }).bounds(220, 30, 100, 20).tooltip(Tooltip.create(Component.literal("Left click to place, Right click to cancel, Mousewheel to rotate"))).build());
+        }).bounds(220, y += 25, 100, 20).tooltip(Tooltip.create(Component.literal("Left click to place, Right click to cancel, Mousewheel to rotate"))).build());
         if (entity instanceof Meganeura) {
             addWidget(Button.builder(Component.literal("Attach Builder"), button -> {
                 positionMode = Instruction.Type.ATTACH_TO;
                 debugScreen.onClose();
-            }).bounds(220, 55, 100, 20).build());
+            }).bounds(220, y += 25, 100, 20).build());
         }
         var list = entity.level.getNearbyEntities(LivingEntity.class, TargetingConditions.forNonCombat().range(30).ignoreLineOfSight(), entity, entity.getBoundingBox().inflate(30));
         leapEntities = new EntityList(width - 315, 200, 300, list, minecraft, entity1 -> {
             Instruction instruction = new Instruction.LeapAttack(entity1.getId());
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         });
         if (entity instanceof PrehistoricFlying) {
             addWidget(Button.builder(Component.literal("Fly Builder"), button -> {
                 positionMode = Instruction.Type.FLY_TO;
                 debugScreen.onClose();
-            }).bounds(220, 55, 100, 20).build());
+            }).bounds(220, y += 25, 100, 20).build());
             addWidget(Button.builder(Component.literal("Land Builder"), button -> {
                 positionMode = Instruction.Type.FLY_LAND;
                 debugScreen.onClose();
-            }).bounds(220, 80, 100, 20).build());
+            }).bounds(220, y += 25, 100, 20).build());
         }
         if (entity instanceof PrehistoricLeaping) {
             addWidget(Button.builder(Component.literal("Leap Builder"), button -> {
                 positionMode = Instruction.Type.LEAP_LAND;
                 debugScreen.onClose();
-            }).bounds(220, 55, 100, 20).build());
+            }).bounds(220, y += 25, 100, 20).build());
             addWidget(Button.builder(Component.literal("Open Leap"), button -> {
                 closeLists();
                 addWidget(leapEntities);
@@ -133,7 +138,7 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         List<String> controllers = entity.getAnimatableInstanceCache().getManagerForId(entity.getId()).getAnimationControllers().keySet().stream().toList();
         animations = new AnimationList(width - 315, entity.getAllAnimations(), controllers, minecraft, animationObject -> {
             Instruction instruction = new Instruction.PlayAnim(animationObject.name(), animationObject.controller(), animationObject.loop(), (int) animationObject.transitionLength());
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         });
         addWidget(Button.builder(Component.literal("Open Animations"), button -> {
@@ -145,12 +150,12 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         zPosInput.setValue(new DecimalFormat("##", DecimalFormatSymbols.getInstance(Locale.US)).format(5));
         addWidget(Button.builder(Component.literal("Add Idle"), button -> {
             Instruction instruction = new Instruction.Idle(Integer.parseInt(zPosInput.getValue()) * 20);
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         }).bounds(325, 5, 70, 20).build());
         addWidget(Button.builder(Component.literal("Add Sleep"), button -> {
             Instruction instruction = new Instruction.Sleep(Integer.parseInt(zPosInput.getValue()) * 20);
-            instructions.addInstruction(instruction);
+            instructions.addEntry(instruction);
             INSTRUCTIONS.get(entity.getUUID()).instructions.add(instruction);
         }).bounds(400, 5, 70, 20).build());
     }
@@ -176,7 +181,9 @@ public class InstructionTab extends DebugTab<Prehistoric> {
         if (activeEntity == null) return;
         BlockPos target = hitResult.getBlockPos().relative(hitResult.getDirection());
         if (positionMode == Instruction.Type.MOVE_TO) {
-            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.MoveTo(target));
+            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.WalkTo(target));
+        } else if (positionMode == Instruction.Type.SPRINT_TO) {
+            INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.SprintTo(target));
         } else if (positionMode == Instruction.Type.FLY_LAND) {
             INSTRUCTIONS.get(activeEntity.getUUID()).instructions.add(new Instruction.FlyLand(target));
         } else if (positionMode == Instruction.Type.TELEPORT_TO) {

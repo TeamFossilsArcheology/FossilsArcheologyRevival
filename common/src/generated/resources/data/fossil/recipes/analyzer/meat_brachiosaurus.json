@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:meat_brachiosaurus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:brachiosaurus_dna",
+      "weight": 100.0
+    }
+  ]
+}

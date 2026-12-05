@@ -7,6 +7,7 @@ import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -25,11 +26,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public class AncientChestRenderer implements BlockEntityRenderer<AncientChestBlockEntity> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("ancient_chest"), "main");
     public static final ResourceLocation TEXTURE = FossilMod.location("textures/entity/ancient_chest.png");
     private final ModelPart chestModel;
 
     public AncientChestRenderer(BlockEntityRendererProvider.Context context) {
-        chestModel = createBodyLayer().bakeRoot();
+        chestModel = context.bakeLayer(LAYER);
     }
 
     public static LayerDefinition createBodyLayer() {

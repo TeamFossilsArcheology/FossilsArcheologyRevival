@@ -1,18 +1,18 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
+import com.github.teamfossilsarcheology.fossil.compat.geckolib.EmptyAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.S2CSyncActiveAnimationMessage;
 import com.github.teamfossilsarcheology.fossil.network.debug.S2CCancelAnimationMessage;
-import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib.core.animation.Animation;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimationState;
@@ -31,6 +31,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     public static final String IDLE_CTRL = "Movement/Idle";
     public static final String EAT_CTRL = "Eat";
     public static final String ATTACK_CTRL = "Attack";
+    public static final String ROTATION_CTRL = "Rotation";
     private final Map<String, ActiveAnimationInfo> activeAnimations = new Object2ObjectOpenHashMap<>();
     /**
      * If the supplier returns true for an active animation with keepActive == true it will still be replaced
@@ -40,11 +41,48 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * Any animation in here will replace the active animation on the next tick
      */
     private final Map<String, ActiveAnimationInfo> nextAnimations = new Object2ObjectOpenHashMap<>();
-    private final Map<String, Float> prevAnimationSpeeds = new Object2FloatOpenHashMap<>();
+    private double moveSpeed;
+    private double prevMoveSpeed;
+    private double smoothSpeed;
     protected final T entity;
 
     public AnimationLogic(T entity) {
         this.entity = entity;
+    }
+
+    public void clientTick() {
+        //Measures the horizontal distance the entity moved this tick. Some inertia and smoothing is added
+        prevMoveSpeed = moveSpeed;
+        double dx = entity.getX() - entity.xo;
+        double dz = entity.getZ() - entity.zo;
+        double rawSpeed = Math.sqrt(dx * dx + dz * dz) * 20;
+        if (rawSpeed > 60) {
+            //More than 3 blocks per tick is most likely a teleport
+            rawSpeed = moveSpeed;
+        }
+        //Add some inertia to prevent sudden animation stops
+        moveSpeed += (rawSpeed - moveSpeed) * (rawSpeed > moveSpeed ? 0.5 : 0.25);
+        if (moveSpeed < 0.01) {
+            moveSpeed = 0;
+        }
+        if (moveSpeed == 0) {
+            smoothSpeed = 0;
+        } else {
+            //Drops faster than it rises, so that the sprint animation doesn't keep playing in slow motion after slowing down
+            smoothSpeed += (rawSpeed - smoothSpeed) * (rawSpeed > smoothSpeed ? 0.2 : 0.35);
+        }
+    }
+
+    /**
+     * Transitions the controller into an empty animation instead of stopping it. A stopped controller instantly drops its
+     * contribution to the bones, while this fades it out over the controller's transition length.
+     *
+     * @return {@link PlayState#CONTINUE}, so it can be returned from a predicate in place of {@link PlayState#STOP}
+     * @see com.github.teamfossilsarcheology.fossil.compat.geckolib.AnimationControllerOverride
+     */
+    public static PlayState fadeOut(AnimationController<?> controller) {
+        controller.setAnimation(EmptyAnimation.RAW_ANIMATION);
+        return PlayState.CONTINUE;
     }
 
     /**
@@ -72,6 +110,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     public void triggerAnimation(String controller, AnimationInfo animationInfo, AnimationCategory category) {
         if (animationInfo != null && !entity.level.isClientSide) {
             ActiveAnimationInfo activeAnimationInfo = new Builder(animationInfo.animation, entity.level.getGameTime(), category).forced().transitionLength(5).loop(false).build();
+            putActiveAnimation(controller, activeAnimationInfo);
             TargetingConditions conditions = TargetingConditions.forNonCombat().ignoreLineOfSight().range(30);
             var players = ((ServerLevel) entity.level).getPlayers(serverPlayer -> conditions.test(serverPlayer, entity));
             MessageHandler.SYNC_CHANNEL.sendToPlayers(players, new S2CSyncActiveAnimationMessage(entity, controller, activeAnimationInfo));
@@ -109,7 +148,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * @return the animation info if it was successfully added or {@code null}
      */
     public ActiveAnimationInfo addActiveAnimation(String controller, AnimationCategory category) {
-        return addActiveAnimation(controller, entity.getAnimation(category).animation, category, false);
+        return addActiveAnimation(controller, category, false);
     }
 
     /**
@@ -121,7 +160,8 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * @return the animation info if it was successfully added or {@code null}
      */
     public ActiveAnimationInfo addActiveAnimation(String controller, AnimationCategory category, boolean keepActive) {
-        return addActiveAnimation(controller, entity.getAnimation(category).animation, category, keepActive);
+        var animationInfo = entity.getAnimation(category);
+        return addActiveAnimation(controller, animationInfo != null ? animationInfo.animation : null, category, keepActive);
     }
 
     /**
@@ -151,7 +191,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             replaceAnim = active.loop && (!active.keepActive || additionalLogic.getOrDefault(active, () -> false).getAsBoolean()) || isAnimationDone(active);
         }
         if (replaceAnim) {
-            int transitionLength = Math.max(category.transitionLength(), active.category.transitionLength());
+            int transitionLength = AnimationCategory.getTransitionLength(active.category, category);
             return putActiveAnimation(controller, new Builder(animation, entity.level.getGameTime(), category).transitionLength(transitionLength).keepActive(keepActive).build());
         }
         return null;
@@ -196,7 +236,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
      * The action delay of an animation is defined server side by the {@link AnimationInfoLoader} and represents a
      * delay from the start of the animation until an action should be played
      */
-    public double getActionDelay(String controller) {
+    public int getActionDelay(String controller) {
         if (activeAnimations.containsKey(controller)) {
             ActiveAnimationInfo activeAnimation = activeAnimations.get(controller);
             Map<String, ServerAnimationInfo> animationData = entity.getServerAnimationInfos();
@@ -208,7 +248,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     }
 
     public PlayState waterPredicate(AnimationState<PrehistoricSwimming> state) {
-        if (isBlocked()) return PlayState.STOP;
+        if (isBlocked()) return fadeOut(state.getController());
         AnimationController<PrehistoricSwimming> controller = state.getController();
         if (tryNextAnimation(state, controller)) {
             return PlayState.CONTINUE;
@@ -223,7 +263,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         } else if (entity.isSleeping()) {
             addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
         } else if (state.isMoving()) {
-            //TODO: AnimSpeed for amphibians on land
+            //TODO: AnimSpeed for amphibians in water
             if (entity.isInWater()) {
                 if (entity.isSprinting()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.SWIM_FAST);
@@ -238,7 +278,6 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
         }
-        prevAnimationSpeeds.put(controller.getName(), (float) animationSpeed);
         setAnimationSpeed(controller, animationSpeed, state.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
         if (newAnimation.isPresent()) {
@@ -281,6 +320,24 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         return false;
     }
 
+    public double addNoMovementTurningAnimation(AnimationState<? extends Prehistoric> state) {
+        //Not used because ridden mobs now only turn while moving
+        AnimationController<? extends Prehistoric> controller = state.getController();
+        ClientAnimationInfo walkAnim = (ClientAnimationInfo) entity.nextWalkingAnimation();
+        //All animations were done at a scale of 1 -> Slow down animation if scale is bigger than 1
+        double scaleMult = 1 / state.getAnimatable().getScale();
+        double bps = walkAnim.blocksPerSecond;
+        float diff = Mth.degreesDifferenceAbs(entity.getControllingPassenger().getYHeadRot(), entity.yRotO);
+        double factor = Mth.clamp(diff, 0, 30) / 30;
+        double animationSpeed = Mth.lerp(factor, 0, scaleMult * bps * entity.getBbWidth());
+        addActiveAnimation(controller.getName(), walkAnim.animation, AnimationCategory.WALK, false);
+        return animationSpeed;
+    }
+
+    public double getMoveSpeed(float partialTick) {
+        return Mth.lerp(partialTick, prevMoveSpeed, moveSpeed);
+    }
+
     public double addMovementAnimation(AnimationState<? extends Prehistoric> state, boolean canSprint) {
         AnimationController<? extends Prehistoric> controller = state.getController();
         ClientAnimationInfo walkAnim = (ClientAnimationInfo) entity.nextWalkingAnimation();
@@ -288,13 +345,17 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         double scaleMult = 1 / state.getAnimatable().getScale();
         double animationSpeed = scaleMult;
         //the deltaMovement of the animation should match the mobs deltaMovement
-        double f = entity.isOnGround() ? entity.level.getBlockState(entity.blockPosition().below()).getBlock().getFriction() * 0.91F : 0.91F;
-        double mobSpeed = entity.getDeltaMovement().horizontalDistance() / f * 20;
-        if (entity.isVehicle() && !entity.isControlledByLocalInstance()) {
-            mobSpeed = entity.position().subtract(new Vec3(entity.xOld, entity.yOld, entity.zOld)).horizontalDistance() / f * 12;
+        double mobSpeed = getMoveSpeed(state.getPartialTick());
+        //TODO: Bugged: Megalania, PAchycep, protocer
+
+        double smoothedSpeed = smoothSpeed;
+        if (!entity.isVehicle()) {
+            //Limit mobSpeed to the mobs maximum natural movement speed
+            //TODO: Maybe figure out what the riding limit could be
+            double maxSpeed = Util.attributeToSpeed(entity.getAttributeValue(Attributes.MOVEMENT_SPEED) * state.getAnimatable().attributes().sprintMod());
+            mobSpeed = Math.min(maxSpeed, mobSpeed);
+            smoothedSpeed = Math.min(maxSpeed, smoothedSpeed);
         }
-        //Limit mobSpeed to the mobs maximum natural movement speed
-        mobSpeed = Math.min(Util.attributeToSpeed(entity.getAttributeValue(Attributes.MOVEMENT_SPEED), state.getAnimatable().attributes().sprintMod(), entity.isSprinting()), mobSpeed);
         //All animations were done for a specific movespeed -> Slow down animation if mobSpeed is slower than that speed
         if (walkAnim.blocksPerSecond > 0) {
             animationSpeed *= mobSpeed / walkAnim.blocksPerSecond;
@@ -302,12 +363,21 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         if (animationSpeed <= 0.1) {
             //The transition to idle works better than slowing down the animation
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
+            animationSpeed = 1;
         } else {
-            if (animationSpeed < prevAnimationSpeeds.getOrDefault(controller.getName(), 0f) - Mth.EPSILON) {
-                //Add some inertia to prevent sudden animation stops
-                animationSpeed = Mth.approach(prevAnimationSpeeds.get(controller.getName()), (float) animationSpeed, 0.05f);
+            double smoothedAnimationSpeed = walkAnim.blocksPerSecond > 0 ? scaleMult * smoothedSpeed / walkAnim.blocksPerSecond : 0;
+            boolean useSprint;
+            Optional<ActiveAnimationInfo> current = getActiveAnimation(controller.getName());
+            if (!canSprint) {
+                useSprint = false;
+            } else if (entity.isSprinting()) {
+                useSprint = true;
+            } else if (current.isPresent() && current.get().category() == AnimationCategory.SPRINT) {
+                useSprint = smoothedAnimationSpeed > 2.5;
+            } else {
+                useSprint = smoothedAnimationSpeed > 2.75;
             }
-            if (canSprint && (animationSpeed > 2.75 || entity.isSprinting())) {
+            if (useSprint) {
                 //Choose sprint
                 ClientAnimationInfo sprintAnim = (ClientAnimationInfo) entity.nextSprintingAnimation();
                 animationSpeed = scaleMult;
@@ -316,10 +386,15 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 }
                 addActiveAnimation(controller.getName(), sprintAnim.animation, AnimationCategory.SPRINT, false);
             } else {
-                addActiveAnimation(controller.getName(), walkAnim.animation, AnimationCategory.WALK, false);
+                if (entity.isVehicle() && entity.getControllingPassenger() instanceof Player player && player.zza < 0) {
+                    //TODO: Properly select this animation. (Technically also need to calculate speed with bps again)
+                    addActiveAnimation(controller.getName(), entity.getAnimation(AnimationCategory.WALK_BACKWARDS).animation, AnimationCategory.WALK, false);
+                } else {
+                    addActiveAnimation(controller.getName(), walkAnim.animation, AnimationCategory.WALK, false);
+                }
             }
         }
-        return animationSpeed;
+        return Math.max(animationSpeed, 0.1);
     }
 
     public PlayState leapingPredicate(AnimationState<PrehistoricLeaping> state) {
@@ -387,7 +462,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
     }
 
     public PlayState landPredicate(AnimationState<Prehistoric> state) {
-        if (isBlocked()) return PlayState.STOP;
+        if (isBlocked()) return fadeOut(state.getController());
         AnimationController<Prehistoric> controller = state.getController();
         if (tryNextAnimation(state, controller)) {
             return PlayState.CONTINUE;
@@ -403,7 +478,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
         } else if (state.getAnimatable().sitSystem.isSitting()) {
             addActiveAnimation(controller.getName(), AnimationCategory.SIT);
-        } else if (entity.isInWater()) {
+        } else if (entity.isInWater() && !entity.isOnGround()) {
             ActiveAnimationInfo info = addActiveAnimation(controller.getName(), AnimationCategory.SWIM, true);
             if (info != null) {
                 additionalLogic.put(info, entity::isOnGround);
@@ -413,7 +488,6 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
         }
-        prevAnimationSpeeds.put(controller.getName(), (float) animationSpeed);
         setAnimationSpeed(controller, animationSpeed, state.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
         if (newAnimation.isPresent()) {
@@ -421,6 +495,18 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             state.setAnimation(RawAnimation.begin().then(newAnimation.get().animationName, newAnimation.get().loop ? LOOP : DEFAULT));
         }
         return PlayState.CONTINUE;
+    }
+
+    public PlayState eatPredicate(AnimationState<Prehistoric> state) {
+        AnimationController<Prehistoric> controller = state.getController();
+        if (tryNextAnimation(state, controller)) {
+            return PlayState.CONTINUE;
+        }
+        if (!isAnimationDone(controller.getName())) {
+            return PlayState.CONTINUE;
+        }
+        controller.setTransitionLength(5);
+        return fadeOut(controller);
     }
 
     public PlayState attackPredicate(AnimationState<Prehistoric> state) {
@@ -431,7 +517,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         if (!isAnimationDone(controller.getName())) {
             return PlayState.CONTINUE;
         }
-        return PlayState.STOP;
+        return PlayState.CONTINUE;
     }
 
     public PlayState grabAttackPredicate(AnimationState<PrehistoricSwimming> state) {
@@ -449,8 +535,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             state.setAnimation(RawAnimation.begin().thenPlay(newAnimation.get().animationName()));
             return PlayState.CONTINUE;
         } else {
-            state.getController().forceAnimationReset();
-            return PlayState.STOP;
+            return fadeOut(controller);
         }
     }
 
@@ -482,10 +567,23 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         double animationSpeed = 1;
         if (!state.getAnimatable().isTakingOff()) {
             if (state.getAnimatable().isFlying()) {
-                if (entity.isSprinting()) {
+                if (state.getAnimatable().isDiving()) {
+                    addActiveAnimation(controller.getName(), AnimationCategory.DIVE);
+                } else if (entity.isSprinting()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.FLY_FAST);
+                } else if (state.getAnimatable().isBraking()) {
+                    addActiveAnimation(controller.getName(), AnimationCategory.BRAKE);
                 } else {
                     addActiveAnimation(controller.getName(), AnimationCategory.FLY);
+                }
+            } else if (entity.isFallFlying()) {
+                if (state.getAnimatable().isDiving()) {
+                    addActiveAnimation(controller.getName(), AnimationCategory.DIVE);
+                } else if (state.getAnimatable().isBraking()) {
+                    addActiveAnimation(controller.getName(), AnimationCategory.BRAKE);
+                } else {
+                    addActiveAnimation(controller.getName(), AnimationCategory.GLIDE);
+                    animationSpeed = 0.5;
                 }
             } else if (entity.isSleeping()) {
                 addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
@@ -496,12 +594,8 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             } else if (entity.isInWater()) {
                 ActiveAnimationInfo info = addActiveAnimation(controller.getName(), AnimationCategory.SWIM, true);
                 if (info != null) {
-                    additionalLogic.put(info, entity::isOnGround);
+                    additionalLogic.put(info, () -> entity.isOnGround() || state.getAnimatable().isFlying() || state.getAnimatable().isTakingOff());
                 }
-            } else if (!entity.isOnGround()) {
-                addActiveAnimation(controller.getName(), AnimationCategory.FLY);
-                controller.setTransitionLength(10);
-                animationSpeed = 0.5;
             } else if (state.isMoving()) {
                 //TODO: Flying mob might need different limit
                 animationSpeed = addMovementAnimation(state, false);
@@ -511,8 +605,21 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         }
         setAnimationSpeed(controller, animationSpeed, state.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
-        newAnimation.ifPresent(newInfo -> state.setAnimation(RawAnimation.begin().then(newInfo.animationName(), newInfo.loop ? LOOP : DEFAULT)));
+        newAnimation.ifPresent(newInfo -> {
+            controller.setTransitionLength(newInfo.transitionLength);
+            state.setAnimation(RawAnimation.begin().then(newInfo.animationName(), newInfo.loop ? LOOP : DEFAULT));
+        });
         return PlayState.CONTINUE;
+    }
+
+    public PlayState rotationPredicate(AnimationState<Prehistoric> state) {
+        AnimationInfo rotation = entity.getAnimation(AnimationCategory.ROTATION);
+        if (rotation != null) {
+            //Pretty much breaks if there are multiple rotation animations but just not do that
+            state.getController().setAnimation(RawAnimation.begin().then(rotation.animation.name(), rotation.animation.loopType()));
+            return PlayState.CONTINUE;
+        }
+        return fadeOut(state.getController());
     }
 
     public record ActiveAnimationInfo(String animationName, double endTick, AnimationCategory category,
@@ -534,7 +641,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             this.animationName = animation.name();
             this.endTick = currentTime + animation.length();
             this.category = category;
-            this.transitionLength = category.transitionLength();
+            this.transitionLength = category.transitionIn();
             this.loop = animation.loopType() == LOOP;
         }
 
@@ -542,7 +649,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             this.animationName = animationName;
             this.endTick = endTick;
             this.category = category;
-            transitionLength = category.transitionLength();
+            transitionLength = category.transitionIn();
         }
 
         public Builder forced() {

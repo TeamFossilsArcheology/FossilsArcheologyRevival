@@ -20,6 +20,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -31,6 +32,7 @@ import static com.github.teamfossilsarcheology.fossil.food.FoodType.*;
 import static com.github.teamfossilsarcheology.fossil.inventory.FeederMenu.*;
 
 public class FeederBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+    public static final int MAX_FOOD_STORED = 10000;
     private static final int SIZE = 3;
     private static final int[] SLOTS_TOP = new int[]{MEAT_SLOT_ID, PLANT_SLOT_ID, FISH_SLOT_ID};
     private static final String[] NAMES = new String[]{"Meat", "Plant", "Fish"};
@@ -62,6 +64,7 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
             foodStored.put(type, 0);
         }
     }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, FeederBlockEntity blockEntity) {
         blockEntity.ticksExisted++;
         boolean dirty = false;
@@ -70,20 +73,18 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
             int current = blockEntity.foodStored.get(type);
             blockEntity.foodStored.put(type, Math.max(current, 0));
             ItemStack foodStack = blockEntity.getItem(i);
-            if (!foodStack.isEmpty()) {
-                if (blockEntity.ticksExisted % 5 == 0 && current < 10000) {
-                    int foodPoints = FoodMappings.getFoodAmount(foodStack.getItem(), type);
-                    if (foodPoints > 0) {
-                        dirty = true;
-                        blockEntity.foodStored.put(type, current + foodPoints);
-                        foodStack.shrink(1);
-                    }
+            if (!foodStack.isEmpty() && blockEntity.ticksExisted % 5 == 0 && current < MAX_FOOD_STORED) {
+                int foodPoints = FoodMappings.getFoodAmount(foodStack.getItem(), type);
+                if (foodPoints > 0) {
+                    dirty = true;
+                    blockEntity.foodStored.put(type, current + foodPoints);
+                    foodStack.shrink(1);
                 }
             }
         }
         if (dirty) {
             state = state.setValue(FeederBlock.HERB, blockEntity.foodStored.get(PLANT) > 0).setValue(FeederBlock.CARN, blockEntity.foodStored.get(MEAT) > 0 || blockEntity.foodStored.get(FISH) > 0);
-            level.setBlock(pos, state, 3);
+            level.setBlock(pos, state, Block.UPDATE_ALL);
             setChanged(level, pos, state);
         }
     }
@@ -140,8 +141,9 @@ public class FeederBlockEntity extends BaseContainerBlockEntity implements World
         return true;
     }
 
-    public Integer getSignalStrength() {
-        return foodStored.values().stream().reduce(Integer::sum).orElse(0);
+    public float getSignalStrength() {
+        int total = foodStored.values().stream().reduce(Integer::sum).orElse(0);
+        return Math.min(1, (float) total / (MAX_FOOD_STORED * FOOD_TYPES.length));
     }
 
     public void feedDinosaur(Prehistoric mob) {

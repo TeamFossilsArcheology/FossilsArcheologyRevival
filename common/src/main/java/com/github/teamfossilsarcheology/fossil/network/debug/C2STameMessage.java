@@ -1,6 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.network.debug;
 
-import com.github.teamfossilsarcheology.fossil.util.Version;
+import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
@@ -27,13 +27,14 @@ public class C2STameMessage {
 
     private void apply(Supplier<NetworkManager.PacketContext> contextSupplier) {
         contextSupplier.get().queue(() -> {
-            if (Version.debugEnabled()) {
-                Entity entity = contextSupplier.get().getPlayer().level.getEntity(id);
-                if (entity instanceof TamableAnimal animal) {
-                    animal.tame(contextSupplier.get().getPlayer());
-                } else if (entity instanceof AbstractHorse horse) {
-                    horse.tameWithName(contextSupplier.get().getPlayer());
-                }
+            if (!MessageHandler.canUseDebug(contextSupplier.get().getPlayer())) {
+                return;
+            }
+            Entity entity = contextSupplier.get().getPlayer().level.getEntity(id);
+            if (entity instanceof TamableAnimal animal) {
+                animal.tame(contextSupplier.get().getPlayer());
+            } else if (entity instanceof AbstractHorse horse) {
+                horse.tameWithName(contextSupplier.get().getPlayer());
             }
         });
     }

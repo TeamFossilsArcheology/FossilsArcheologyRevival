@@ -6,10 +6,11 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class Gallimimus extends PrehistoricFlocking {
@@ -24,6 +25,19 @@ public class Gallimimus extends PrehistoricFlocking {
     }
 
     @Override
+    public @NotNull EntityDimensions getDimensions(Pose poseIn) {
+        if (poseIn == Pose.SLEEPING) {
+            return super.getDimensions(poseIn).scale(1, 0.8f);
+        }
+        return super.getDimensions(poseIn);
+    }
+
+    @Override
+    public float getSleepEyeHeightFactor() {
+        return 1f;
+    }
+
+    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.GALLIMIMUS;
     }
@@ -31,11 +45,6 @@ public class Gallimimus extends PrehistoricFlocking {
     @Override
     protected int getMaxGroupSize() {
         return 10;
-    }
-
-    @Override
-    public Item getOrderItem() {
-        return Items.STICK;
     }
 
     @Override
@@ -50,10 +59,18 @@ public class Gallimimus extends PrehistoricFlocking {
 
     @Override
     public PrehistoricEntityInfoAI.Response aiResponseType() {
+        if (isBaby() || isFleeing()) {
+            return PrehistoricEntityInfoAI.Response.SCARED;
+        }
         if (hasGroupLeader()) {
             return groupLeader.aiResponseType();
         }
         return groupSize >= 3 ? PrehistoricEntityInfoAI.Response.TERRITORIAL : PrehistoricEntityInfoAI.Response.SCARED;
+    }
+
+    @Override
+    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
+        return getBbHeight();
     }
 
     @Nullable

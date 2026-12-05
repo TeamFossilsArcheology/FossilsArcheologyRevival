@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:egg_kelenken"
+  },
+  "outputs": [
+    {
+      "item": "fossil:kelenken_dna",
+      "weight": 100.0
+    }
+  ]
+}

@@ -135,10 +135,14 @@ public class Failuresaurus extends Monster implements GeoEntity {
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         String variant = compound.getString("Variant");
-        if (variant.isBlank()) {
-            variant = Variant.DODO.name();
+        boolean known = false;
+        for (Variant value : Variant.values()) {
+            if (value.name().equals(variant)) {
+                known = true;
+                break;
+            }
         }
-        setVariant(variant);
+        setVariant(known ? variant : Variant.DODO.name());
     }
 
     @Nullable

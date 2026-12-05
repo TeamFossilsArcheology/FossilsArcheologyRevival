@@ -1,0 +1,12 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "fossil:syringe_mammoth"
+  },
+  "outputs": [
+    {
+      "item": "fossil:mammoth_dna",
+      "weight": 100.0
+    }
+  ]
+}

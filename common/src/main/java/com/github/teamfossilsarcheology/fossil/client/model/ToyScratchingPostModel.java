@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ToyScratchingPost;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -19,11 +20,16 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ToyScratchingPostModel extends EntityModel<ToyScratchingPost> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(FossilMod.location("toy_scratching_post"), "main");
     //This should prevent wood types from other mods
     public static final Map<String, ResourceLocation> TEXTURES = WoodType.values().filter(ToyBase::isVanillaWood).collect(Collectors.toMap(WoodType::name,
             woodType -> FossilMod.location("textures/entity/toy/scratching_post_" + woodType.name() + ".png")));
 
-    private final ModelPart model = createBodyLayer().bakeRoot();
+    private final ModelPart model;
+
+    public ToyScratchingPostModel(ModelPart root) {
+        model = root;
+    }
 
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();

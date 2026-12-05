@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.recipe;
 
+import com.github.teamfossilsarcheology.fossil.inventory.AnalyzerMenu;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
@@ -15,17 +16,25 @@ import java.util.NavigableMap;
 import java.util.function.Consumer;
 
 public class AnalyzerRecipeBuilder extends MultiOutputAndSlotsRecipeBuilder<AnalyzerRecipeBuilder> {
+    public AnalyzerRecipeBuilder(String modId, ItemLike itemInput, int duration) {
+        super(modId, itemInput, duration);
+    }
+
     public AnalyzerRecipeBuilder(String modId, ItemLike itemInput) {
-        super(modId, itemInput);
+        this(modId, itemInput, AnalyzerMenu.DEFAULT_DURATION);
+    }
+
+    public AnalyzerRecipeBuilder(String modId, TagKey<Item> tagInput, int duration) {
+        super(modId, tagInput, duration);
     }
 
     public AnalyzerRecipeBuilder(String modId, TagKey<Item> tagInput) {
-        super(modId, tagInput);
+        this(modId, tagInput, AnalyzerMenu.DEFAULT_DURATION);
     }
 
     @Override
     public void save(Consumer<FinishedRecipe> consumer, @NotNull ResourceLocation recipeId) {
-        consumer.accept(new Result(recipeId, itemInput != null ? Ingredient.of(itemInput) : Ingredient.of(tagInput), weightedOutputs, total, nothingWeight));
+        consumer.accept(new Result(recipeId, itemInput != null ? Ingredient.of(itemInput) : Ingredient.of(tagInput), weightedOutputs, total, nothingWeight, duration));
     }
 
     @Override
@@ -40,8 +49,8 @@ public class AnalyzerRecipeBuilder extends MultiOutputAndSlotsRecipeBuilder<Anal
 
     public static class Result extends MultiOutputAndSlotsRecipeBuilder.Result {
 
-        public Result(ResourceLocation recipeLocation, Ingredient input, NavigableMap<ItemHolder, Double> weightedOutputs, double total, double nothingWeight) {
-            super(recipeLocation, input, weightedOutputs, total, nothingWeight);
+        public Result(ResourceLocation recipeLocation, Ingredient input, NavigableMap<ItemHolder, Double> weightedOutputs, double total, double nothingWeight, int duration) {
+            super(recipeLocation, input, weightedOutputs, total, nothingWeight, duration, AnalyzerMenu.DEFAULT_DURATION);
         }
 
         @Override

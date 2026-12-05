@@ -32,12 +32,12 @@ public class SifterScreen extends AbstractContainerScreen<SifterMenu> {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
         blit(poseStack, x, y, 0, 0, imageWidth, imageHeight);
-        int var7 = menu.getSiftProgress() * 26 / SifterMenu.SIFTER_DURATION;
+        int var7 = menu.getSiftProgress(26);
         blit(poseStack, x + 75, y + 33, 176, 0, 31, var7 + 1);
     }
 
     @Override
     protected void renderLabels(PoseStack poseStack, int mouseX, int mouseY) {
-        font.draw(poseStack, title, (float) titleLabelX, (float) titleLabelY, 0x404040);
+        font.draw(poseStack, title, titleLabelX, titleLabelY, 0x404040);
     }
 }
