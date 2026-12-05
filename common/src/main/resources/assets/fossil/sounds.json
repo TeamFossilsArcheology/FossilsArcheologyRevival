@@ -374,6 +374,30 @@
     ],
     "subtitle": "subtitle.fossil.deinonychus_death"
   },
+  "desmatosuchus_ambient": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/desmatosuchus_ambient1",
+      "fossil:prehistoric/desmatosuchus_ambient2",
+      "fossil:prehistoric/desmatosuchus_ambient3"
+    ],
+    "subtitle": "subtitle.fossil.desmatosuchus_ambient"
+  },
+  "desmatosuchus_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/desmatosuchus_hurt1",
+      "fossil:prehistoric/desmatosuchus_hurt2"
+    ],
+    "subtitle": "subtitle.fossil.desmatosuchus_hurt"
+  },
+  "desmatosuchus_death": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/desmatosuchus_death"
+    ],
+    "subtitle": "subtitle.fossil.desmatosuchus_death"
+  },
   "dilophosaurus_ambient": {
     "category": "neutral",
     "sounds": [
@@ -624,6 +648,30 @@
       "fossil:prehistoric/henodus_death1"
     ],
     "subtitle": "subtitle.fossil.henodus_death"
+  },
+  "hybodus_ambient": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/hybodus_ambient1",
+      "fossil:prehistoric/hybodus_ambient2",
+      "fossil:prehistoric/hybodus_ambient3"
+    ],
+    "subtitle": "subtitle.fossil.hybodus_ambient"
+  },
+  "hybodus_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/hybodus_hurt1",
+      "fossil:prehistoric/hybodus_hurt2"
+    ],
+    "subtitle": "subtitle.fossil.hybodus_hurt"
+  },
+  "hybodus_death": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/hybodus_death"
+    ],
+    "subtitle": "subtitle.fossil.hybodus_death"
   },
   "ichthyosaurus_ambient": {
     "category": "neutral",
@@ -939,9 +987,7 @@
     "sounds": [
       "fossil:prehistoric/parasaurolophus_ambient1",
       "fossil:prehistoric/parasaurolophus_ambient2",
-      "fossil:prehistoric/parasaurolophus_ambient3",
-      "fossil:prehistoric/parasaurolophus_ambient4",
-      "fossil:prehistoric/parasaurolophus_ambient5"
+      "fossil:prehistoric/parasaurolophus_ambient3"
     ],
     "subtitle": "subtitle.fossil.parasaurolophus_ambient"
   },
@@ -949,16 +995,14 @@
     "category": "neutral",
     "sounds": [
       "fossil:prehistoric/parasaurolophus_hurt1",
-      "fossil:prehistoric/parasaurolophus_hurt2",
-      "fossil:prehistoric/parasaurolophus_hurt3"
+      "fossil:prehistoric/parasaurolophus_hurt2"
     ],
     "subtitle": "subtitle.fossil.parasaurolophus_hurt"
   },
   "parasaurolophus_death": {
     "category": "neutral",
     "sounds": [
-      "fossil:prehistoric/parasaurolophus_death1",
-      "fossil:prehistoric/parasaurolophus_death2"
+      "fossil:prehistoric/parasaurolophus_death"
     ],
     "subtitle": "subtitle.fossil.parasaurolophus_death"
   },
