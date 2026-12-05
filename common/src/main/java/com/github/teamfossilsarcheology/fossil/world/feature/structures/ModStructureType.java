@@ -1,21 +1,24 @@
 package com.github.teamfossilsarcheology.fossil.world.feature.structures;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.mojang.serialization.Codec;
+import dev.architectury.registry.registries.DeferredRegister;
 import net.minecraft.core.Registry;
-import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 
 public class ModStructureType {
-    public static final StructureType<AnuCastleStructure> ANU_CASTLE = register("anu_castle", AnuCastleStructure.CODEC);
-    public static final StructureType<HellBoatStructure> HELL_BOAT = register("hell_boat", HellBoatStructure.CODEC);
-    public static final StructureType<TreasureRoomStructure> TREASURE_ROOM = register("treasure_room", TreasureRoomStructure.CODEC);
+    private static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(FossilMod.MOD_ID, Registry.STRUCTURE_TYPE_REGISTRY);
 
-    private static <S extends Structure> StructureType<S> register(String name, Codec<S> codec) {
-        return Registry.register(Registry.STRUCTURE_TYPES, FossilMod.location(name), () -> codec);
+    public static final StructureType<AnuCastleStructure> ANU_CASTLE = () -> AnuCastleStructure.CODEC;
+    public static final StructureType<HellBoatStructure> HELL_BOAT = () -> HellBoatStructure.CODEC;
+    public static final StructureType<TreasureRoomStructure> TREASURE_ROOM = () -> TreasureRoomStructure.CODEC;
+
+    static {
+        STRUCTURE_TYPES.register("anu_castle", () -> ANU_CASTLE);
+        STRUCTURE_TYPES.register("hell_boat", () -> HELL_BOAT);
+        STRUCTURE_TYPES.register("treasure_room", () -> TREASURE_ROOM);
     }
 
     public static void register() {
-
+        STRUCTURE_TYPES.register();
     }
 }
