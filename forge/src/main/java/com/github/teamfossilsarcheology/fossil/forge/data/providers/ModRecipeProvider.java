@@ -15,7 +15,6 @@ import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
 import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 import com.github.teamfossilsarcheology.fossil.recipe.*;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
-import com.github.teamfossilsarcheology.fossil.util.ModConstants;
 import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import com.google.common.collect.Maps;
 import com.mojang.datafixers.util.Pair;
@@ -37,7 +36,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraftforge.fml.ModList;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -483,9 +481,6 @@ public class ModRecipeProvider extends RecipeProvider {
             MachineFuelBuilder.cultureVat(FossilMod.MOD_ID, ModItems.BIO_GOO.get(), 6000).save(consumer);
             MachineFuelBuilder.worktable(FossilMod.MOD_ID, ModItems.POTTERY_SHARD.get(), 300).save(consumer);
             MachineFuelBuilder.worktable(FossilMod.MOD_ID, ModItems.RELIC_SCRAP.get(), 300).save(consumer);
-        }
-        if (ModList.get().isLoaded(ModConstants.CREATE)) {
-            //FossilCreateRecipeProvider.buildCraftingRecipes(consumer);
         }
     }
 

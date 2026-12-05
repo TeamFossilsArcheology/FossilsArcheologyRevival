@@ -1,7 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.fabric;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.ComposterRegistry;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.capabilities.fabric.ModCapabilitiesImpl;
@@ -13,10 +12,6 @@ import com.github.teamfossilsarcheology.fossil.fabric.capabilities.FirstHatchCom
 import com.github.teamfossilsarcheology.fossil.fabric.capabilities.MammalComponent;
 import com.github.teamfossilsarcheology.fossil.fabric.world.biome.FabricBiomeModifiers;
 import com.github.teamfossilsarcheology.fossil.fabric.world.biome.FabricFossilRegion;
-import com.github.teamfossilsarcheology.fossil.world.chunk.AnuLairChunkGenerator;
-import com.github.teamfossilsarcheology.fossil.world.chunk.TreasureChunkGenerator;
-import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
-import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructureType;
 import com.github.teamfossilsarcheology.fossil.world.surfacerules.ModSurfaceRules;
 import dev.onyxstudios.cca.api.v3.entity.EntityComponentFactoryRegistry;
 import dev.onyxstudios.cca.api.v3.entity.EntityComponentInitializer;
@@ -24,8 +19,6 @@ import dev.onyxstudios.cca.api.v3.entity.RespawnCopyStrategy;
 import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -46,7 +39,6 @@ public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityC
         initialized = true;
         MidnightConfig.init(FossilMod.MOD_ID, FossilConfigImpl.class);
         FossilMod.init();
-        ModStructureType.register();
         FabricBiomeModifiers.init();
         SpawnPlacements.register(ModEntities.ALLIGATOR_GAR.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
         SpawnPlacements.register(ModEntities.BELUGA_STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
@@ -55,10 +47,6 @@ public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityC
         SpawnPlacements.register(ModEntities.NAUTILUS.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
         SpawnPlacements.register(ModEntities.SHOVELNOSE_STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
         SpawnPlacements.register(ModEntities.WHITE_STURGEON.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PrehistoricFish::canSpawn);
-        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, FossilMod.location("treasure_room"), TreasureChunkGenerator.CODEC);
-        Registry.register(BuiltInRegistries.CHUNK_GENERATOR, FossilMod.location("anu_lair"), AnuLairChunkGenerator.CODEC);
-        ModTriggers.register();
-        ModPlacedFeatures.register();
         ModRegistries.register();
         ComposterRegistry.register();
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> FossilMod.syncData(player));

@@ -222,6 +222,7 @@ Both of these changes will not be reversible when downgrading
 - Outdated player configs now properly update their outdated values
 - Configs now properly reset to the players values when leaving a server
 - Fixed a memory leak in creative tab filters that kept the world loaded
+- Fixed tiny aquatic mobs suffocating on mud (1.19.2+)
 
 ## Internal/datapack/resourcepack
 - Sleeping textures have been cropped to the size of the head cube
@@ -249,5 +250,7 @@ Both of these changes will not be reversible when downgrading
   - The repo can be found here https://github.com/TeamFossilsArcheology/FossilsArcheologyCompat
   - All Farmer's Delight addons
   - Alex Mobs
+  - Create
+  - Prehistoric Fauna
 - Fixed other mods not being able to set dinos as babys using vanilla methods (For example Mob Control)
 - JEI/REI/EMI now show fuel and recipe duration for our recipes
