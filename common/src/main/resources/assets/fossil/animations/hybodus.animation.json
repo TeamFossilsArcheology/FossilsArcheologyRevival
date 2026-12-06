@@ -1128,6 +1128,32 @@
 						}
 					}
 				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "flop"
+				},
+				"0.6": {
+					"effect": "flop"
+				},
+				"1.2": {
+					"effect": "flop"
+				},
+				"1.7": {
+					"effect": "flop"
+				},
+				"2.2": {
+					"effect": "flop"
+				},
+				"2.7": {
+					"effect": "flop"
+				},
+				"3.2": {
+					"effect": "flop"
+				},
+				"3.7": {
+					"effect": "flop"
+				}
 			}
 		},
 		"animation.hybodus.eat": {

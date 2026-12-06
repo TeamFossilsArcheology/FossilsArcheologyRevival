@@ -151,7 +151,7 @@ public abstract class PrehistoricLeaping extends Prehistoric {
                     );
                 }
             }
-        });
+        }, sound -> {});
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::attackPredicate));
         registerEatController(data);

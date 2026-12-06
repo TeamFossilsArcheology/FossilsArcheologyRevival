@@ -18,6 +18,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -428,7 +429,11 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     @Override
     public void registerControllers(AnimationData data) {
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::waterPredicate);
-        registerGenericListeners(controller);
+        registerGenericListeners(controller, effect -> {}, sound -> {
+            if ("flop".equals(sound)) {
+                level.playLocalSound(getX(), getY(), getZ(), SoundEvents.COD_FLOP, getSoundSource(), getSoundVolume() * 2, getVoicePitch(), false);
+            }
+        });
         data.addAnimationController(controller);
         data.addAnimationController(new PausableAnimationController<>(
                 this, AnimationLogic.ATTACK_CTRL, 0, getAnimationLogic()::grabAttackPredicate));
