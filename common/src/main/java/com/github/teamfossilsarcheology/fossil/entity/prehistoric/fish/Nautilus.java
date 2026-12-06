@@ -207,13 +207,13 @@ public class Nautilus extends PrehistoricFish {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
-        controllerRegistrar.add(new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 20, event -> {
-            var ctrl = event.getController();
+        controllerRegistrar.add(new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 20, state -> {
+            var ctrl = state.getController();
             if (shouldBeBeached()) {
                 ctrl.setAnimation(RawAnimation.begin().thenPlay(nextBeachedAnimation().animation.name()));
             } else if (isInShell() && isInWater()) {
                 return AnimationLogic.fadeOut(ctrl);
-            } else if (event.isMoving()) {
+            } else if (getAnimationLogic().isMoving()) {
                 ctrl.setAnimation(RawAnimation.begin().thenPlay(nextWalkingAnimation().animation.name()));
             } else {
                 var anim = nextIdleAnimation();

@@ -212,7 +212,7 @@ public class Parasaurolophus extends Prehistoric {
                 addActiveAnimation(controller.getName(), AnimationCategory.SIT);
             } else if (entity.isInWater()) {
                 addActiveAnimation(controller.getName(), AnimationCategory.SWIM, true);
-            } else if (state.isMoving()) {
+            } else if (isMoving()) {
                 animationSpeed = addMovementAnimation(state, true);
             } else {
                 addActiveAnimation(controller.getName(), AnimationCategory.IDLE);

@@ -48,7 +48,7 @@ public class Smilodon extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * (isInWater() ? 0.8f : 0.9f);
+        return getBbHeight() * (wasTouchingWater ? 0.8f : 0.9f);
     }
 
     @Nullable

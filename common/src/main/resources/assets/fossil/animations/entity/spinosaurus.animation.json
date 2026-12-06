@@ -3003,6 +3003,124 @@
 				}
 			}
 		},
+		"animation.spinosaurus.idle_water": {
+			"loop": true,
+			"animation_length": 4,
+			"bones": {
+				"spinosaurus": {
+					"rotation": {
+						"vector": [12.5, 0, 0]
+					},
+					"position": {
+						"vector": [0, "-4+math.sin(query.anim_time*90+45)*0.25", 0]
+					}
+				},
+				"lowerBody": {
+					"rotation": {
+						"vector": [-10, 0, 0]
+					}
+				},
+				"neck1": {
+					"rotation": {
+						"vector": [25, 0, 0]
+					}
+				},
+				"neck2": {
+					"rotation": {
+						"vector": ["25-math.sin(query.anim_time*90+90)*-1.5", 0, 0]
+					}
+				},
+				"head": {
+					"rotation": {
+						"vector": ["-52.5+math.sin(query.anim_time*90+135)*-0.5", 0, 0]
+					},
+					"position": {
+						"vector": [0, -0.5, 0.75]
+					}
+				},
+				"lowerJaw": {
+					"scale": {
+						"vector": [1.3, 1, 1]
+					}
+				},
+				"leftUpperArm": {
+					"rotation": {
+						"vector": ["-7.5-math.sin(query.anim_time*90+90)*-2.5", 0, 0]
+					}
+				},
+				"leftLowerArm": {
+					"rotation": {
+						"vector": ["-7.5-math.sin(query.anim_time*90-45)*5", 0, 0]
+					}
+				},
+				"rightUpperArm": {
+					"rotation": {
+						"vector": ["-7.5+math.sin(query.anim_time*90+90)*-2.5", 0, 0]
+					}
+				},
+				"rightLowerArm": {
+					"rotation": {
+						"vector": ["-7.5+math.sin(query.anim_time*90-45)*5", 0, 0]
+					}
+				},
+				"tail1": {
+					"rotation": {
+						"vector": [0, "math.sin(query.anim_time*90)*-0.5", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "math.sin(query.anim_time*90-45)*-2.5", 0]
+					}
+				},
+				"tail3": {
+					"rotation": {
+						"vector": [0, "math.sin(query.anim_time*90-90)*-2.5", 0]
+					}
+				},
+				"tail4": {
+					"rotation": {
+						"vector": [0, "math.sin(query.anim_time*90-135)*-2.5", 0]
+					}
+				},
+				"leftUpperLeg": {
+					"rotation": {
+						"vector": ["9.8863-math.sin(query.anim_time*90-45)*-2.5", 1.0276, -1.7713]
+					}
+				},
+				"leftLowerLeg": {
+					"rotation": {
+						"vector": ["42.5-math.sin(query.anim_time*90-90)*-5", 0, 0]
+					},
+					"position": {
+						"vector": [0, -1, -1]
+					}
+				},
+				"leftFoot": {
+					"rotation": {
+						"vector": ["-math.sin(query.anim_time*90-45)*-20", 0, 0]
+					}
+				},
+				"rightUpperLeg": {
+					"rotation": {
+						"vector": ["9.8863+math.sin(query.anim_time*90-45)*-2.5", -1.0276, 1.7713]
+					}
+				},
+				"rightLowerLeg": {
+					"rotation": {
+						"vector": ["42.5+math.sin(query.anim_time*90-90)*-5", 0, 0]
+					},
+					"position": {
+						"vector": [0, -1, -1]
+					}
+				},
+				"rightFoot": {
+					"rotation": {
+						"vector": ["math.sin(query.anim_time*90-45)*-20", 0, 0]
+					}
+				}
+			}
+		},
 		"animation.spinosaurus.run": {
 			"loop": true,
 			"animation_length": 1.25,

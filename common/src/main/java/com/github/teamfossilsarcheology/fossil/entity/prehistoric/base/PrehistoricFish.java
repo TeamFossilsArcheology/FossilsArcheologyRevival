@@ -204,6 +204,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         super.tick();
         if (level.isClientSide) {
             proceduralTurnAnimation.tick();
+            getAnimationLogic().clientTick();
         } else {
             if (absoluteEggCooldown > 0) {
                 absoluteEggCooldown--;

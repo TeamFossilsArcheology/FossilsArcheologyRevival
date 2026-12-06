@@ -67,6 +67,9 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> DEINONYCHUS_AMBIENT = registerSound("deinonychus_ambient");
     public static final RegistrySupplier<SoundEvent> DEINONYCHUS_HURT = registerSound("deinonychus_hurt");
     public static final RegistrySupplier<SoundEvent> DEINONYCHUS_DEATH = registerSound("deinonychus_death");
+    public static final RegistrySupplier<SoundEvent> DESMATOSUCHUS_AMBIENT = registerSound("desmatosuchus_ambient");
+    public static final RegistrySupplier<SoundEvent> DESMATOSUCHUS_HURT = registerSound("desmatosuchus_hurt");
+    public static final RegistrySupplier<SoundEvent> DESMATOSUCHUS_DEATH = registerSound("desmatosuchus_death");
     public static final RegistrySupplier<SoundEvent> DILOPHOSAURUS_AMBIENT = registerSound("dilophosaurus_ambient");
     public static final RegistrySupplier<SoundEvent> DILOPHOSAURUS_HURT = registerSound("dilophosaurus_hurt");
     public static final RegistrySupplier<SoundEvent> DILOPHOSAURUS_DEATH = registerSound("dilophosaurus_death");
@@ -85,6 +88,9 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> ELASMOTHERIUM_AMBIENT = registerSound("elasmotherium_ambient");
     public static final RegistrySupplier<SoundEvent> ELASMOTHERIUM_HURT = registerSound("elasmotherium_hurt");
     public static final RegistrySupplier<SoundEvent> ELASMOTHERIUM_DEATH = registerSound("elasmotherium_death");
+    public static final RegistrySupplier<SoundEvent> FALCARIUS_AMBIENT = registerSound("falcarius_ambient");
+    public static final RegistrySupplier<SoundEvent> FALCARIUS_HURT = registerSound("falcarius_hurt");
+    public static final RegistrySupplier<SoundEvent> FALCARIUS_DEATH = registerSound("falcarius_death");
     public static final RegistrySupplier<SoundEvent> GALLIMIMUS_AMBIENT = registerSound("gallimimus_ambient");
     public static final RegistrySupplier<SoundEvent> GALLIMIMUS_HURT = registerSound("gallimimus_hurt");
     public static final RegistrySupplier<SoundEvent> GALLIMIMUS_DEATH = registerSound("gallimimus_death");
@@ -94,6 +100,9 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> HENODUS_AMBIENT = registerSound("henodus_ambient");
     public static final RegistrySupplier<SoundEvent> HENODUS_HURT = registerSound("henodus_hurt");
     public static final RegistrySupplier<SoundEvent> HENODUS_DEATH = registerSound("henodus_death");
+    public static final RegistrySupplier<SoundEvent> HYBODUS_AMBIENT = registerSound("hybodus_ambient");
+    public static final RegistrySupplier<SoundEvent> HYBODUS_HURT = registerSound("hybodus_hurt");
+    public static final RegistrySupplier<SoundEvent> HYBODUS_DEATH = registerSound("hybodus_death");
     public static final RegistrySupplier<SoundEvent> ICHTHYOSAURUS_AMBIENT = registerSound("ichthyosaurus_ambient");
     public static final RegistrySupplier<SoundEvent> ICHTHYOSAURUS_AMBIENT_OUTSIDE = registerSound("ichthyosaurus_outside");
     public static final RegistrySupplier<SoundEvent> ICHTHYOSAURUS_HURT = registerSound("ichthyosaurus_hurt");

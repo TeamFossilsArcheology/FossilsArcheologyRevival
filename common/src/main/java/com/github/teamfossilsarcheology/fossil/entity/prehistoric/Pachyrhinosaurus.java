@@ -80,7 +80,7 @@ public class Pachyrhinosaurus extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * (isInWater() ? 0.9f : 0.7f);
+        return getBbHeight() * (wasTouchingWater ? 0.9f : 0.7f);
     }
 
     @Nullable
