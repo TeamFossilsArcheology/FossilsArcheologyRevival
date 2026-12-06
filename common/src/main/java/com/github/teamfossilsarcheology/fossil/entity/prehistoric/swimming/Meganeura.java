@@ -364,7 +364,7 @@ public class Meganeura extends Prehistoric implements FlyingAnimal, SwimmingAnim
                     animationLogic.addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
                 } else if (sitSystem.isSitting()) {
                     animationLogic.addActiveAnimation(controller.getName(), AnimationCategory.SIT);
-                } else if (state.isMoving()) {
+                } else if (getAnimationLogic().isMoving()) {
                     if (isBaby()) {
                         if (isInWater()) {
                             animationLogic.addActiveAnimation(controller.getName(), AnimationCategory.SWIM);

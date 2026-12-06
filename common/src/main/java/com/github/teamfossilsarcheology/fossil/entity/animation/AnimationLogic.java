@@ -72,6 +72,10 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             smoothSpeed += (rawSpeed - smoothSpeed) * (rawSpeed > smoothSpeed ? 0.2 : 0.35);
         }
     }
+    
+    public boolean isMoving() {
+        return moveSpeed >= 0.25;
+    }
 
     /**
      * Transitions the controller into an empty animation instead of stopping it. A stopped controller instantly drops its
@@ -266,7 +270,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
         } else if (state.getAnimatable().sitSystem.isSitting()) {
             addActiveAnimation(controller.getName(), AnimationCategory.SIT);
-        } else if (state.isMoving()) {
+        } else if (isMoving()) {
             //TODO: AnimSpeed for amphibians in water
             if (entity.isInWater()) {
                 if (entity.isSprinting()) {
@@ -439,7 +443,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.CLIMB);
             //TODO: Quick fix. Think of something better leater
             animationSpeed = 2;
-        } else if (state.isMoving()) {
+        } else if (isMoving()) {
             if (entity.isInWater()) {
                 ActiveAnimationInfo info = addActiveAnimation(controller.getName(), AnimationCategory.SWIM, true);
                 if (info != null) {
@@ -486,7 +490,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             if (info != null) {
                 additionalLogic.put(info, entity::isOnGround);
             }
-        } else if (state.isMoving()) {
+        } else if (isMoving()) {
             animationSpeed = addMovementAnimation(state, true);
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
@@ -546,7 +550,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         AnimationController<PrehistoricFish> controller = state.getController();
         if (!entity.isInWater()) {
             addActiveAnimation(controller.getName(), AnimationCategory.BEACHED);
-        } else if (state.isMoving()) {
+        } else if (isMoving()) {
             addActiveAnimation(controller.getName(), AnimationCategory.SWIM);
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
@@ -599,7 +603,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
                 if (info != null) {
                     additionalLogic.put(info, () -> entity.isOnGround() || state.getAnimatable().isFlying() || state.getAnimatable().isTakingOff());
                 }
-            } else if (state.isMoving()) {
+            } else if (isMoving()) {
                 //TODO: Flying mob might need different limit
                 animationSpeed = addMovementAnimation(state, false);
             } else {
