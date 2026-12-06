@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.cache.GeckoLibCache;
 import software.bernie.geckolib.core.animation.Animation;
 import software.bernie.geckolib.core.keyframe.BoneAnimation;
@@ -117,7 +118,7 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
             yKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames().yKeyframes());
             zKeyFrames = reverseKeyFrames(boneAnimation.scaleKeyFrames().zKeyframes());
             KeyframeStack<Keyframe<IValue>> scale = new KeyframeStack<>(xKeyFrames, yKeyFrames, zKeyFrames);
-            BoneAnimation newBoneAnimation = new BoneAnimation(boneAnimation.boneName(), pos, rot, scale);
+            BoneAnimation newBoneAnimation = new BoneAnimation(boneAnimation.boneName(), rot, pos, scale);
 
             bones.add(newBoneAnimation);
         }
