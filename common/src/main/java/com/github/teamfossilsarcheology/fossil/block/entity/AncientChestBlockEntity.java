@@ -46,7 +46,7 @@ public class AncientChestBlockEntity extends BlockEntity {
                 blockEntity.state = STATE_CLOSING;
                 if (!level.isClientSide) {
                     ItemEntity itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1d, pos.getZ() + 0.5,
-                            new ItemStack(ModItems.ANCIENT_CLOCK.get()), 0, 0.1, 0);
+                            new ItemStack(ModItems.SCARAB_UPGRADE_SMITHING_TEMPLATE.get()), 0, 0.1, 0);
                     level.addFreshEntity(itemEntity);
                     itemEntity = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1d, pos.getZ() + 0.5,
                             new ItemStack(ModItems.ANCIENT_HELMET.get()), 0, 0.1, 0);

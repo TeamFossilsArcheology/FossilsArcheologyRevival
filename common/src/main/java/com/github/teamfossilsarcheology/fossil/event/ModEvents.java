@@ -20,10 +20,8 @@ import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.tags.ModEntityTypeTags;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
 import dev.architectury.event.EventResult;
-import dev.architectury.event.events.common.BlockEvent;
+import dev.architectury.event.events.common.*;
 import dev.architectury.event.events.common.EntityEvent;
-import dev.architectury.event.events.common.InteractionEvent;
-import dev.architectury.event.events.common.LifecycleEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
@@ -46,6 +44,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Locale;
@@ -60,6 +62,12 @@ public class ModEvents {
                         living -> living instanceof Prehistoric prehistoric && prehistoric.data().diet().canEat(FoodType.MEAT)));
             }
             return EventResult.pass();
+        });
+        LootEvent.MODIFY_LOOT_TABLE.register((lootDataManager, id, context, builtin) -> {
+            if (builtin && BuiltInLootTables.DESERT_PYRAMID.equals(id)) {
+                context.addPool(LootPool.lootPool().add(LootItem.lootTableItem(ModItems.SCARAB_UPGRADE_SMITHING_TEMPLATE.get()))
+                        .when(LootItemRandomChanceCondition.randomChance(0.03f)));
+            }
         });
         BlockEvent.PLACE.register((level, pos, state, entity) -> testAnuBlockInteraction(level, entity, state, true));
         BlockEvent.BREAK.register((level, pos, state, player, xp) -> testAnuBlockInteraction(level, player, state, false));

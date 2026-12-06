@@ -43,6 +43,7 @@ dependencies {
 
     modImplementation libs.geckolib.forge
     implementation libs.mclib
+    forgeRuntimeLibrary libs.mclib
     modImplementation libs.terrablender.forge
     modImplementation libs.morehitboxes.forge
 

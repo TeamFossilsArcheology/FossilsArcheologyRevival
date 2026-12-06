@@ -49,6 +49,10 @@
       "weight": 4.0
     },
     {
+      "item": "fossil:scarab_upgrade_smithing_template",
+      "weight": 0.25
+    },
+    {
       "item": "fossil:stone_tablet",
       "weight": 30.0
     }

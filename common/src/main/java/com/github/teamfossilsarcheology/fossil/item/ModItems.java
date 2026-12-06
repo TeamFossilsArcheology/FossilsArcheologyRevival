@@ -12,6 +12,7 @@ import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import dev.architectury.core.item.ArchitecturyBucketItem;
 import dev.architectury.core.item.ArchitecturySpawnEggItem;
+import dev.architectury.registry.CreativeTabRegistry;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
@@ -85,6 +86,8 @@ public class ModItems {
             () -> new ArmorItem(ModArmorMaterials.SCARAB, ArmorItem.Type.LEGGINGS, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> SCARAB_BOOTS = ITEMS.register("scarab_boots",
             () -> new ArmorItem(ModArmorMaterials.SCARAB, ArmorItem.Type.BOOTS, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> SCARAB_UPGRADE_SMITHING_TEMPLATE = ITEMS.register("scarab_upgrade_smithing_template",
+            ScarabUpgradeTemplate::create);
 
     public static final RegistrySupplier<Item> BONE_HELMET = ITEMS.register("bone_helmet",
             () -> new ArmorItem(ModArmorMaterials.BONE, ArmorItem.Type.HELMET, new Item.Properties().arch$tab(ModTabs.FA_OTHER_ITEM_TAB)));
@@ -178,5 +181,7 @@ public class ModItems {
         PrehistoricEntityInfo.register();
 
         ITEMS.register();
+        CreativeTabRegistry.modify(ModTabs.FA_OTHER_ITEM_TAB, (featureFlagSet, output, canUseGameMasterBlocks) ->
+                output.accept(SCARAB_UPGRADE_SMITHING_TEMPLATE.get()));
     }
 }

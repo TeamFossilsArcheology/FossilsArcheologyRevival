@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-05T19:44:45.8755629	Item Models: fossil
+// 1.20.1	2026-12-05T21:18:12.255287	Item Models: fossil
 370955b022b99d2b5d5a7ef4e95622b57f7c91b1 assets/fossil/models/item/acrocanthosaurus_dna.json
 85278cf934a028444f8b185c2c311b061e0ea0bd assets/fossil/models/item/alligator_gar_dna.json
 51ab511af360e56776aeb0c4922c7c04017afa87 assets/fossil/models/item/allosaurus_dna.json
@@ -567,6 +567,7 @@ e9f88313ce865f1ddc8bccff2ae35523e97279c5 assets/fossil/models/item/scarab_leggin
 1c98ea9a80cffc5ba2db0a88b8316b535d2c8c8d assets/fossil/models/item/scarab_pickaxe.json
 974cf19747a30a7283f3ef4998457dd1d619603f assets/fossil/models/item/scarab_shovel.json
 aa9e81cdb0816948133a7ff1ff675d8f194684e8 assets/fossil/models/item/scarab_sword.json
+2e48b49bbcc1e8ca4974cb625e2da35806857698 assets/fossil/models/item/scarab_upgrade_smithing_template.json
 27b360296f9130f6a99aa64a588fd47faa57e09c assets/fossil/models/item/scotoharpes_dna.json
 1947bb97344c3d35847fe24fc88c3fffe52b273b assets/fossil/models/item/seed_bennettitales.json
 6699002e50156ee2c87f56a7e9331738404f4924 assets/fossil/models/item/seed_cephalotaxus.json

@@ -141,6 +141,7 @@ public class ModRecipeProvider extends RecipeProvider {
             smithing(Items.DIAMOND_LEGGINGS, SCARAB_GEM.get(), SCARAB_LEGGINGS.get(), RecipeCategory.COMBAT, consumer);
             smithing(Items.DIAMOND_BOOTS, SCARAB_GEM.get(), SCARAB_BOOTS.get(), RecipeCategory.COMBAT, consumer);
             smithing(Items.BOW, SCARAB_GEM.get(), SCARAB_BOW.get(), RecipeCategory.COMBAT, consumer);
+            copySmithingTemplate(consumer, SCARAB_UPGRADE_SMITHING_TEMPLATE.get(), Blocks.SANDSTONE);
 
             var bonesSkull = ModItemTags.SKULL_BONES;
             var bonesUnique = ModItemTags.UNIQUE_BONES;
@@ -396,7 +397,8 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.LILY_PAD).addOutput(FROG.dnaItem, 5).nothing(95).save(consumer);
 
             analyzed(RELIC_SCRAP.get()).addOutput(Blocks.GRAVEL, 30).addOutput(Items.FLINT, 18).addOutput(POTTERY_SHARD.get(), 4).addOutput(BROKEN_HELMET.get(), 4).addOutput(BROKEN_SWORD.get(), 4).addOutput(STONE_TABLET.get(), 30)
-                    .addOutput(ANU_FIGURINE_DESTROYED.get(), 4).addOutput(ENDERMAN_FIGURINE_DESTROYED.get(), 4).addOutput(PIGLIN_FIGURINE_DESTROYED.get(), 4).addOutput(SKELETON_FIGURINE_DESTROYED.get(), 4).addOutput(STEVE_FIGURINE_DESTROYED.get(), 4).addOutput(ZOMBIE_FIGURINE_DESTROYED.get(), 4).save(consumer);
+                    .addOutput(ANU_FIGURINE_DESTROYED.get(), 4).addOutput(ENDERMAN_FIGURINE_DESTROYED.get(), 4).addOutput(PIGLIN_FIGURINE_DESTROYED.get(), 4).addOutput(SKELETON_FIGURINE_DESTROYED.get(), 4).addOutput(STEVE_FIGURINE_DESTROYED.get(), 4).addOutput(ZOMBIE_FIGURINE_DESTROYED.get(), 4)
+                    .addOutput(SCARAB_UPGRADE_SMITHING_TEMPLATE.get(), 0.25).save(consumer);
 
             worktable(ModBlocks.AMPHORA_VASE_DAMAGED, ModBlocks.AMPHORA_VASE_RESTORED, ModItems.POTTERY_SHARD, consumer);
             worktable(ModBlocks.VOLUTE_VASE_DAMAGED, ModBlocks.VOLUTE_VASE_RESTORED, ModItems.POTTERY_SHARD, consumer);
@@ -541,7 +543,7 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private static void smithing(ItemLike base, ItemLike addition, ItemLike result, RecipeCategory recipeCategory, Consumer<FinishedRecipe> consumer) {
-        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(base), Ingredient.of(addition), recipeCategory, result.asItem())
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(SCARAB_UPGRADE_SMITHING_TEMPLATE.get()), Ingredient.of(base), Ingredient.of(addition), recipeCategory, result.asItem())
                 .unlocks("has_item", inventoryTrigger(ItemPredicate.Builder.item().of(addition).build()))
                 .save(consumer, BuiltInRegistries.ITEM.getKey(result.asItem()));
     }

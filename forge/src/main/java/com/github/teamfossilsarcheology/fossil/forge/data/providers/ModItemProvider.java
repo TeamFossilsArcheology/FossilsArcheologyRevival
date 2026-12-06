@@ -166,6 +166,7 @@ public class ModItemProvider extends ItemModelProvider {
         paleoItem(ModItems.AQUATIC_SCARAB_GEM.get());
         equipmentItem(ModItems.SKULL_STICK.get());
         archeoItem(ModItems.STONE_TABLET.get());
+        archeoItem(ModItems.SCARAB_UPGRADE_SMITHING_TEMPLATE.get());
         customItem(ModItems.BLANK_POSTER.get(), "poster");
         customItem(ModItems.FAILURESAURUS_POSTER.get(), "poster");
         paleoItem(ModItems.TAR_BUCKET.get());
