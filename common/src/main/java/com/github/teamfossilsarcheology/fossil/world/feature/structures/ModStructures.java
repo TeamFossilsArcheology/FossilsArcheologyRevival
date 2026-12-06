@@ -82,14 +82,14 @@ public class ModStructures {
 
     private static void sites(ResourceKey<Structure> key, int size, ResourceKey<StructureTemplatePool> pool, BootstapContext<Structure> context, ResourceKey<Biome>... biome) {
         var biomes = Arrays.stream(biome).map(biomeResourceKey -> context.lookup(Registries.BIOME).getOrThrow(biomeResourceKey)).toArray(Holder[]::new);
-        context.register(key, new JigsawStructure(structure(HolderSet.direct(biomes), TerrainAdjustment.NONE),
+        context.register(key, new JigsawStructure(structure(HolderSet.direct(biomes), TerrainAdjustment.BEARD_THIN),
                 context.lookup(Registries.TEMPLATE_POOL).getOrThrow(pool),
                 size, ConstantHeight.of(VerticalAnchor.absolute(0)),
                 true, Heightmap.Types.WORLD_SURFACE_WG));
     }
 
     private static void simple(ResourceKey<Structure> key, ResourceKey<StructureTemplatePool> pool, BootstapContext<Structure> context, TagKey<Biome> biome) {
-        context.register(key, new JigsawStructure(structure(context.lookup(Registries.BIOME).getOrThrow(biome), TerrainAdjustment.NONE),
+        context.register(key, new JigsawStructure(structure(context.lookup(Registries.BIOME).getOrThrow(biome), TerrainAdjustment.BEARD_THIN),
                 context.lookup(Registries.TEMPLATE_POOL).getOrThrow(pool),
                 1, ConstantHeight.of(VerticalAnchor.absolute(0)),
                 false, Heightmap.Types.WORLD_SURFACE_WG));

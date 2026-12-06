@@ -110,7 +110,7 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
             if (activeAnimation.isPresent() && getAnimationLogic().tryForcedAnimation(state, activeAnimation.get())) {
                 return PlayState.CONTINUE;
             }
-            if (state.isMoving()) {
+            if (getAnimationLogic().isMoving()) {
                 getAnimationLogic().addActiveAnimation(controller.getName(), AnimationCategory.WALK);
             } else {
                 getAnimationLogic().addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
