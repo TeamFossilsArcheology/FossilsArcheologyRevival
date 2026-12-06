@@ -80,7 +80,7 @@ public class Ankylosaurus extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return getBbHeight() * (isInWater() ? 0.7f : 0.65f);
+        return getBbHeight() * (wasTouchingWater ? 0.7f : 0.65f);
     }
 
     @Nullable
