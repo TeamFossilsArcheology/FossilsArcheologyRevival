@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.EmptyAnimation;
+import com.github.teamfossilsarcheology.fossil.entity.animation.ClientAnimationInfoLoader;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Mob;
@@ -25,7 +26,8 @@ public abstract class PrehistoricAnimatableModel<T extends Mob & PrehistoricAnim
         if (EmptyAnimation.NAME.equals(name)) {
             return EmptyAnimation.ANIMATION;
         }
-        return super.getAnimation(name, animatable);
+        Animation animation = super.getAnimation(name, animatable);
+        return animation != null ? animation : ClientAnimationInfoLoader.INSTANCE.getAnimation(getAnimationResource((T) animatable), name);
     }
 
     /**

@@ -24,7 +24,7 @@ public class Psittacosaurus extends Prehistoric {
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return (isInWater() ? getBbHeight() * 0.8f : super.getStandingEyeHeight(pose, dimensions));
+        return (wasTouchingWater ? getBbHeight() * 0.8f : super.getStandingEyeHeight(pose, dimensions));
     }
 
     @Nullable
