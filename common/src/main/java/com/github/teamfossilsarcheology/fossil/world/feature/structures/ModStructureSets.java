@@ -42,7 +42,7 @@ public class ModStructureSets {
                 new RandomSpreadStructurePlacement(16, 8, RandomSpreadType.LINEAR, 1770839626)));
 
         context.register(AZTEC_WEAPON_SHOP_KEY, new StructureSet(structures.getOrThrow(ModStructures.AZTEC_WEAPON_SHOP_KEY),
-                new RandomSpreadStructurePlacement(16, 8, RandomSpreadType.LINEAR, 2011799054)));
+                new RandomSpreadStructurePlacement(32, 12, RandomSpreadType.LINEAR, 2011799054)));
 
         context.register(EGYPTIAN_ACADEMY_KEY, new StructureSet(structures.getOrThrow(ModStructures.EGYPTIAN_ACADEMY_KEY),
                 new RandomSpreadStructurePlacement(48, 16, RandomSpreadType.LINEAR, 473717084)));

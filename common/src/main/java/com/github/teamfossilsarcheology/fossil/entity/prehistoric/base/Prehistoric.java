@@ -1966,9 +1966,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     /**
      * Calls an additional particle listener
      */
-    protected void registerGenericListeners(AnimationController<? extends Prehistoric> idle, Consumer<String> additional) {
+    protected void registerGenericListeners(AnimationController<? extends Prehistoric> idle, Consumer<String> particle, Consumer<String> sound) {
         idle.setParticleKeyframeHandler(event -> {
-            additional.accept(event.getKeyframeData().getEffect());
+            particle.accept(event.getKeyframeData().getEffect());
         });
         idle.setSoundKeyframeHandler(event -> {
             if ("call".equals(event.getKeyframeData().getSound())) {
@@ -1983,12 +1983,12 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                     level.playLocalSound(getX(), getY(), getZ(), soundType.getStepSound(), getSoundSource(), soundType.getVolume() * 0.15F, soundType.getPitch(), false);
                 }
             }
+            sound.accept(event.getKeyframeData().getSound());
         });
     }
 
     protected void registerGenericListeners(AnimationController<? extends Prehistoric> idle) {
-        registerGenericListeners(idle, effect -> {
-        });
+        registerGenericListeners(idle, effect -> {}, sound -> {});
     }
 
     protected void registerEatController(AnimatableManager.ControllerRegistrar controllerRegistrar) {

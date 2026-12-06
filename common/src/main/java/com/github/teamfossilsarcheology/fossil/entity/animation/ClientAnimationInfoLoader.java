@@ -62,13 +62,11 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
                 continue;
             }
             Map<String, ClientAnimationInfo> bakedMap = new Object2ObjectOpenHashMap<>();
-            //Copy the animation set so that we can add the new backwards animation during the loop
-            for (Map.Entry<String, Animation> animationEntry : new HashSet<>(fileEntry.getValue().animations().entrySet())) {
+            for (Map.Entry<String, Animation> animationEntry : fileEntry.getValue().animations().entrySet()) {
                 double blocksPerSecond = data.getOrDefault(fileEntry.getKey(), new HashMap<>()).getOrDefault(animationEntry.getKey(), 0.0);
                 bakedMap.put(animationEntry.getKey(), new ClientAnimationInfo(animationEntry.getValue(), blocksPerSecond));
                 if (AnimationCategory.WALK.canMapAnimation(animationEntry.getKey())) {
                     Animation backwards = createBackwardsWalk(animationEntry.getValue());
-                    fileEntry.getValue().animations().put(backwards.name(), backwards);
                     bakedMap.put(backwards.name(), new ClientAnimationInfo(backwards, blocksPerSecond));
                 }
             }
@@ -92,6 +90,14 @@ public class ClientAnimationInfoLoader extends AnimationInfoLoader<ClientAnimati
      */
     public BakedAnimationInfo<ClientAnimationInfo> getAnimations(ResourceLocation animationFile) {
         return clientAnimationInfos.getOrDefault(animationFile, EMPTY);
+    }
+
+    /**
+     * Returns an animation of the given file that geckolib doesn't know about because we generated it
+     */
+    public @Nullable Animation getAnimation(ResourceLocation animationFile, String name) {
+        ClientAnimationInfo info = getAnimations(animationFile).animations().get(name);
+        return info != null ? info.animation : null;
     }
 
     private Animation createBackwardsWalk(Animation walk) {

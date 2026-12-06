@@ -260,8 +260,12 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
         double animationSpeed = 1;
         if (state.getAnimatable().isBeached()) {
             addActiveAnimation(controller.getName(), AnimationCategory.BEACHED);
+        } else if (state.getAnimatable().isWeak()) {
+            addActiveAnimation(controller.getName(), AnimationCategory.KNOCKOUT);
         } else if (entity.isSleeping()) {
             addActiveAnimation(controller.getName(), AnimationCategory.SLEEP);
+        } else if (state.getAnimatable().sitSystem.isSitting()) {
+            addActiveAnimation(controller.getName(), AnimationCategory.SIT);
         } else if (state.isMoving()) {
             //TODO: AnimSpeed for amphibians in water
             if (entity.isInWater()) {
@@ -273,14 +277,13 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             } else {
                 animationSpeed = addMovementAnimation(state, true);
             }
-        } else if (state.getAnimatable().isWeak()) {
-            addActiveAnimation(controller.getName(), AnimationCategory.KNOCKOUT);
         } else {
             addActiveAnimation(controller.getName(), AnimationCategory.IDLE);
         }
         setAnimationSpeed(controller, animationSpeed, state.getAnimationTick());
         Optional<ActiveAnimationInfo> newAnimation = getActiveAnimation(controller.getName());
         if (newAnimation.isPresent()) {
+            controller.setTransitionLength(newAnimation.get().transitionLength);
             state.setAnimation(RawAnimation.begin().then(newAnimation.get().animationName, newAnimation.get().loop ? LOOP : DEFAULT));
         }
         return PlayState.CONTINUE;
