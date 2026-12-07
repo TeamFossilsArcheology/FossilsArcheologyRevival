@@ -86,6 +86,7 @@ loom {
 
 shadowJar {
     configurations = [project.configurations.shadowBundle]
+    destinationDirectory = layout.buildDirectory.dir("devlibs")
     archiveClassifier = 'dev-shadow'
 }
 
@@ -112,7 +113,7 @@ tasks.named("modrinth") {
         token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
         projectId = "IJY7IqPP"
         versionNumber = "$minecraft_version-$mod_version-${project.name}"
-        versionType = "release"
+        versionType = rootProject.releaseType
         uploadFile = tasks.remapJar
         versionName = "$mod_version for Forge $minecraft_version"
         debugMode = true
@@ -136,7 +137,7 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     mainFile.addEnvironment("Forge")
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
-    mainFile.releaseType = "release"
+    mainFile.releaseType = rootProject.releaseType
     mainFile.addRequirement("architectury-api", "geckolib", "terrablender", "more-hitboxes")
 }
 
