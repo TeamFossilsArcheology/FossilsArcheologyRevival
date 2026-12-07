@@ -1,3 +1,5 @@
+import java.util.regex.Pattern
+
 plugins {
     alias(libs.plugins.architectury)
     alias(libs.plugins.loom) apply false
@@ -6,20 +8,12 @@ plugins {
     alias(libs.plugins.curseforgegradle) apply false
 }
 
-architectury {
-    minecraft = minecraft_version
+ext.releaseType = mod_version.toLowerCase().with {
+    it.contains("alpha") ? "alpha" : it.contains("beta") ? "beta" : "release"
 }
 
-subprojects {
-    apply plugin: "dev.architectury.loom"
-
-    loom {
-        silentMojangMappingsLicense()
-    }
-
-    dependencies {
-        minecraft "com.mojang:minecraft:$minecraft_version"
-    }
+architectury {
+    minecraft = minecraft_version
 }
 
 // Every "*-min" version in libs.versions.toml, keyed in snake_case (geckolib-fabric-min -> geckolib_fabric_min)
@@ -28,10 +22,29 @@ def minDependencyVersions = libsCatalog.versionAliases.findAll { it.endsWith(".m
     [(alias.replaceAll(/[.-]/, "_")): libsCatalog.findVersion(alias).get().requiredVersion]
 }
 
-allprojects {
+subprojects {
+    apply plugin: "dev.architectury.loom"
     apply plugin: "java"
     apply plugin: "architectury-plugin"
     apply plugin: "maven-publish"
+
+    loom {
+        silentMojangMappingsLicense()
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:$minecraft_version"
+    }
+
+    // Develop builds must never be uploaded
+    def modVersion = mod_version
+    tasks.matching { it.name == "modrinth" || it.name == "publishCurseForge" }.configureEach {
+        doFirst {
+            if (modVersion.toLowerCase().contains("develop")) {
+                throw new GradleException("Refusing to publish develop build '$modVersion'")
+            }
+        }
+    }
 
     base {
         archivesName = archives_base_name
@@ -46,44 +59,72 @@ allprojects {
         maven {
             name = "ParchmentMC"
             url = "https://maven.parchmentmc.org"
+            content { includeGroupAndSubgroups("org.parchmentmc") }
         }
-
         maven {
+            name = "CurseMaven"
             url = "https://cursemaven.com"
-            content {
-                includeGroup("curse.maven")
-            }
+            content { includeGroup("curse.maven") }
         }
-        mavenLocal()
         maven {
             name = "Modrinth"
             url = "https://api.modrinth.com/maven"
+            content { includeGroup("maven.modrinth") }
+        }
+        maven {
+            name = "Ladysnake"
+            url = "https://maven.ladysnake.org/releases"
+            content { includeGroupAndSubgroups("dev.onyxstudios") } // Cardinal Components
+        }
+        maven {
+            name = "GeckoLib"
+            url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
             content {
-                includeGroup("maven.modrinth")
+                includeGroupAndSubgroups("software.bernie") // GeckoLib
+                includeGroupAndSubgroups("com.eliotlash") // MCLib, used by GeckoLib
             }
         }
-        maven { url "https://maven.ladysnake.org/releases" }
         maven {
-            name = 'GeckoLib'
-            url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-            content {
-                includeGroupByRegex("software\\.bernie.*")
-                includeGroup("com.eliotlash.mclib")
-            }
+            name = "MoreHitboxes"
+            url = "https://dl.cloudsmith.io/public/darkpred-mods/more-hitboxes/maven/"
+            content { includeGroupAndSubgroups("com.github.darkpred") }
         }
-        maven { url "https://dl.cloudsmith.io/public/darkpred-mods/more-hitboxes/maven/" }
-        maven { url "https://maven.shedaniel.me/" }
-        maven { url "https://maven.minecraftforge.net/" }
-        maven { url "https://modmaven.dev/" }
-        maven { url "https://dvs1.progwml6.com/files/maven/" }//JEI
         maven {
-            name = "tterrag maven"
-            url =  "https://maven.tterrag.com/"
+            name = "Shedaniel"
+            url = "https://maven.shedaniel.me/"
+            content { includeGroupAndSubgroups("me.shedaniel") } // REI, Cloth Config
+        }
+        maven {
+            name = "MinecraftForge"
+            url = "https://maven.minecraftforge.net/"
+            content { includeGroup("com.github.glitchfiend") } // TerraBlender
+        }
+        maven {
+            name = "ModMaven"
+            url = "https://modmaven.dev/"
+            content { includeGroup("mezz.jei") }
         }
         maven {
             name = "TerraformersMC"
             url = "https://maven.terraformersmc.com/"
+            content {
+                includeGroup("dev.emi") // EMI
+                includeGroupAndSubgroups("com.terraformersmc") // Mod Menu
+            }
         }
+        mavenLocal {
+            content { includeGroupAndSubgroups("com.github.darkpred") }
+        }
+    }
+
+    tasks.register("cleanOldJars", Delete) {
+        group = "build"
+        description = "Deletes jars that were built for a different mod version"
+        def currentJar = ~/.*-${Pattern.quote(mod_version)}(-(dev|sources|dev-shadow|transformProduction\w+))?\.jar/
+        delete(fileTree(layout.buildDirectory) {
+            include("libs/*.jar", "devlibs/*.jar")
+            exclude { !it.directory && it.name ==~ currentJar }
+        })
     }
 
     // Include resources generated by data generators.
