@@ -1478,6 +1478,30 @@
     ],
     "subtitle": "subtitle.fossil.tyrannosaurus_weak"
   },
+  "utahraptor_ambient": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/utahraptor_ambient1",
+      "fossil:prehistoric/utahraptor_ambient2",
+      "fossil:prehistoric/utahraptor_ambient3"
+    ],
+    "subtitle": "subtitle.fossil.utahraptor_ambient"
+  },
+  "utahraptor_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/utahraptor_hurt1",
+      "fossil:prehistoric/utahraptor_hurt2"
+    ],
+    "subtitle": "subtitle.fossil.utahraptor_hurt"
+  },
+  "utahraptor_death": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/utahraptor_death"
+    ],
+    "subtitle": "subtitle.fossil.utahraptor_death"
+  },
   "velociraptor_ambient": {
     "category": "neutral",
     "sounds": [
