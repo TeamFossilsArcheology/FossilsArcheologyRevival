@@ -136,6 +136,7 @@ tasks {
 
     shadowJar {
         configurations = listOf(shadowCommon)
+        destinationDirectory.set(layout.buildDirectory.dir("devlibs"))
         archiveClassifier.set("fabric-dev-shadow")
         archiveBaseName.set(archivesBaseName)
     }

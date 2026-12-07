@@ -51,6 +51,17 @@ subprojects {
         "minecraft"("com.mojang:minecraft:$minecraftVersion")
     }
 
+    tasks.register<Delete>("cleanOldJars") {
+        group = "build"
+        description = "Deletes jars that were built for a different mod version"
+        val currentJar =
+            Regex(".*-${Regex.escape(modVersion)}(-(dev|sources|\\w+-dev-shadow|transformProduction\\w+))?\\.jar")
+        delete(fileTree(layout.buildDirectory) {
+            include("libs/*.jar", "devlibs/*.jar")
+            exclude { !it.isDirectory && currentJar.matches(it.name) }
+        })
+    }
+
     // Develop builds must never be uploaded
     tasks.matching { it.name == "modrinth" || it.name == "publishCurseForge" }.configureEach {
         doFirst {
@@ -62,12 +73,14 @@ subprojects {
 }
 
 // Every "*-min" version in libs.versions.toml, keyed in camelCase (geckolib-fabric-min -> geckolibFabricMin)
-val minDependencyVersions: Map<String, String> = extensions.getByType<VersionCatalogsExtension>().named("libs").let { catalog ->
-    catalog.versionAliases.filter { it.endsWith(".min") }.associate { alias ->
-        val key = alias.split('.', '-', '_').mapIndexed { i, part -> if (i == 0) part else part.replaceFirstChar(Char::uppercase) }.joinToString("")
-        key to catalog.findVersion(alias).get().requiredVersion
+val minDependencyVersions: Map<String, String> =
+    extensions.getByType<VersionCatalogsExtension>().named("libs").let { catalog ->
+        catalog.versionAliases.filter { it.endsWith(".min") }.associate { alias ->
+            val key = alias.split('.', '-', '_')
+                .mapIndexed { i, part -> if (i == 0) part else part.replaceFirstChar(Char::uppercase) }.joinToString("")
+            key to catalog.findVersion(alias).get().requiredVersion
+        }
     }
-}
 
 allprojects {
     apply(plugin = "java")
@@ -80,35 +93,54 @@ allprojects {
     java.toolchain.languageVersion.set(JavaLanguageVersion.of(17))
 
     repositories {
-        maven {
+        maven("https://maven.parchmentmc.org") {
             name = "ParchmentMC"
-            setUrl("https://maven.parchmentmc.org")
+            content { includeGroupAndSubgroups("org.parchmentmc") }
         }
-
-        maven {
-            setUrl("https://cursemaven.com")
-            content {
-                includeGroup("curse.maven")
-            }
+        maven("https://cursemaven.com") {
+            name = "CurseMaven"
+            content { includeGroup("curse.maven") }
         }
-        mavenLocal()
-        maven {
+        maven("https://api.modrinth.com/maven") {
             name = "Modrinth"
-            setUrl("https://api.modrinth.com/maven")
+            content { includeGroup("maven.modrinth") }
+        }
+        maven("https://maven.ladysnake.org/releases") {
+            name = "Ladysnake"
+            content { includeGroupAndSubgroups("dev.onyxstudios") } // Cardinal Components
+        }
+        maven("https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/") {
+            name = "GeckoLib"
             content {
-                includeGroup("maven.modrinth")
+                includeGroupAndSubgroups("software.bernie") // GeckoLib
+                includeGroupAndSubgroups("com.eliotlash") // MCLib, used by GeckoLib
             }
         }
-        maven(url = "https://maven.ladysnake.org/releases")
-        maven(url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/")
-        maven(url = "https://dl.cloudsmith.io/public/darkpred-mods/more-hitboxes/maven/")
-        maven(url = "https://maven.shedaniel.me/")
-        maven(url = "https://maven.minecraftforge.net/")
-        maven(url = "https://modmaven.dev/")
-        maven(url = "https://dvs1.progwml6.com/files/maven/")//JEI
-        maven {
+        maven("https://dl.cloudsmith.io/public/darkpred-mods/more-hitboxes/maven/") {
+            name = "MoreHitboxes"
+            content { includeGroupAndSubgroups("com.github.darkpred") }
+        }
+        maven("https://maven.shedaniel.me/") {
+            name = "Shedaniel"
+            content { includeGroupAndSubgroups("me.shedaniel") } // REI, Cloth Config
+        }
+        maven("https://maven.minecraftforge.net/") {
+            name = "MinecraftForge"
+            content { includeGroup("com.github.glitchfiend") } // TerraBlender
+        }
+        maven("https://modmaven.dev/") {
+            name = "ModMaven"
+            content { includeGroup("mezz.jei") }
+        }
+        maven("https://maven.terraformersmc.com/") {
             name = "TerraformersMC"
-            setUrl("https://maven.terraformersmc.com/")
+            content {
+                includeGroup("dev.emi") // EMI
+                includeGroupAndSubgroups("com.terraformersmc") // Mod Menu
+            }
+        }
+        mavenLocal {
+            content { includeGroupAndSubgroups("com.github.darkpred") }
         }
     }
 
@@ -123,9 +155,15 @@ allprojects {
             options.encoding = "UTF-8" // Use the UTF-8 charset for Java compilation
         }
         val props = mapOf(
-            "minecraftVersion" to minecraftVersion, "minecraftVersionRange" to minecraftVersionRange,
-            "modId" to modId, "modName" to modName, "modLicense" to modLicense, "modVersion" to modVersion,
-            "modDescription" to modDescription, "modAuthors" to modAuthors, "fabricModAuthors" to modAuthors.split(", ").map { "\"" + it + "\"" }
+            "minecraftVersion" to minecraftVersion,
+            "minecraftVersionRange" to minecraftVersionRange,
+            "modId" to modId,
+            "modName" to modName,
+            "modLicense" to modLicense,
+            "modVersion" to modVersion,
+            "modDescription" to modDescription,
+            "modAuthors" to modAuthors,
+            "fabricModAuthors" to modAuthors.split(", ").map { "\"" + it + "\"" }
         ) + minDependencyVersions
 
         processResources {
@@ -138,14 +176,16 @@ allprojects {
         jar {
             archiveBaseName.set("${archivesName}-${project.name.lowercase()}-${minecraftVersion}")
             manifest {
-                attributes(mapOf(
+                attributes(
+                    mapOf(
                         "Specification-Title" to modName,
                         "Specification-Vendor" to modTeam,
                         "Specification-Version" to archiveVersion,
                         "Implementation-Title" to project.name,
                         "Implementation-Version" to archiveVersion,
                         "Implementation-Vendor" to modTeam
-                ))
+                    )
+                )
             }
         }
     }

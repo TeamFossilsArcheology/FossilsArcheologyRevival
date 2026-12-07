@@ -102,6 +102,7 @@ tasks {
         exclude("fabric.mod.json")
 
         configurations = listOf(project.configurations["shadowCommon"])
+        destinationDirectory.set(layout.buildDirectory.dir("devlibs"))
         archiveClassifier.set("forge-dev-shadow")
         archiveBaseName.set(archivesBaseName)
     }
