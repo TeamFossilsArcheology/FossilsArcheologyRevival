@@ -200,6 +200,9 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> TYRANNOSAURUS_HURT = registerSound("tyrannosaurus_hurt");
     public static final RegistrySupplier<SoundEvent> TYRANNOSAURUS_DEATH = registerSound("tyrannosaurus_death");
     public static final RegistrySupplier<SoundEvent> TYRANNOSAURUS_WEAK = registerSound("tyrannosaurus_weak");
+    public static final RegistrySupplier<SoundEvent> UTAHRAPTOR_AMBIENT = registerSound("utahraptor_ambient");
+    public static final RegistrySupplier<SoundEvent> UTAHRAPTOR_HURT = registerSound("utahraptor_hurt");
+    public static final RegistrySupplier<SoundEvent> UTAHRAPTOR_DEATH = registerSound("utahraptor_death");
     public static final RegistrySupplier<SoundEvent> VELOCIRAPTOR_AMBIENT = registerSound("velociraptor_ambient");
     public static final RegistrySupplier<SoundEvent> VELOCIRAPTOR_HURT = registerSound("velociraptor_hurt");
     public static final RegistrySupplier<SoundEvent> VELOCIRAPTOR_DEATH = registerSound("velociraptor_death");
