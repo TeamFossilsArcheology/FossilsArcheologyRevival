@@ -1,8 +1,6 @@
 @file:Suppress("UnstableApiUsage")
 
 import net.fabricmc.loom.api.LoomGradleExtensionAPI
-import java.text.SimpleDateFormat
-import java.util.*
 
 plugins {
     alias(libs.plugins.architectury)
@@ -29,6 +27,15 @@ val modAuthors: String by project
 val mavenGroup: String by project
 val archivesName: String by project
 
+// Release channel for Modrinth and CurseForge, derived from the version name
+val releaseType by extra(
+    when {
+        "alpha" in modVersion.lowercase() -> "alpha"
+        "beta" in modVersion.lowercase() -> "beta"
+        else -> "release"
+    }
+)
+
 architectury {
     minecraft = minecraftVersion
 }
@@ -42,6 +49,15 @@ subprojects {
 
     dependencies {
         "minecraft"("com.mojang:minecraft:$minecraftVersion")
+    }
+
+    // Develop builds must never be uploaded
+    tasks.matching { it.name == "modrinth" || it.name == "publishCurseForge" }.configureEach {
+        doFirst {
+            if ("develop" in modVersion.lowercase()) {
+                throw GradleException("Refusing to publish develop build '$modVersion'")
+            }
+        }
     }
 }
 
@@ -128,8 +144,7 @@ allprojects {
                         "Specification-Version" to archiveVersion,
                         "Implementation-Title" to project.name,
                         "Implementation-Version" to archiveVersion,
-                        "Implementation-Vendor" to modTeam,
-                        "Implementation-Timestamp" to SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ").format(Date())
+                        "Implementation-Vendor" to modTeam
                 ))
             }
         }

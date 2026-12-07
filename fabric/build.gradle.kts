@@ -36,6 +36,7 @@ configurations {
 
 val minecraftVersion: String by rootProject
 val modVersion: String by rootProject
+val releaseType: String by rootProject
 val archivesBaseName: String by rootProject
 
 dependencies {
@@ -161,7 +162,7 @@ modrinth {
     token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
     projectId = "IJY7IqPP"
     versionNumber.set("$minecraftVersion-$modVersion-${project.name}")
-    versionType.set("release")
+    versionType.set(releaseType)
     uploadFile.set(tasks.remapJar)
     versionName = "$modVersion for Fabric $minecraftVersion"
     debugMode = true
@@ -181,14 +182,14 @@ modrinth {
 tasks.register<TaskPublishCurseForge>("publishCurseForge") {
     group = "publishing"
     description = "Publishes jar to CurseForge"
-    apiToken = project.property("CURSEFORGE_TOKEN") ?: "no value"
+    apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     val mainFile = upload(223908, tasks.remapJar)
     mainFile.displayName = "$modVersion for Fabric $minecraftVersion"
     mainFile.changelog = rootProject.file("CHANGELOG.md").readText()
     mainFile.addEnvironment("Fabric")
     mainFile.changelogType = "markdown"
-    mainFile.releaseType = "release"
+    mainFile.releaseType = releaseType
     mainFile.addRequirement("fabric-api", "architectury-api", "geckolib", "terrablender-fabric", "more-hitboxes")
     mainFile.addEmbedded("cardinal-components-api", "midnightlib")
 }

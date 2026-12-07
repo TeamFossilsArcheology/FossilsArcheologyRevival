@@ -26,6 +26,7 @@ configurations {
 val modId: String by rootProject
 val minecraftVersion: String by rootProject
 val modVersion: String by rootProject
+val releaseType: String by rootProject
 val archivesBaseName: String by rootProject
 
 dependencies {
@@ -127,7 +128,7 @@ tasks.named("modrinth") {
         token = "${project.findProperty("MODRINTH_TOKEN") ?: "no value"}"
         projectId = "IJY7IqPP"
         versionNumber.set("$minecraftVersion-$modVersion-${project.name}")
-        versionType.set("release")
+        versionType.set(releaseType)
         uploadFile.set(tasks.remapJar)
         versionName = "$modVersion for Forge $minecraftVersion"
         debugMode = true
@@ -144,14 +145,14 @@ tasks.named("modrinth") {
 tasks.register<TaskPublishCurseForge>("publishCurseForge") {
     group = "publishing"
     description = "Publishes jar to CurseForge"
-    apiToken = project.property("CURSEFORGE_TOKEN") ?: "no value"
+    apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     val mainFile = upload(223908, tasks.remapJar)
     mainFile.displayName = "$modVersion for Forge $minecraftVersion"
     mainFile.changelog = rootProject.file("CHANGELOG.md").readText()
     mainFile.addEnvironment("Forge")
     mainFile.changelogType = "markdown"
-    mainFile.releaseType = "release"
+    mainFile.releaseType = releaseType
     mainFile.addRequirement("architectury-api", "geckolib", "terrablender", "more-hitboxes")
 }
 
