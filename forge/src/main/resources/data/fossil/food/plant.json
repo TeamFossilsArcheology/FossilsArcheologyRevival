@@ -271,6 +271,66 @@
     {
       "block": "pineapple_delight:pineapple_wild_crop",
       "value": 15
+    },
+    {
+      "block": "untamedwilds:flora_amazon_sword",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_bush_creosote",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_bush_temperate",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_canola",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_common_reed",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_eelgrass",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_elephant_ear",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_junegrass",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_orchid_magenta",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_orchid_pink",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_orchid_purple",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_orchid_red",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_titan_arum",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_yarrow",
+      "value": 5
+    },
+    {
+      "block": "untamedwilds:flora_zimbabwe_aloe",
+      "value": 5
     }
   ],
   "entities": [],
@@ -1246,6 +1306,18 @@
     },
     {
       "item": "seeddelight:sunflower_seed_toast"
+    },
+    {
+      "item": "untamedwilds:flora_titan_arum_corm"
+    },
+    {
+      "item": "untamedwilds:flora_water_hyacinth_item"
+    },
+    {
+      "item": "untamedwilds:flora_zimbabwe_aloe_sapling"
+    },
+    {
+      "item": "untamedwilds:food_aardvark_cucumber"
     }
   ]
 }

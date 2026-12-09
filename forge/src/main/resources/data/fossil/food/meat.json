@@ -573,6 +573,86 @@
     {
       "entity": "twilightforest:squirrel",
       "value": 3
+    },
+    {
+      "entity": "untamedwilds:aardvark",
+      "value": 8
+    },
+    {
+      "entity": "untamedwilds:bear",
+      "value": 29
+    },
+    {
+      "entity": "untamedwilds:big_cat",
+      "value": 17
+    },
+    {
+      "entity": "untamedwilds:bison",
+      "value": 35
+    },
+    {
+      "entity": "untamedwilds:boar",
+      "value": 12
+    },
+    {
+      "entity": "untamedwilds:butterfly",
+      "value": 1
+    },
+    {
+      "entity": "untamedwilds:camel",
+      "value": 21
+    },
+    {
+      "entity": "untamedwilds:hippo",
+      "value": 35
+    },
+    {
+      "entity": "untamedwilds:hyena",
+      "value": 13
+    },
+    {
+      "entity": "untamedwilds:large_snake",
+      "value": 14
+    },
+    {
+      "entity": "untamedwilds:monitor",
+      "value": 10
+    },
+    {
+      "entity": "untamedwilds:opossum",
+      "value": 5
+    },
+    {
+      "entity": "untamedwilds:rhino",
+      "value": 35
+    },
+    {
+      "entity": "untamedwilds:snake",
+      "value": 5
+    },
+    {
+      "entity": "untamedwilds:softshell_turtle",
+      "value": 6
+    },
+    {
+      "entity": "untamedwilds:spitter",
+      "value": 18
+    },
+    {
+      "entity": "untamedwilds:tarantula",
+      "value": 2
+    },
+    {
+      "entity": "untamedwilds:terror_bird",
+      "value": 15
+    },
+    {
+      "entity": "untamedwilds:tortoise",
+      "value": 7
+    },
+    {
+      "entity": "untamedwilds:wildebeest",
+      "value": 15
     }
   ],
   "items": [
@@ -1384,6 +1464,27 @@
     },
     {
       "item": "seeddelight:roasted_beef_with_seed"
+    },
+    {
+      "item": "untamedwilds:food_bear_cooked"
+    },
+    {
+      "item": "untamedwilds:food_bear_raw"
+    },
+    {
+      "item": "untamedwilds:food_pachyderm_cooked"
+    },
+    {
+      "item": "untamedwilds:food_pachyderm_raw"
+    },
+    {
+      "item": "untamedwilds:food_pemmican"
+    },
+    {
+      "item": "untamedwilds:food_turtle_cooked"
+    },
+    {
+      "item": "untamedwilds:food_turtle_raw"
     }
   ]
 }

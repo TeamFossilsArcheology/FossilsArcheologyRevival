@@ -431,7 +431,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         var controller = new PausableAnimationController<>(this, AnimationLogic.IDLE_CTRL, 5, getAnimationLogic()::waterPredicate);
         registerGenericListeners(controller, effect -> {}, sound -> {
             if ("flop".equals(sound)) {
-                level.playLocalSound(getX(), getY(), getZ(), SoundEvents.COD_FLOP, getSoundSource(), getSoundVolume() * 2, getVoicePitch(), false);
+                level().playLocalSound(getX(), getY(), getZ(), SoundEvents.COD_FLOP, getSoundSource(), getSoundVolume() * 2, getVoicePitch(), false);
             }
         });
         registerControllerWithTriggers(controllerRegistrar, controller);

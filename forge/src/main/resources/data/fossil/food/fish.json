@@ -140,6 +140,70 @@
     {
       "entity": "naturalist:catfish",
       "value": 3
+    },
+    {
+      "entity": "untamedwilds:arowana",
+      "value": 4
+    },
+    {
+      "entity": "untamedwilds:baleen_whale",
+      "value": 100
+    },
+    {
+      "entity": "untamedwilds:catfish",
+      "value": 7
+    },
+    {
+      "entity": "untamedwilds:football_fish",
+      "value": 2
+    },
+    {
+      "entity": "untamedwilds:giant_clam",
+      "value": 10
+    },
+    {
+      "entity": "untamedwilds:giant_salamander",
+      "value": 6
+    },
+    {
+      "entity": "untamedwilds:king_crab",
+      "value": 7
+    },
+    {
+      "entity": "untamedwilds:manatee",
+      "value": 25
+    },
+    {
+      "entity": "untamedwilds:newt",
+      "value": 2
+    },
+    {
+      "entity": "untamedwilds:sawfish",
+      "value": 15
+    },
+    {
+      "entity": "untamedwilds:shark",
+      "value": 21
+    },
+    {
+      "entity": "untamedwilds:spadefish",
+      "value": 3
+    },
+    {
+      "entity": "untamedwilds:sunfish",
+      "value": 18
+    },
+    {
+      "entity": "untamedwilds:trevally",
+      "value": 2
+    },
+    {
+      "entity": "untamedwilds:triggerfish",
+      "value": 2
+    },
+    {
+      "entity": "untamedwilds:whale_shark",
+      "value": 80
     }
   ],
   "items": [
@@ -481,6 +545,9 @@
     },
     {
       "item": "oceansdelight:tentacles"
+    },
+    {
+      "item": "untamedwilds:chum"
     }
   ]
 }
