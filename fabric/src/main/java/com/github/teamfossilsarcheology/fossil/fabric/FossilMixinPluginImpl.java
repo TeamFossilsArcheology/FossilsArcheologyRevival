@@ -11,6 +11,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * @see com.github.teamfossilsarcheology.fossil.FossilMixinPlugin
@@ -63,12 +65,8 @@ public class FossilMixinPluginImpl implements IMixinConfigPlugin {
     }
 
     private static int compareSemanticVersions(String version1, String version2) {
-        List<Integer> version1Components = Arrays.stream(version1.split("\\."))
-                .map(Integer::parseInt)
-                .toList();
-        List<Integer> version2Components = Arrays.stream(version2.split("\\."))
-                .map(Integer::parseInt)
-                .toList();
+        List<Integer> version1Components = parseVersionComponents(version1);
+        List<Integer> version2Components = parseVersionComponents(version2);
 
         int maxLength = Math.max(version1Components.size(), version2Components.size());
 
@@ -84,6 +82,16 @@ public class FossilMixinPluginImpl implements IMixinConfigPlugin {
         }
 
         return 0;
+    }
+
+    private static List<Integer> parseVersionComponents(String version) {
+        Matcher matcher = Pattern.compile("^\\d+(\\.\\d+)*").matcher(version);
+        if (!matcher.find()) {
+            return List.of();
+        }
+        return Arrays.stream(matcher.group().split("\\."))
+                .map(Integer::parseInt)
+                .toList();
     }
 
     public static boolean isModLoaded(String mod) {
