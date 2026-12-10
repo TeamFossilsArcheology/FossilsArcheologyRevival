@@ -1,16 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "###",
-    "###",
     "###"
   ],
   "key": {
     "#": {
-      "item": "fossil:amber_chunk"
+      "item": "fossil:volcanic_tiles"
     }
   },
   "result": {
-    "item": "fossil:amber_block"
+    "item": "fossil:volcanic_tile_slab",
+    "count": 6
   }
 }

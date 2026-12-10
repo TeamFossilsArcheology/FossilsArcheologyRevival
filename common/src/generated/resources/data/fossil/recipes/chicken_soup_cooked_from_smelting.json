@@ -4,6 +4,6 @@
     "item": "fossil:chicken_soup_raw"
   },
   "result": "fossil:chicken_soup_cooked",
-  "experience": 1,
+  "experience": 1.0,
   "cookingtime": 200
 }

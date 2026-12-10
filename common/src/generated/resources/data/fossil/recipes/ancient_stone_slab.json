@@ -1,16 +1,15 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "XXX"
+    "###"
   ],
   "key": {
-    "X": {
-      "item": "fossil:volcanic_tiles",
-      "data": 0
+    "#": {
+      "item": "fossil:ancient_stone_bricks"
     }
   },
   "result": {
-    "item": "fossil:volcanic_tile_slab",
+    "item": "fossil:ancient_stone_slab",
     "count": 6
   }
 }

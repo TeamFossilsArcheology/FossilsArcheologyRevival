@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:comfy_bed"
+    ]
+  },
+  "criteria": {
+    "has_fur_mammoth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:fur_mammoth"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:comfy_bed"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_fur_mammoth",
+      "has_the_recipe"
+    ]
+  ]
+}

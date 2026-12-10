@@ -1,16 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "VV",
-    "VV"
+    "SS",
+    "SS"
   ],
   "key": {
-    "V": {
-      "item": "fossil:volcanic_rock"
+    "S": {
+      "item": "fossil:ancient_stone"
     }
   },
   "result": {
-    "item": "fossil:volcanic_bricks",
+    "item": "fossil:ancient_stone_bricks",
     "count": 4
   }
 }

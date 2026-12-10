@@ -20,7 +20,6 @@
     }
   },
   "result": {
-    "item": "fossil:laser_pointer",
-    "count": 1
+    "item": "fossil:laser_pointer"
   }
 }

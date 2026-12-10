@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:tar_drop_from_tar_bucket"
+    ]
+  },
+  "criteria": {
+    "has_tar_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:tar_bucket"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:tar_drop_from_tar_bucket"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_tar_bucket",
+      "has_the_recipe"
+    ]
+  ]
+}

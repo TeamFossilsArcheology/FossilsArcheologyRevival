@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fossil:skull_lantern"
+    ]
+  },
+  "criteria": {
+    "has_skull": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:skull"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "fossil:skull_lantern"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_skull",
+      "has_the_recipe"
+    ]
+  ]
+}

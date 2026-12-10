@@ -1,16 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "VV",
-    "VV"
+    "#  ",
+    "## ",
+    "###"
   ],
   "key": {
-    "V": {
+    "#": {
       "item": "fossil:volcanic_bricks"
     }
   },
   "result": {
-    "item": "fossil:volcanic_tiles",
+    "item": "fossil:volcanic_brick_stairs",
     "count": 4
   }
 }

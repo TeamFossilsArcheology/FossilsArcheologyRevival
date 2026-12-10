@@ -1,12 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "XXX"
+    "###"
   ],
   "key": {
-    "X": {
-      "item": "fossil:volcanic_bricks",
-      "data": 0
+    "#": {
+      "item": "fossil:volcanic_bricks"
     }
   },
   "result": {
