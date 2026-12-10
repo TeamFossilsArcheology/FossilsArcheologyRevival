@@ -51,6 +51,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.LightningBoltRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.Entity;
@@ -160,6 +161,11 @@ public class ClientInit {
                 return EventResult.pass();
             });
             ClientGuiEvent.RENDER_HUD.register((poseStack, v) -> PathingRenderer.renderOverlay(poseStack));
+        }
+        if (Version.isAlpha()) {
+            ClientPlayerEvent.CLIENT_PLAYER_JOIN.register(localPlayer -> {
+                localPlayer.sendMessage(new TranslatableComponent("chat.fossil.alpha").withStyle(ChatFormatting.RED, ChatFormatting.BOLD), null);
+            });
         }
         KeyMappingRegistry.register(flyCameraUnlock);
         registerBlockRenderers();
