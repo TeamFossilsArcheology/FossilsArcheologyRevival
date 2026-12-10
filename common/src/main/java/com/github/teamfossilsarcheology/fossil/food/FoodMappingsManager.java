@@ -117,7 +117,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         return new MapPair(blockBuilder.build(), itemBuilder.build(), entityBuilder.build(), setBuilder.build(), blockTagsBuilder.build(), itemTagsBuilder.build(), entityTagsBuilder.build());
     }
 
-    private void loadBlocks(JsonObject root, Object2IntMap<Block> innerBuilder, Map<TagKey<Block>, Integer> tags, FoodType type) {
+    private void loadBlocks(JsonObject root, Object2IntMap<Block> innerBuilder, Object2IntMap<TagKey<Block>> tags, FoodType type) {
         if (root.has(BLOCKS)) {
             JsonArray entries = root.get(BLOCKS).getAsJsonArray();
             for (JsonElement entry : entries) {
@@ -194,7 +194,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         blockValues = mapPair.blocks;
         itemValues = mapPair.items;
         entityValues = mapPair.entities;
-        entities = mapPair.allEntities;
+        entities = new ObjectOpenHashSet<>(mapPair.allEntities);
         rawBlockValues = blockValues;
         rawItemValues = itemValues;
         rawEntityValues = entityValues;
@@ -469,7 +469,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         blockValues = blockBuilder.build();
         itemValues = itemBuilder.build();
         entityValues = entityBuilder.build();
-        entities = setBuilder.build();
+        entities = new ObjectOpenHashSet<>(setBuilder.build());
         generateCache();
     }
 

@@ -10,9 +10,9 @@ public class FossilFoodMappings {
         FoodMappingsManager.INSTANCE.listen(manager -> {
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
                 if (info.mobType == PrehistoricMobType.FISH) {
-                    if (info.eggItem != null) manager.addItem(FoodType.EGG, (ItemLike) info.eggItem, 20);
-                    if (info.foodItem != null) manager.addItem(FoodType.EGG, info.foodItem);
-                    if (info.cookedFoodItem != null) manager.addItem(FoodType.EGG, info.cookedFoodItem);
+                    if (info.eggItem != null) manager.addItem(FoodType.FISH, (ItemLike) info.eggItem, 20);
+                    if (info.foodItem != null) manager.addItem(FoodType.FISH, info.foodItem);
+                    if (info.cookedFoodItem != null) manager.addItem(FoodType.FISH, info.cookedFoodItem);
                 } else {
                     if (info.foodItem != null) manager.addItem(FoodType.MEAT, info.foodItem);
                     if (info.cookedFoodItem != null) manager.addItem(FoodType.MEAT, info.cookedFoodItem);

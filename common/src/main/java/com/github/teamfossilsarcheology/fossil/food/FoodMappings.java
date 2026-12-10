@@ -165,7 +165,7 @@ public abstract class FoodMappings {
      */
     @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addPlant(Block block, int food) {
-        FoodMappingsManager.INSTANCE.addItem(FoodType.PLANT, block, food);
+        FoodMappingsManager.INSTANCE.addBlock(FoodType.PLANT, block, food);
     }
 
     /**
