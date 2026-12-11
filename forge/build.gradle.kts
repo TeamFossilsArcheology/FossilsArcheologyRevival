@@ -56,15 +56,15 @@ dependencies {
     //Optional
     modImplementation(libs.jade.forge)
     modCompileOnly(libs.rei.forge)
-    modRuntimeOnly(libs.rei.forge)
+    modLocalRuntime(libs.rei.forge)
     modCompileOnly(libs.jei.forge.api)
-    //modRuntimeOnly(libs.jei.forge)
+    //modLocalRuntime(libs.jei.forge)
     modCompileOnly(libs.carryon)
 
     modCompileOnly(libs.radium)
 
-    //modRuntimeOnly("curse.maven:configured-457570:4462832")
-    //modRuntimeOnly("curse.maven:cyanide-541676:3811793")
+    //modLocalRuntime("curse.maven:configured-457570:4462832")
+    //modLocalRuntime("curse.maven:cyanide-541676:3811793")
 }
 
 loom {

@@ -97,33 +97,34 @@ dependencies {
 
     //Optional
     modCompileOnly(libs.jade.fabric)
-    modRuntimeOnly(libs.jade.fabric)
-    modImplementation(libs.rei.fabric)
+    modLocalRuntime(libs.jade.fabric)
+    modCompileOnly(libs.rei.fabric)
+    modLocalRuntime(libs.rei.fabric)
     modCompileOnly(libs.jei.fabric.api)
-    //modRuntimeOnly(libs.jei.fabric)
+    //modLocalRuntime(libs.jei.fabric)
     modCompileOnly(libs.emi.fabric)
     modCompileOnly(variantOf(libs.emi.fabric) { classifier("api") })
 
     //Dev only
     /*
-    modRuntimeOnly("maven.modrinth:auth-me:3.1.0")
-    modRuntimeOnly("maven.modrinth:cloth-config:6.5.102")
-    modRuntimeOnly("curse.maven:hugestructureblocks-474114:3647042")
-    modRuntimeOnly("curse.maven:worldedit-225608:3697298")
-    modRuntimeOnly("curse.maven:cyanide-543444:3811794")
-    modRuntimeOnly("maven.modrinth:smoothboot-fabric:1.18.2-1.7.0")
-    modRuntimeOnly("curse.maven:commandstructures-565119:3733097")
-    modRuntimeOnly("maven.modrinth:betterf3:qUyRV6XT")
-    modRuntimeOnly("maven.modrinth:lazydfu:0.1.2")
-    //modRuntimeOnly("maven.modrinth:sodium:mc1.18.2-0.4.1")
-    //modRuntimeOnly("maven.modrinth:indium:1.0.7+mc1.18.2")
+    modLocalRuntime("maven.modrinth:auth-me:3.1.0")
+    modLocalRuntime("maven.modrinth:cloth-config:6.5.102")
+    modLocalRuntime("curse.maven:hugestructureblocks-474114:3647042")
+    modLocalRuntime("curse.maven:worldedit-225608:3697298")
+    modLocalRuntime("curse.maven:cyanide-543444:3811794")
+    modLocalRuntime("maven.modrinth:smoothboot-fabric:1.18.2-1.7.0")
+    modLocalRuntime("curse.maven:commandstructures-565119:3733097")
+    modLocalRuntime("maven.modrinth:betterf3:qUyRV6XT")
+    modLocalRuntime("maven.modrinth:lazydfu:0.1.2")
+    //modLocalRuntime("maven.modrinth:sodium:mc1.18.2-0.4.1")
+    //modLocalRuntime("maven.modrinth:indium:1.0.7+mc1.18.2")
     //runtimeOnly("org.joml:joml:1.10.4")
-    modRuntimeOnly("maven.modrinth:modmenu:3.2.5")
-    modRuntimeOnly("curse.maven:camerautils-510234:3667404")
-    //modRuntimeOnly("curse.maven:replay-775651:4262559")
-    //modRuntimeOnly("maven.modrinth:6pku8gW1:zbBHXeFQ")//Energized Power
-    modRuntimeOnly("curse.maven:debugutils-783010:5337485")
-    //modRuntimeOnly("com.github.darkpred.extended_structure_blocks:extended-structure-blocks-fabric:${minecraftVersion}-0.4.0")
+    modLocalRuntime("maven.modrinth:modmenu:3.2.5")
+    modLocalRuntime("curse.maven:camerautils-510234:3667404")
+    //modLocalRuntime("curse.maven:replay-775651:4262559")
+    //modLocalRuntime("maven.modrinth:6pku8gW1:zbBHXeFQ")//Energized Power
+    modLocalRuntime("curse.maven:debugutils-783010:5337485")
+    //modLocalRuntime("com.github.darkpred.extended_structure_blocks:extended-structure-blocks-fabric:${minecraftVersion}-0.4.0")
     */
     common(project(path = ":common", configuration = "namedElements")) { isTransitive = false }
     shadowCommon(project(path = ":common", configuration = "transformProductionFabric")) { isTransitive = false }
