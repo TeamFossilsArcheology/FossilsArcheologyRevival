@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "fossil:amber_chunk"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "fossil:amber_block"
+  }
+}

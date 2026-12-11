@@ -112,8 +112,6 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.util.GeckoLibUtil;
 
-import java.time.LocalDate;
-import java.time.Month;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.*;
@@ -1236,8 +1234,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
             setTarget(null);
             return;
         }
-        LocalDate today = LocalDate.now(ZoneId.systemDefault());
-        if (random.nextInt(100) == 0 || Month.APRIL.equals(today.getMonth()) && today.getDayOfMonth() == 1) {
+        if (random.nextInt(100) == 0 || Util.isAprilFools()) {
             playSound(ModSounds.MUSIC_MATING.get(), 1, 1);
         }
         if (!level.isClientSide) {
@@ -1963,7 +1960,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     protected void registerGenericListeners(AnimationController<? extends IAnimatable> idle) {
-        registerGenericListeners(idle, effect -> {}, sound -> {});
+        registerGenericListeners(idle, effect -> {
+        }, sound -> {
+        });
     }
 
     protected void registerEatController(AnimationData data) {

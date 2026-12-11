@@ -2,8 +2,8 @@ package com.github.teamfossilsarcheology.fossil.entity;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.util.Version;
+import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -111,6 +111,6 @@ public abstract class ToyBase extends Entity {
 
     @Override
     public @NotNull Packet<?> getAddEntityPacket() {
-        return new ClientboundAddEntityPacket(this);
+        return NetworkManager.createAddEntityPacket(this);
     }
 }

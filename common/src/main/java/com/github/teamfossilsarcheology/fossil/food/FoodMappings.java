@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.food;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Registry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,8 +22,9 @@ public abstract class FoodMappings {
 
     public static int getFoodAmount(Item item, FoodType diet) {
         Block block = Block.byItem(item);
-        if (block != Blocks.AIR && FoodMappingsManager.INSTANCE.getBlockValues(diet).containsKey(block)) {
-            return FoodMappingsManager.INSTANCE.getBlockValues(diet).get(block);
+        Object2IntMap<Block> blocks = FoodMappingsManager.INSTANCE.getBlockValues(diet);
+        if (block != Blocks.AIR && blocks.containsKey(block)) {
+            return blocks.getInt(block);
         }
         return FoodMappingsManager.INSTANCE.getItemValues(diet).getOrDefault(item.asItem(), 0);
     }
@@ -30,8 +32,9 @@ public abstract class FoodMappings {
     public static int getFoodAmount(Block block, Diet diet) {
         Set<FoodType> valid = diet.flags();
         for (FoodType type : valid) {
-            if (FoodMappingsManager.INSTANCE.getBlockValues(type).containsKey(block)) {
-                return FoodMappingsManager.INSTANCE.getBlockValues(type).get(block);
+            Object2IntMap<Block> blocks = FoodMappingsManager.INSTANCE.getBlockValues(type);
+            if (blocks.containsKey(block)) {
+                return blocks.getInt(block);
             }
         }
         return 0;
@@ -40,8 +43,9 @@ public abstract class FoodMappings {
     public static int getFoodAmount(Item itemLike, Diet diet) {
         Set<FoodType> valid = diet.flags();
         for (FoodType type : valid) {
-            if (FoodMappingsManager.INSTANCE.getItemValues(type).containsKey(itemLike.asItem())) {
-                return FoodMappingsManager.INSTANCE.getItemValues(type).get(itemLike.asItem());
+            Object2IntMap<Item> items = FoodMappingsManager.INSTANCE.getItemValues(type);
+            if (items.containsKey(itemLike.asItem())) {
+                return items.getInt(itemLike.asItem());
             }
         }
         return 0;
@@ -61,8 +65,9 @@ public abstract class FoodMappings {
         Set<FoodType> valid = diet.flags();
         if (FoodMappingsManager.INSTANCE.hasEntityEntry(entityType)) {
             for (FoodType type1 : valid) {
-                if (FoodMappingsManager.INSTANCE.getEntityValues(type1).containsKey(entityType)) {
-                    int mappingPoints = FoodMappingsManager.INSTANCE.getEntityValues(type1).get(entityType);
+                Object2IntMap<EntityType<?>> entityValues = FoodMappingsManager.INSTANCE.getEntityValues(type1);
+                if (entityValues.containsKey(entityType)) {
+                    int mappingPoints = entityValues.getInt(entityType);
                     if (mappingPoints > 0) {
                         //Scale points based on difference between current dimensions and base dimensions
                         float scale = entity.getBbWidth() / entityType.getDimensions().width * entity.getBbHeight() / entityType.getDimensions().height;
@@ -88,51 +93,95 @@ public abstract class FoodMappings {
         return entity.canBreatheUnderwater() || entity instanceof WaterAnimal || entity instanceof Mob mob && mob.getNavigation() instanceof WaterBoundPathNavigation;
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addEntity(FoodType, EntityType, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addMeat(EntityType<?> entity, int food) {
         FoodMappingsManager.INSTANCE.addEntity(FoodType.MEAT, entity, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addMeat(ItemLike itemLike) {
-        int food = itemLike.asItem().getFoodProperties() != null ? itemLike.asItem().getFoodProperties().getNutrition() * 7 : 20;
-        addMeat(itemLike, food);
+        Item item = itemLike.asItem();
+        addMeat(itemLike, item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.MEAT.multiplier() : FoodType.MEAT.fallback());
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addMeat(ItemLike itemLike, int food) {
-        FoodMappingsManager.INSTANCE.addItem(FoodType.MEAT, itemLike.asItem(), food);
+        FoodMappingsManager.INSTANCE.addItem(FoodType.MEAT, itemLike, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addEntity(FoodType, EntityType, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addFish(EntityType<?> entity, int food) {
         FoodMappingsManager.INSTANCE.addEntity(FoodType.FISH, entity, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addFish(Item item) {
-        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * 7 : 10;
+        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.FISH.multiplier() : FoodType.FISH.fallback();
         addFish(item, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addFish(Item item, int food) {
-        FoodMappingsManager.INSTANCE.addItem(FoodType.FISH, item, food);
+        FoodMappingsManager.INSTANCE.addItem(FoodType.FISH, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addEgg(Item item) {
-        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * 7 : 15;
+        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.EGG.multiplier() : FoodType.EGG.fallback();
         addEgg(item, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addEgg(Item item, int food) {
-        FoodMappingsManager.INSTANCE.addItem(FoodType.EGG, item, food);
+        FoodMappingsManager.INSTANCE.addItem(FoodType.EGG, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addBlock(FoodType, Block, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addPlant(Block block, int food) {
-        FoodMappingsManager.INSTANCE.addItem(FoodType.PLANT, block.asItem(), food);
+        FoodMappingsManager.INSTANCE.addBlock(FoodType.PLANT, block, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addPlant(Item item) {
-        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * 5 : 17;
+        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.PLANT.multiplier() : FoodType.PLANT.fallback();
         addPlant(item, food);
     }
 
+    /**
+     * @deprecated use {@link FoodMappingsManager#addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public static void addPlant(Item item, int food) {
-        FoodMappingsManager.INSTANCE.addItem(FoodType.PLANT, item, food);
+        FoodMappingsManager.INSTANCE.addItem(FoodType.PLANT, (ItemLike) item, food);
     }
 }
