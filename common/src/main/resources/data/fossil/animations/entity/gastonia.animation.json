@@ -19,7 +19,7 @@
     },
     "animation.gastonia.run": {
       "loop": true,
-      "animation_length": 1.5
+      "animation_length": 0.8333
     },
     "animation.gastonia.sit": {
       "loop": true,
@@ -34,7 +34,7 @@
     },
     "animation.gastonia.walk": {
       "loop": true,
-      "animation_length": 2.5
+      "animation_length": 2
     }
   }
 }

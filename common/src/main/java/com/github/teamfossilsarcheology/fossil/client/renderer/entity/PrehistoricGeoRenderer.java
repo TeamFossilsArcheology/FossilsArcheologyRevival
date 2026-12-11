@@ -93,7 +93,7 @@ public class PrehistoricGeoRenderer<T extends Prehistoric> extends GeoEntityRend
         } else if (animatable.hasCustomName()) {
             String name = ChatFormatting.stripFormatting(animatable.getName().getString());
 
-            if (name != null && (name.equals("Dinnerbone") || name.equalsIgnoreCase("Grumm"))) {
+            if ("Dinnerbone".equals(name) || "Grumm".equalsIgnoreCase(name)) {
                 poseStack.translate(0, animatable.getBbHeight() + 0.1f, 0);
                 poseStack.mulPose(Axis.ZP.rotationDegrees(180f));
             }

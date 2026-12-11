@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "INI",
+    "   ",
+    "INI"
+  ],
+  "result": {
+    "count": 12,
+    "item": "fossil:large_chain_fence"
+  },
+  "show_notification": true
+}

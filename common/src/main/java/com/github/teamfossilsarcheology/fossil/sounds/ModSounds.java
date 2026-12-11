@@ -94,6 +94,8 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> GALLIMIMUS_AMBIENT = registerSound("gallimimus_ambient");
     public static final RegistrySupplier<SoundEvent> GALLIMIMUS_HURT = registerSound("gallimimus_hurt");
     public static final RegistrySupplier<SoundEvent> GALLIMIMUS_DEATH = registerSound("gallimimus_death");
+    public static final RegistrySupplier<SoundEvent> GALLIMIMUS_APRIL_FOOLS_AMBIENT = registerSound("gallimimus_aprilfools_ambient");
+    public static final RegistrySupplier<SoundEvent> GALLIMIMUS_APRIL_FOOLS_DEATH = registerSound("gallimimus_aprilfools_death");
     public static final RegistrySupplier<SoundEvent> GASTONIA_AMBIENT = registerSound("gastonia_ambient");
     public static final RegistrySupplier<SoundEvent> GASTONIA_HURT = registerSound("gastonia_hurt");
     public static final RegistrySupplier<SoundEvent> GASTONIA_DEATH = registerSound("gastonia_death");

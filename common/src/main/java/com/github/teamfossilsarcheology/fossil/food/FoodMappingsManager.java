@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.network.S2CSyncFoodMappingsMessag
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.*;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.Holder;
@@ -48,21 +49,21 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
     public static final String ENTITY = "entity";
     public static final String TAG = "tag";
     public static final String VALUE = "value";
-    private Map<FoodType, Map<TagKey<Block>, Integer>> blockTags = ImmutableMap.of();
-    private Map<FoodType, Map<TagKey<Item>, Integer>> itemTags = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<TagKey<Block>>> blockTags = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<TagKey<Item>>> itemTags = ImmutableMap.of();
     private Map<FoodType, Set<TagKey<EntityType<?>>>> entityTags = ImmutableMap.of();
 
     //Maps with tag entries
-    private Map<FoodType, Map<Block, Integer>> blockValues = ImmutableMap.of();
-    private Map<FoodType, Map<Item, Integer>> itemValues = ImmutableMap.of();
-    private Map<FoodType, Map<EntityType<?>, Integer>> entityValues = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<Block>> blockValues = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<Item>> itemValues = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<EntityType<?>>> entityValues = ImmutableMap.of();
     private Map<Diet, TreeSet<ItemLike>> items;
     private Set<EntityType<?>> entities = ImmutableSet.of();
 
     //Maps without tag entries
-    private Map<FoodType, Map<Block, Integer>> rawBlockValues = ImmutableMap.of();
-    private Map<FoodType, Map<Item, Integer>> rawItemValues = ImmutableMap.of();
-    private Map<FoodType, Map<EntityType<?>, Integer>> rawEntityValues = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<Block>> rawBlockValues = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<Item>> rawItemValues = ImmutableMap.of();
+    private Map<FoodType, Object2IntMap<EntityType<?>>> rawEntityValues = ImmutableMap.of();
     private Set<EntityType<?>> rawEntities = ImmutableSet.of();
 
     private final List<Consumer<FoodMappingsManager>> listeners = new ArrayList<>();
@@ -75,20 +76,20 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
 
     @Override
     protected @NotNull MapPair prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
-        ImmutableMap.Builder<FoodType, Map<TagKey<Block>, Integer>> blockTagsBuilder = new ImmutableMap.Builder<>();
-        ImmutableMap.Builder<FoodType, Map<TagKey<Item>, Integer>> itemTagsBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<TagKey<Block>>> blockTagsBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<TagKey<Item>>> itemTagsBuilder = new ImmutableMap.Builder<>();
         ImmutableMap.Builder<FoodType, Set<TagKey<EntityType<?>>>> entityTagsBuilder = new ImmutableMap.Builder<>();
-        ImmutableMap.Builder<FoodType, Map<Block, Integer>> blockBuilder = new ImmutableMap.Builder<>();
-        ImmutableMap.Builder<FoodType, Map<Item, Integer>> itemBuilder = new ImmutableMap.Builder<>();
-        ImmutableMap.Builder<FoodType, Map<EntityType<?>, Integer>> entityBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<Block>> blockBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<Item>> itemBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<EntityType<?>>> entityBuilder = new ImmutableMap.Builder<>();
         ImmutableSet.Builder<EntityType<?>> setBuilder = new ImmutableSet.Builder<>();
         for (FoodType type : FoodType.values()) {
-            Map<TagKey<Block>, Integer> innerBlockTags = new Object2IntOpenHashMap<>();
-            Map<TagKey<Item>, Integer> innerItemTags = new Object2IntOpenHashMap<>();
+            Object2IntMap<TagKey<Block>> innerBlockTags = new Object2IntOpenHashMap<>();
+            Object2IntMap<TagKey<Item>> innerItemTags = new Object2IntOpenHashMap<>();
             Set<TagKey<EntityType<?>>> innerEntityTags = new ObjectOpenHashSet<>();
-            Map<Block, Integer> innerBlockBuilder = new Object2IntOpenHashMap<>();
-            Map<Item, Integer> innerItemBuilder = new Object2IntOpenHashMap<>();
-            Map<EntityType<?>, Integer> innerEntityBuilder = new Object2IntOpenHashMap<>();
+            Object2IntMap<Block> innerBlockBuilder = new Object2IntOpenHashMap<>();
+            Object2IntMap<Item> innerItemBuilder = new Object2IntOpenHashMap<>();
+            Object2IntMap<EntityType<?>> innerEntityBuilder = new Object2IntOpenHashMap<>();
 
             for (Map.Entry<ResourceLocation, Resource> fileEntry : listResources(resourceManager, type.name().toLowerCase() + ".json").entrySet()) {
                 try (InputStream inputStream = fileEntry.getValue().open(); BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
@@ -115,7 +116,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         return new MapPair(blockBuilder.build(), itemBuilder.build(), entityBuilder.build(), setBuilder.build(), blockTagsBuilder.build(), itemTagsBuilder.build(), entityTagsBuilder.build());
     }
 
-    private void loadBlocks(JsonObject root, Map<Block, Integer> innerBuilder, Map<TagKey<Block>, Integer> tags, FoodType type) {
+    private void loadBlocks(JsonObject root, Object2IntMap<Block> innerBuilder, Object2IntMap<TagKey<Block>> tags, FoodType type) {
         if (root.has(BLOCKS)) {
             JsonArray entries = root.get(BLOCKS).getAsJsonArray();
             for (JsonElement entry : entries) {
@@ -139,7 +140,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         }
     }
 
-    private void loadItems(JsonObject root, Map<Item, Integer> innerBuilder, Map<TagKey<Item>, Integer> tags, FoodType type) {
+    private void loadItems(JsonObject root, Object2IntMap<Item> innerBuilder, Object2IntMap<TagKey<Item>> tags, FoodType type) {
         if (root.has(ITEMS)) {
             JsonArray entries = root.get(ITEMS).getAsJsonArray();
             for (JsonElement entry : entries) {
@@ -165,7 +166,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         }
     }
 
-    private void loadEntities(JsonObject root, Map<EntityType<?>, Integer> innerBuilder, Set<TagKey<EntityType<?>>> tags, ImmutableSet.Builder<EntityType<?>> setBuilder) {
+    private void loadEntities(JsonObject root, Object2IntMap<EntityType<?>> innerBuilder, Set<TagKey<EntityType<?>>> tags, ImmutableSet.Builder<EntityType<?>> setBuilder) {
         if (root.has(ENTITIES)) {
             JsonArray entries = root.get(ENTITIES).getAsJsonArray();
             for (JsonElement entry : entries) {
@@ -192,7 +193,7 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         blockValues = mapPair.blocks;
         itemValues = mapPair.items;
         entityValues = mapPair.entities;
-        entities = mapPair.allEntities;
+        entities = new ObjectOpenHashSet<>(mapPair.allEntities);
         rawBlockValues = blockValues;
         rawItemValues = itemValues;
         rawEntityValues = entityValues;
@@ -202,12 +203,12 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         entityTags = mapPair.entityTags;
         tagsLoaded = false;
         FossilMod.LOGGER.info("Loaded food values: (blocks: {}) (items: {}) (entities: {}, {}) (Tags: {}, {}, {})",
-                blockValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
-                itemValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
-                entityValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
+                blockValues.values().stream().mapToInt(Map::size).sum(),
+                itemValues.values().stream().mapToInt(Map::size).sum(),
+                entityValues.values().stream().mapToInt(Map::size).sum(),
                 entities.size(),
-                blockTags.values().stream().mapToInt(m -> m.keySet().size()).sum(),
-                itemTags.values().stream().mapToInt(m -> m.keySet().size()).sum(),
+                blockTags.values().stream().mapToInt(Map::size).sum(),
+                itemTags.values().stream().mapToInt(Map::size).sum(),
                 entityTags.values().stream().mapToInt(Collection::size).sum());
         listeners.forEach(listener -> listener.accept(this));
         generateCache();
@@ -217,12 +218,12 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         listeners.add(listener);
     }
 
-    public void replaceValues(Map<FoodType, Map<Block, Integer>> blockValues, Map<FoodType, Map<Item, Integer>> itemValues,
-                              Map<FoodType, Map<EntityType<?>, Integer>> entityValues, Set<EntityType<?>> entities) {
+    public void replaceValues(Map<FoodType, Object2IntMap<Block>> blockValues, Map<FoodType, Object2IntMap<Item>> itemValues,
+                              Map<FoodType, Object2IntMap<EntityType<?>>> entityValues, Set<EntityType<?>> entities) {
         FossilMod.LOGGER.info("Replacing client food values: (blocks: {}) (items: {}) (entities: {}, {})",
-                blockValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
-                itemValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
-                entityValues.values().stream().mapToInt(m -> m.keySet().size()).sum(),
+                blockValues.values().stream().mapToInt(Map::size).sum(),
+                itemValues.values().stream().mapToInt(Map::size).sum(),
+                entityValues.values().stream().mapToInt(Map::size).sum(),
                 entities.size());
         this.blockValues = blockValues;
         this.itemValues = itemValues;
@@ -251,17 +252,17 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
                 .collect(Collectors.toCollection(set))));
     }
 
-    public Map<Block, Integer> getBlockValues(FoodType type) {
+    public Object2IntMap<Block> getBlockValues(FoodType type) {
         ensureTagsLoaded();
         return blockValues.get(type);
     }
 
-    public Map<Item, Integer> getItemValues(FoodType type) {
+    public Object2IntMap<Item> getItemValues(FoodType type) {
         ensureTagsLoaded();
         return itemValues.get(type);
     }
 
-    public Map<EntityType<?>, Integer> getEntityValues(FoodType type) {
+    public Object2IntMap<EntityType<?>> getEntityValues(FoodType type) {
         ensureTagsLoaded();
         return entityValues.get(type);
     }
@@ -275,12 +276,34 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         blockValues.get(type).put(block, value);
     }
 
+    public void addItem(FoodType type, ItemLike itemLike, int value) {
+        itemValues.get(type).put(itemLike.asItem(), value);
+    }
+
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addItem(FoodType type, Item item, int value) {
         itemValues.get(type).put(item, value);
     }
 
     public void addEntity(FoodType type, EntityType<?> entityType, int value) {
         entityValues.get(type).put(entityType, value);
+        entities.add(entityType);
+    }
+
+    public void addItem(FoodType type, ItemLike itemLike) {
+        Item item = itemLike.asItem();
+        addItem(type, itemLike, item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * type.multiplier() : type.fallback());
+    }
+
+    /**
+     * Use {@link #addBlock(FoodType, Block, int)} if the item of the given block does not have food properties
+     */
+    public void addBlock(FoodType type, Block block) {
+        Item item = block.asItem();
+        addBlock(type, block, item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * type.multiplier() : type.fallback());
     }
 
     public Map<Diet, TreeSet<ItemLike>> getItemCache() {
@@ -291,52 +314,96 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         return items;
     }
 
+    /**
+     * @deprecated use {@link #addEntity(FoodType, EntityType, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addMeat(EntityType<?> entity, int food) {
         addEntity(FoodType.MEAT, entity, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addMeat(ItemLike itemLike) {
-        int food = itemLike.asItem().getFoodProperties() != null ? itemLike.asItem().getFoodProperties().getNutrition() * 7 : 20;
-        addMeat(itemLike, food);
+        addItem(FoodType.MEAT, itemLike);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addMeat(ItemLike itemLike, int food) {
-        addItem(FoodType.MEAT, itemLike.asItem(), food);
+        addItem(FoodType.MEAT, itemLike, food);
     }
 
+
+    /**
+     * @deprecated use {@link #addEntity(FoodType, EntityType, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addFish(EntityType<?> entity, int food) {
         addEntity(FoodType.FISH, entity, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addFish(Item item) {
-        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * 7 : 10;
-        addFish(item, food);
+        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.FISH.multiplier() : FoodType.FISH.fallback();
+        addItem(FoodType.FISH, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addFish(Item item, int food) {
-        addItem(FoodType.FISH, item, food);
+        addItem(FoodType.FISH, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addEgg(Item item) {
-        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * 7 : 10;
-        addEgg(item, food);
+        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.EGG.multiplier() : FoodType.EGG.fallback();
+        addItem(FoodType.EGG, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addEgg(Item item, int food) {
-        addItem(FoodType.EGG, item, food);
+        addItem(FoodType.EGG, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link #addBlock(FoodType, Block, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addPlant(Block block, int food) {
         addBlock(FoodType.PLANT, block, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addPlant(Item item) {
-        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * 5 : 17;
-        addPlant(item, food);
+        int food = item.getFoodProperties() != null ? item.getFoodProperties().getNutrition() * FoodType.PLANT.multiplier() : FoodType.PLANT.fallback();
+        addItem(FoodType.PLANT, (ItemLike) item, food);
     }
 
+    /**
+     * @deprecated use {@link #addItem(FoodType, ItemLike, int)}
+     */
+    @Deprecated(forRemoval = true, since = "10.0.0.0")
     public void addPlant(Item item, int food) {
-        addItem(FoodType.PLANT, item, food);
+        addItem(FoodType.PLANT, (ItemLike) item, food);
     }
 
     private void ensureTagsLoaded() {
@@ -350,34 +417,34 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
      */
     private void loadTags() {
         tagsLoaded = true;
-        ImmutableMap.Builder<FoodType, Map<Block, Integer>> blockBuilder = new ImmutableMap.Builder<>();
-        ImmutableMap.Builder<FoodType, Map<Item, Integer>> itemBuilder = new ImmutableMap.Builder<>();
-        ImmutableMap.Builder<FoodType, Map<EntityType<?>, Integer>> entityBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<Block>> blockBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<Item>> itemBuilder = new ImmutableMap.Builder<>();
+        ImmutableMap.Builder<FoodType, Object2IntMap<EntityType<?>>> entityBuilder = new ImmutableMap.Builder<>();
         ImmutableSet.Builder<EntityType<?>> setBuilder = new ImmutableSet.Builder<>();
         setBuilder.addAll(rawEntities);
         for (FoodType type : FoodType.values()) {
-            Map<Block, Integer> innerBlockBuilder = new Object2IntOpenHashMap<>();
-            Map<Item, Integer> innerItemBuilder = new Object2IntOpenHashMap<>();
-            Map<EntityType<?>, Integer> innerEntityBuilder = new Object2IntOpenHashMap<>();
+            Object2IntMap<Block> innerBlockBuilder = new Object2IntOpenHashMap<>();
+            Object2IntMap<Item> innerItemBuilder = new Object2IntOpenHashMap<>();
+            Object2IntMap<EntityType<?>> innerEntityBuilder = new Object2IntOpenHashMap<>();
             innerBlockBuilder.putAll(rawBlockValues.get(type));
             innerItemBuilder.putAll(rawItemValues.get(type));
             innerEntityBuilder.putAll(rawEntityValues.get(type));
-            for (Map.Entry<TagKey<Block>, Integer> entry : blockTags.get(type).entrySet()) {
+            for (Object2IntMap.Entry<TagKey<Block>> entry : blockTags.get(type).object2IntEntrySet()) {
                 for (Holder<Block> itemHolder : BuiltInRegistries.BLOCK.getTagOrEmpty(entry.getKey())) {
                     Block block = itemHolder.value();
-                    if (entry.getValue() != -1) {
-                        innerBlockBuilder.putIfAbsent(block, entry.getValue());
+                    if (entry.getIntValue() != -1) {
+                        innerBlockBuilder.putIfAbsent(block, entry.getIntValue());
                     } else {
                         innerBlockBuilder.putIfAbsent(block, type.fallback());
                     }
                 }
             }
-            for (Map.Entry<TagKey<Item>, Integer> entry : itemTags.get(type).entrySet()) {
+            for (Object2IntMap.Entry<TagKey<Item>> entry : itemTags.get(type).object2IntEntrySet()) {
                 for (Holder<Item> itemHolder : BuiltInRegistries.ITEM.getTagOrEmpty(entry.getKey())) {
                     Item item = itemHolder.value();
                     int value;
-                    if (entry.getValue() != -1) {
-                        value = entry.getValue();
+                    if (entry.getIntValue() != -1) {
+                        value = entry.getIntValue();
                     } else if (item.getFoodProperties() != null) {
                         value = item.getFoodProperties().getNutrition() * type.multiplier();
                     } else {
@@ -401,19 +468,19 @@ public class FoodMappingsManager extends ResourceLoader<FoodMappingsManager.MapP
         blockValues = blockBuilder.build();
         itemValues = itemBuilder.build();
         entityValues = entityBuilder.build();
-        entities = setBuilder.build();
+        entities = new ObjectOpenHashSet<>(setBuilder.build());
         generateCache();
     }
 
     public S2CSyncFoodMappingsMessage message() {
-        loadTags();
+        ensureTagsLoaded();
         return new S2CSyncFoodMappingsMessage(blockValues, itemValues, entityValues, entities);
     }
 
-    protected record MapPair(Map<FoodType, Map<Block, Integer>> blocks, Map<FoodType, Map<Item, Integer>> items,
-                             Map<FoodType, Map<EntityType<?>, Integer>> entities,
-                             Set<EntityType<?>> allEntities, Map<FoodType, Map<TagKey<Block>, Integer>> blockTags,
-                             Map<FoodType, Map<TagKey<Item>, Integer>> itemTags,
+    protected record MapPair(Map<FoodType, Object2IntMap<Block>> blocks, Map<FoodType, Object2IntMap<Item>> items,
+                             Map<FoodType, Object2IntMap<EntityType<?>>> entities,
+                             Set<EntityType<?>> allEntities, Map<FoodType, Object2IntMap<TagKey<Block>>> blockTags,
+                             Map<FoodType, Object2IntMap<TagKey<Item>>> itemTags,
                              Map<FoodType, Set<TagKey<EntityType<?>>>> entityTags) {
 
     }

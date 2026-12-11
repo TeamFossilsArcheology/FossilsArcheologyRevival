@@ -600,6 +600,21 @@
     ],
     "subtitle": "subtitle.fossil.gallimimus_death"
   },
+  "gallimimus_aprilfools_ambient": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/gallimimus_aprilfools_ambient1",
+      "fossil:prehistoric/gallimimus_aprilfools_ambient2"
+    ],
+    "subtitle": "subtitle.fossil.gallimimus_ambient"
+  },
+  "gallimimus_aprilfools_death": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/gallimimus_aprilfools_death"
+    ],
+    "subtitle": "subtitle.fossil.gallimimus_death"
+  },
   "gastonia_ambient": {
     "category": "neutral",
     "sounds": [

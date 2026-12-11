@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlocking;
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -76,6 +77,9 @@ public class Gallimimus extends PrehistoricFlocking {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
+        if (Util.isAprilFools()) {
+            return ModSounds.GALLIMIMUS_APRIL_FOOLS_AMBIENT.get();
+        }
         return ModSounds.GALLIMIMUS_AMBIENT.get();
     }
 
@@ -88,6 +92,9 @@ public class Gallimimus extends PrehistoricFlocking {
     @Nullable
     @Override
     protected SoundEvent getDeathSound() {
+        if (Util.isAprilFools()) {
+            return ModSounds.GALLIMIMUS_APRIL_FOOLS_DEATH.get();
+        }
         return ModSounds.GALLIMIMUS_DEATH.get();
     }
 }
