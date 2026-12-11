@@ -99,7 +99,7 @@ dependencies {
     modCompileOnly(libs.jade.fabric)
     modLocalRuntime(libs.jade.fabric)
     modCompileOnly(libs.rei.fabric)
-    modLocalRuntime(libs.rei.fabric)
+    modLocalRuntime(libs.rei.fabric) { exclude(group = "net.fabricmc", module = "fabric-loader") }
     modCompileOnly(libs.jei.fabric.api)
     //modLocalRuntime(libs.jei.fabric)
     modCompileOnly(libs.emi.fabric)

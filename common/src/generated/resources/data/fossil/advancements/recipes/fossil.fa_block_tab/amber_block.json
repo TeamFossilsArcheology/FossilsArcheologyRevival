@@ -2,17 +2,17 @@
   "parent": "minecraft:recipes/root",
   "rewards": {
     "recipes": [
-      "minecraft:amber_chunk"
+      "fossil:amber_block"
     ]
   },
   "criteria": {
-    "has_amber_block": {
+    "has_amber_chunk": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
             "items": [
-              "fossil:amber_block"
+              "fossil:amber_chunk"
             ]
           }
         ]
@@ -21,13 +21,13 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "minecraft:amber_chunk"
+        "recipe": "fossil:amber_block"
       }
     }
   },
   "requirements": [
     [
-      "has_amber_block",
+      "has_amber_chunk",
       "has_the_recipe"
     ]
   ]
