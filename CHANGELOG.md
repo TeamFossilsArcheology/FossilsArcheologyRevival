@@ -3,7 +3,7 @@
 - All bone items except for skull and unique bones will turn into regular Minecraft bones
 - All Sturgeon will transform into the White Sturgeon
 
-Both of these changes will not be reversible when downgrading
+**Both of these changes will not be reversible when downgrading**
 
 ## Added
 ### Mobs
@@ -28,6 +28,7 @@ Both of these changes will not be reversible when downgrading
   - Tyrannosaurus
 - Added new sounds for these mobs:
   - Allosaurus
+  - Parasaurolophus
   - Plesiosaurus
   - Sarcosuchus
   - Smilodon
@@ -158,7 +159,7 @@ Both of these changes will not be reversible when downgrading
 - Almost all texture and sound files have been optimized with [PackSquash](https://github.com/ComunidadAylas/PackSquash) and as a result the file size has been reduced from 29MB to 20MB
 
 ## Fixed
-- Berry items can now place their bush
+- Fixed berry items not placing their bush block when used
 - Fixed the loot tables for some plant blocks
 - Fixed GrowableFlowerBlock removing blocks above it when bonemealed
 - Fixed TallBerryBushBlock being dropped twice when destroyed
@@ -171,38 +172,39 @@ Both of these changes will not be reversible when downgrading
 - Fixed Chicken Essence being consumed even if the aging as disabled
 - Fixed a crash with the thrown bird egg
 - Fixed Frozen Meat never returning Rabbit in an Analyzer
-- Blocks without a BlockItem will no longer show up as air in the dinopedia
-- Wood logs now have the #logs_that_burn data tag
-- Plant blocks can now be added to the Composter
-- Comparators attached to a Feeder now return their output based on the percentage of food filled 
-- Worktable "cooking" duration now changes correctly on recipe change
-- Worktables now correctly save which fuel they're using
-- Tar slimes now actually spawn from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
-- Villagers in our tent structures no longer spawn with fixed trades and poi sites
-- Structures will no longer spawn in rivers
-- Fossil entities now properly sync their correct model and age on load
-- Mobs (including Meganeura) should no longer be able to glitch through walls (hopefully) (~~this is the third or fourth attempt~~)
-- Meganeura will no longer keep moving if their navigation fails
+- Fixed blocks without a BlockItem showing up as air in the Dinopedia
+- Fixed wood logs missing the #logs_that_burn data tag
+- Fixed plant blocks not being accepted by the Composter
+- Fixed Comparators attached to a Feeder not outputting correctly. They now return their output based on the percentage of food filled 
+- Fixed Worktable "cooking" duration not updating when the recipe changes
+- Fixed Worktables not saving which fuel they're using
+- Fixed Tar Slimes never really spawning from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
+- Fixed villagers in our tent structures spawning with fixed trades and poi sites
+- Fixed our structures spawning in rivers
+- Fixed fossil entities not syncing their model and age on load
+- Fixed mobs (including Meganeura) glitching through walls (hopefully) (~~this is the third or fourth attempt~~)
+- Fixed Meganeura continuing to move when their navigation fails
 - Fixed dinosaur eggs not spawning particles when hatching
 - Fixed aquatic eggs not working in water
-- Apex mobs now correctly adjust their bounding box when knocked out
-- Mobs can no longer sit at the bottom of the ocean
-- Mobs will no longer play their swimming animation while actually standing in water
-- Mobs no longer look at the ground while moving (thanks Collinvht)
-- Quagga can now drop more than one meat or bone item
-- Mobs spawned with their spawn egg now have full food
-- Mobs will no longer get stuck when hunting an unreachable target
-- Mobs will no longer get stuck on incorrect targets. This should hopefully fix the bug where tamed mobs would not help the player
-- Mobs will no longer get stuck running to and from a feeder
-- Mobs will no longer get stuck when trying to reach an unreachable mating partner
-- Flying mobs will no longer get stuck trying to reach a feeder when flying
-- Amphibian mobs will no longer get stuck trying to leave the water
-- Amphibian mobs will no longer get stuck in an upright rotation
+- Fixed Apex mobs not adjusting their bounding box when knocked out
+- Fixed mobs being able to sit at the bottom of the ocean
+- Fixed mobs playing their swimming animation while standing in water
+- Fixed amphibian mobs sometimes not playing their sit animation
+- Fixed mobs looking at the ground while moving (thanks Collinvht)
+- Fixed Quagga dropping at most one meat or bone item
+- Fixed mobs spawned from a spawn egg not having full food
+- Fixed mobs getting stuck when hunting an unreachable target
+- Fixed mobs getting stuck on incorrect targets. This should hopefully fix the bug where tamed mobs would not help the player
+- Fixed mobs getting stuck running to and from a Feeder
+- Fixed mobs getting stuck when trying to reach an unreachable mating partner
+- Fixed flying mobs getting stuck when trying to reach a Feeder
+- Fixed amphibian mobs getting stuck when trying to leave the water
+- Fixed amphibian mobs getting stuck in an upright rotation
 - Fixed navigation issues with the LeaveWater and EnterWater goals
 - Fixed mobs moving into south-east corners over time (This will not fix the vanilla bug of mobs climbing to higher places. See https://www.curseforge.com/minecraft/mc-mods/stupid-cow-stop-climbing instead)
 - Fixed mobs getting stuck on fences
 - Fixed small mobs falling into holes
-- The swimming height of mobs will now properly reset
+- Fixed the swimming height of mobs not resetting
 - Fixed Deinonychus and Velociraptor being able to attach themselves to the laser point
 - Fixed baby Gallimimus and Megaloceros not being scared when attacked
 - Fixed flocking mobs not following the player if they had a nearby leader
@@ -212,38 +214,41 @@ Both of these changes will not be reversible when downgrading
 - Fixed mobs being unable to follow a moving food item
 - Fixed food item entities not updating correctly after a mob ate from it
 - Fixed various issues in many goals
-- Mobs with cathermal sleep behaviour (day and night) will no longer only sleep once
-- Passive feeding mobs no longer eat 100 food/s
-- Config variants now no longer stay around after disabling the corresponding config option
-- Mobs can now have multiple variants of the same type
+- Fixed mobs with cathemeral sleep behaviour (day and night) only ever sleeping once
+- Fixed passive feeding mobs eating 100 food/s
+- Fixed config variants staying around after disabling the corresponding config option
+- Fixed mobs not being able to have multiple variants of the same type
 - Fixed Mammoths not displaying their variants
 - Fixed mob buckets not saving the mob variant
-- The player can no longer fall while dismounting from a large mob
-- Outdated player configs now properly update their outdated values
-- Configs now properly reset to the players values when leaving a server
+- Fixed the player falling when dismounting from a large mob
+- Fixed outdated player configs not updating their outdated values
+- Fixed configs not resetting to the player's values when leaving a server
 - Fixed a memory leak in creative tab filters that kept the world loaded
 - Fixed tiny aquatic mobs suffocating on mud (1.19.2+)
 
-## Internal/datapack/resourcepack
-- Sleeping textures have been cropped to the size of the head cube
-- Each mob is now expected to have only one cube in its `head` (or `eyes`) bone (otherwise don't use cropped sleeping textures)
+## Internal/API
 - Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and the other renames the sturgeon
-- Due to the removal of most bone items the lang keys for the skull bones have re-added for each mob (instead of just `"item.fossil.bone_skull": "%s Skull"`)
-- Variants can now set a different render type via the `renderType` field. Most entity render types are supported (See `VariantRenderTypes#TYPES`)
-- Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
 - Improved some of the debug screens
 - Fixed debug renderers not working
 - Debug actions on a server now require the user to be an operator even if the server allows them
+- Dependency management has been moved to Gradle catalog
+- Spawning a mob without nbt will no longer spawn a starving male baby
+- Added some GameEvent calls that were previously missing. Mostly EAT and ENTITY_PLACE
+- Some methods have been deprecated
+
+## Datapack/Resourcepack
+- Sleeping textures have been cropped to the size of the head cube
+  - Each mob is now expected to have only one cube in its `head` (or `eyes`) bone (otherwise don't use cropped sleeping textures)
+- Due to the removal of most bone items the lang keys for the skull bones have re-added for each mob (instead of just `"item.fossil.bone_skull": "%s Skull"`)
+- Variants can now set a different render type via the `renderType` field. Most entity render types are supported (See `VariantRenderTypes#TYPES`)
+- Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
 - Any gear with the `#fossil:extra_enchant_levels` tag will now have its maximum enchantment level increase by one
 - Most item and block textures have been moved into new folders
 - Inside the entity_info file of a mob the `canBeRidden` field has been moved to a `riding` block. 
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
-- Dependency management has been to Gradle catalog 
 - Culture Vat and Worktable fuels are now data driven with the new `fossil:culture_vat_fuel` and `fossil:worktable_fuel` recipe types (`fuel` ingredient and `duration` in ticks)
 - The remaining analyzer recipes are now data driven (bones, eggs, meat)
-- Spawning a mob without nbt will no longer spawn a starving male baby
-- Added some GameEvent calls that were previously missing. Mostly EAT and ENTITY_PLACE
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored
@@ -252,5 +257,6 @@ Both of these changes will not be reversible when downgrading
   - Alex Mobs
   - Create
   - Prehistoric Fauna
+  - Untamed Wilds
 - Fixed other mods not being able to set dinos as babys using vanilla methods (For example Mob Control)
 - JEI/REI/EMI now show fuel and recipe duration for our recipes

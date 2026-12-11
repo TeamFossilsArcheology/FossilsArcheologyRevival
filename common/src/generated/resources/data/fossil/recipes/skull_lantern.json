@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:torch"
+    },
+    {
+      "item": "fossil:skull"
+    }
+  ],
+  "result": {
+    "item": "fossil:skull_lantern"
+  }
+}

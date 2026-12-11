@@ -52,11 +52,12 @@ dependencies {
     include libs.mixinextras.forge
 
     //Optional
-    modImplementation libs.jade.forge
+    modCompileOnly libs.jade.forge
+    modLocalRuntime libs.jade.forge
     modCompileOnly libs.rei.forge
-    modRuntimeOnly libs.rei.forge
+    modLocalRuntime libs.rei.forge
     modCompileOnly libs.jei.forge.api
-    //modRuntimeOnly libs.jei.forge
+    //modLocalRuntime libs.jei.forge
     modCompileOnly variantOf(libs.emi.forge) { classifier("api") }
     modCompileOnly libs.emi.forge
 

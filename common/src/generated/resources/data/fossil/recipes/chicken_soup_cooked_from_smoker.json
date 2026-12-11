@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "fossil:chicken_soup_raw"
+  },
+  "result": "fossil:chicken_soup_cooked"
+}

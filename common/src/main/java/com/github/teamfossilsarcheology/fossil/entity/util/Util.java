@@ -24,6 +24,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.time.Month;
+import java.time.MonthDay;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -35,6 +38,10 @@ public class Util {
     public static final int WANDER = 20;
     public static final int LOOK = 25;
     public static final float SWING_ANIM_THRESHOLD = 0.008f;
+
+    public static boolean isAprilFools() {
+        return MonthDay.now(ZoneId.systemDefault()).equals(MonthDay.of(Month.APRIL, 1));
+    }
 
     public static void spawnParticles(Level level, ParticleOptions particleOptions, int count, AABB aabb) {
         for (int i = 0; i < count; i++) {

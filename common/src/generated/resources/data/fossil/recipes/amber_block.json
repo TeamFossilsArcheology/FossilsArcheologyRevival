@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    },
+    {
+      "item": "fossil:amber_chunk"
+    }
+  ],
+  "result": {
+    "item": "fossil:amber_block"
+  }
+}
