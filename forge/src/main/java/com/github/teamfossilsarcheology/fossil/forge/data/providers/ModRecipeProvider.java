@@ -250,7 +250,8 @@ public class ModRecipeProvider extends RecipeProvider {
             stairBuilder(VOLCANIC_TILE_STAIRS.get(), Ingredient.of(VOLCANIC_TILES.get())).unlockedBy(getHasName(VOLCANIC_TILES.get()), has(VOLCANIC_TILES.get())).save(consumer);
             wall(consumer, VOLCANIC_TILE_WALL.get(), VOLCANIC_TILES.get());
 
-            nineBlockStorageRecipes(consumer, AMBER_BLOCK.get(), AMBER_CHUNK.get());
+            ShapelessRecipeBuilder.shapeless(AMBER_CHUNK.get(), 9).requires(AMBER_BLOCK.get()).unlockedBy(getHasName(AMBER_BLOCK.get()), has(AMBER_BLOCK.get())).save(consumer);
+            ShapedRecipeBuilder.shaped(AMBER_BLOCK.get()).define('#', AMBER_CHUNK.get()).pattern("###").pattern("###").pattern("###").unlockedBy(getHasName(AMBER_CHUNK.get()), has(AMBER_CHUNK.get())).save(consumer);
             ShapedRecipeBuilder.shaped(COMFY_BED.get()).group("bed").define('F', MAMMOTH_FUR.get()).define('P', ItemTags.PLANKS).pattern("FFF").pattern("PPP").unlockedBy(getHasName(MAMMOTH_FUR.get()), has(MAMMOTH_FUR.get())).save(consumer);
             ShapedRecipeBuilder.shaped(LARGE_CHAIN_FENCE.get(), 12).define('I', Items.IRON_INGOT).define('N', Items.IRON_NUGGET).pattern("INI").pattern("   ").pattern("INI").unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(consumer);
             ShapedRecipeBuilder.shaped(SMALL_CHAIN_FENCE.get(), 12).define('I', Items.IRON_INGOT).define('N', Items.IRON_NUGGET).pattern("INI").pattern("INI").unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(consumer);

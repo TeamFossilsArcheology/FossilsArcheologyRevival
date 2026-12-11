@@ -1,4 +1,6 @@
-// 1.19.2	2026-12-11T09:41:43.7433303	Recipes
+// 1.19.2	2026-12-11T14:18:41.6905617	Recipes
+cd7be6f278c3d93698201ec2616cf258c1c4598f data/fossil/advancements/recipes/fossil.fa_block_tab/amber_block.json
+d805e4d20ef9461bbf8d543a7a219d4b74b25d75 data/fossil/advancements/recipes/fossil.fa_block_tab/amber_chunk.json
 678b39195f6b730c7171f03ec91c99079964d1eb data/fossil/advancements/recipes/fossil.fa_block_tab/analyzer.json
 c473353ca8f641170e0a004a35a504c2ff4473c5 data/fossil/advancements/recipes/fossil.fa_block_tab/ancient_stone_bricks.json
 4fe9cf431ec9b75860bab8350528908c82080fdb data/fossil/advancements/recipes/fossil.fa_block_tab/ancient_stone_bricks_from_ancient_stone_stonecutting.json
@@ -518,6 +520,8 @@ ba9c94be61643692cf4147f07203d22d00991957 data/fossil/advancements/recipes/fossil
 a2b29f06b24292e5d0300985c072fc77390c4a27 data/fossil/advancements/recipes/misc/bone_meal_from_skull_bone.json
 149bcb532ab3f553d12c89d1f0f89619da37187b data/fossil/advancements/recipes/misc/bone_meal_from_unique_bone.json
 23c355650dca2cf3a27be76c9be066f50ee7e489 data/fossil/advancements/recipes/misc/skull_to_bonemeal.json
+79496eee37d3a56131a34511c39f25273164be65 data/fossil/recipes/amber_block.json
+d60df0bf3b70daa06108c4c54f4a4d82cb1f258a data/fossil/recipes/amber_chunk.json
 2e9c59ca5899fe47b893dc6a69f3993737cce130 data/fossil/recipes/analyzer.json
 da60c5677483fef340beeb8c4d9a30bdab9b5fd1 data/fossil/recipes/analyzer/amber_chunk_dominican.json
 f1f7783186b76a04b0363d65847ae019280341c1 data/fossil/recipes/analyzer/beef.json
@@ -1538,7 +1542,3 @@ e0ee53d689067e7dede5628b03274726c34cb6c3 data/fossil/recipes/worktable/vase_kyli
 7438ee2fd0bd4582b9d3a05b3e46d8d64214df7d data/fossil/recipes/worktable/wooden_javelin_with_relic_scrap.json
 575922c279bf7c4f4a00317765a7d7c7c7439e28 data/fossil/recipes/worktable_fuel/pottery_shard.json
 f87d3a6bbfb1032cd2f8bf0c9ec9bb65192144f7 data/fossil/recipes/worktable_fuel/relic_scrap.json
-f6ca9e8cda04a482c95f2cebbe50c0898123ba67 data/minecraft/advancements/recipes/fossil.fa_block_tab/amber_block.json
-300afe40bdf5c6f595df44ed7a0b254ffbe2a311 data/minecraft/advancements/recipes/fossil.fa_block_tab/amber_chunk.json
-a751e2f0c485445dcd3034f4e99d11d7b26b8f38 data/minecraft/recipes/amber_block.json
-705019705103df7a01f325476afbbc7f2a96664c data/minecraft/recipes/amber_chunk.json

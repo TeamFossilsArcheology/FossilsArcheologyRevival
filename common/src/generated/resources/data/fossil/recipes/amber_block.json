@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "#": {
-      "item": "fossil:amber_block"
+      "item": "fossil:amber_chunk"
     }
   },
   "pattern": [
@@ -11,6 +11,6 @@
     "###"
   ],
   "result": {
-    "item": "fossil:amber_chunk"
+    "item": "fossil:amber_block"
   }
 }
