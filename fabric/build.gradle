@@ -57,17 +57,18 @@ dependencies {
 
     //Optional
     modCompileOnly libs.jade.fabric
-    modRuntimeOnly libs.jade.fabric
-    modImplementation libs.rei.fabric
+    modLocalRuntime libs.jade.fabric
+    modCompileOnly libs.rei.fabric
+    modLocalRuntime(libs.rei.fabric) { exclude group: "net.fabricmc", module: "fabric-loader" }
     modCompileOnly libs.jei.fabric.api
-    //modRuntimeOnly libs.jei.fabric
+    //modLocalRuntime libs.jei.fabric
     modCompileOnly variantOf(libs.emi.fabric) { classifier("api") }
     modCompileOnly libs.emi.fabric
 
     modCompileOnly libs.carryon.fabric
 
     //Dev only
-
+   /*
    // modLocalRuntime("maven.modrinth:tectonic:3.0.13")
    // modLocalRuntime("maven.modrinth:lithostitched:1.4.11-fabric-1.20")
     modLocalRuntime "maven.modrinth:auth-me:7.0.2+1.20"
@@ -86,7 +87,7 @@ dependencies {
     //modLocalRuntime "maven.modrinth:energized-power:1.20.1-2.14.0-fabric" //Energized Power
     modLocalRuntime "maven.modrinth:debugutils:1.20.1-1.0.5"
     //modLocalRuntime "com.github.darkpred.extended_structure_blocks:extended-structure-blocks-fabric:${minecraftVersion}-0.4.0"
-
+    */
     common(project(path: ":common", configuration: "namedElements")) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }

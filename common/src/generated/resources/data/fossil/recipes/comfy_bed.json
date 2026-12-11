@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bed",
+  "key": {
+    "F": {
+      "item": "fossil:fur_mammoth"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "FFF",
+    "PPP"
+  ],
+  "result": {
+    "item": "fossil:comfy_bed"
+  },
+  "show_notification": true
+}

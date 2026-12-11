@@ -90,6 +90,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 }
             }
             fullOre(RecipeCategory.BUILDING_BLOCKS, DENSE_SAND.get(), REINFORCED_GLASS.get(), consumer, 3);
+            SimpleCookingRecipeBuilder.smelting(Ingredient.of(RAW_CHICKEN_SOUP.get()), RecipeCategory.FOOD, COOKED_CHICKEN_SOUP.get(), 1, 200)
+                    .unlockedBy(getHasName(RAW_CHICKEN_SOUP.get()), has(RAW_CHICKEN_SOUP.get())).save(consumer, FossilMod.location("chicken_soup_cooked_from_smelting"));
+            SimpleCookingRecipeBuilder.smoking(Ingredient.of(RAW_CHICKEN_SOUP.get()), RecipeCategory.FOOD, COOKED_CHICKEN_SOUP.get(), 1, 100)
+                    .unlockedBy(getHasName(RAW_CHICKEN_SOUP.get()), has(RAW_CHICKEN_SOUP.get())).save(consumer, FossilMod.location("chicken_soup_cooked_from_smoker"));
         }
         if (craftingRecipes) {
             ToyBallItem white = TOY_BALLS.get(DyeColor.WHITE).get();
@@ -234,6 +238,29 @@ public class ModRecipeProvider extends RecipeProvider {
             stonecutter(consumer, VOLCANIC_TILE_SLAB.get(), VOLCANIC_TILES.get(), 2);
             stonecutter(consumer, VOLCANIC_TILE_STAIRS.get(), VOLCANIC_TILES.get(), 1);
             stonecutter(RecipeCategory.DECORATIONS, consumer, VOLCANIC_TILE_WALL.get(), VOLCANIC_TILES.get(), 1);
+
+            polished(consumer, RecipeCategory.BUILDING_BLOCKS, ANCIENT_STONE_BRICKS.get(), ANCIENT_STONE.get());
+            slab(consumer, RecipeCategory.BUILDING_BLOCKS, ANCIENT_STONE_SLAB.get(), ANCIENT_STONE_BRICKS.get());
+            stairBuilder(ANCIENT_STONE_STAIRS.get(), Ingredient.of(ANCIENT_STONE_BRICKS.get())).unlockedBy(getHasName(ANCIENT_STONE_BRICKS.get()), has(ANCIENT_STONE_BRICKS.get())).save(consumer);
+            wall(consumer, RecipeCategory.DECORATIONS, ANCIENT_STONE_WALL.get(), ANCIENT_STONE_BRICKS.get());
+            polished(consumer, RecipeCategory.BUILDING_BLOCKS, VOLCANIC_BRICKS.get(), VOLCANIC_ROCK.get());
+            slab(consumer, RecipeCategory.BUILDING_BLOCKS, VOLCANIC_BRICK_SLAB.get(), VOLCANIC_BRICKS.get());
+            stairBuilder(VOLCANIC_BRICK_STAIRS.get(), Ingredient.of(VOLCANIC_BRICKS.get())).unlockedBy(getHasName(VOLCANIC_BRICKS.get()), has(VOLCANIC_BRICKS.get())).save(consumer);
+            wall(consumer, RecipeCategory.DECORATIONS, VOLCANIC_BRICK_WALL.get(), VOLCANIC_BRICKS.get());
+            polished(consumer, RecipeCategory.BUILDING_BLOCKS, VOLCANIC_TILES.get(), VOLCANIC_BRICKS.get());
+            slab(consumer, RecipeCategory.BUILDING_BLOCKS, VOLCANIC_TILE_SLAB.get(), VOLCANIC_TILES.get());
+            stairBuilder(VOLCANIC_TILE_STAIRS.get(), Ingredient.of(VOLCANIC_TILES.get())).unlockedBy(getHasName(VOLCANIC_TILES.get()), has(VOLCANIC_TILES.get())).save(consumer);
+            wall(consumer, RecipeCategory.DECORATIONS, VOLCANIC_TILE_WALL.get(), VOLCANIC_TILES.get());
+
+            threeByThreePacker(consumer, RecipeCategory.BUILDING_BLOCKS, AMBER_BLOCK.get(), AMBER_CHUNK.get());
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, COMFY_BED.get()).group("bed").define('F', MAMMOTH_FUR.get()).define('P', ItemTags.PLANKS).pattern("FFF").pattern("PPP").unlockedBy(getHasName(MAMMOTH_FUR.get()), has(MAMMOTH_FUR.get())).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LARGE_CHAIN_FENCE.get(), 12).define('I', Items.IRON_INGOT).define('N', Items.IRON_NUGGET).pattern("INI").pattern("   ").pattern("INI").unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, SMALL_CHAIN_FENCE.get(), 12).define('I', Items.IRON_INGOT).define('N', Items.IRON_NUGGET).pattern("INI").pattern("INI").unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT)).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, OBSIDIAN_SPIKES.get(), 6).define('#', Blocks.OBSIDIAN).pattern("# #").pattern("# #").unlockedBy(getHasName(Blocks.OBSIDIAN), has(Blocks.OBSIDIAN)).save(consumer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, LASER_POINTER.get()).define('I', Items.IRON_INGOT).define('A', AMBER_CHUNK.get()).define('R', Items.REDSTONE).define('G', Items.GLOWSTONE_DUST).pattern("III").pattern("ARG").pattern("III").unlockedBy(getHasName(AMBER_CHUNK.get()), has(AMBER_CHUNK.get())).save(consumer);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, SKULL_LANTERN.get()).requires(Blocks.TORCH).requires(SKULL_BLOCK.get()).unlockedBy(getHasName(SKULL_BLOCK.get()), has(SKULL_BLOCK.get())).save(consumer);
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 5).group("bonemeal").requires(SKULL_BLOCK.get()).unlockedBy(getHasName(SKULL_BLOCK.get()), has(SKULL_BLOCK.get())).save(consumer, FossilMod.location("skull_to_bonemeal"));
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TAR_DROP.get(), 4).requires(TAR_BUCKET.get()).unlockedBy(getHasName(TAR_BUCKET.get()), has(TAR_BUCKET.get())).save(consumer, FossilMod.location("tar_drop_from_tar_bucket"));
         }
 
         if (machineRecipes) {
