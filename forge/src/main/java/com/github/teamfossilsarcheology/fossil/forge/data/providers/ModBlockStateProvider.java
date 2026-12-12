@@ -238,6 +238,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         machineHorizontalBlock(ANALYZER.get());
         machineHorizontalBlock(BUBBLE_BLOWER.get());
         simpleBlock(CULTURE_VAT.get(), existingModel(CULTURE_VAT.get()));
+        itemModels().blockItem(key(CULTURE_VAT.get()));
         machineHorizontalBlock(SIFTER.get());
         machineHorizontalBlock(WORKTABLE.get());
         ModelFile[] feeder = {machineModel("feeder", ""), machineModel("feeder", "_plant"), machineModel("feeder", "_meat"), machineModel("feeder", "_both")};
@@ -633,7 +634,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ResourceLocation back = machineTexture(name, "back", variant);
         ResourceLocation left = machineTexture(name, "left", variant);
         ResourceLocation right = machineTexture(name, "right", variant);
-        return models().cube(name + variant, bottom, top, front, back, left, right);
+        ResourceLocation particle = front.equals(FossilMod.location("block/machine/" + name + "_side")) ? top : front;
+        return models().cube(name + variant, bottom, top, front, back, left, right).texture("particle", particle);
     }
 
     private void slimeTrailBlock(Block block) {

@@ -6,6 +6,7 @@
     "north": "fossil:block/machine/bubble_blower_front_active",
     "south": "fossil:block/machine/bubble_blower_back",
     "east": "fossil:block/machine/bubble_blower_side",
-    "west": "fossil:block/machine/bubble_blower_side"
+    "west": "fossil:block/machine/bubble_blower_side",
+    "particle": "fossil:block/machine/bubble_blower_front_active"
   }
 }

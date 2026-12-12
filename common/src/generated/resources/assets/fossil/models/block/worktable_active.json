@@ -6,6 +6,7 @@
     "north": "fossil:block/machine/worktable_front",
     "south": "fossil:block/machine/worktable_back",
     "east": "fossil:block/machine/worktable_left",
-    "west": "fossil:block/machine/worktable_right"
+    "west": "fossil:block/machine/worktable_right",
+    "particle": "fossil:block/machine/worktable_front"
   }
 }

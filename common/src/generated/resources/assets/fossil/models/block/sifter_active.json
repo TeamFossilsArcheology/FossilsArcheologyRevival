@@ -6,6 +6,7 @@
     "north": "fossil:block/machine/sifter_side",
     "south": "fossil:block/machine/sifter_side",
     "east": "fossil:block/machine/sifter_side",
-    "west": "fossil:block/machine/sifter_side"
+    "west": "fossil:block/machine/sifter_side",
+    "particle": "fossil:block/machine/sifter_top_active"
   }
 }

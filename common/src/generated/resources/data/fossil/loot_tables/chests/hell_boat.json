@@ -1,108 +1,125 @@
 {
+  "type": "minecraft:chest",
   "pools": [
     {
       "rolls": {
-        "min": 1,
-        "max": 4
+        "type": "minecraft:uniform",
+        "min": 1.0,
+        "max": 4.0
       },
+      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "fossil:ancient_glass",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 4
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 4.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "fossil:ancient_glass"
         },
         {
           "type": "minecraft:item",
           "weight": 70,
-          "name": "fossil:relic_scrap",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 6
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 6.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "fossil:relic_scrap"
         },
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:iron_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 10
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 10.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:iron_ingot"
         },
         {
           "type": "minecraft:item",
           "weight": 20,
-          "name": "minecraft:bone",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 10
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 10.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:bone"
         },
         {
           "type": "minecraft:item",
           "weight": 10,
-          "name": "minecraft:book",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 2
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 2.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:book"
         },
         {
           "type": "minecraft:item",
           "weight": 30,
-          "name": "minecraft:gold_ingot",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 10
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 10.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:gold_ingot"
         },
         {
           "type": "minecraft:item",
           "weight": 40,
-          "name": "minecraft:gold_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 16
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 16.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:gold_nugget"
         },
         {
           "type": "minecraft:item",
@@ -112,16 +129,18 @@
         {
           "type": "minecraft:item",
           "weight": 15,
-          "name": "minecraft:cobweb",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 6
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 6.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:cobweb"
         },
         {
           "type": "minecraft:item",
@@ -151,39 +170,40 @@
         {
           "type": "minecraft:item",
           "weight": 7,
-          "name": "minecraft:obsidian",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 6
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 6.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:obsidian"
         },
         {
           "type": "minecraft:item",
-          "weight": 1,
-          "name": "minecraft:experience_bottle",
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
-                "min": 1,
-                "max": 5
-              }
+                "type": "minecraft:uniform",
+                "min": 1.0,
+                "max": 5.0
+              },
+              "add": false
             }
-          ]
+          ],
+          "name": "minecraft:experience_bottle"
         },
         {
           "type": "minecraft:item",
-          "weight": 1,
           "name": "fossil:music_disc_anu"
         },
         {
           "type": "minecraft:item",
-          "weight": 1,
           "name": "fossil:music_disc_scarab"
         }
       ]

@@ -6,6 +6,7 @@
     "north": "fossil:block/machine/analyzer_front_active",
     "south": "fossil:block/machine/analyzer_side",
     "east": "fossil:block/machine/analyzer_side",
-    "west": "fossil:block/machine/analyzer_side"
+    "west": "fossil:block/machine/analyzer_side",
+    "particle": "fossil:block/machine/analyzer_front_active"
   }
 }

@@ -6,6 +6,7 @@
     "north": "fossil:block/machine/feeder_front_plant",
     "south": "fossil:block/machine/feeder_side",
     "east": "fossil:block/machine/feeder_side",
-    "west": "fossil:block/machine/feeder_side"
+    "west": "fossil:block/machine/feeder_side",
+    "particle": "fossil:block/machine/feeder_front_plant"
   }
 }
