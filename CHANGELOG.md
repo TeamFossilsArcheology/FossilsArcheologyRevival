@@ -15,6 +15,7 @@
   - Hybodus (Aquatic ...)
   - Sauropelta
   - Tenontosaurus
+  - Utahraptor
 - Added 3 new fish
   - Beluga Sturgeon (River)
   - Longnose Gar (River)
