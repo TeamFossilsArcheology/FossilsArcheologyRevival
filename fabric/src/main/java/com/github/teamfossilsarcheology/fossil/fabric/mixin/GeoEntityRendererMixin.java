@@ -30,7 +30,7 @@ public abstract class GeoEntityRendererMixin<T extends LivingEntity & IAnimatabl
         return original;
     }
 
-    @Inject(method = "renderRecursively", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/geo/render/built/GeoBone;cubesAreHidden()Z"))
+    @Inject(method = "renderRecursively", at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib3/geo/render/built/GeoBone;cubesAreHidden()Z"))
     private void saveRiderPose(GeoBone bone, PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha, CallbackInfo ci) {
         if (bone.getName().equals("rider_pos")) {
             RidingPlayerRenderer.addPose(animatable, poseStack.last().pose());

@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(PathNodeDefaults.class)
 public abstract class PathNodeDefaultsMixin {
 
-    @Inject(method = "getNodeType", remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FluidState;is(Lnet/minecraft/tags/TagKey;)Z", ordinal = 0), cancellable = true)
-    private static void addTarAsDangerousPath(BlockState state, CallbackInfoReturnable<BlockPathTypes> cir, @Local FluidState fluidState) {
+    @Inject(method = "getNodeType", remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FluidState;is(Lnet/minecraft/tags/TagKey;)Z", ordinal = 0, remap = true), cancellable = true)
+    private static void addTarAsDangerousPath(BlockState state, CallbackInfoReturnable<BlockPathTypes> cir, @Local(name = "fluidState") FluidState fluidState) {
         if (fluidState.is(ModFluids.TAR.get())) {
             cir.setReturnValue(BlockPathTypes.LAVA);
         }
