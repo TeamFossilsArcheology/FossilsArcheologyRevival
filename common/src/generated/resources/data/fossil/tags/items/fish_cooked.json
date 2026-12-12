@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "fossil:cooked_alligator_gar",
+    "fossil:cooked_beluga_sturgeon",
+    "fossil:cooked_coelacanth",
+    "fossil:cooked_longnose_gar",
+    "fossil:cooked_nautilus",
+    "fossil:cooked_shovelnose_sturgeon",
+    "fossil:cooked_white_sturgeon"
+  ]
+}

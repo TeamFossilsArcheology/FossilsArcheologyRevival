@@ -188,6 +188,7 @@
 - Fixed dinosaur eggs not spawning particles when hatching
 - Fixed aquatic eggs not working in water
 - Fixed Apex mobs not adjusting their bounding box when knocked out
+- Fixed the loot tables for fish
 - Fixed mobs being able to sit at the bottom of the ocean
 - Fixed mobs playing their swimming animation while standing in water
 - Fixed amphibian mobs sometimes not playing their sit animation
@@ -249,6 +250,8 @@
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
 - Culture Vat and Worktable fuels are now data driven with the new `fossil:culture_vat_fuel` and `fossil:worktable_fuel` recipe types (`fuel` ingredient and `duration` in ticks)
 - The remaining analyzer recipes are now data driven (bones, eggs, meat)
+- The tags `#fossil:meat_uncooked` and `#fossil:meat_cooked` no longer hold the fish meat
+  - Instead, these are in `#fossil:fish_uncooked` and `#fossil:fish_cooked`
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored

@@ -3,6 +3,8 @@
   "values": [
     "#fossil:meat_uncooked",
     "#fossil:meat_cooked",
+    "#fossil:fish_uncooked",
+    "#fossil:fish_cooked",
     "fossil:chicken_soup_cooked",
     "fossil:chicken_soup_raw",
     "fossil:cooked_egg"

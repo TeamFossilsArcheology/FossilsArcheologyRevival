@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VaseBlock;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.item.*;
 import com.github.teamfossilsarcheology.fossil.tags.ModBlockTags;
@@ -74,7 +75,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ModItemTags.FILTER_DNA, ModItemTags.DNA, ModItemTags.EMBRYOS);
         addTag(ModItemTags.FILTER_EGGS, ModItemTags.ALL_EGGS);
         var filterEggs = addTag(ModItemTags.FILTER_EGGS, ANU_BOSS_SPAWN_EGG, FAILURESAURUS_SPAWN_EGG, SENTRY_PIGLIN_SPAWN_EGG, TAR_SLIME_SPAWN_EGG, ARTIFICIAL_HONEYCOMB);
-        addTag(ModItemTags.FILTER_MEAT, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT);
+        addTag(ModItemTags.FILTER_MEAT, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT, ModItemTags.UNCOOKED_FISH, ModItemTags.COOKED_FISH);
         addTag(ModItemTags.FILTER_MEAT, FAILURESAURUS_FLESH, COOKED_CHICKEN_SOUP, RAW_CHICKEN_SOUP, COOKED_EGG);
         var filterPlants = addTag(ModItemTags.FILTER_PLANTS, ModItemTags.FOSSIL_SEEDS, ModItemTags.RESTORED_SEEDS);
         addTag(ModItemTags.FILTER_PLANTS, CALAMITES_FOSSIL_SAPLING, CORDAITES_FOSSIL_SAPLING, PALM_FOSSIL_SAPLING, SIGILLARIA_FOSSIL_SAPLING, TEMPSKYA_FOSSIL_SAPLING);
@@ -158,6 +159,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         var allUnique = tag(ModItemTags.UNIQUE_BONES);
         var uncookedMeat = tag(ModItemTags.UNCOOKED_MEAT);
         var cookedMeat = tag(ModItemTags.COOKED_MEAT);
+        var uncookedFish = tag(ModItemTags.UNCOOKED_FISH);
+        var cookedFish = tag(ModItemTags.COOKED_FISH);
         var waterBuckets = tag(ModItemTags.C_WATER_BUCKETS);
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             boolean hasDNA = info.dnaItem != null;
@@ -191,11 +194,19 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 if (hasDNA && info.skullBoneItem == null) bonesDNA.add(info.dnaItem);
             }
             if (info.foodItem != null) {
-                uncookedMeat.add(info.foodItem);
+                if (info.mobType == PrehistoricMobType.FISH) {
+                    uncookedFish.add(info.foodItem);
+                } else {
+                    uncookedMeat.add(info.foodItem);
+                }
                 if (hasDNA) meatDNA.add(info.dnaItem);
             }
             if (info.cookedFoodItem != null) {
-                cookedMeat.add(info.cookedFoodItem);
+                if (info.mobType == PrehistoricMobType.FISH) {
+                    cookedFish.add(info.cookedFoodItem);
+                } else {
+                    cookedMeat.add(info.cookedFoodItem);
+                }
             }
             if (info.spawnEggItem != null) {
                 filterEggs.add(info.spawnEggItem);
@@ -229,7 +240,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ModItemTags.EXTRA_ENCHANT_LEVELS, SCARAB_SWORD, SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_BOW, SCARAB_HELMET, SCARAB_CHESTPLATE, SCARAB_LEGGINGS, SCARAB_BOOTS);
 
         copy(ModBlockTags.C_GLASS_BLOCKS, ModItemTags.C_GLASS_BLOCKS);
-        addTag(ModItemTags.C_FOODS, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT);
+        addTag(ModItemTags.C_FOODS, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT, ModItemTags.UNCOOKED_FISH, ModItemTags.COOKED_FISH);
         addTag(ModItemTags.C_FOODS, COOKED_CHICKEN_SOUP, RAW_CHICKEN_SOUP, COOKED_EGG);
         addTag(ModItemTags.C_SWORDS, ANCIENT_SWORD, SCARAB_SWORD);
         addTag(ModItemTags.C_PICKAXES, SCARAB_PICKAXE);
