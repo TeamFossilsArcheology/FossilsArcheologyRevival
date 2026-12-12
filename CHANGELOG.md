@@ -245,6 +245,7 @@
 - Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
 - Any gear with the `#fossil:extra_enchant_levels` tag will now have its maximum enchantment level increase by one
 - Most item and block textures have been moved into new folders
+- Most machine textures have been renamed and Sifter is now a `HorizontalDirectionalBlock`
 - Inside the entity_info file of a mob the `canBeRidden` field has been moved to a `riding` block. 
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed

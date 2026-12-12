@@ -1,23 +1,30 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
+import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
-import com.github.teamfossilsarcheology.fossil.item.*;
+import com.github.teamfossilsarcheology.fossil.item.JavelinItem;
+import com.github.teamfossilsarcheology.fossil.item.ToyBallItem;
+import com.github.teamfossilsarcheology.fossil.item.ToyScratchingPostItem;
+import com.github.teamfossilsarcheology.fossil.item.ToyTetheredLogItem;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
+import net.minecraftforge.client.model.generators.ModelBuilder;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 import java.util.Objects;
 
 import static com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo.MUTANT_PLANT;
+import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class ModItemProvider extends ItemModelProvider {
     public ModItemProvider(DataGenerator generator, ExistingFileHelper existingFileHelper) {
@@ -30,13 +37,13 @@ public class ModItemProvider extends ItemModelProvider {
         basicItem(FossilMod.location("toy_ball"));
         basicItem(FossilMod.location("toy_scratching_post"));
         basicItem(FossilMod.location("toy_tethered_log"));
-        for (RegistrySupplier<ToyBallItem> toy : ModItems.TOY_BALLS.values()) {
+        for (RegistrySupplier<ToyBallItem> toy : TOY_BALLS.values()) {
             customItem(toy.get().getRegistryName(), "toy");
         }
-        for (RegistrySupplier<ToyScratchingPostItem> toy : ModItems.TOY_SCRATCHING_POSTS.values()) {
+        for (RegistrySupplier<ToyScratchingPostItem> toy : TOY_SCRATCHING_POSTS.values()) {
             customItem(toy.get().getRegistryName(), "toy");
         }
-        for (RegistrySupplier<ToyTetheredLogItem> toy : ModItems.TOY_TETHERED_LOGS.values()) {
+        for (RegistrySupplier<ToyTetheredLogItem> toy : TOY_TETHERED_LOGS.values()) {
             customItem(toy.get().getRegistryName(), "toy");
         }
 
@@ -94,16 +101,16 @@ public class ModItemProvider extends ItemModelProvider {
             }
         }
 
-        spawnEggItem(ModItems.ANU_BOSS_SPAWN_EGG.get());
-        spawnEggItem(ModItems.FAILURESAURUS_SPAWN_EGG.get());
-        spawnEggItem(ModItems.SENTRY_PIGLIN_SPAWN_EGG.get());
-        spawnEggItem(ModItems.TAR_SLIME_SPAWN_EGG.get());
+        spawnEggItem(ANU_BOSS_SPAWN_EGG.get());
+        spawnEggItem(FAILURESAURUS_SPAWN_EGG.get());
+        spawnEggItem(SENTRY_PIGLIN_SPAWN_EGG.get());
+        spawnEggItem(TAR_SLIME_SPAWN_EGG.get());
 
-        paleoItem(ModItems.ELASMOTHERIUM_FUR.get());
-        paleoItem(ModItems.MAMMOTH_FUR.get());
-        paleoItem(ModItems.THERIZINOSAURUS_DOWN.get());
-        equipmentItem(ModItems.MAGIC_CONCH.get());
-        eggItem(ModItems.ARTIFICIAL_HONEYCOMB.get().getRegistryName());
+        paleoItem(ELASMOTHERIUM_FUR.get());
+        paleoItem(MAMMOTH_FUR.get());
+        paleoItem(THERIZINOSAURUS_DOWN.get());
+        equipmentItem(MAGIC_CONCH.get());
+        eggItem(ARTIFICIAL_HONEYCOMB.get().getRegistryName());
         //Plants
         for (PrehistoricPlantInfo info : PrehistoricPlantInfo.values()) {
             if (info.berryItem() != null) {
@@ -116,67 +123,116 @@ public class ModItemProvider extends ItemModelProvider {
                 plantSeedItem(info.getFossilizedPlantSeedItem().getRegistryName());
             }
         }
-        basicItem(ModItems.CALAMITES_FOSSIL_SAPLING.get());
-        basicItem(ModItems.CORDAITES_FOSSIL_SAPLING.get());
-        basicItem(ModItems.PALM_FOSSIL_SAPLING.get());
-        basicItem(ModItems.SIGILLARIA_FOSSIL_SAPLING.get());
-        basicItem(ModItems.TEMPSKYA_FOSSIL_SAPLING.get());
+        plantSeedItem(FERN_SEED.get().getRegistryName());
+        plantSeedItem(FERN_SEED_FOSSIL.get().getRegistryName());
+        basicItem(CALAMITES_FOSSIL_SAPLING.get());
+        basicItem(CORDAITES_FOSSIL_SAPLING.get());
+        basicItem(PALM_FOSSIL_SAPLING.get());
+        basicItem(SIGILLARIA_FOSSIL_SAPLING.get());
+        basicItem(TEMPSKYA_FOSSIL_SAPLING.get());
 
         //Other
-        customItem(ModItems.MUSIC_DISC_ANU.get(), "music");
-        customItem(ModItems.MUSIC_DISC_BONES.get(), "music");
-        customItem(ModItems.MUSIC_DISC_DISCOVERY.get(), "music");
-        customItem(ModItems.MUSIC_DISC_SCARAB.get(), "music");
-        archeoItem(ModItems.ANCIENT_CLOCK.get());
-        equipmentItem(ModItems.ANCIENT_HELMET.get());
-        archeoItem(ModItems.ANCIENT_KEY.get());
-        handheld(ModItems.ANCIENT_SWORD.get());
-        paleoItem(ModItems.BIO_GOO.get());
-        equipmentItem(ModItems.SCARAB_BOOTS.get());
-        equipmentItem(ModItems.SCARAB_CHESTPLATE.get());
-        equipmentItem(ModItems.SCARAB_HELMET.get());
-        equipmentItem(ModItems.SCARAB_LEGGINGS.get());
-        equipmentItem(ModItems.BONE_BOOTS.get());
-        equipmentItem(ModItems.BONE_CHESTPLATE.get());
-        equipmentItem(ModItems.BONE_HELMET.get());
-        equipmentItem(ModItems.BONE_LEGGINGS.get());
-        archeoItem(ModItems.BROKEN_HELMET.get());
-        archeoItem(ModItems.BROKEN_SWORD.get());
-        foodItem(ModItems.COOKED_CHICKEN_SOUP.get());
-        foodItem(ModItems.RAW_CHICKEN_SOUP.get());
-        foodItem(ModItems.COOKED_EGG.get());
-        paleoItem(ModItems.DINOPEDIA.get());
-        paleoItem(ModItems.CHICKEN_ESSENCE.get());
-        paleoItem(ModItems.STUNTED_ESSENCE.get());
-        paleoItem(ModItems.FAILURESAURUS_FLESH.get());
-        paleoItem(ModItems.BIO_FOSSIL.get());
-        paleoItem(ModItems.PlANT_FOSSIL.get());
-        paleoItem(ModItems.SHALE_FOSSIL.get());
-        paleoItem(ModItems.TAR_FOSSIL.get());
-        handheld(ModItems.FROZEN_MEAT.get());
-        archeoItem(ModItems.POTTERY_SHARD.get());
-        archeoItem(ModItems.RELIC_SCRAP.get());
-        handheld(ModItems.SCARAB_AXE.get());
-        handheld(ModItems.SCARAB_HOE.get());
-        handheld(ModItems.SCARAB_PICKAXE.get());
-        handheld(ModItems.SCARAB_SHOVEL.get());
-        handheld(ModItems.SCARAB_SWORD.get());
-        paleoItem(ModItems.SCARAB_GEM.get());
-        paleoItem(ModItems.AQUATIC_SCARAB_GEM.get());
-        equipmentItem(ModItems.SKULL_STICK.get());
-        archeoItem(ModItems.STONE_TABLET.get());
-        customItem(ModItems.BLANK_POSTER.get(), "poster");
-        customItem(ModItems.FAILURESAURUS_POSTER.get(), "poster");
-        paleoItem(ModItems.TAR_BUCKET.get());
-        paleoItem(ModItems.TAR_DROP.get());
-        handheld(ModItems.WHIP.get());
+        customItem(MUSIC_DISC_ANU.get(), "music");
+        customItem(MUSIC_DISC_BONES.get(), "music");
+        customItem(MUSIC_DISC_DISCOVERY.get(), "music");
+        customItem(MUSIC_DISC_SCARAB.get(), "music");
+        archeoItem(ANCIENT_CLOCK.get());
+        equipmentItem(ANCIENT_HELMET.get());
+        archeoItem(ANCIENT_KEY.get());
+        handheld(ANCIENT_SWORD.get());
+        paleoItem(BIO_GOO.get());
+        equipmentItem(SCARAB_BOOTS.get());
+        equipmentItem(SCARAB_CHESTPLATE.get());
+        equipmentItem(SCARAB_HELMET.get());
+        equipmentItem(SCARAB_LEGGINGS.get());
+        equipmentItem(BONE_BOOTS.get());
+        equipmentItem(BONE_CHESTPLATE.get());
+        equipmentItem(BONE_HELMET.get());
+        equipmentItem(BONE_LEGGINGS.get());
+        archeoItem(BROKEN_HELMET.get());
+        archeoItem(BROKEN_SWORD.get());
+        foodItem(COOKED_CHICKEN_SOUP.get());
+        foodItem(RAW_CHICKEN_SOUP.get());
+        foodItem(COOKED_EGG.get());
+        paleoItem(DINOPEDIA.get());
+        paleoItem(CHICKEN_ESSENCE.get());
+        paleoItem(STUNTED_ESSENCE.get());
+        paleoItem(FAILURESAURUS_FLESH.get());
+        paleoItem(BIO_FOSSIL.get());
+        paleoItem(PlANT_FOSSIL.get());
+        paleoItem(SHALE_FOSSIL.get());
+        paleoItem(TAR_FOSSIL.get());
+        handheld(FROZEN_MEAT.get());
+        archeoItem(POTTERY_SHARD.get());
+        archeoItem(RELIC_SCRAP.get());
+        handheld(SCARAB_AXE.get());
+        handheld(SCARAB_HOE.get());
+        handheld(SCARAB_PICKAXE.get());
+        handheld(SCARAB_SHOVEL.get());
+        handheld(SCARAB_SWORD.get());
+        paleoItem(SCARAB_GEM.get());
+        paleoItem(AQUATIC_SCARAB_GEM.get());
+        equipmentItem(SKULL_STICK.get());
+        archeoItem(STONE_TABLET.get());
+        customItem(BLANK_POSTER.get(), "poster");
+        customItem(FAILURESAURUS_POSTER.get(), "poster");
+        paleoItem(TAR_BUCKET.get());
+        paleoItem(TAR_DROP.get());
+        handheld(WHIP.get());
 
-        javelinItem(ModItems.WOODEN_JAVELIN.get());
-        javelinItem(ModItems.STONE_JAVELIN.get());
-        javelinItem(ModItems.GOLD_JAVELIN.get());
-        javelinItem(ModItems.IRON_JAVELIN.get());
-        javelinItem(ModItems.DIAMOND_JAVELIN.get());
-        javelinItem(ModItems.ANCIENT_JAVELIN.get());
+        var tooth = handheld(TOOTH_DAGGER.get()).transforms();
+        transform(tooth, ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND, 0, 90, 40, 0, 4, 1.75f, 0.85f);
+        transform(tooth, ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND, 0, -90, -40, 0, 4, 1.75f, 0.85f);
+        transform(tooth, ItemTransforms.TransformType.FIRST_PERSON_RIGHT_HAND, 0, -90, 25, 1.13f, 3.2f, 1.13f, 0.68f);
+        transform(tooth, ItemTransforms.TransformType.FIRST_PERSON_LEFT_HAND, 0, 90, -25, 1.13f, 3.2f, 1.13f, 0.68f);
+
+        var javelin = getBuilder("javelin").parent(new ModelFile.UncheckedModelFile("item/generated")).transforms();
+        transform(javelin, ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND, 44, -90, 0, 0, 4, 2, 0.85f);
+        transform(javelin, ItemTransforms.TransformType.THIRD_PERSON_LEFT_HAND, 44, 90, 0, 0, 4, 2, 0.85f);
+        transform(javelin, ItemTransforms.TransformType.FIRST_PERSON_RIGHT_HAND, 0, -90, 25, 1.13f, 3.2f, 1.13f, 0.68f);
+        transform(javelin, ItemTransforms.TransformType.FIRST_PERSON_LEFT_HAND, 0, 90, -25, 1.13f, 3.2f, 1.13f, 0.68f);
+        javelinItem(WOODEN_JAVELIN.get());
+        javelinItem(STONE_JAVELIN.get());
+        javelinItem(GOLD_JAVELIN.get());
+        javelinItem(IRON_JAVELIN.get());
+        javelinItem(DIAMOND_JAVELIN.get());
+        javelinItem(ANCIENT_JAVELIN.get());
+
+        builtinItem(ModBlocks.ANCIENT_CHEST.get().asItem(),
+                new float[]{30, 45, 0}, new float[]{0, 0, 0}, 0.625f,
+                new float[]{0, 180, 0}, new float[]{0, 0, 0}, 0.5f,
+                new float[]{0, 2.5f, 0}, 0.375f,
+                new float[]{0, 0, 0}, 0.4f);
+        builtinItem(ModBlocks.ANU_STATUE.get().asItem(),
+                new float[]{30, -135, 0}, new float[]{0, -3, 0}, 0.425f,
+                new float[]{0, 0, 0}, new float[]{0, -1.5f, 0}, 0.35f,
+                new float[]{0, 0, 0}, 0.5f,
+                new float[]{0, -1, -5}, 0.6f);
+        builtinItem(ModBlocks.ANUBITE_STATUE.get().asItem(),
+                new float[]{30, -135, 0}, new float[]{0, -3, 0}, 0.325f,
+                new float[]{0, 0, 0}, new float[]{0, -1.5f, 0}, 0.35f,
+                new float[]{0, 2.5f, 0}, 0.375f,
+                new float[]{0, 0, 0}, 0.4f);
+        builtinItem(ModBlocks.SARCOPHAGUS.get().asItem(),
+                new float[]{30, -135, 0}, new float[]{0, -3, 0}, 0.425f,
+                new float[]{0, 0, 0}, new float[]{0, -1.5f, 0}, 0.35f,
+                new float[]{0, 0, 0}, 0.5f,
+                new float[]{0, -1, -5}, 0.6f);
+    }
+
+    private static void transform(ModelBuilder<ItemModelBuilder>.TransformsBuilder transforms, ItemTransforms.TransformType type, float rotX, float rotY, float rotZ, float transX, float transY, float transZ, float scale) {
+        transforms.transform(type).rotation(rotX, rotY, rotZ).translation(transX, transY, transZ).scale(scale).end();
+    }
+
+    private void builtinItem(Item item, float[] guiRot, float[] guiTrans, float guiScale, float[] fixedRot, float[] fixedTrans, float fixedScale,
+                             float[] thirdPersonTrans, float thirdPersonScale, float[] firstPersonTrans, float firstPersonScale) {
+        var transforms = getBuilder(item.getRegistryName().toString()).parent(new ModelFile.UncheckedModelFile("builtin/entity")).transforms();
+        transform(transforms, ItemTransforms.TransformType.GUI, guiRot[0], guiRot[1], guiRot[2], guiTrans[0], guiTrans[1], guiTrans[2], guiScale);
+        transform(transforms, ItemTransforms.TransformType.GROUND, 0, 0, 0, 0, 3, 0, 0.25f);
+        transform(transforms, ItemTransforms.TransformType.HEAD, 0, 180, 0, 0, 0, 0, 1);
+        transform(transforms, ItemTransforms.TransformType.FIXED, fixedRot[0], fixedRot[1], fixedRot[2], fixedTrans[0], fixedTrans[1], fixedTrans[2], fixedScale);
+        transform(transforms, ItemTransforms.TransformType.THIRD_PERSON_RIGHT_HAND, 75, 315, 0, thirdPersonTrans[0], thirdPersonTrans[1], thirdPersonTrans[2], thirdPersonScale);
+        transform(transforms, ItemTransforms.TransformType.FIRST_PERSON_RIGHT_HAND, 0, 315, 0, firstPersonTrans[0], firstPersonTrans[1], firstPersonTrans[2], firstPersonScale);
     }
 
     @Override
@@ -337,5 +393,9 @@ public class ModItemProvider extends ItemModelProvider {
 
     private ItemModelBuilder builder(ResourceLocation texture, ResourceLocation item) {
         return builderUnchecked(texture, item, "item/generated");
+    }
+
+    public ExistingFileHelper.IResourceType getTextureType() {
+        return TEXTURE;
     }
 }

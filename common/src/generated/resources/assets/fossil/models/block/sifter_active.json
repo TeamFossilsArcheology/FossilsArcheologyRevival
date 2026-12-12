@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "fossil:block/machine/sifter_bottom",
+    "up": "fossil:block/machine/sifter_top_active",
+    "north": "fossil:block/machine/sifter_side",
+    "south": "fossil:block/machine/sifter_side",
+    "east": "fossil:block/machine/sifter_side",
+    "west": "fossil:block/machine/sifter_side"
+  }
+}

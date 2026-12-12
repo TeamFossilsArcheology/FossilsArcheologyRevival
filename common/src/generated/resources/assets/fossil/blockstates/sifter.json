@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "fossil:block/sifter"
+    },
+    "active=true,facing=north": {
+      "model": "fossil:block/sifter_active"
+    },
+    "active=false,facing=south": {
+      "model": "fossil:block/sifter",
+      "y": 180
+    },
+    "active=true,facing=south": {
+      "model": "fossil:block/sifter_active",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "fossil:block/sifter",
+      "y": 270
+    },
+    "active=true,facing=west": {
+      "model": "fossil:block/sifter_active",
+      "y": 270
+    },
+    "active=false,facing=east": {
+      "model": "fossil:block/sifter",
+      "y": 90
+    },
+    "active=true,facing=east": {
+      "model": "fossil:block/sifter_active",
+      "y": 90
+    }
+  }
+}

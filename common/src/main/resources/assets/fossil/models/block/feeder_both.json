@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "top": "fossil:block/machine/feeder_top4",
-    "front": "fossil:block/machine/feeder_front4",
-    "side": "fossil:block/machine/feeder_sides",
-    "bottom": "fossil:block/machine/feeder_bottom"
-  }
-}

@@ -31,12 +31,16 @@ public class ModBlockModelProvider extends BlockModelProvider {
     }
 
     public BlockModelBuilder orientableWithBack(String name, ResourceLocation top, ResourceLocation front, ResourceLocation side, ResourceLocation back) {
+        return orientableWithBack(name, top, front, side, back, back);
+    }
+
+    public BlockModelBuilder orientableWithBack(String name, ResourceLocation top, ResourceLocation front, ResourceLocation side, ResourceLocation back, ResourceLocation bottom) {
         return withExistingParent(name, FossilMod.location(BLOCK_FOLDER + "/orientable_with_back"))
                 .texture("top", top)
                 .texture("front", front)
                 .texture("side", side)
                 .texture("back", back)
-                .texture("bottom", back);
+                .texture("bottom", bottom);
     }
 
     public BlockModelBuilder particleOnly(String name, String texture) {
