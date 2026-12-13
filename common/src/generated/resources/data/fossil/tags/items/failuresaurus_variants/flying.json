@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "fossil:confuciusornis_dna",
+    "fossil:gastornis_dna",
+    "fossil:kelenken_dna",
+    "fossil:phorusrhacos_dna",
+    "fossil:titanis_dna",
+    "fossil:dimorphodon_dna",
+    "fossil:pteranodon_dna",
+    "fossil:quetzalcoatlus_dna",
+    "fossil:chicken_dna",
+    "fossil:parrot_dna"
+  ]
+}

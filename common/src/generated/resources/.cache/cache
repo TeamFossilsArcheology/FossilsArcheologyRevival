@@ -3602,6 +3602,11 @@ ee94c7d0a8aed0f6cbb40badabb54dd05262788c data/fossil/tags/items/dna_limbless.jso
 bed6aafef5aba9f6881ec059d2826f89d7def5cb data/fossil/tags/items/embryo_dna.json
 ff3aff475eddfa7e3638138dd0596774215c1521 data/fossil/tags/items/embryos.json
 2b91317cd06c4101a6dd0e8081bc6fd8ba5ab937 data/fossil/tags/items/extra_enchant_levels.json
+6fb8ebeb4ecc2af8de2311f1f22471324fde2530 data/fossil/tags/items/failuresaurus_variants/dodo.json
+48ef479797ece70b1786f4e9a1d1ce29f00201e4 data/fossil/tags/items/failuresaurus_variants/fish.json
+e9cac3a99d8abdc1d026abb48839a51df8961cb6 data/fossil/tags/items/failuresaurus_variants/flying.json
+6b85e354b8c0a2355fd9f9b512874de2df980dbd data/fossil/tags/items/failuresaurus_variants/sauropod.json
+40449fe1602424046fca93ef40a2464b0f33b6eb data/fossil/tags/items/failuresaurus_variants/theropod.json
 10460075539ccb49e59b8e8db23a8234a217c4ba data/fossil/tags/items/figurines.json
 e20cfb1bef816ca1869ed4a6fc010588768ba237 data/fossil/tags/items/filter_bones.json
 283d3ba353623b69f6c833251ceec5b806303b0b data/fossil/tags/items/filter_buckets.json

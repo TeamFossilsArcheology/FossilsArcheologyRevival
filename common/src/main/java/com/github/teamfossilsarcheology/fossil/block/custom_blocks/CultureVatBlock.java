@@ -5,11 +5,7 @@ import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.block.entity.CultureVatBlockEntity;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
-import com.github.teamfossilsarcheology.fossil.entity.data.EntityDataLoader;
 import com.github.teamfossilsarcheology.fossil.entity.monster.Failuresaurus;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType;
-import com.github.teamfossilsarcheology.fossil.food.FoodType;
 import com.github.teamfossilsarcheology.fossil.inventory.CultureVatMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.TranslatableComponent;
@@ -21,7 +17,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -40,7 +35,6 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -86,24 +80,9 @@ public class CultureVatBlock extends CustomEntityBlock {
                     entity = EntityType.MOOSHROOM.create(level);
                 } else {
                     entity = ModEntities.FAILURESAURUS.get().create(level);
-                    Item dnaItem = container.getItem(CultureVatMenu.INPUT_SLOT_ID).getItem();
-                    PrehistoricEntityInfo inputEntity = Arrays.stream(PrehistoricEntityInfo.values()).filter(info -> info.dnaItem == dnaItem).findFirst().orElse(null);
-                    if (inputEntity != null && entity instanceof Failuresaurus failuresaurus) {
-                        if (inputEntity == PrehistoricEntityInfo.DODO) {
-                            failuresaurus.setVariant(Failuresaurus.Variant.DODO.name());
-                        } else if (inputEntity.mobType == PrehistoricMobType.BIRD) {
-                            failuresaurus.setVariant(Failuresaurus.Variant.FLYING.name());
-                        } else if (inputEntity.mobType == PrehistoricMobType.FISH || inputEntity.mobType == PrehistoricMobType.DINOSAUR_FISH) {
-                            failuresaurus.setVariant(Failuresaurus.Variant.FISH.name());
-                        } else {
-                            var data = EntityDataLoader.INSTANCE.getData(inputEntity.resourceName);
-                            //Let's ignore that this probably isn't scientifically accurate
-                            if (data != null && data.diet().canEat(FoodType.MEAT)) {
-                                failuresaurus.setVariant(Failuresaurus.Variant.THEROPOD.name());
-                            } else {
-                                failuresaurus.setVariant(Failuresaurus.Variant.SAUROPOD.name());
-                            }
-                        }
+                    if (entity instanceof Failuresaurus failuresaurus) {
+                        ItemStack dna = container.getItem(CultureVatMenu.INPUT_SLOT_ID);
+                        failuresaurus.setVariant(Failuresaurus.getVariantForDNA(dna, level.random).toString());
                     }
                 }
                 if (!level.dimensionType().ultraWarm()) {

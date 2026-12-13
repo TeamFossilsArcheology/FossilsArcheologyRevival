@@ -228,7 +228,7 @@
 - Fixed a memory leak in creative tab filters that kept the world loaded
 
 ## Internal/API
-- Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and the other renames the sturgeon
+- Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and another renames the sturgeon
 - Improved some of the debug screens
 - Fixed debug renderers not working
 - Debug actions on a server now require the user to be an operator even if the server allows them
@@ -253,6 +253,12 @@
 - The remaining analyzer recipes are now data driven (bones, eggs, meat)
 - The tags `#fossil:meat_uncooked` and `#fossil:meat_cooked` no longer hold the fish meat
   - Instead, these are in `#fossil:fish_uncooked` and `#fossil:fish_cooked`
+- Failuresaurus variants are now data driven with item tags. Each dna item tag in the `failuresaurus_variants/` folder will have a matching failuresaurus variant
+  - The model, texture and animation files will be based on the name of the tag so `#namespace:name.json` in `data/namespace/tags/items/failuresaurus_variants/name.json` will be
+    - `assets/namespace/geo/entity/failuresaurus_name.geo.json`
+    - `assets/namespace/textures/entity/failuresaurus/failuresaurus_name.png`
+    - `assets/namespace/animations/failuresaurus_name.animation.json` (Or `animations/entity/` in GeckoLib 4 ie 1.19.3+)
+  - I would recommend putting new variants/item tags outside the `fossil` namespace
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored

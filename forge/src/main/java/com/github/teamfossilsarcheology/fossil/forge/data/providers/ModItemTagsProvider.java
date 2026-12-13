@@ -3,6 +3,8 @@ package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VaseBlock;
+import com.github.teamfossilsarcheology.fossil.entity.monster.Failuresaurus;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.EntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
@@ -26,11 +28,13 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
 import static com.github.teamfossilsarcheology.fossil.block.ModBlocks.*;
 import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.*;
+import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType.*;
 import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class ModItemTagsProvider extends ItemTagsProvider {
@@ -215,6 +219,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 waterBuckets.add(info.bucketItem);
             }
         }
+        addFailuresaurusVariants();
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             boolean hasDNA = info.dnaItem != null;
             if (hasDNA) {
@@ -247,6 +252,62 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ModItemTags.C_AXES, SCARAB_AXE);
         addTag(ModItemTags.C_SHOVELS, SCARAB_SHOVEL);
         addTag(ModItemTags.C_HOES, SCARAB_HOE);
+    }
+
+    private void addFailuresaurusVariants() {
+        var dodo = tag(Failuresaurus.getVariantTag(FossilMod.location("dodo")));
+        var fish = tag(Failuresaurus.getVariantTag(FossilMod.location("fish")));
+        var flying = tag(Failuresaurus.getVariantTag(FossilMod.location("flying")));
+        var sauropod = tag(Failuresaurus.getVariantTag(FossilMod.location("sauropod")));
+        var theropod = tag(Failuresaurus.getVariantTag(FossilMod.location("theropod")));
+        //Who knows if these are correct. I certainly don't
+        List<PrehistoricEntityInfo> theropods = List.of(ACROCANTHOSAURUS, ALLOSAURUS, CERATOSAURUS, CITIPATI, COMPSOGNATHUS, DEINONYCHUS, DILOPHOSAURUS, FALCARIUS,
+                GALLIMIMUS, ORNITHOLESTES, SPINOSAURUS, THERIZINOSAURUS, TYRANNOSAURUS, UTAHRAPTOR, VELOCIRAPTOR);
+        List<PrehistoricEntityInfo> sauropods = List.of(BRACHIOSAURUS, DIPLODOCUS);
+        List<PrehistoricEntityInfo> synapsida = List.of(DIMETRODON, EDAPHOSAURUS, ELASMOTHERIUM, MAMMOTH, MEGALOCEROS, PLATYBELODON, QUAGGA, SMILODON);
+        List<PrehistoricEntityInfo> ornithischia = List.of(ANKYLOSAURUS, DRYOSAURUS, GASTONIA, PACHYCEPHALOSAURUS, PACHYRHINOSAURUS, PARASAUROLOPHUS, PROTOCERATOPS, PSITTACOSAURUS,
+                SAUROPELTA, STEGOSAURUS, TENONTOSAURUS, TRICERATOPS);
+        List<PrehistoricEntityInfo> birds = Arrays.stream(PrehistoricEntityInfo.values()).filter(i -> i.mobType == BIRD && i != DODO).toList();
+        //Anything that doesn't fit goes into sauropod or theropod
+        theropods.forEach(i -> theropod.add(i.dnaItem));
+        synapsida.forEach(i -> theropod.add(i.dnaItem));
+        theropod.add(MEGALANIA.dnaItem);
+
+        infos(ARTHROPOD).forEach(i -> sauropod.add(i.dnaItem()));
+        sauropods.forEach(i -> sauropod.add(i.dnaItem));
+        ornithischia.forEach(i -> sauropod.add(i.dnaItem));
+
+        birds.forEach(i -> flying.add(i.dnaItem));
+        flying.add(DIMORPHODON.dnaItem, PTERANODON.dnaItem, QUETZALCOATLUS.dnaItem);
+
+        infos(FISH).forEach(i -> fish.add(i.dnaItem()));
+        infos(DINOSAUR_FISH).forEach(i -> fish.add(i.dnaItem()));
+        infos(DINOSAUR_AQUATIC).forEach(i -> fish.add(i.dnaItem()));
+
+        dodo.add(DODO.dnaItem);
+
+        List<PrehistoricEntityInfo> pseudosuchia = List.of(DESMATOSUCHUS, POSTOSUCHUS, SARCOSUCHUS);
+        //pseudosuchia.forEach(i -> flying.add(i.dnaItem));
+        sauropod.add(DESMATOSUCHUS.dnaItem);
+        theropod.add(POSTOSUCHUS.dnaItem);
+        fish.add(SARCOSUCHUS.dnaItem);
+        for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
+            if (info.dnaItem == null) {
+                continue;
+            }
+            if (info.mobType == FISH) {
+                fish.add(info.dnaItem);
+            } else if (info.mobType == MAMMAL || info.mobType == OTHER) {
+                sauropod.add(info.dnaItem);
+                theropod.add(info.dnaItem);
+            } else if (info.mobType == VANILLA_BIRD) {
+                flying.add(info.dnaItem);
+            }
+        }
+    }
+
+    private List<? extends EntityInfo> infos(PrehistoricMobType mobType) {
+        return Arrays.stream(PrehistoricEntityInfo.values()).filter(i -> i.mobType == mobType).toList();
     }
 
     @SafeVarargs
