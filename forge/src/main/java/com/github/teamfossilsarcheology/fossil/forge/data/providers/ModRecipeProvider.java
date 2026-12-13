@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.AmphoraVaseBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.KylixVaseBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VaseBlock;
+import com.github.teamfossilsarcheology.fossil.compat.farmers.CommonFarmersDelightCompat;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.EntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
@@ -92,6 +93,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 }
             }
             fullOre(DENSE_SAND.get(), REINFORCED_GLASS.get(), consumer, 3);
+            //Removed by CommonFarmersDelightCompat if Farmer's Delight is loaded
+            fullCooking(ModItemTags.COOKABLE_EGGS, COOKED_EGG.get(), CommonFarmersDelightCompat.COOKED_EGG_RECIPES, consumer, 0.7f);
             SimpleCookingRecipeBuilder.smelting(Ingredient.of(RAW_CHICKEN_SOUP.get()), COOKED_CHICKEN_SOUP.get(), 1, 200)
                     .unlockedBy(getHasName(RAW_CHICKEN_SOUP.get()), has(RAW_CHICKEN_SOUP.get())).save(consumer, FossilMod.location("chicken_soup_cooked_from_smelting"));
             SimpleCookingRecipeBuilder.smoking(Ingredient.of(RAW_CHICKEN_SOUP.get()), COOKED_CHICKEN_SOUP.get(), 1, 100)
