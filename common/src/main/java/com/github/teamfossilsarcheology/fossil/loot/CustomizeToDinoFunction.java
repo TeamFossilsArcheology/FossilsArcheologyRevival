@@ -39,10 +39,10 @@ public class CustomizeToDinoFunction extends LootItemConditionalFunction {
             Entity entity = context.getParamOrNull(entityTarget.getParam());
             if (entity instanceof Prehistoric prehistoric) {
                 if (stack.is(ModItemTags.UNCOOKED_MEAT)) {
-                    stack.setCount((int) Math.min(1, entity.getBbWidth() * 3));
+                    stack.setCount(Math.max(1, (int) (entity.getBbWidth() * 2)));
                     return prehistoric.isOnFire() ? new ItemStack(prehistoric.info().cookedFoodItem, stack.getCount()) : stack;
                 } else if (stack.is(Items.BONE)) {
-                    stack.setCount((int) Math.min(1, entity.getBbWidth() * 3));
+                    stack.setCount(Math.max(1, (int) (entity.getBbWidth() * 2)));
                 }
             } else if (entity instanceof Quagga) {
                 if (stack.is(ModItemTags.UNCOOKED_MEAT)) {
