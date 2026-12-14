@@ -1,0 +1,82 @@
+{
+  "meat": {
+    "entities": [
+      {
+        "entity": "naturalist:bear",
+        "value": 35
+      },
+      {
+        "entity": "naturalist:bluejay",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:boar",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:canary",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:cardinal",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:coral_snake",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:deer",
+        "value": 40
+      },
+      {
+        "entity": "naturalist:elephant",
+        "value": 80
+      },
+      {
+        "entity": "naturalist:giraffe",
+        "value": 50
+      },
+      {
+        "entity": "naturalist:hippo",
+        "value": 80
+      },
+      {
+        "entity": "naturalist:lion",
+        "value": 40
+      },
+      {
+        "entity": "naturalist:rattlesnake",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:rhino",
+        "value": 60
+      },
+      {
+        "entity": "naturalist:robin",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:snake",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:vulture",
+        "value": 15
+      },
+      {
+        "entity": "naturalist:zebra",
+        "value": 40
+      }
+    ],
+    "items": [
+      {
+        "item": "naturalist:cooked_venison"
+      },
+      {
+        "item": "naturalist:venison"
+      }
+    ]
+  }
+}

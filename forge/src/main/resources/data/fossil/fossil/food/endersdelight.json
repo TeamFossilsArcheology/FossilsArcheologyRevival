@@ -1,0 +1,62 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "endersdelight:crawling_sandwich"
+      },
+      {
+        "item": "endersdelight:crispy_skewer"
+      },
+      {
+        "item": "endersdelight:ender_paella"
+      },
+      {
+        "item": "endersdelight:ender_paella_wood"
+      },
+      {
+        "item": "endersdelight:endermite_stew"
+      },
+      {
+        "item": "endersdelight:endermite_stew_wood"
+      },
+      {
+        "item": "endersdelight:uncanny_cookies"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "endersdelight:chorus_pie",
+        "value": 60
+      },
+      {
+        "item": "endersdelight:chorus_pie_slice"
+      },
+      {
+        "item": "endersdelight:chorus_stew"
+      },
+      {
+        "item": "endersdelight:chorus_stew_wood"
+      },
+      {
+        "item": "endersdelight:pearl_pasta"
+      },
+      {
+        "item": "endersdelight:pearl_pasta_wood"
+      },
+      {
+        "item": "endersdelight:strange_eclair"
+      },
+      {
+        "item": "endersdelight:stuffed_shulker_bowl"
+      },
+      {
+        "item": "endersdelight:twisted_cereal"
+      },
+      {
+        "item": "endersdelight:twisted_cereal_wood"
+      }
+    ]
+  }
+}

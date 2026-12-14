@@ -1,0 +1,257 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "farmersdelight:egg_sandwich"
+      },
+      {
+        "item": "farmersdelight:fried_egg"
+      }
+    ]
+  },
+  "fish": {
+    "items": [
+      {
+        "item": "farmersdelight:baked_cod_stew"
+      },
+      {
+        "item": "farmersdelight:cod_roll"
+      },
+      {
+        "item": "farmersdelight:cod_roll"
+      },
+      {
+        "item": "farmersdelight:cod_roll"
+      },
+      {
+        "item": "farmersdelight:cod_slice"
+      },
+      {
+        "item": "farmersdelight:cooked_cod_slice"
+      },
+      {
+        "item": "farmersdelight:cooked_salmon_slice"
+      },
+      {
+        "item": "farmersdelight:fish_stew"
+      },
+      {
+        "item": "farmersdelight:grilled_salmon"
+      },
+      {
+        "item": "farmersdelight:salmon_roll"
+      },
+      {
+        "item": "farmersdelight:salmon_slice"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "farmersdelight:bacon"
+      },
+      {
+        "item": "farmersdelight:bacon_and_eggs"
+      },
+      {
+        "item": "farmersdelight:bacon_sandwich"
+      },
+      {
+        "item": "farmersdelight:barbecue_stick"
+      },
+      {
+        "item": "farmersdelight:beef_patty"
+      },
+      {
+        "item": "farmersdelight:beef_stew"
+      },
+      {
+        "item": "farmersdelight:bone_broth"
+      },
+      {
+        "item": "farmersdelight:cabbage_rolls"
+      },
+      {
+        "item": "farmersdelight:chicken_cuts"
+      },
+      {
+        "item": "farmersdelight:chicken_sandwich"
+      },
+      {
+        "item": "farmersdelight:chicken_soup"
+      },
+      {
+        "item": "farmersdelight:cooked_bacon"
+      },
+      {
+        "item": "farmersdelight:cooked_chicken_cuts"
+      },
+      {
+        "item": "farmersdelight:dumplings"
+      },
+      {
+        "item": "farmersdelight:ham"
+      },
+      {
+        "item": "farmersdelight:hamburger"
+      },
+      {
+        "item": "farmersdelight:minced_beef"
+      },
+      {
+        "item": "farmersdelight:mutton_wrap"
+      },
+      {
+        "item": "farmersdelight:noodle_soup"
+      },
+      {
+        "item": "farmersdelight:pasta_with_meatballs"
+      },
+      {
+        "item": "farmersdelight:pasta_with_mutton_chop"
+      },
+      {
+        "item": "farmersdelight:roast_chicken"
+      },
+      {
+        "item": "farmersdelight:roasted_mutton_chops"
+      },
+      {
+        "item": "farmersdelight:roasted_mutton_chops"
+      },
+      {
+        "item": "farmersdelight:roasted_mutton_chops"
+      },
+      {
+        "item": "farmersdelight:roasted_mutton_chops"
+      },
+      {
+        "item": "farmersdelight:smoked_ham"
+      },
+      {
+        "item": "farmersdelight:steak_and_potatoes"
+      },
+      {
+        "item": "farmersdelight:stuffed_potato"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "farmersdelight:apple_pie",
+        "value": 60
+      },
+      {
+        "item": "farmersdelight:apple_pie_slice"
+      },
+      {
+        "item": "farmersdelight:cabbage"
+      },
+      {
+        "item": "farmersdelight:cabbage_leaf"
+      },
+      {
+        "item": "farmersdelight:cabbage_seeds",
+        "value": 5
+      },
+      {
+        "item": "farmersdelight:chocolate_pie",
+        "value": 60
+      },
+      {
+        "item": "farmersdelight:chocolate_pie_slice"
+      },
+      {
+        "item": "farmersdelight:cooked_rice"
+      },
+      {
+        "item": "farmersdelight:fried_rice"
+      },
+      {
+        "item": "farmersdelight:fruit_salad"
+      },
+      {
+        "item": "farmersdelight:glow_berry_custard"
+      },
+      {
+        "item": "farmersdelight:honey_cookie"
+      },
+      {
+        "item": "farmersdelight:kelp_roll"
+      },
+      {
+        "item": "farmersdelight:kelp_roll_slice"
+      },
+      {
+        "item": "farmersdelight:melon_popsicle"
+      },
+      {
+        "item": "farmersdelight:mixed_salad"
+      },
+      {
+        "item": "farmersdelight:mushroom_rice"
+      },
+      {
+        "item": "farmersdelight:nether_salad"
+      },
+      {
+        "item": "farmersdelight:onion"
+      },
+      {
+        "item": "farmersdelight:pie_crust"
+      },
+      {
+        "item": "farmersdelight:pumpkin_slice"
+      },
+      {
+        "item": "farmersdelight:pumpkin_soup"
+      },
+      {
+        "item": "farmersdelight:raw_pasta"
+      },
+      {
+        "item": "farmersdelight:roast_chicken"
+      },
+      {
+        "item": "farmersdelight:roast_chicken"
+      },
+      {
+        "item": "farmersdelight:stuffed_pumpkin"
+      },
+      {
+        "item": "farmersdelight:sweet_berry_cheesecake",
+        "value": 60
+      },
+      {
+        "item": "farmersdelight:sweet_berry_cheesecake_slice"
+      },
+      {
+        "item": "farmersdelight:sweet_berry_cookie"
+      },
+      {
+        "item": "farmersdelight:tomato"
+      },
+      {
+        "item": "farmersdelight:tomato_sauce"
+      },
+      {
+        "item": "farmersdelight:tomato_seeds",
+        "value": 5
+      },
+      {
+        "item": "farmersdelight:vegetable_noodles"
+      },
+      {
+        "item": "farmersdelight:vegetable_noodles"
+      },
+      {
+        "item": "farmersdelight:vegetable_soup"
+      },
+      {
+        "item": "farmersdelight:wheat_dough"
+      }
+    ]
+  }
+}

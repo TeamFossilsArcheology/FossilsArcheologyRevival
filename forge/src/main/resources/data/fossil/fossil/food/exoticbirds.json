@@ -1,0 +1,258 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "exoticbirds:bluejay_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:booby_egg",
+        "value": 7
+      },
+      {
+        "item": "exoticbirds:budgerigar_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:cardinal_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:cassowary_egg",
+        "value": 21
+      },
+      {
+        "item": "exoticbirds:cockatoo_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:crane_egg",
+        "value": 14
+      },
+      {
+        "item": "exoticbirds:duck_egg",
+        "value": 10
+      },
+      {
+        "item": "exoticbirds:flamingo_egg",
+        "value": 7
+      },
+      {
+        "item": "exoticbirds:gouldianfinch_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:gull_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:heron_egg",
+        "value": 14
+      },
+      {
+        "item": "exoticbirds:hummingbird_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:kingfisher_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:kiwi_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:kookaburra_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:lyrebird_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:macaw_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:magpie_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:ostrich_egg",
+        "value": 21
+      },
+      {
+        "item": "exoticbirds:owl_egg",
+        "value": 7
+      },
+      {
+        "item": "exoticbirds:peafowl_egg",
+        "value": 7
+      },
+      {
+        "item": "exoticbirds:pelican_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:penguin_egg",
+        "value": 7
+      },
+      {
+        "item": "exoticbirds:pigeon_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:roadrunner_egg",
+        "value": 5
+      },
+      {
+        "item": "exoticbirds:robin_egg",
+        "value": 3
+      },
+      {
+        "item": "exoticbirds:swan_egg",
+        "value": 10
+      },
+      {
+        "item": "exoticbirds:toucan_egg",
+        "value": 7
+      },
+      {
+        "item": "exoticbirds:woodpecker_egg",
+        "value": 3
+      }
+    ]
+  },
+  "meat": {
+    "entities": [
+      {
+        "entity": "exoticbirds:bluejay",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:booby",
+        "value": 7
+      },
+      {
+        "entity": "exoticbirds:budgerigar",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:cardinal",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:cassowary",
+        "value": 25
+      },
+      {
+        "entity": "exoticbirds:cockatoo",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:crane",
+        "value": 15
+      },
+      {
+        "entity": "exoticbirds:duck",
+        "value": 10
+      },
+      {
+        "entity": "exoticbirds:flamingo",
+        "value": 7
+      },
+      {
+        "entity": "exoticbirds:gouldianfinch",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:gull",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:heron",
+        "value": 15
+      },
+      {
+        "entity": "exoticbirds:hummingbird",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:kingfisher",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:kiwi",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:kookaburra",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:lyrebird",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:macaw",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:magpie",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:ostrich",
+        "value": 27
+      },
+      {
+        "entity": "exoticbirds:owl",
+        "value": 7
+      },
+      {
+        "entity": "exoticbirds:peafowl",
+        "value": 10
+      },
+      {
+        "entity": "exoticbirds:pelican",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:penguin",
+        "value": 7
+      },
+      {
+        "entity": "exoticbirds:pigeon",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:roadrunner",
+        "value": 5
+      },
+      {
+        "entity": "exoticbirds:robin",
+        "value": 3
+      },
+      {
+        "entity": "exoticbirds:swan",
+        "value": 12
+      },
+      {
+        "entity": "exoticbirds:toucan",
+        "value": 7
+      },
+      {
+        "entity": "exoticbirds:woodpecker",
+        "value": 3
+      }
+    ],
+    "items": [
+      {
+        "item": "exoticbirds:cooked_birdmeat"
+      },
+      {
+        "item": "exoticbirds:raw_birdmeat"
+      }
+    ]
+  }
+}

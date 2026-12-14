@@ -1,0 +1,45 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "largemeals:cod_deluxe"
+      },
+      {
+        "item": "largemeals:cod_surprise"
+      },
+      {
+        "item": "largemeals:pufferfish_broth"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "largemeals:hearty_lunch"
+      },
+      {
+        "item": "largemeals:mushroom_pot_pie",
+        "value": 280
+      },
+      {
+        "item": "largemeals:mushroom_pot_pie_slice"
+      },
+      {
+        "item": "largemeals:omurice"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "largemeals:potato_soup"
+      },
+      {
+        "item": "largemeals:red_soup"
+      },
+      {
+        "item": "largemeals:sweet_berry_custard"
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "betteranimalsplus:fried_egg"
+      },
+      {
+        "item": "betteranimalsplus:golden_goose_egg",
+        "value": 21
+      },
+      {
+        "item": "betteranimalsplus:goose_egg",
+        "value": 14
+      },
+      {
+        "item": "betteranimalsplus:pheasant_egg",
+        "value": 7
+      },
+      {
+        "item": "betteranimalsplus:turkey_egg",
+        "value": 7
+      }
+    ]
+  },
+  "fish": {
+    "entities": [
+      {
+        "entity": "betteranimalsplus:barracuda",
+        "value": 15
+      },
+      {
+        "entity": "betteranimalsplus:crab",
+        "value": 5
+      },
+      {
+        "entity": "betteranimalsplus:eel_freshwater",
+        "value": 20
+      },
+      {
+        "entity": "betteranimalsplus:eel_saltwater",
+        "value": 20
+      },
+      {
+        "entity": "betteranimalsplus:flying_fish",
+        "value": 5
+      },
+      {
+        "entity": "betteranimalsplus:horseshoecrab",
+        "value": 7
+      },
+      {
+        "entity": "betteranimalsplus:jellyfish",
+        "value": 8
+      },
+      {
+        "entity": "betteranimalsplus:lamprey",
+        "value": 5
+      },
+      {
+        "entity": "betteranimalsplus:nautilus",
+        "value": 10
+      },
+      {
+        "entity": "betteranimalsplus:octopus",
+        "value": 25
+      },
+      {
+        "entity": "betteranimalsplus:shark",
+        "value": 40
+      },
+      {
+        "entity": "betteranimalsplus:squid_colossal",
+        "value": 40
+      },
+      {
+        "entity": "betteranimalsplus:squid_giant",
+        "value": 40
+      },
+      {
+        "entity": "betteranimalsplus:whale",
+        "value": 60
+      }
+    ],
+    "items": [
+      {
+        "item": "betteranimalsplus:calamari_cooked"
+      },
+      {
+        "item": "betteranimalsplus:calamari_raw"
+      },
+      {
+        "item": "betteranimalsplus:crab_meat_cooked"
+      },
+      {
+        "item": "betteranimalsplus:crab_meat_raw"
+      },
+      {
+        "item": "betteranimalsplus:eel_meat_cooked"
+      },
+      {
+        "item": "betteranimalsplus:eel_meat_raw"
+      }
+    ]
+  },
+  "meat": {
+    "entities": [
+      {
+        "entity": "betteranimalsplus:badger",
+        "value": 8
+      },
+      {
+        "entity": "betteranimalsplus:blackbear",
+        "value": 40
+      },
+      {
+        "entity": "betteranimalsplus:boar",
+        "value": 30
+      },
+      {
+        "entity": "betteranimalsplus:brownbear",
+        "value": 40
+      },
+      {
+        "entity": "betteranimalsplus:coyote",
+        "value": 15
+      },
+      {
+        "entity": "betteranimalsplus:deer",
+        "value": 35
+      },
+      {
+        "entity": "betteranimalsplus:feralwolf",
+        "value": 15
+      },
+      {
+        "entity": "betteranimalsplus:goose",
+        "value": 10
+      },
+      {
+        "entity": "betteranimalsplus:lammergeier",
+        "value": 8
+      },
+      {
+        "entity": "betteranimalsplus:moose",
+        "value": 45
+      },
+      {
+        "entity": "betteranimalsplus:pheasant",
+        "value": 10
+      },
+      {
+        "entity": "betteranimalsplus:reindeer",
+        "value": 35
+      },
+      {
+        "entity": "betteranimalsplus:songbird",
+        "value": 3
+      },
+      {
+        "entity": "betteranimalsplus:squirrel",
+        "value": 3
+      },
+      {
+        "entity": "betteranimalsplus:tarantula"
+      },
+      {
+        "entity": "betteranimalsplus:turkey",
+        "value": 10
+      },
+      {
+        "entity": "betteranimalsplus:walrus",
+        "value": 30
+      }
+    ],
+    "items": [
+      {
+        "item": "betteranimalsplus:pheasantcooked"
+      },
+      {
+        "item": "betteranimalsplus:pheasantraw"
+      },
+      {
+        "item": "betteranimalsplus:turkey_cooked"
+      },
+      {
+        "item": "betteranimalsplus:turkey_leg_cooked"
+      },
+      {
+        "item": "betteranimalsplus:turkey_leg_raw"
+      },
+      {
+        "item": "betteranimalsplus:turkey_raw"
+      }
+    ]
+  }
+}

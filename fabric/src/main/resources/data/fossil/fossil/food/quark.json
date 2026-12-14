@@ -1,0 +1,14 @@
+{
+  "meat": {
+    "entities": [
+      {
+        "entity": "quark:crab",
+        "value": 5
+      },
+      {
+        "entity": "quark:frog",
+        "value": 3
+      }
+    ]
+  }
+}

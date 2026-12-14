@@ -10,9 +10,14 @@
       ],
       "recipe": {
         "type": "minecraft:campfire_cooking",
-        "ingredient": {
-          "tag": "fossil:cookable_eggs"
-        },
+        "ingredient": [
+          {
+            "tag": "fossil:dino_eggs"
+          },
+          {
+            "tag": "fossil:bird_eggs"
+          }
+        ],
         "result": "farmersdelight:fried_egg",
         "experience": 0.5,
         "cookingtime": 600

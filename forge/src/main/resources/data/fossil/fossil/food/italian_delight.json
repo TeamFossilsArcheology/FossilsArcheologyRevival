@@ -1,0 +1,86 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "italian_delight:pizza_prosciutto_slice"
+      },
+      {
+        "item": "italian_delight:salami"
+      },
+      {
+        "item": "italian_delight:salami_pieces"
+      },
+      {
+        "item": "italian_delight:wine_salami"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "italian_delight:berrieddelight"
+      },
+      {
+        "item": "italian_delight:dantes_special_slice"
+      },
+      {
+        "item": "italian_delight:grape_bunch"
+      },
+      {
+        "item": "italian_delight:grape_seeds",
+        "value": 5
+      },
+      {
+        "item": "italian_delight:mozzarella"
+      },
+      {
+        "item": "italian_delight:mozzarella_panini"
+      },
+      {
+        "item": "italian_delight:mozzarella_salad"
+      },
+      {
+        "item": "italian_delight:mushroom_pizza_slice"
+      },
+      {
+        "item": "italian_delight:mushroom_risotto"
+      },
+      {
+        "item": "italian_delight:pandoro",
+        "value": 120
+      },
+      {
+        "item": "italian_delight:pandoro_dough",
+        "value": 40
+      },
+      {
+        "item": "italian_delight:pandoro_slice"
+      },
+      {
+        "item": "italian_delight:panettone",
+        "value": 120
+      },
+      {
+        "item": "italian_delight:panettone_slice"
+      },
+      {
+        "item": "italian_delight:pasta_al_pesto"
+      },
+      {
+        "item": "italian_delight:pizza_diavola_slice"
+      },
+      {
+        "item": "italian_delight:pizza_margherita_slice"
+      },
+      {
+        "item": "italian_delight:risotto_al_sugo"
+      },
+      {
+        "item": "italian_delight:tiramisu"
+      },
+      {
+        "item": "italian_delight:tomato_pasta"
+      }
+    ]
+  }
+}

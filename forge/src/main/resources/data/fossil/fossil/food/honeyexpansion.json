@@ -1,0 +1,27 @@
+{
+  "plant": {
+    "blocks": [
+      {
+        "block": "honeyexpansion:honey_cake",
+        "value": 70
+      }
+    ],
+    "items": [
+      {
+        "item": "honeyexpansion:honey_berries"
+      },
+      {
+        "item": "honeyexpansion:honey_cookie_sausage"
+      },
+      {
+        "item": "honeyexpansion:honey_pancake"
+      },
+      {
+        "item": "honeyexpansion:pancake"
+      },
+      {
+        "item": "honeyexpansion:slice_of_honey_cake"
+      }
+    ]
+  }
+}

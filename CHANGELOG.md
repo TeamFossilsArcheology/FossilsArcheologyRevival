@@ -259,6 +259,9 @@
     - `assets/namespace/textures/entity/failuresaurus/failuresaurus_name.png`
     - `assets/namespace/animations/failuresaurus_name.animation.json` (Or `animations/entity/` in GeckoLib 4 ie 1.19.3+)
   - I would recommend putting new variants/item tags outside the `fossil` namespace
+- The food system has received a major overhaul and now uses a new data format
+  - Datapacks using the old format will still load for now however I recommend switching to the new format
+  - For a detailed explanation see https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki/food-and-diets
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored

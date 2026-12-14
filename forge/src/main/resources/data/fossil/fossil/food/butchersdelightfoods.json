@@ -1,0 +1,96 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "butchersdelightfoods:beefribs"
+      },
+      {
+        "item": "butchersdelightfoods:beeftenderloin"
+      },
+      {
+        "item": "butchersdelightfoods:coockedbeeftenderloin"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_goat_loin"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_goat_rack"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_goat_shank"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_ham"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_leg_cow"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_llama_leg"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_llama_loin"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_llama_ribs"
+      },
+      {
+        "item": "butchersdelightfoods:cooked_sheeploin"
+      },
+      {
+        "item": "butchersdelightfoods:cookedbeefribs"
+      },
+      {
+        "item": "butchersdelightfoods:cookedporkloin"
+      },
+      {
+        "item": "butchersdelightfoods:cookedporkribs"
+      },
+      {
+        "item": "butchersdelightfoods:cookedsheeprack"
+      },
+      {
+        "item": "butchersdelightfoods:cookedsheepshank"
+      },
+      {
+        "item": "butchersdelightfoods:goat_loin"
+      },
+      {
+        "item": "butchersdelightfoods:goat_shank"
+      },
+      {
+        "item": "butchersdelightfoods:goatrack"
+      },
+      {
+        "item": "butchersdelightfoods:ham"
+      },
+      {
+        "item": "butchersdelightfoods:legcow"
+      },
+      {
+        "item": "butchersdelightfoods:llama_leg"
+      },
+      {
+        "item": "butchersdelightfoods:llama_loin"
+      },
+      {
+        "item": "butchersdelightfoods:llamma_ribs"
+      },
+      {
+        "item": "butchersdelightfoods:porkloin"
+      },
+      {
+        "item": "butchersdelightfoods:porkribs"
+      },
+      {
+        "item": "butchersdelightfoods:sheeploin"
+      },
+      {
+        "item": "butchersdelightfoods:sheeprack"
+      },
+      {
+        "item": "butchersdelightfoods:sheepshank"
+      }
+    ]
+  }
+}

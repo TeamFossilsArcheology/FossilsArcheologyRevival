@@ -1,0 +1,14 @@
+{
+  "meat": {
+    "entities": [
+      {
+        "entity": "totemic:bald_eagle",
+        "value": 8
+      },
+      {
+        "entity": "totemic:buffalo",
+        "value": 55
+      }
+    ]
+  }
+}

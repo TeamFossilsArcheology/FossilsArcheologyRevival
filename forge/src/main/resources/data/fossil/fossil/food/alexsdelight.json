@@ -1,0 +1,83 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "alexsdelight:cooked_catfish_slice"
+      },
+      {
+        "item": "alexsdelight:lobster_pasta"
+      },
+      {
+        "item": "alexsdelight:raw_catfish_slice"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "alexsdelight:bison_burger"
+      },
+      {
+        "item": "alexsdelight:bison_mince"
+      },
+      {
+        "item": "alexsdelight:bison_patty"
+      },
+      {
+        "item": "alexsdelight:bunfungus_sandwich"
+      },
+      {
+        "item": "alexsdelight:cooked_bison"
+      },
+      {
+        "item": "alexsdelight:cooked_bunfungus"
+      },
+      {
+        "item": "alexsdelight:cooked_bunfungus_drumstick"
+      },
+      {
+        "item": "alexsdelight:cooked_centipede_leg"
+      },
+      {
+        "item": "alexsdelight:cooked_kangaroo_shank"
+      },
+      {
+        "item": "alexsdelight:cooked_loose_moose_rib"
+      },
+      {
+        "item": "alexsdelight:kangaroo_pasta"
+      },
+      {
+        "item": "alexsdelight:kangaroo_shank"
+      },
+      {
+        "item": "alexsdelight:kangaroo_stew"
+      },
+      {
+        "item": "alexsdelight:loose_moose_rib"
+      },
+      {
+        "item": "alexsdelight:maggot_salad"
+      },
+      {
+        "item": "alexsdelight:raw_bison"
+      },
+      {
+        "item": "alexsdelight:raw_bunfungus"
+      },
+      {
+        "item": "alexsdelight:raw_bunfungus_drumstick"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "alexsdelight:acacia_blossom_soup"
+      },
+      {
+        "item": "alexsdelight:gongylidia_bruschetta"
+      }
+    ]
+  }
+}

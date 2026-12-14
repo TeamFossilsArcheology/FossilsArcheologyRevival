@@ -1,0 +1,59 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "nethersdelight:grilled_strider"
+      },
+      {
+        "item": "nethersdelight:ground_strider"
+      },
+      {
+        "item": "nethersdelight:hoglin_ear"
+      },
+      {
+        "item": "nethersdelight:hoglin_loin"
+      },
+      {
+        "item": "nethersdelight:hoglin_sirloin"
+      },
+      {
+        "item": "nethersdelight:nether_skewer"
+      },
+      {
+        "item": "nethersdelight:plate_of_stuffed_hoglin_ham"
+      },
+      {
+        "item": "nethersdelight:plate_of_stuffed_hoglin_roast"
+      },
+      {
+        "item": "nethersdelight:plate_of_stuffed_hoglin_snout"
+      },
+      {
+        "item": "nethersdelight:strider_moss_stew"
+      },
+      {
+        "item": "nethersdelight:strider_slice"
+      },
+      {
+        "item": "nethersdelight:warped_moldy_meat"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "nethersdelight:propelplant_cane",
+        "value": 5
+      },
+      {
+        "block": "nethersdelight:propelplant_stem",
+        "value": 5
+      }
+    ],
+    "items": [
+      {
+        "item": "nethersdelight:propelpearl"
+      }
+    ]
+  }
+}

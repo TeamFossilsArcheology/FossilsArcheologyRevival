@@ -15,12 +15,22 @@
           ]
         },
         "criteria": {
-          "has_cookable_eggs": {
+          "has_dino_eggs": {
             "trigger": "minecraft:inventory_changed",
             "conditions": {
               "items": [
                 {
-                  "tag": "fossil:cookable_eggs"
+                  "tag": "fossil:dino_eggs"
+                }
+              ]
+            }
+          },
+          "has_bird_eggs": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "tag": "fossil:bird_eggs"
                 }
               ]
             }
@@ -34,7 +44,8 @@
         },
         "requirements": [
           [
-            "has_cookable_eggs",
+            "has_dino_eggs",
+            "has_bird_eggs",
             "has_the_recipe"
           ]
         ]

@@ -1,0 +1,72 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "farmersrespite:black_cod"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "farmersrespite:blazing_chili"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "farmersrespite:coffee_cake",
+        "value": 60
+      },
+      {
+        "block": "farmersrespite:wild_tea_bush",
+        "value": 5
+      }
+    ],
+    "items": [
+      {
+        "item": "farmersrespite:black_tea_leaves",
+        "value": 5
+      },
+      {
+        "item": "farmersrespite:coffee_berries"
+      },
+      {
+        "item": "farmersrespite:coffee_cake_slice"
+      },
+      {
+        "item": "farmersrespite:green_tea_cookie"
+      },
+      {
+        "item": "farmersrespite:green_tea_leaves",
+        "value": 5
+      },
+      {
+        "item": "farmersrespite:nether_wart_sourdough"
+      },
+      {
+        "item": "farmersrespite:rose_hip_pie",
+        "value": 60
+      },
+      {
+        "item": "farmersrespite:rose_hip_pie_slice"
+      },
+      {
+        "item": "farmersrespite:rose_hips",
+        "value": 5
+      },
+      {
+        "item": "farmersrespite:tea_curry"
+      },
+      {
+        "item": "farmersrespite:tea_seeds",
+        "value": 5
+      },
+      {
+        "item": "farmersrespite:yellow_tea_leaves",
+        "value": 5
+      }
+    ]
+  }
+}
