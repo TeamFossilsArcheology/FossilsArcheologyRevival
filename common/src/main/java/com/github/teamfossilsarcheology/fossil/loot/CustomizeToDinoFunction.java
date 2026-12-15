@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.loot;
 import com.github.teamfossilsarcheology.fossil.entity.Quagga;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Changes the amount of food a {@link Prehistoric} drops based on age
+ * Changes the amount of food a {@link Prehistoric} drops based on age, or a {@link PrehistoricFish} based on its scale
  */
 public class CustomizeToDinoFunction extends LootItemConditionalFunction {
     private final LootContext.EntityTarget entityTarget;
@@ -44,6 +45,8 @@ public class CustomizeToDinoFunction extends LootItemConditionalFunction {
                 } else if (stack.is(Items.BONE)) {
                     stack.setCount(Math.max(1, (int) (entity.getBbWidth() * 2)));
                 }
+            } else if (entity instanceof PrehistoricFish fish) {
+                stack.setCount((int) Math.max(1, Math.floor(fish.getScale())));
             } else if (entity instanceof Quagga) {
                 if (stack.is(ModItemTags.UNCOOKED_MEAT)) {
                     stack.setCount(1 + UniformGenerator.between(0, 2).getInt(context));

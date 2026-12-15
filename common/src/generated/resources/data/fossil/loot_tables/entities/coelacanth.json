@@ -9,6 +9,10 @@
           "type": "minecraft:item",
           "functions": [
             {
+              "function": "fossil:customize_to_dinosaur",
+              "entity": "this"
+            },
+            {
               "function": "minecraft:furnace_smelt",
               "conditions": [
                 {

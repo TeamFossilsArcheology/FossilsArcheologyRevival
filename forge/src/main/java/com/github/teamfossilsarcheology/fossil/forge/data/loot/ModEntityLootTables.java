@@ -42,6 +42,7 @@ public class ModEntityLootTables extends EntityLoot {
                 add(info.entityType(), LootTable.lootTable().withPool(meat).withPool(unique).withPool(bone));
             } else if (info.mobType == PrehistoricMobType.FISH) {
                 var meat = LootItem.lootTableItem(info.foodItem)
+                        .apply(CustomizeToDinoFunction.apply(LootContext.EntityTarget.THIS))
                         .apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE)));
                 add(info.entityType(), LootTable.lootTable().withPool(
                         LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(meat)));
