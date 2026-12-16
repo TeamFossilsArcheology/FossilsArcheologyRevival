@@ -102,20 +102,15 @@ public class ModRecipeProvider extends RecipeProvider {
         }
         if (craftingRecipes) {
             ToyBallItem white = TOY_BALLS.get(DyeColor.WHITE).get();
-            ShapedRecipeBuilder.shaped(white).define('W', Blocks.WHITE_WOOL).define('S', Items.STRING)
-                    .define('B', Items.SLIME_BALL).pattern("SWS").pattern("WBW").pattern("SWS").unlockedBy("has_wool",
-                            RecipeProvider.has(ItemTags.WOOL)).save(consumer, RecipeBuilder.getDefaultRecipeId(white));
             for (Map.Entry<DyeColor, RegistrySupplier<ToyBallItem>> entry : TOY_BALLS.entrySet()) {
                 DyeColor color = entry.getKey();
                 ToyBallItem ball = entry.getValue().get();
+                toyBall(ball, ITEM_BY_DYE.get(color), consumer);
                 if (color == DyeColor.WHITE) continue;
                 ShapelessRecipeBuilder.shapeless(ball).requires(colorToDye(color)).requires(white).unlockedBy("has_ball",
                         RecipeProvider.has(white)).save(consumer, FossilMod.MOD_ID + ":toy_ball_white_to_" + color.getName());
                 ShapelessRecipeBuilder.shapeless(white).requires(Items.WHITE_DYE).requires(ball).unlockedBy("has_ball",
                         RecipeProvider.has(white)).save(consumer, FossilMod.MOD_ID + ":toy_ball_" + color.getName() + "_to_white");
-                ShapedRecipeBuilder.shaped(ball).define('W', ITEM_BY_DYE.get(entry.getKey())).define('S', Items.STRING)
-                        .define('B', Items.SLIME_BALL).pattern("SWS").pattern("WBW").pattern("SWS").unlockedBy("has_wool",
-                                RecipeProvider.has(ItemTags.WOOL)).save(consumer, RecipeBuilder.getDefaultRecipeId(ball));
             }
             for (Map.Entry<String, RegistrySupplier<ToyTetheredLogItem>> entry : TOY_TETHERED_LOGS.entrySet()) {
                 var block = Registry.BLOCK.getOptional(new ResourceLocation("minecraft:" + entry.getKey() + "_log"));
@@ -563,6 +558,19 @@ public class ModRecipeProvider extends RecipeProvider {
             case BLACK -> Items.BLACK_DYE;
         };
 
+    }
+
+    private static void toyBall(ToyBallItem ball, ItemLike wool, Consumer<FinishedRecipe> consumer) {
+        ResourceLocation id = RecipeBuilder.getDefaultRecipeId(ball);
+        toyBall(ball, wool, Items.STRING, consumer, id);
+        //TODO: For now no different items. Might change in the future
+        toyBall(ball, wool, Items.FEATHER, consumer, new ResourceLocation(id.getNamespace(), id.getPath() + "_soft"));
+        toyBall(ball, wool, Items.LEATHER, consumer, new ResourceLocation(id.getNamespace(), id.getPath() + "_tough"));
+    }
+
+    private static void toyBall(ToyBallItem ball, ItemLike wool, ItemLike corner, Consumer<FinishedRecipe> consumer, ResourceLocation id) {
+        ShapedRecipeBuilder.shaped(ball).define('W', wool).define('S', corner).define('B', ModItemTags.STICKY_BINDERS)
+                .pattern("SWS").pattern("WBW").pattern("SWS").unlockedBy("has_wool", RecipeProvider.has(ItemTags.WOOL)).save(consumer, id);
     }
 
     private static void smithing(ItemLike base, ItemLike addition, ItemLike result, Consumer<FinishedRecipe> consumer) {

@@ -8,7 +8,7 @@
       "item": "minecraft:wheat"
     },
     {
-      "item": "minecraft:rotten_flesh"
+      "tag": "fossil:bio_goo_organics"
     },
     {
       "item": "minecraft:milk_bucket"

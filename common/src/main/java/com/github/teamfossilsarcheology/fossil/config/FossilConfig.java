@@ -40,6 +40,7 @@ public class FossilConfig {
     public static final String WHITE_STURGEON_SPAWN_WEIGHT = "sturgeonSpawnWeight";
     public static final String SPAWN_TAR_SLIMES = "spawnTarSlimes";
     public static final String TAR_SLIMES_SPAWN_RATE = "tarSlimesSpawnRate";
+    public static final String TAR_SLIMES_IN_PEACEFUL = "tarSlimesInPeaceful";
 
     public static final String FEATHERED_DILO = "featheredDilo";
     public static final String FEATHERED_CERATO = "featheredCerato";
@@ -73,7 +74,7 @@ public class FossilConfig {
     public static final String FERN_TICK_RATE = "fernTickRate";
     public static final String VERSION = "version";
     //Update when adding a new field, removing a field or changing the default value
-    public static final int VERSION_VALUE = 3;
+    public static final int VERSION_VALUE = 4;
 
     /**
      * Maps hardcoded structure locations to a config option

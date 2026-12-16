@@ -7,14 +7,17 @@ import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.monster.Failuresaurus;
 import com.github.teamfossilsarcheology.fossil.inventory.CultureVatMenu;
+import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -91,8 +94,12 @@ public class CultureVatBlock extends CustomEntityBlock {
                 } else {
                     level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1, 1);
                 }
-                entity.moveTo(pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d, level.random.nextFloat() * 360f, 0.0f);
-                level.addFreshEntity(entity);
+                if (level.getDifficulty() == Difficulty.PEACEFUL && entity instanceof Enemy) {
+                    dropItem(level, pos, new ItemStack(ModItems.FAILURESAURUS_FLESH.get()));
+                } else {
+                    entity.moveTo(pos.getX() + 0.5d, pos.getY() + 0.5d, pos.getZ() + 0.5d, level.random.nextFloat() * 360f, 0.0f);
+                    level.addFreshEntity(entity);
+                }
                 level.destroyBlock(pos, false);
             }
             dropIron(level, pos);
@@ -103,7 +110,10 @@ public class CultureVatBlock extends CustomEntityBlock {
     }
 
     private void dropIron(Level level, BlockPos pos) {
-        ItemStack stack = new ItemStack(Items.IRON_INGOT, 1 + level.random.nextInt(2));
+        dropItem(level, pos, new ItemStack(Items.IRON_INGOT, 1 + level.random.nextInt(2)));
+    }
+
+    private void dropItem(Level level, BlockPos pos, ItemStack stack) {
         float posX = pos.getX() + level.random.nextFloat() * 0.8f + 0.1f;
         float posY = pos.getY() + level.random.nextFloat() * 0.8f + 0.1f;
         float posZ = pos.getZ() + level.random.nextFloat() * 0.8f + 0.1f;

@@ -84,6 +84,8 @@ public class FossilConfigImpl extends MidnightConfig {
     public static boolean spawnTarSlimes = true;
     @MidnightConfig.Entry(min = 1, max = 1000000)
     public static int tarSlimesSpawnRate = 75;
+    @MidnightConfig.Entry
+    public static boolean tarSlimesInPeaceful = true;
     @MidnightConfig.Comment
     public static MidnightConfig.Comment mob;
     @MidnightConfig.Entry

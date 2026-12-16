@@ -16,6 +16,7 @@ import net.minecraft.data.BlockFamily;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.tags.BlockTagsProvider;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -243,6 +244,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ModItemTags.SIFTER_INPUTS, ItemTags.SAND, ItemTags.DIRT).add(DENSE_SAND.get().asItem(),
                 VOLCANIC_ASH.get().asItem(), Blocks.SOUL_SAND.asItem());
         addTag(ModItemTags.EXTRA_ENCHANT_LEVELS, SCARAB_SWORD, SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_BOW, SCARAB_HELMET, SCARAB_CHESTPLATE, SCARAB_LEGGINGS, SCARAB_BOOTS);
+        addTag(ModItemTags.STICKY_BINDERS, Items.SLIME_BALL, TAR_DROP.get())
+                .addOptionalTag(new ResourceLocation("forge", "slimeballs"))
+                .addOptionalTag(new ResourceLocation("c", "slime_balls"));
+        addTag(ModItemTags.BIO_GOO_ORGANICS, Items.ROTTEN_FLESH, Items.BROWN_MUSHROOM, Items.RED_MUSHROOM);
 
         copy(ModBlockTags.C_GLASS_BLOCKS, ModItemTags.C_GLASS_BLOCKS);
         addTag(ModItemTags.C_FOODS, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT, ModItemTags.UNCOOKED_FISH, ModItemTags.COOKED_FISH);
