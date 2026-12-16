@@ -85,6 +85,11 @@
 - The max level of enchantments on Scarab Gear has been increased by 1
   - This can be achieved naturally through the enchanting table (but only if the math works out. Enchantment math is weird so no guarantees) 
   - or by combining 2 items in the anvil.
+#### Peaceful mode
+- The Culture Vat recipe now also accepts tar instead of slime balls
+- The Bio Goo recipe now also accepts brown and red mushrooms instead of meat
+- The Toy Ball recipe now also accepts tar instead of slime balls and feathers or leather instead of string
+- Tar Slimes now spawn in Peaceful mode, however they will not attack the player. This can be disabled via config option
 
 ### Textures
 - All mobs with sleeping textures will now periodically blink
@@ -253,6 +258,7 @@
 - The remaining analyzer recipes are now data driven (bones, eggs, meat)
 - The tags `#fossil:meat_uncooked` and `#fossil:meat_cooked` no longer hold the fish meat
   - Instead, these are in `#fossil:fish_uncooked` and `#fossil:fish_cooked`
+- The tags `#fossil:bio_goo_organics` and `#fossil:sticky_binders` have been added which are the flesh and slime ball replacements for our recipes
 - Failuresaurus variants are now data driven with item tags. Each dna item tag in the `failuresaurus_variants/` folder will have a matching failuresaurus variant
   - The model, texture and animation files will be based on the name of the tag so `#namespace:name.json` in `data/namespace/tags/items/failuresaurus_variants/name.json` will be
     - `assets/namespace/geo/entity/failuresaurus_name.geo.json`
@@ -262,6 +268,7 @@
 - The food system has received a major overhaul and now uses a new data format
   - Datapacks using the old format will still load for now however I recommend switching to the new format
   - For a detailed explanation see https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki/food-and-diets
+- Our [Developer Wiki](https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki) has updated pages on Mob data, recipes, resource packs, tags and texture variants
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored

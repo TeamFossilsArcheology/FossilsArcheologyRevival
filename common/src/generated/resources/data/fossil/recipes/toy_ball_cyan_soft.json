@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    "WBW",
+    "SWS"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:cyan_wool"
+    },
+    "S": {
+      "item": "minecraft:feather"
+    },
+    "B": {
+      "tag": "fossil:sticky_binders"
+    }
+  },
+  "result": {
+    "item": "fossil:toy_ball_cyan"
+  }
+}

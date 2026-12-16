@@ -13,7 +13,7 @@
       "item": "minecraft:string"
     },
     "B": {
-      "item": "minecraft:slime_ball"
+      "tag": "fossil:sticky_binders"
     }
   },
   "result": {
