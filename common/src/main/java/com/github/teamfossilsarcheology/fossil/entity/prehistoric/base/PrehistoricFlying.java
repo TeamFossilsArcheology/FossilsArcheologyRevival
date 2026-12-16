@@ -342,6 +342,13 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     }
 
     @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        setBraking(false);
+        setBrakeDegree(0);
+    }
+
+    @Override
     public void updateFallFlying() {
         boolean fallFlying = false;
         if (!isOnGround() && !isFlying() && !hasEffect(MobEffects.LEVITATION)) {
