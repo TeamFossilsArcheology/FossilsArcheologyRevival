@@ -9,9 +9,9 @@
   ],
   "mixins": [
     "AbstractArrowMixin", "AbstractFishMixin", "AnimationControllerAccessor", "AnimationFileLoaderMixin", "AnvilMenuMixin", "CatMixin", "ChunkSerializerMixin",
-    "EnchantmentHelperMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin", "JsonKeyFrameUtilsMixin", "LivingEntityMixin", "MidnightConfigMixin", "MobMixin",
-    "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin", "RecipeManagerMixin", "ServerEntityMixin", "ServerPlayerMixin",
-    "WalkNodeEvaluatorMixin"
+    "CreativeModeTabMixin", "EnchantmentHelperMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin", "JsonKeyFrameUtilsMixin", "LivingEntityMixin", "MidnightConfigMixin",
+    "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "PrimaryLevelDataMixin", "RecipeManagerMixin", "ServerEntityMixin",
+    "ServerPlayerMixin", "WalkNodeEvaluatorMixin"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.fabric.FabricFossilMixinPlugin",
   "injectors": {

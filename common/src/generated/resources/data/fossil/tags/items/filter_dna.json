@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#fossil:dna",
-    "#fossil:embryos"
+    "#fossil:dna"
   ]
 }

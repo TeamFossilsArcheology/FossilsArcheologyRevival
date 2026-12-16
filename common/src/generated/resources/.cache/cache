@@ -3617,8 +3617,8 @@ e9cac3a99d8abdc1d026abb48839a51df8961cb6 data/fossil/tags/items/failuresaurus_va
 e20cfb1bef816ca1869ed4a6fc010588768ba237 data/fossil/tags/items/filter_bones.json
 283d3ba353623b69f6c833251ceec5b806303b0b data/fossil/tags/items/filter_buckets.json
 73c28626ac9474dea0afd7e7ff5f5f8964d3dcb8 data/fossil/tags/items/filter_building_blocks.json
-dce2b8515233f9bac90c7a0f6748c983be5ba55e data/fossil/tags/items/filter_dna.json
-253c5bb4c1f545e07f60b70e2b5453ad48b39574 data/fossil/tags/items/filter_eggs.json
+3990abe3239e7e15dcc57f62f68e24bd101b7d44 data/fossil/tags/items/filter_dna.json
+a6eabac33d55a153ab6249fac103a0140efb75aa data/fossil/tags/items/filter_eggs.json
 af67688d6113b3c2aad5fa005c2da2d5ad92faa7 data/fossil/tags/items/filter_machines.json
 7afdfc5a33c9f7c124c1909dbefcaebc30f5163f data/fossil/tags/items/filter_meat.json
 7b6446e1b3803a3b081cb78a7c6f420574ba0812 data/fossil/tags/items/filter_other.json

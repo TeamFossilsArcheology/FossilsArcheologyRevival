@@ -76,8 +76,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         //Creative Tab Filters
         addTag(ModItemTags.FOSSILS, BIO_FOSSIL, TAR_FOSSIL, SHALE_FOSSIL, PlANT_FOSSIL);
         addTag(ModItemTags.FILTER_BONES, ModItemTags.SKULL_BONES, ModItemTags.UNIQUE_BONES);
-        addTag(ModItemTags.FILTER_DNA, ModItemTags.DNA, ModItemTags.EMBRYOS);
-        addTag(ModItemTags.FILTER_EGGS, ModItemTags.ALL_EGGS);
+        addTag(ModItemTags.FILTER_DNA, ModItemTags.DNA);
+        addTag(ModItemTags.FILTER_EGGS, ModItemTags.ALL_EGGS, ModItemTags.EMBRYOS);
         var filterEggs = addTag(ModItemTags.FILTER_EGGS, ANU_BOSS_SPAWN_EGG, FAILURESAURUS_SPAWN_EGG, SENTRY_PIGLIN_SPAWN_EGG, TAR_SLIME_SPAWN_EGG, ARTIFICIAL_HONEYCOMB);
         addTag(ModItemTags.FILTER_MEAT, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT, ModItemTags.UNCOOKED_FISH, ModItemTags.COOKED_FISH);
         addTag(ModItemTags.FILTER_MEAT, FAILURESAURUS_FLESH, COOKED_CHICKEN_SOUP, RAW_CHICKEN_SOUP, COOKED_EGG);

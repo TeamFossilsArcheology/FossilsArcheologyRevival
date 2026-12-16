@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#fossil:all_eggs",
+    "#fossil:embryos",
     "fossil:spawn_egg_anu_boss",
     "fossil:spawn_egg_failuresaurus",
     "fossil:spawn_egg_sentry_piglin",
