@@ -14,6 +14,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 public class PosterItem extends Item {
     private final Poster.Variant variant;
 
@@ -39,18 +43,7 @@ public class PosterItem extends Item {
             EntityType.updateCustomEntityTag(level, player, poster, compoundTag);
         }
         //All posters are 64x32 therefore try a few more position so the player doesn't have to find that one spot
-        Direction[] toTest = new Direction[]{direction.getClockWise(), direction.getCounterClockWise(), Direction.UP, Direction.DOWN};
-        boolean valid = false;
-        for (int i = 0; i < toTest.length + 1; i++) {
-            if (poster.survives()) {
-                valid = true;
-                break;
-            }
-            if (i < toTest.length) {
-                poster.setPosition(placePos.relative(toTest[i]));
-            }
-        }
-        if (!valid) {
+        if (!findValidPosition(poster, placePos, direction)) {
             return InteractionResult.CONSUME;
         }
         if (!level.isClientSide) {
@@ -60,6 +53,26 @@ public class PosterItem extends Item {
         }
         itemStack.shrink(1);
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static boolean findValidPosition(Poster poster, BlockPos placePos, Direction direction) {
+        int width = poster.getWidth() / 16;
+        int height = poster.getHeight() / 16;
+        Direction left = direction.getCounterClockWise();
+        List<BlockPos> candidates = new ArrayList<>();
+        for (int x = -(width - 1) / 2; x <= width / 2; x++) {
+            for (int y = -(height - 1) / 2; y <= height / 2; y++) {
+                candidates.add(placePos.relative(left, -x).relative(Direction.UP, -y));
+            }
+        }
+        candidates.sort(Comparator.comparingInt(pos -> pos.distManhattan(placePos)));
+        for (BlockPos candidate : candidates) {
+            poster.setPosition(candidate);
+            if (poster.survives()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected boolean mayPlace(Player player, Direction direction, ItemStack hangingEntityStack, BlockPos pos) {
