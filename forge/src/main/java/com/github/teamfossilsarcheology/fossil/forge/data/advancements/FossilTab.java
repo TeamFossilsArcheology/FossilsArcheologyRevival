@@ -1,21 +1,27 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.advancements;
 
 import com.github.teamfossilsarcheology.fossil.advancements.*;
+import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
+import com.github.teamfossilsarcheology.fossil.villager.ModVillagers;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
+import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.FrameType;
-import net.minecraft.advancements.critereon.ChangeDimensionTrigger;
-import net.minecraft.advancements.critereon.EntityPredicate;
-import net.minecraft.advancements.critereon.KilledTrigger;
-import net.minecraft.advancements.critereon.PlayerHurtEntityTrigger;
+import net.minecraft.advancements.critereon.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 import static com.github.teamfossilsarcheology.fossil.block.ModBlocks.*;
 import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.*;
@@ -28,95 +34,111 @@ public class FossilTab extends AdvancementTab {
 
     @Override
     public void generate(Advancement root) {
-        Advancement breakFossil = simple(root, "break_fossil", RELIC_SCRAP, BIO_FOSSIL, PlANT_FOSSIL, SHALE_FOSSIL, SKULL_BLOCK);
+        fossilPath(root);
+        tarPath(root);
+        workbenchPath(root);
+        //TODO: Set items on the new ones
+        Advancement sifter = anyItem(root, SIFTER);
+
+        //Trade with any F&A villager
+        Advancement trader = builder(root, "trade").icon(Items.EMERALD).any().criteria(List.of(ModVillagers.ARCHEOLOGIST, ModVillagers.PALEONTOLOGIST),
+                        profession -> profession.getId().getPath(),
+                        profession -> TradeTrigger.TriggerInstance.tradedWithVillager(EntityPredicate.Builder.entity().nbt(professionPredicate(profession))))
+                .save();
+    }
+
+    private void fossilPath(Advancement parent) {
+        Advancement breakFossil = anyItem(parent, "break_fossil", RELIC_SCRAP, BIO_FOSSIL, PlANT_FOSSIL, SHALE_FOSSIL, SKULL_BLOCK);
         analyzerPath(breakFossil);
         anuPath(breakFossil);
         scarabPath(breakFossil);
-        tarPath(breakFossil);
-        workbenchPath(root);
-        Advancement frozenMeat = simple(breakFossil, FROZEN_MEAT);
     }
 
     private void analyzerPath(Advancement parent) {
-        Advancement analyzer = simple(parent, ANALYZER);
+        Advancement analyzer = anyItem(parent, ANALYZER);
         plantPath(analyzer);
         dnaPath(analyzer);
-        Advancement stoneTablet = simple(analyzer, STONE_TABLET);
+        Advancement frozenMeat = anyItem(analyzer, FROZEN_MEAT);
+        Advancement stoneTablet = anyItem(analyzer, STONE_TABLET);
     }
 
     private void dnaPath(Advancement parent) {
-        Advancement dna = tag(TRICERATOPS.dnaItem, ModItemTags.DNA, parent);
-        Advancement cultureVat = simple(dna, CULTURE_VAT);
+        Advancement dna = tag(parent, ModItemTags.DNA, TRICERATOPS.dnaItem);
+        Advancement cultureVat = anyItem(dna, CULTURE_VAT);
 
-        Advancement failuresaurus = other(cultureVat, FAILURESAURUS_FLESH, "failuresaurus",
-                PlayerHurtEntityTrigger.TriggerInstance.playerHurtEntity(EntityPredicate.Builder.entity().of(ModEntities.FAILURESAURUS.get()).build()));
+        Advancement failuresaurus = builder(cultureVat, "failuresaurus").icon(FAILURESAURUS_FLESH).hidden()
+                .criterion(REQUIREMENT, PlayerHurtEntityTrigger.TriggerInstance.playerHurtEntity(entity(ModEntities.FAILURESAURUS.get()).build()))
+                .save();
 
-        Advancement embryo = tag(MAMMOTH.embryoItem, ModItemTags.EMBRYOS, cultureVat);
-        Advancement dinoEgg = tag(TRICERATOPS.eggItem, ModItemTags.ALL_EGGS, cultureVat, "dino_eggs");
-        Advancement dinopedia = simple(dinoEgg, DINOPEDIA);
+        Advancement embryo = tag(cultureVat, ModItemTags.EMBRYOS, MAMMOTH.embryoItem);
+        Advancement dinoEgg = tag(cultureVat, "dino_eggs", ModItemTags.ALL_EGGS, TRICERATOPS.eggItem);
+        Advancement dinopedia = anyItem(dinoEgg, DINOPEDIA);
 
-        Advancement.Builder builder = Advancement.Builder.advancement().display(TYRANNOSAURUS.eggItem, title("all_eggs"),
-                        description("all_eggs"), null, FrameType.CHALLENGE, true, true, false)
-                .parent(dinoEgg).rewards(AdvancementRewards.Builder.experience(1000));
-        for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
-            if (info.eggItem != null || info.cultivatedBirdEggItem != null) {
-                builder.addCriterion(info.entityType().getRegistryName().toString(), IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()));
-            }
-        }
-        save(builder, "all_eggs");
+        //TODO: Golden egg texture
+        List<PrehistoricEntityInfo> hatchable = Arrays.stream(PrehistoricEntityInfo.values()).filter(info -> info.eggItem != null || info.cultivatedBirdEggItem != null).toList();
+        Advancement allEggs = builder(dinoEgg, "all_eggs").icon(TYRANNOSAURUS.eggItem).challenge().experience(1000)
+                .criteria(hatchable, info -> info.entityType().getRegistryName().toString(), info -> IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()))
+                .save();
 
-        builder = Advancement.Builder.advancement().display(MAMMOTH.embryoItem, title("all_embryos"), description("all_embryos"),
-                        null, FrameType.CHALLENGE, true, true, false)
-                .parent(embryo).rewards(AdvancementRewards.Builder.experience(500));
-        for (PrehistoricEntityInfo info : values()) {
-            if (info.embryoItem != null) {
-                builder.addCriterion(info.embryoItem.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
-            }
-        }
-        for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
-            if (info.embryoItem != null) {
-                builder.addCriterion(info.embryoItem.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance.implantEmbryo(info.embryoItem));
-            }
-        }
-        save(builder, "all_embryos");
+        List<Item> embryos = Stream.concat(Arrays.stream(PrehistoricEntityInfo.values()).map(info -> info.embryoItem),
+                Arrays.stream(VanillaEntityInfo.values()).map(info -> info.embryoItem)).filter(Objects::nonNull).toList();
+        Advancement allEmbryos = builder(embryo, "all_embryos").icon(MAMMOTH.embryoItem).challenge().experience(500)
+                .criteria(embryos, item -> item.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance::implantEmbryo)
+                .save();
     }
 
     private void plantPath(Advancement parent) {
-        Advancement fossilSeed = tag(FERN_SEED_FOSSIL.get(), ModItemTags.FOSSIL_SEEDS, parent);
-        Advancement restoredSeed = tag(FERN_SEED.get(), ModItemTags.RESTORED_SEEDS, fossilSeed);
+        Advancement fossilSeed = tag(parent, ModItemTags.FOSSIL_SEEDS, FERN_SEED_FOSSIL.get());
+        Advancement restoredSeed = tag(fossilSeed, ModItemTags.RESTORED_SEEDS, FERN_SEED.get());
+
+        List<RegistrySupplier<? extends Block>> plants = Stream.concat(
+                Arrays.stream(PrehistoricPlantInfo.values()).map(PrehistoricPlantInfo::getPlantBlockSupplier),
+                Stream.of(CALAMITES_SAPLING, CORDAITES_SAPLING, PALM_SAPLING, SIGILLARIA_SAPLING, TEMPSKYA_SAPLING)).toList();
+        Advancement placePlant = builder(restoredSeed, "place_plant").icon(Items.EMERALD).any().placed(plants).save();
+        Advancement allPlants = builder(restoredSeed, "place_plant_all").challenge().experience(500).icon(Items.EMERALD).placed(plants).save();
+        Advancement allLogs = allItems(placePlant, "logs_all", CALAMITES_LOG, CORDAITES_LOG, PALM_LOG, SIGILLARIA_LOG, TEMPSKYA_LOG);
     }
 
     private void anuPath(Advancement parent) {
-        Advancement figurine = tag(STEVE_FIGURINE_DESTROYED.get(), ModItemTags.FIGURINES, parent);
-        Advancement anuLair = other(figurine, ANU_STATUE, "anu_lair", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(ModDimensions.ANU_LAIR));
-        Advancement anubite = other(anuLair, ANUBITE_STATUE, "anubite",
-                KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(ModEntities.ANUBITE.get())));
-        Advancement sarcophagus = other(anuLair, SARCOPHAGUS, "sarcophagus", OpenSarcophagusTrigger.TriggerInstance.useScarab());
-        Advancement killAnu = other(sarcophagus, ANCIENT_KEY, "kill_anu",
-                KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(ModEntities.ANU_BOSS.get())));
-        Advancement ancientClock = simple(killAnu, ANCIENT_CLOCK);
+        Advancement figurine = tag(parent, ModItemTags.FIGURINES, STEVE_FIGURINE_DESTROYED.get());
+        Advancement anuLair = trigger(figurine, "anu_lair", ANU_STATUE, ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(ModDimensions.ANU_LAIR));
+        Advancement anubite = kill(anuLair, "anubite", ANUBITE_STATUE, ModEntities.ANUBITE.get());
+        Advancement sarcophagus = trigger(anuLair, "sarcophagus", SARCOPHAGUS, OpenSarcophagusTrigger.TriggerInstance.useScarab());
+        Advancement killAnu = trigger(sarcophagus, "kill_anu", ANCIENT_KEY, FrameType.GOAL, KilledTrigger.TriggerInstance.playerKilledEntity(entity(ModEntities.ANU_BOSS.get())));
+        Advancement ancientClock = anyItem(killAnu, ANCIENT_CLOCK);
     }
 
     private void scarabPath(Advancement parent) {
-        Advancement scarabGem = simple(parent, SCARAB_GEM);
-        Advancement scarabTame = other(scarabGem, AQUATIC_SCARAB_GEM, "scarab_tame", ScarabTameTrigger.TriggerInstance.useScarab());
+        Advancement scarabGem = anyItem(parent, SCARAB_GEM);
+        Advancement scarabTame = trigger(scarabGem, "scarab_tame", AQUATIC_SCARAB_GEM, FrameType.GOAL, ScarabTameTrigger.TriggerInstance.useScarab());
 
+        List<PrehistoricEntityInfo> apexes = Arrays.stream(PrehistoricEntityInfo.values())
+                .filter(info -> info.data() != null && info.data().ai().taming().isApex()).toList();
+        Advancement allApex = builder(scarabTame, "scarab_tame_all").icon(Items.EMERALD).challenge().experience(500)
+                .criteria(apexes, info -> info.resourceName, info -> TameAnimalTrigger.TriggerInstance.tamedAnimal(entity(info.entityType()).build()))
+                .save();
 
-        Advancement scarabBow = simple(scarabGem, SCARAB_BOW);
-        itemWithEnchantment(scarabBow, SCARAB_BOW.get(), "scarab_bow_max", Enchantments.POWER_ARROWS, Enchantments.POWER_ARROWS.getMaxLevel() + 1);
-        other(scarabBow, SCARAB_BOW.get(), "scarab_bow_apex", ScarabBowTrigger.TriggerInstance.scarabBowDefeated());
+        Advancement scarabBow = anyItem(scarabGem, SCARAB_BOW);
+        Advancement scarabBowMax = itemWithEnchantment(scarabBow, "scarab_bow_max", SCARAB_BOW.get(), Enchantments.POWER_ARROWS, Enchantments.POWER_ARROWS.getMaxLevel() + 1);
+        Advancement scarabBowApex = trigger(scarabBow, "scarab_bow_apex", SCARAB_BOW, FrameType.GOAL, ScarabBowTrigger.TriggerInstance.scarabBowDefeated());
     }
 
     private void tarPath(Advancement parent) {
-        Advancement tarDrop = simple(parent, TAR_DROP);
-        Advancement tarFossil = simple(tarDrop, TAR_FOSSIL);
+        Advancement tarDrop = anyItem(parent, TAR_DROP);
+        Advancement tarFossil = anyItem(tarDrop, TAR_FOSSIL);
+        Advancement killTarSlime = kill(tarDrop, "tar_slime", TAR_FOSSIL, ModEntities.TAR_SLIME.get());
     }
 
     private void workbenchPath(Advancement parent) {
-        Advancement brokenSword = simple(parent, BROKEN_SWORD, BROKEN_HELMET);
-        Advancement worktable = simple(brokenSword, WORKTABLE);
-        Advancement ancientSword = simple(worktable, ANCIENT_SWORD, ANCIENT_HELMET);
-        Advancement friendlyPiglin = other(ancientSword, ANCIENT_HELMET, "tamed_piglin", FriendlyPiglinTrigger.TriggerInstance.tamed());
-        Advancement friendlyPiglinBuffed = other(friendlyPiglin, SCARAB_HELMET, "buffed_piglin", FriendlyPiglinTrigger.TriggerInstance.buffed());
+        Advancement brokenSword = anyItem(parent, BROKEN_SWORD, BROKEN_HELMET);
+        Advancement worktable = anyItem(brokenSword, WORKTABLE);
+        Advancement restoreVase = anyItem(worktable, "restore_vase", AMPHORA_VASE_RESTORED, KYLIX_VASE_RESTORED, VOLUTE_VASE_RESTORED);
+        Advancement allRestore = builder(restoreVase, "restore_all").challenge().hasItems(AMPHORA_VASE_RESTORED, KYLIX_VASE_RESTORED, VOLUTE_VASE_RESTORED,
+                ANU_FIGURINE_PRISTINE, ENDERMAN_FIGURINE_PRISTINE, PIGLIN_FIGURINE_PRISTINE, SKELETON_FIGURINE_PRISTINE, STEVE_FIGURINE_PRISTINE, ZOMBIE_FIGURINE_PRISTINE)
+                .save();
+
+        Advancement ancientSword = anyItem(worktable, ANCIENT_SWORD, ANCIENT_HELMET);
+        Advancement friendlyPiglin = trigger(ancientSword, "tamed_piglin", ANCIENT_HELMET, FriendlyPiglinTrigger.TriggerInstance.tamed());
+        Advancement friendlyPiglinBuffed = trigger(friendlyPiglin, "buffed_piglin", SCARAB_HELMET, FrameType.GOAL, FriendlyPiglinTrigger.TriggerInstance.buffed());
     }
 }

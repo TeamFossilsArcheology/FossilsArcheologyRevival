@@ -36,7 +36,11 @@ public class PrehistoricEntityInfoAI {
     }
 
     public enum Taming {
-        IMPRINTING, FEEDING, GEM, AQUATIC_GEM, NONE
+        IMPRINTING, FEEDING, GEM, AQUATIC_GEM, NONE;
+
+        public boolean isApex() {
+            return this == GEM || this == AQUATIC_GEM;
+        }
     }
 
     public enum Untaming {

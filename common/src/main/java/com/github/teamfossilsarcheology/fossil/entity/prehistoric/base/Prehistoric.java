@@ -1323,7 +1323,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     public boolean isWeak() {
-        return (aiTameType() == Taming.AQUATIC_GEM || aiTameType() == Taming.GEM) && getHealth() < 8 && isAdult() && !isTame();
+        return (aiTameType().isApex()) && getHealth() < 8 && isAdult() && !isTame();
     }
 
     public int getMaxHunger() {
@@ -1458,7 +1458,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 gameEvent(GameEvent.MOB_INTERACT, eyeBlockPosition());
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
-        } else if (stack.is(ModItems.CHICKEN_ESSENCE.get()) && aiTameType() != Taming.GEM && aiTameType() != Taming.AQUATIC_GEM && !isAgingDisabled()) {
+        } else if (stack.is(ModItems.CHICKEN_ESSENCE.get()) && !aiTameType().isApex() && !isAgingDisabled()) {
             //Grow up with chicken essence
             if (!level.isClientSide) {
                 if (isAdult()) {
@@ -1524,7 +1524,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 moodSystem.increaseMood(-5);
             } else if (canOwnerTryRiding(player)) {
                 showRideHint(player);
-            } else if (FossilConfig.isEnabled(FossilConfig.WHIP_TO_TAME_DINO) && !isTame() && aiTameType() != Taming.AQUATIC_GEM && aiTameType() != Taming.GEM) {
+            } else if (FossilConfig.isEnabled(FossilConfig.WHIP_TO_TAME_DINO) && !isTame() && !aiTameType().isApex()) {
                 if (!level.isClientSide) {
                     moodSystem.increaseMood(-5);
                     if (random.nextInt(5) == 0) {
