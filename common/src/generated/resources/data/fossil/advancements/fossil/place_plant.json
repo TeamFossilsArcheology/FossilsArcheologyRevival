@@ -2,7 +2,7 @@
   "parent": "fossil:fossil/restored_seeds",
   "display": {
     "icon": {
-      "item": "minecraft:emerald"
+      "item": "fossil:palm_sapling"
     },
     "title": {
       "translate": "advancements.fossil.place_plant.title"
@@ -16,193 +16,279 @@
     "hidden": false
   },
   "criteria": {
-    "bennettitales_large": {
+    "fern_seed": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:bennettitales_large"
+        "item": {
+          "items": [
+            "fossil:fern_seed"
+          ]
+        }
       }
     },
-    "bennettitales_small": {
+    "seed_bennettitales": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:bennettitales_small"
+        "item": {
+          "items": [
+            "fossil:seed_bennettitales"
+          ]
+        }
       }
     },
-    "cephalotaxus": {
+    "seed_cephalotaxus": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:cephalotaxus"
+        "item": {
+          "items": [
+            "fossil:seed_cephalotaxus"
+          ]
+        }
       }
     },
-    "crataegus": {
+    "seed_crataegus": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:crataegus"
+        "item": {
+          "items": [
+            "fossil:seed_crataegus"
+          ]
+        }
       }
     },
-    "cyathea": {
+    "seed_cyathea": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:cyathea"
+        "item": {
+          "items": [
+            "fossil:seed_cyathea"
+          ]
+        }
       }
     },
-    "dictyophyllum": {
+    "seed_dictyophyllum": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:dictyophyllum"
+        "item": {
+          "items": [
+            "fossil:seed_dictyophyllum"
+          ]
+        }
       }
     },
-    "dillhoffia": {
+    "seed_dillhoffia": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:dillhoffia"
+        "item": {
+          "items": [
+            "fossil:seed_dillhoffia"
+          ]
+        }
       }
     },
-    "dipteris": {
+    "seed_dipteris": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:dipteris"
+        "item": {
+          "items": [
+            "fossil:seed_dipteris"
+          ]
+        }
       }
     },
-    "duisbergia": {
+    "seed_duisbergia": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:duisbergia"
+        "item": {
+          "items": [
+            "fossil:seed_duisbergia"
+          ]
+        }
       }
     },
-    "ephedra": {
+    "seed_ephedra": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:ephedra"
+        "item": {
+          "items": [
+            "fossil:seed_ephedra"
+          ]
+        }
       }
     },
-    "florissantia": {
+    "seed_florissantia": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:florissantia"
+        "item": {
+          "items": [
+            "fossil:seed_florissantia"
+          ]
+        }
       }
     },
-    "foozia": {
+    "seed_foozia": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:foozia"
+        "item": {
+          "items": [
+            "fossil:seed_foozia"
+          ]
+        }
       }
     },
-    "horsetail_large": {
+    "seed_horsetail": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:horsetail_large"
+        "item": {
+          "items": [
+            "fossil:seed_horsetail"
+          ]
+        }
       }
     },
-    "horsetail_small": {
+    "seed_licopodiophyta": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:horsetail_small"
+        "item": {
+          "items": [
+            "fossil:seed_licopodiophyta"
+          ]
+        }
       }
     },
-    "licopodiophyta": {
+    "seed_osmunda": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:licopodiophyta"
+        "item": {
+          "items": [
+            "fossil:seed_osmunda"
+          ]
+        }
       }
     },
-    "mutant_plant": {
+    "seed_sagenopteris": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:mutant_plant"
+        "item": {
+          "items": [
+            "fossil:seed_sagenopteris"
+          ]
+        }
       }
     },
-    "osmunda": {
+    "seed_sarracenia": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:osmunda"
+        "item": {
+          "items": [
+            "fossil:seed_sarracenia"
+          ]
+        }
       }
     },
-    "sagenopteris": {
+    "seed_vaccinium": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:sagenopteris"
+        "item": {
+          "items": [
+            "fossil:seed_vaccinium"
+          ]
+        }
       }
     },
-    "sarracenia": {
+    "seed_welwitschia": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:sarracenia"
+        "item": {
+          "items": [
+            "fossil:seed_welwitschia"
+          ]
+        }
       }
     },
-    "vaccinium": {
+    "seed_zamites": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:vaccinium"
-      }
-    },
-    "welwitschia": {
-      "trigger": "minecraft:placed_block",
-      "conditions": {
-        "block": "fossil:welwitschia"
-      }
-    },
-    "zamites": {
-      "trigger": "minecraft:placed_block",
-      "conditions": {
-        "block": "fossil:zamites"
+        "item": {
+          "items": [
+            "fossil:seed_zamites"
+          ]
+        }
       }
     },
     "calamites_sapling": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:calamites_sapling"
+        "item": {
+          "items": [
+            "fossil:calamites_sapling"
+          ]
+        }
       }
     },
     "cordaites_sapling": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:cordaites_sapling"
+        "item": {
+          "items": [
+            "fossil:cordaites_sapling"
+          ]
+        }
       }
     },
     "palm_sapling": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:palm_sapling"
+        "item": {
+          "items": [
+            "fossil:palm_sapling"
+          ]
+        }
       }
     },
     "sigillaria_sapling": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:sigillaria_sapling"
+        "item": {
+          "items": [
+            "fossil:sigillaria_sapling"
+          ]
+        }
       }
     },
     "tempskya_sapling": {
       "trigger": "minecraft:placed_block",
       "conditions": {
-        "block": "fossil:tempskya_sapling"
+        "item": {
+          "items": [
+            "fossil:tempskya_sapling"
+          ]
+        }
       }
     }
   },
   "requirements": [
     [
-      "bennettitales_large",
-      "bennettitales_small",
-      "cephalotaxus",
-      "crataegus",
-      "cyathea",
-      "dictyophyllum",
-      "dillhoffia",
-      "dipteris",
-      "duisbergia",
-      "ephedra",
-      "florissantia",
-      "foozia",
-      "horsetail_large",
-      "horsetail_small",
-      "licopodiophyta",
-      "mutant_plant",
-      "osmunda",
-      "sagenopteris",
-      "sarracenia",
-      "vaccinium",
-      "welwitschia",
-      "zamites",
+      "fern_seed",
+      "seed_bennettitales",
+      "seed_cephalotaxus",
+      "seed_crataegus",
+      "seed_cyathea",
+      "seed_dictyophyllum",
+      "seed_dillhoffia",
+      "seed_dipteris",
+      "seed_duisbergia",
+      "seed_ephedra",
+      "seed_florissantia",
+      "seed_foozia",
+      "seed_horsetail",
+      "seed_licopodiophyta",
+      "seed_osmunda",
+      "seed_sagenopteris",
+      "seed_sarracenia",
+      "seed_vaccinium",
+      "seed_welwitschia",
+      "seed_zamites",
       "calamites_sapling",
       "cordaites_sapling",
       "palm_sapling",

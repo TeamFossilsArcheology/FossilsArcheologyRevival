@@ -2,7 +2,7 @@
   "parent": "fossil:fossil/root",
   "display": {
     "icon": {
-      "item": "fossil:tar_drop"
+      "item": "fossil:tar_bucket"
     },
     "title": {
       "translate": "advancements.fossil.tar_drop.title"

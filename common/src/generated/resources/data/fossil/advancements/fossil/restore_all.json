@@ -2,7 +2,7 @@
   "parent": "fossil:fossil/restore_vase",
   "display": {
     "icon": {
-      "item": "fossil:vase_amphora_restored"
+      "item": "fossil:figurine_anu_pristine"
     },
     "title": {
       "translate": "advancements.fossil.restore_all.title"
@@ -16,6 +16,18 @@
     "hidden": false
   },
   "criteria": {
+    "figurine_anu_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_anu_pristine"
+            ]
+          }
+        ]
+      }
+    },
     "vase_amphora_restored": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -47,18 +59,6 @@
           {
             "items": [
               "fossil:vase_volute_restored"
-            ]
-          }
-        ]
-      }
-    },
-    "figurine_anu_pristine": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "fossil:figurine_anu_pristine"
             ]
           }
         ]
@@ -127,6 +127,9 @@
   },
   "requirements": [
     [
+      "figurine_anu_pristine"
+    ],
+    [
       "vase_amphora_restored"
     ],
     [
@@ -134,9 +137,6 @@
     ],
     [
       "vase_volute_restored"
-    ],
-    [
-      "figurine_anu_pristine"
     ],
     [
       "figurine_enderman_pristine"

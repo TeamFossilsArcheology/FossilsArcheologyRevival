@@ -20,7 +20,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,8 +29,7 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import static com.github.teamfossilsarcheology.fossil.block.ModBlocks.*;
-import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.MAMMOTH;
-import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.TRICERATOPS;
+import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.*;
 import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class FossilTab extends AdvancementTab {
@@ -88,7 +87,8 @@ public class FossilTab extends AdvancementTab {
 
         List<Item> embryos = Stream.concat(Arrays.stream(PrehistoricEntityInfo.values()).map(info -> info.embryoItem),
                 Arrays.stream(VanillaEntityInfo.values()).map(info -> info.embryoItem)).filter(Objects::nonNull).toList();
-        Advancement allEmbryos = builder(embryo, "all_embryos").icon(MAMMOTH.embryoItem).challenge().experience(500)
+        //TODO: Custom golden embryo texture
+        Advancement allEmbryos = builder(embryo, "all_embryos").icon(SMILODON.embryoItem).challenge().experience(500)
                 .criteria(embryos, item -> item.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance::implantEmbryo)
                 .save();
     }
@@ -103,11 +103,12 @@ public class FossilTab extends AdvancementTab {
         Advancement fossilSeed = tag(parent, ModItemTags.FOSSIL_SEEDS, FERN_SEED_FOSSIL.get());
         Advancement restoredSeed = tag(fossilSeed, ModItemTags.RESTORED_SEEDS, FERN_SEED.get());
 
-        List<RegistrySupplier<? extends Block>> plants = Stream.concat(
-                Arrays.stream(PrehistoricPlantInfo.values()).map(PrehistoricPlantInfo::getPlantBlockSupplier),
-                Stream.of(CALAMITES_SAPLING, CORDAITES_SAPLING, PALM_SAPLING, SIGILLARIA_SAPLING, TEMPSKYA_SAPLING)).toList();
-        Advancement placePlant = builder(restoredSeed, "place_plant").icon(Items.EMERALD).any().placed(plants).save();
-        Advancement allPlants = builder(restoredSeed, "place_plant_all").challenge().experience(500).icon(Items.EMERALD).placed(plants).save();
+        List<ItemLike> plants = Stream.<ItemLike>concat(
+                Stream.concat(Stream.of(FERN_SEED.get()), PrehistoricPlantInfo.plantsWithSeeds().stream().map(PrehistoricPlantInfo::getPlantSeedItem)),
+                Stream.of(CALAMITES_SAPLING, CORDAITES_SAPLING, PALM_SAPLING, SIGILLARIA_SAPLING, TEMPSKYA_SAPLING).map(RegistrySupplier::get)).toList();
+        Advancement placePlant = builder(restoredSeed, "place_plant").icon(PALM_SAPLING).any().placed(plants).save();
+        //TODO: Maybe also a golden texture?
+        Advancement allPlants = builder(restoredSeed, "place_plant_all").challenge().experience(500).icon(PrehistoricPlantInfo.FLORISSANTIA.getPlantBlock()).placed(plants).save();
         Advancement allLogs = allItems(placePlant, "logs_all", CALAMITES_LOG, CORDAITES_LOG, PALM_LOG, SIGILLARIA_LOG, TEMPSKYA_LOG);
     }
 
@@ -126,27 +127,29 @@ public class FossilTab extends AdvancementTab {
 
         List<PrehistoricEntityInfo> apexes = Arrays.stream(PrehistoricEntityInfo.values())
                 .filter(info -> info.data() != null && info.data().ai().taming().isApex()).toList();
+        //TODO: Custom scarab texture
         Advancement allApex = builder(scarabTame, "scarab_tame_all").icon(Items.EMERALD).challenge().experience(500)
                 .criteria(apexes, info -> info.resourceName, info -> TameAnimalTrigger.TriggerInstance.tamedAnimal(entity(info.entityType()).build()))
                 .save();
 
         Advancement scarabBow = anyItem(scarabGem, SCARAB_BOW);
         Advancement scarabBowMax = itemWithEnchantment(scarabBow, "scarab_bow_max", SCARAB_BOW.get(), Enchantments.POWER_ARROWS, Enchantments.POWER_ARROWS.getMaxLevel() + 1);
+        //TODO: Custom texture. Maybe a rex skull?
         Advancement scarabBowApex = trigger(scarabBow, "scarab_bow_apex", SCARAB_BOW, FrameType.GOAL, ScarabBowTrigger.TriggerInstance.scarabBowDefeated());
     }
 
     private void tarPath(Advancement parent) {
-        Advancement tarDrop = anyItem(parent, TAR_DROP);
+        Advancement tarDrop = builder(parent, itemName(TAR_DROP.get())).icon(TAR_BUCKET).hasItems(TAR_DROP).save();
         Advancement tarFossil = anyItem(tarDrop, TAR_FOSSIL);
-        Advancement killTarSlime = kill(tarDrop, "tar_slime", TAR_FOSSIL, ModEntities.TAR_SLIME.get());
+        Advancement killTarSlime = kill(tarDrop, "tar_slime", TAR_DROP, ModEntities.TAR_SLIME.get());
     }
 
     private void workbenchPath(Advancement parent) {
         Advancement brokenSword = anyItem(parent, BROKEN_SWORD, BROKEN_HELMET);
         Advancement worktable = anyItem(brokenSword, WORKTABLE);
         Advancement restoreVase = anyItem(worktable, "restore_vase", AMPHORA_VASE_RESTORED, KYLIX_VASE_RESTORED, VOLUTE_VASE_RESTORED);
-        Advancement allRestore = builder(restoreVase, "restore_all").challenge().hasItems(AMPHORA_VASE_RESTORED, KYLIX_VASE_RESTORED, VOLUTE_VASE_RESTORED,
-                ANU_FIGURINE_PRISTINE, ENDERMAN_FIGURINE_PRISTINE, PIGLIN_FIGURINE_PRISTINE, SKELETON_FIGURINE_PRISTINE, STEVE_FIGURINE_PRISTINE, ZOMBIE_FIGURINE_PRISTINE)
+        Advancement allRestore = builder(restoreVase, "restore_all").challenge().hasItems(ANU_FIGURINE_PRISTINE, AMPHORA_VASE_RESTORED, KYLIX_VASE_RESTORED,
+                        VOLUTE_VASE_RESTORED, ENDERMAN_FIGURINE_PRISTINE, PIGLIN_FIGURINE_PRISTINE, SKELETON_FIGURINE_PRISTINE, STEVE_FIGURINE_PRISTINE, ZOMBIE_FIGURINE_PRISTINE)
                 .save();
 
         Advancement ancientSword = anyItem(worktable, ANCIENT_SWORD, ANCIENT_HELMET);

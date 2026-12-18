@@ -2,7 +2,7 @@
   "parent": "fossil:fossil/embryos",
   "display": {
     "icon": {
-      "item": "fossil:syringe_mammoth"
+      "item": "fossil:syringe_smilodon"
     },
     "title": {
       "translate": "advancements.fossil.all_embryos.title"

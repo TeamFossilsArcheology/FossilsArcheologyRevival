@@ -16,7 +16,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -110,10 +109,6 @@ public abstract class AdvancementTab {
 
     protected static String itemName(ItemLike item) {
         return item.asItem().getRegistryName().getPath();
-    }
-
-    protected static String blockName(Block block) {
-        return block.getRegistryName().getPath();
     }
 
     protected Component title(String key) {
@@ -212,9 +207,10 @@ public abstract class AdvancementTab {
             return this;
         }
 
-        public Node placed(Iterable<RegistrySupplier<? extends Block>> blocks) {
-            for (RegistrySupplier<? extends Block> block : blocks) {
-                criterion(blockName(block.get()), PlacedBlockTrigger.TriggerInstance.placedBlock(block.get()));
+        public Node placed(Iterable<? extends ItemLike> items) {
+            for (ItemLike item : items) {
+                criterion(itemName(item), new PlacedBlockTrigger.TriggerInstance(EntityPredicate.Composite.ANY, null, StatePropertiesPredicate.ANY,
+                        LocationPredicate.ANY, ItemPredicate.Builder.item().of(item).build()));
             }
             return this;
         }
