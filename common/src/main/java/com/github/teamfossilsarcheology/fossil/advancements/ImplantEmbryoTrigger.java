@@ -35,14 +35,16 @@ public class ImplantEmbryoTrigger extends SimpleCriterionTrigger<ImplantEmbryoTr
     public static class TriggerInstance extends AbstractCriterionTriggerInstance {
         private final ItemPredicate embryoItem;
 
-        public TriggerInstance(ResourceLocation resourceLocation, EntityPredicate.Composite composite, ItemPredicate embryoItem) {
-            super(resourceLocation, composite);
+        public TriggerInstance(ResourceLocation resourceLocation, EntityPredicate.Composite player, ItemPredicate embryoItem) {
+            super(resourceLocation, player);
             this.embryoItem = embryoItem;
+        }
+        public static TriggerInstance implantAnyEmbryo() {
+            return new TriggerInstance(ID, EntityPredicate.Composite.ANY, ItemPredicate.ANY);
         }
 
         public static TriggerInstance implantEmbryo(Item embryoItem) {
-            return new TriggerInstance(ID, EntityPredicate.Composite.ANY,
-                    ItemPredicate.Builder.item().of(embryoItem).build());
+            return new TriggerInstance(ID, EntityPredicate.Composite.ANY, ItemPredicate.Builder.item().of(embryoItem).build());
         }
 
         public boolean matches(ItemStack itemStack) {

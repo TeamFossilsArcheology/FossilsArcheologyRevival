@@ -85,6 +85,11 @@
 - The max level of enchantments on Scarab Gear has been increased by 1
   - This can be achieved naturally through the enchanting table (but only if the math works out. Enchantment math is weird so no guarantees) 
   - or by combining 2 items in the anvil.
+#### Peaceful mode
+- The Culture Vat recipe now also accepts tar instead of slime balls
+- The Bio Goo recipe now also accepts brown and red mushrooms instead of meat
+- The Toy Ball recipe now also accepts tar instead of slime balls and feathers or leather instead of string
+- Tar Slimes now spawn in Peaceful mode, however they will not attack the player. This can be disabled via config option
 
 ### Textures
 - All mobs with sleeping textures will now periodically blink
@@ -158,6 +163,11 @@
 ### Misc
 - It is no longer possible to place blocks in the Anu Lair before defeating Anu
 - Almost all texture and sound files have been optimized with [PackSquash](https://github.com/ComunidadAylas/PackSquash) and as a result the file size has been reduced from 29MB to 20MB
+- Multiple changes to advancements:
+  - 9 new advancements have been added
+  - 5 advancements have been changed to goals
+  - 18 advancements have updated titles or descriptions
+  - Some advancements have been moved around
 
 ## Fixed
 - Fixed berry items not placing their bush block when used
@@ -188,6 +198,7 @@
 - Fixed dinosaur eggs not spawning particles when hatching
 - Fixed aquatic eggs not working in water
 - Fixed Apex mobs not adjusting their bounding box when knocked out
+- Fixed the loot tables for fish
 - Fixed mobs being able to sit at the bottom of the ocean
 - Fixed mobs playing their swimming animation while standing in water
 - Fixed amphibian mobs sometimes not playing their sit animation
@@ -228,7 +239,7 @@
 - Fixed tiny aquatic mobs suffocating on mud (1.19.2+)
 
 ## Internal/API
-- Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and the other renames the sturgeon
+- Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and another renames the sturgeon
 - Improved some of the debug screens
 - Fixed debug renderers not working
 - Debug actions on a server now require the user to be an operator even if the server allows them
@@ -243,13 +254,28 @@
 - Due to the removal of most bone items the lang keys for the skull bones have re-added for each mob (instead of just `"item.fossil.bone_skull": "%s Skull"`)
 - Variants can now set a different render type via the `renderType` field. Most entity render types are supported (See `VariantRenderTypes#TYPES`)
 - Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
+- Variants now also work for Fish, Quagga and Trilobite
 - Any gear with the `#fossil:extra_enchant_levels` tag will now have its maximum enchantment level increase by one
 - Most item and block textures have been moved into new folders
+- Most machine textures have been renamed and Sifter is now a `HorizontalDirectionalBlock`
 - Inside the entity_info file of a mob the `canBeRidden` field has been moved to a `riding` block. 
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
 - Culture Vat and Worktable fuels are now data driven with the new `fossil:culture_vat_fuel` and `fossil:worktable_fuel` recipe types (`fuel` ingredient and `duration` in ticks)
 - The remaining analyzer recipes are now data driven (bones, eggs, meat)
+- The tags `#fossil:meat_uncooked` and `#fossil:meat_cooked` no longer hold the fish meat
+  - Instead, these are in `#fossil:fish_uncooked` and `#fossil:fish_cooked`
+- The tags `#fossil:bio_goo_organics` and `#fossil:sticky_binders` have been added which are the flesh and slime ball replacements for our recipes
+- Failuresaurus variants are now data driven with item tags. Each dna item tag in the `failuresaurus_variants/` folder will have a matching failuresaurus variant
+  - The model, texture and animation files will be based on the name of the tag so `#namespace:name.json` in `data/namespace/tags/items/failuresaurus_variants/name.json` will be
+    - `assets/namespace/geo/entity/failuresaurus_name.geo.json`
+    - `assets/namespace/textures/entity/failuresaurus/failuresaurus_name.png`
+    - `assets/namespace/animations/failuresaurus_name.animation.json` (Or `animations/entity/` in GeckoLib 4 ie 1.19.3+)
+  - I would recommend putting new variants/item tags outside the `fossil` namespace
+- The food system has received a major overhaul and now uses a new data format
+  - Datapacks using the old format will still load for now however I recommend switching to the new format
+  - For a detailed explanation see https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki/food-and-diets
+- Our [Developer Wiki](https://github.com/TeamFossilsArcheology/FossilsArcheologyRevival/wiki) has updated pages on Mob data, recipes, resource packs, tags and texture variants
 
 ## Mod Compatibility
 - Modded food compat has been reintegrated into our food system via datapack files. In the future conflicts due to missing items will no longer cause a crash and instead will simply be ignored

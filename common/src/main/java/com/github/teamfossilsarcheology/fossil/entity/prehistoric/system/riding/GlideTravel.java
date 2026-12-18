@@ -24,8 +24,8 @@ public class GlideTravel {
 
     //TODO: Implement a speed bost with spacebar?
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
-        float targetXRot = ridingSystem.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
-        float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
+        float targetXRot = dino.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
+        float targetYRot = dino.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
         float brake = AirTravel.calculateBrakeFactor(dino, ridingSystem, rider.getXRot());
         float visualTargetXRot = AirTravel.calculateBrakePitch(rider.getXRot(), brake);
         float maxTurn = dino.getMaxTurnDistancePerTick();
@@ -96,9 +96,9 @@ public class GlideTravel {
         }
 
         if (look.y < -0.75 && brake <= 0) {
-            dino.setDiving(true);
+            ridingSystem.setDiving(true);
         } else if (look.y > -0.5 || brake > 0) {
-            dino.setDiving(false);
+            ridingSystem.setDiving(false);
         }
         return move;
     }

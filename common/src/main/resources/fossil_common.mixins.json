@@ -10,10 +10,9 @@
     "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractArrowMixin", "AbstractFishMixin", "AnimatableManagerAccessor", "AnimationControllerAccessor", "AnimationControllerMixin",
-    "AnimationProcessorMixin", "AnvilMenuMixin", "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "EnchantmentHelperMixin", "ExplosionMixin",
-    "DataFixTypesMixin", "JigsawPlacementMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin",
-    "ServerEntityMixin", "SyncedEntityDataMixin"
+    "AbstractArrowMixin", "AbstractFishMixin", "AnimatableManagerAccessor", "AnimationControllerAccessor", "AnimationControllerMixin", "AnimationProcessorMixin", "AnvilMenuMixin",
+    "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "CreativeModeTabMixin", "DataFixTypesMixin", "EnchantmentHelperMixin", "ExplosionMixin", "JigsawPlacementMixin",
+    "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "RecipeManagerMixin", "ServerEntityMixin", "SyncedEntityDataMixin"
   ],
   "injectors": {
     "defaultRequire": 1

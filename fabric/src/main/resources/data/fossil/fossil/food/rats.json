@@ -1,0 +1,10 @@
+{
+  "meat": {
+    "entities": [
+      {
+        "entity": "rats:rat",
+        "value": 5
+      }
+    ]
+  }
+}

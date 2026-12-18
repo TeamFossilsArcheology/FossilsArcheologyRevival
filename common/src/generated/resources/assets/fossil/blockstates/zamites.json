@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "fossil:block/zamites"
+    },
+    "half=upper": {
+      "model": "fossil:block/zamites_empty"
+    }
+  }
+}

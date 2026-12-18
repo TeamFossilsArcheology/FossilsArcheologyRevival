@@ -1,7 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.client.VariantRenderTypes;
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.EmptyAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
@@ -13,7 +12,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
 import software.bernie.geckolib.core.animation.Animation;
-import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.molang.MolangParser;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 
@@ -21,6 +19,8 @@ import java.util.function.Function;
 
 public class PrehistoricGeoModel<T extends Prehistoric> extends DefaultedEntityGeoModel<T> implements AdditiveAnimationModel {
     private final Function<ResourceLocation, RenderType> renderType;
+    private float partialTick = 1;
+
     /**
      * @param assetName the asset files name (excluding extension)
      */
@@ -30,14 +30,12 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends DefaultedEntityG
     }
 
     @Override
-    public void setCustomAnimations(T animatable, long instanceId, AnimationState<T> animationState) {
-        final float partial = animationState.getPartialTick();
+    public void applyMolangQueries(T animatable, double animTime) {
+        super.applyMolangQueries(animatable, animTime);
+        final float partial = partialTick;
         MolangParser molangParser = MolangParser.INSTANCE;
         molangParser.setValue("rider_rot_x", () -> 0);
         molangParser.setValue("rider_rot_z", () -> 0);
-        molangParser.setValue("head_delta_y", () -> 0);
-        molangParser.setValue("tail_delta_y", () -> 0);
-        molangParser.setValue("rotation_slowdown", () -> 1);
         if (animatable instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
             CoreGeoBone root = getAnimationProcessor().getBone("pitch_root");
             if (root != null) {
@@ -55,7 +53,10 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends DefaultedEntityG
         float deltaTail = -Util.clampedMap(turnAnimation.getTailYRot(1, partial), maxRotation, 1);
         molangParser.setValue("tail_delta_y", () -> deltaTail);
         molangParser.setValue("rotation_slowdown", () -> 1 - Math.abs(delta));
-        super.setCustomAnimations(animatable, instanceId, animationState);
+    }
+
+    public void setPartialTick(float partialTick) {
+        this.partialTick = partialTick;
     }
 
     @Override
@@ -69,10 +70,6 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends DefaultedEntityG
 
     @Override
     public RenderType getRenderType(T animatable, ResourceLocation texture) {
-        String variantId = animatable.getVariantId();
-        if (!variantId.isBlank() && animatable.variants().containsKey(variantId)) {
-            return VariantRenderTypes.resolve(animatable.variants().get(variantId), texture, renderType.apply(texture));
-        }
         return renderType.apply(texture);
     }
 

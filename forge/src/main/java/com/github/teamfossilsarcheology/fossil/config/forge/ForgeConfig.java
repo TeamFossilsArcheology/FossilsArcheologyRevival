@@ -37,6 +37,7 @@ public class ForgeConfig {
     public static final ForgeConfigSpec.IntValue STURGEON_SPAWN_WEIGHT;
     public static final ForgeConfigSpec.BooleanValue SPAWN_TAR_SLIMES;
     public static final ForgeConfigSpec.IntValue TAR_SLIMES_SPAWN_RATE;
+    public static final ForgeConfigSpec.BooleanValue TAR_SLIMES_IN_PEACEFUL;
 
     public static final ForgeConfigSpec.BooleanValue FEATHERED_DILO;
     public static final ForgeConfigSpec.BooleanValue FEATHERED_CERATO;
@@ -96,6 +97,7 @@ public class ForgeConfig {
         SPAWN_STURGEON = COMMON.boolEntry("True if White Sturgeons are to spawn naturally in rivers", FossilConfig.SPAWN_WHITE_STURGEON, true);
         SPAWN_TAR_SLIMES = COMMON.boolEntry("True if Tar Slimes are to spawn naturally in tar pits", FossilConfig.SPAWN_TAR_SLIMES, true);
         TAR_SLIMES_SPAWN_RATE = COMMON.intEntry("Tar Slime Spawn Rarity. Higher number = more rare", FossilConfig.TAR_SLIMES_SPAWN_RATE, 75, 1, 100000000);
+        TAR_SLIMES_IN_PEACEFUL = COMMON.boolEntry("True if Tar Slimes should also spawn in peaceful. They will not attack players in peaceful", FossilConfig.TAR_SLIMES_IN_PEACEFUL, true);
         ALLIGATOR_GAR_SPAWN_WEIGHT = COMMON.intEntry("Alligator Gar Spawn Weight. Higher number = more common", FossilConfig.ALLIGATOR_GAR_SPAWN_WEIGHT, 4, 0, 100000000);
         BELUGA_STURGEON_SPAWN_WEIGHT = COMMON.intEntry("Beluga Sturgeon Spawn Weight. Higher number = more common", FossilConfig.BELUGA_STURGEON_SPAWN_WEIGHT, 4, 0, 100000000);
         COELACANTH_SPAWN_WEIGHT = COMMON.intEntry("Coelacanth Spawn Weight. Higher number = more common", FossilConfig.COELACANTH_SPAWN_WEIGHT, 3, 0, 100000000);

@@ -3,7 +3,9 @@ package com.github.teamfossilsarcheology.fossil.item;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.FourTallFlowerBlock;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.TallFlowerBlock;
 import dev.architectury.registry.registries.RegistrySupplier;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -24,7 +26,7 @@ public class FlowerSeedsItem extends Item {
 
     @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
-        BlockPlaceContext blockPlaceContext  = new BlockPlaceContext(context);
+        BlockPlaceContext blockPlaceContext = new BlockPlaceContext(context);
         if (!blockPlaceContext.canPlace()) {
             return InteractionResult.FAIL;
         }
@@ -50,6 +52,9 @@ public class FlowerSeedsItem extends Item {
                 tall.setPlacedBy(level, pos, null, null, null);
             }
             level.gameEvent(context.getPlayer(), GameEvent.BLOCK_PLACE, pos);
+            if (context.getPlayer() instanceof ServerPlayer player) {
+                CriteriaTriggers.PLACED_BLOCK.trigger(player, pos, context.getItemInHand());
+            }
             context.getItemInHand().shrink(1);
             return InteractionResult.SUCCESS;
         }

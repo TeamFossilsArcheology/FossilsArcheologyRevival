@@ -59,6 +59,7 @@ public class FossilItem extends Item {
             float yRot = player != null ? -player.yHeadRot : context.getRotation();
             fossil.moveTo(fossil.getX(), fossil.getY(), fossil.getZ(), yRot, 0);
             fossil.setInfoType(info);
+            fossil.setFossilItem(context.getItemInHand());
             serverLevel.addFreshEntityWithPassengers(fossil);
             level.playSound(null, fossil.getX(), fossil.getY(), fossil.getZ(), SoundEvents.SKELETON_AMBIENT, SoundSource.BLOCKS, 0.75f, 0.8f);
             fossil.gameEvent(GameEvent.ENTITY_PLACE, player);

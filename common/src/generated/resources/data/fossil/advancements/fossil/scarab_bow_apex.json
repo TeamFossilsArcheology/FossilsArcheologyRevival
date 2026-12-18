@@ -11,7 +11,7 @@
     "description": {
       "translate": "advancements.fossil.scarab_bow_apex.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "hidden": false,
     "icon": {
       "item": "fossil:scarab_bow",

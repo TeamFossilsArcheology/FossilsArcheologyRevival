@@ -11,6 +11,7 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.FlyingSleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.SleepSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.AirTravel;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.GlideTravel;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
@@ -58,6 +59,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     private static final EntityDataAccessor<Boolean> TAKING_OFF = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DIVING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> BRAKING = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> UNLOCKED_CAMERA = SynchedEntityData.defineId(PrehistoricFlying.class, EntityDataSerializers.BOOLEAN);
     public static final Component FLYING_DISABLED = Component.translatable("entity.fossil.flying.disabled");
     /** Whether the server allows flight, synced on join */
     private static boolean clientFlightAllowed = true;
@@ -124,6 +126,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         entityData.define(TAKING_OFF, false);
         entityData.define(DIVING, false);
         entityData.define(BRAKING, false);
+        entityData.define(UNLOCKED_CAMERA, false);
     }
 
     @Override
@@ -165,20 +168,41 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         updatePose();
     }
 
-    public boolean isDiving() {
-        return entityData.get(DIVING);
+    private boolean useLocalRidingState() {
+        return level.isClientSide && ridingSystem != null && isControlledByLocalInstance();
     }
 
+    public boolean isDiving() {
+        return useLocalRidingState() ? ridingSystem.isDiving() : entityData.get(DIVING);
+    }
+
+    /**
+     * Server only. Client uses {@link ClientRidingSystem#setDiving(boolean)}
+     */
     public void setDiving(boolean diving) {
         entityData.set(DIVING, diving);
     }
 
     public boolean isBraking() {
-        return entityData.get(BRAKING);
+        return useLocalRidingState() ? ridingSystem.isBraking() : entityData.get(BRAKING);
     }
 
+    /**
+     * Server only. Client uses {@link ClientRidingSystem#setBraking(boolean)}
+     */
     public void setBraking(boolean braking) {
         entityData.set(BRAKING, braking);
+    }
+
+    public boolean isUnlockedCamera() {
+        return useLocalRidingState() ? ridingSystem.isUnlockedCamera() : entityData.get(UNLOCKED_CAMERA);
+    }
+
+    /**
+     * Server only. Client uses {@link ClientRidingSystem#setUnlockedCamera(boolean)}
+     */
+    public void setUnlockedCamera(boolean unlockedCamera) {
+        entityData.set(UNLOCKED_CAMERA, unlockedCamera);
     }
 
     public float getBrakeDegree() {
@@ -342,6 +366,19 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
     }
 
     @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        if (level.isClientSide) {
+            ridingSystem.resetRidingState();
+        } else {
+            setBraking(false);
+            setDiving(false);
+            setUnlockedCamera(false);
+        }
+        setBrakeDegree(0);
+    }
+
+    @Override
     public void updateFallFlying() {
         boolean fallFlying = false;
         if (!isOnGround() && !isFlying() && !hasEffect(MobEffects.LEVITATION)) {
@@ -369,7 +406,7 @@ public abstract class PrehistoricFlying extends Prehistoric implements FlyingAni
         if (!isFlying()) {
             return false;
         }
-        return ridingSystem != null && !ridingSystem.isUnlockedCamera();
+        return !isUnlockedCamera();
     }
 
     @Override

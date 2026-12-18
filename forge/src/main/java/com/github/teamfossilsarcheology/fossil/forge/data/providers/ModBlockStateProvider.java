@@ -9,9 +9,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.block.state.properties.*;
 import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
@@ -19,6 +17,8 @@ import net.minecraftforge.client.model.generators.ModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.IntStream;
 
 import static com.github.teamfossilsarcheology.fossil.block.ModBlocks.*;
@@ -50,6 +50,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         //Plants
         for (PrehistoricPlantInfo info : PrehistoricPlantInfo.values()) {
             if (info == PrehistoricPlantInfo.DIPTERIS || info == PrehistoricPlantInfo.ZAMITES) {
+                customModelDoublePlant(info.getPlantBlock());
                 continue;
             }
             BushBlock flower = info.getPlantBlock();
@@ -175,6 +176,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         woodBlock(STRIPPED_MUTANT_TREE_WOOD.get(), STRIPPED_MUTANT_TREE_LOG.get());
         leavesBlock(MUTANT_TREE_LEAVES.get());
         crossBlock(MUTANT_TREE_SAPLING.get());
+        horizontalBlock(MUTANT_TREE_TUMOR.get(), existingModel(MUTANT_TREE_TUMOR.get()));
+        vineBlock((VineBlock) MUTANT_TREE_VINE.get());
 
         var palm = PALM_PLANKS.get();
         customBlock(PALM_PLANKS.get(), "wood");
@@ -225,8 +228,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
         logBlock(STRIPPED_TEMPSKYA_LOG.get());
         woodBlock(STRIPPED_TEMPSKYA_WOOD.get(), STRIPPED_TEMPSKYA_LOG.get());
         crossBlock(TEMPSKYA_SAPLING.get());
+        horizontalBlock(TEMPSKYA_LEAF.get(), existingModel(TEMPSKYA_LEAF.get()));
+        itemModels().customItem(key(TEMPSKYA_LEAF.get()), "plant");
+        getVariantBuilder(TEMPSKYA_TOP.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(existingModel(state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? "tempskya_top_empty" : "tempskya_top")).build());
+        itemModels().customItem(key(TEMPSKYA_TOP.get()), "plant");
 
-        simpleBlock(CULTURE_VAT.get(), models().getExistingFile(blockTexture(CULTURE_VAT.get())));
+        //Machine blocks
+        machineHorizontalBlock(ANALYZER.get());
+        machineHorizontalBlock(BUBBLE_BLOWER.get());
+        simpleBlock(CULTURE_VAT.get(), existingModel(CULTURE_VAT.get()));
+        itemModels().blockItem(key(CULTURE_VAT.get()));
+        machineHorizontalBlock(SIFTER.get());
+        machineHorizontalBlock(WORKTABLE.get());
+        ModelFile[] feeder = {machineModel("feeder", ""), machineModel("feeder", "_plant"), machineModel("feeder", "_meat"), machineModel("feeder", "_both")};
+        itemModels().blockItem(key(FEEDER.get()));
+        getVariantBuilder(FEEDER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(feeder[(state.getValue(FeederBlock.CARN) ? 2 : 0) + (state.getValue(FeederBlock.HERB) ? 1 : 0)])
+                .rotationY((int) ((state.getValue(FeederBlock.FACING).toYRot() + 180) % 360))
+                .build());
+        itemModels().blockItem(key(DRUM.get()), "0");
 
         simpleBlock(AMBER_BLOCK.get());
         simpleBlock(AMBER_ORE.get());
@@ -248,8 +269,22 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(HOME_PORTAL.get());
         horizontalBlockWithBack(SKULL_BLOCK.get(), "side", "front_off", "side", "back");
         horizontalBlockWithBack(SKULL_LANTERN.get(), "skull", "side", "front_on", "side", "back");
-        horizontalBlock(SHELL.get(), models().getExistingFile(blockTexture(SHELL.get())));
+        horizontalBlock(SHELL.get(), existingModel(SHELL.get()));
+        itemModels().basicItem(key(SHELL.get()));
+        slimeTrailBlock(SLIME_TRAIL.get());
+        itemModels().blockItem(key(ANCIENT_GLASS.get()), "all");
+        itemModels().blockItem(key(REINFORCED_GLASS.get()), "all");
+        itemModels().simpleItem(key(SMALL_CHAIN_FENCE.get()), "block", "");
+        itemModels().simpleItem(key(LARGE_CHAIN_FENCE.get()), "block", "");
 
+        ModelFile head = existingModel("comfy_bed_head");
+        ModelFile foot = existingModel("comfy_bed_foot");
+        getVariantBuilder(COMFY_BED.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(BedBlock.PART) == BedPart.HEAD ? head : foot)
+                .rotationY((int) state.getValue(BedBlock.FACING).toYRot())
+                .build(), BedBlock.OCCUPIED);
+
+        simpleBlock(ANU_PORTAL.get(), models().cubeAll("anu_portal", mcLoc("block/nether_portal")));
         particleOnly(ANU_BARRIER_FACE.get(), Blocks.NETHER_PORTAL);
         particleOnly(ANU_BARRIER_ORIGIN.get(), Blocks.NETHER_PORTAL);
         particleOnly(ANCIENT_CHEST.get(), new ResourceLocation("block/ancient_debris_side"));
@@ -259,7 +294,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         particleOnly(TAR.get(), FossilMod.location("block/tar_still"));
 
         simpleBlock(OBSIDIAN_SPIKES.get(), models().crop(key(OBSIDIAN_SPIKES.get()).getPath(), blockTexture(OBSIDIAN_SPIKES.get())));
-        simpleBlock(FAKE_OBSIDIAN.get(), models().getExistingFile(blockTexture(Blocks.OBSIDIAN)));
+        itemModels().simpleItem(key(OBSIDIAN_SPIKES.get()), "block", "");
+        simpleBlock(FAKE_OBSIDIAN.get(), existingModel(Blocks.OBSIDIAN));
 
         emptyModel(INVISIBLE_LEAVES.get());
         emptyModel(ASH_VENT.get());
@@ -531,6 +567,99 @@ public class ModBlockStateProvider extends BlockStateProvider {
                         new ConfiguredModel(models().cross("block/plants/" + key(block).getPath() + "_3", third)))
                 .partialState().with(FourTallFlowerBlock.LAYER, 3).setModels(
                         new ConfiguredModel(models().cross("block/plants/" + key(block).getPath() + "_4", fourth)));
+    }
+
+    private void machineHorizontalBlock(Block block) {
+        ModelFile off = machineModel(key(block).getPath(), "");
+        ModelFile on = machineModel(key(block).getPath(), "_active");
+        itemModels().blockItem(key(block));
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(Boolean.TRUE.equals(state.getValue(CustomEntityBlock.ACTIVE)) ? on : off)
+                .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                .build());
+    }
+
+    private ModelFile existingModel(Block block) {
+        return models().getExistingFile(blockTexture(block));
+    }
+
+    private ModelFile existingModel(String name) {
+        return models().getExistingFile(FossilMod.location(BLOCK_FOLDER2 + name));
+    }
+
+    private void customModelDoublePlant(Block block) {
+        String name = key(block).getPath();
+        ModelFile lower = existingModel(block);
+        ModelFile upper = existingModel(name + "_empty");
+        itemModels().customItem(key(block), "plant");
+        getVariantBuilder(block).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER ? upper : lower).build());
+    }
+
+    private void vineBlock(VineBlock block) {
+        ModelFile vine = existingModel(key(block).getPath());
+        itemModels().simpleItem(key(block), "block", "");
+        var builder = getMultipartBuilder(block);
+        record Face(BooleanProperty property, int x, int y, boolean uvLock) {
+
+        }
+        List<Face> faces = new ArrayList<>();
+        faces.add(new Face(VineBlock.UP, 270, 0, true));
+        faces.add(new Face(VineBlock.NORTH, 0, 0, false));
+        faces.add(new Face(VineBlock.EAST, 0, 90, true));
+        faces.add(new Face(VineBlock.SOUTH, 0, 180, true));
+        faces.add(new Face(VineBlock.WEST, 0, 270, true));
+        for (Face face : faces) {
+            builder.part().modelFile(vine).rotationX(face.x).rotationY(face.y).uvLock(face.uvLock).addModel()
+                    .condition(face.property, true).end()
+                    .part().modelFile(vine).rotationX(face.x).rotationY(face.y).uvLock(face.uvLock).addModel()
+                    .condition(VineBlock.UP, false).condition(VineBlock.NORTH, false).condition(VineBlock.EAST, false)
+                    .condition(VineBlock.SOUTH, false).condition(VineBlock.WEST, false).end();
+        }
+    }
+
+    private ResourceLocation machineTexture(String name, String face, String variant) {
+        for (String candidate : new String[]{name + "_" + face + variant, name + "_" + face}) {
+            ResourceLocation texture = FossilMod.location("block/machine/" + candidate);
+            if (models().existingFileHelper.exists(texture, itemModels.getTextureType())) {
+                return texture;
+            }
+        }
+        return FossilMod.location("block/machine/" + name + "_side");
+    }
+
+    private ModelFile machineModel(String name, String variant) {
+        ResourceLocation front = machineTexture(name, "front", variant);
+        ResourceLocation bottom = machineTexture(name, "bottom", variant);
+        ResourceLocation top = machineTexture(name, "top", variant);
+        ResourceLocation back = machineTexture(name, "back", variant);
+        ResourceLocation left = machineTexture(name, "left", variant);
+        ResourceLocation right = machineTexture(name, "right", variant);
+        ResourceLocation particle = front.equals(FossilMod.location("block/machine/" + name + "_side")) ? top : front;
+        return models().cube(name + variant, bottom, top, front, back, left, right).texture("particle", particle);
+    }
+
+    private void slimeTrailBlock(Block block) {
+        ModelFile flat = existingModel("slime_trail");
+        ModelFile corner = existingModel("slime_trail_corner");
+        ModelFile raisedNE = existingModel("slime_trail_raised_ne");
+        ModelFile raisedSW = existingModel("slime_trail_raised_sw");
+        itemModels().simpleItem(key(block), "block", "");
+        getVariantBuilder(block).forAllStatesExcept(state -> {
+            var builder = ConfiguredModel.builder();
+            switch (state.getValue(RailBlock.SHAPE)) {
+                case NORTH_SOUTH -> builder.modelFile(flat);
+                case EAST_WEST -> builder.modelFile(flat).rotationY(90);
+                case ASCENDING_NORTH -> builder.modelFile(raisedNE);
+                case ASCENDING_EAST -> builder.modelFile(raisedNE).rotationY(90);
+                case ASCENDING_SOUTH -> builder.modelFile(raisedSW);
+                case ASCENDING_WEST -> builder.modelFile(raisedSW).rotationY(90);
+                case SOUTH_EAST -> builder.modelFile(corner);
+                case SOUTH_WEST -> builder.modelFile(corner).rotationY(90);
+                case NORTH_WEST -> builder.modelFile(corner).rotationY(180);
+                case NORTH_EAST -> builder.modelFile(corner).rotationY(270);
+            }
+            return builder.build();
+        }, BaseRailBlock.WATERLOGGED);
     }
 
     private ResourceLocation key(Block block) {

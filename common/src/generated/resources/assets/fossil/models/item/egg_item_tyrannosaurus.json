@@ -1,5 +1,13 @@
 {
   "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "fossil:item/golden_egg",
+      "predicate": {
+        "minecraft:custom_model_data": 1.0
+      }
+    }
+  ],
   "textures": {
     "layer0": "fossil:item/eggs/egg_item_tyrannosaurus"
   }

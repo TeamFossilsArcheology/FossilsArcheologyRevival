@@ -3,7 +3,10 @@ package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.VaseBlock;
+import com.github.teamfossilsarcheology.fossil.entity.monster.Failuresaurus;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.EntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
 import com.github.teamfossilsarcheology.fossil.item.*;
 import com.github.teamfossilsarcheology.fossil.tags.ModBlockTags;
@@ -15,6 +18,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -29,12 +33,14 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 import static com.github.teamfossilsarcheology.fossil.block.ModBlocks.*;
 import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.*;
+import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType.*;
 import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class ModItemTagsProvider extends ItemTagsProvider {
@@ -84,10 +90,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         //Creative Tab Filters
         addTag(ModItemTags.FOSSILS, BIO_FOSSIL, TAR_FOSSIL, SHALE_FOSSIL, PlANT_FOSSIL);
         addTag(ModItemTags.FILTER_BONES, ModItemTags.SKULL_BONES, ModItemTags.UNIQUE_BONES);
-        addTag(ModItemTags.FILTER_DNA, ModItemTags.DNA, ModItemTags.EMBRYOS);
-        addTag(ModItemTags.FILTER_EGGS, ModItemTags.ALL_EGGS);
+        addTag(ModItemTags.FILTER_DNA, ModItemTags.DNA);
+        addTag(ModItemTags.FILTER_EGGS, ModItemTags.ALL_EGGS, ModItemTags.EMBRYOS);
         var filterEggs = addTag(ModItemTags.FILTER_EGGS, ANU_BOSS_SPAWN_EGG, FAILURESAURUS_SPAWN_EGG, SENTRY_PIGLIN_SPAWN_EGG, TAR_SLIME_SPAWN_EGG, ARTIFICIAL_HONEYCOMB);
-        addTag(ModItemTags.FILTER_MEAT, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT);
+        addTag(ModItemTags.FILTER_MEAT, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT, ModItemTags.UNCOOKED_FISH, ModItemTags.COOKED_FISH);
         addTag(ModItemTags.FILTER_MEAT, FAILURESAURUS_FLESH, COOKED_CHICKEN_SOUP, RAW_CHICKEN_SOUP, COOKED_EGG);
         var filterPlants = addTag(ModItemTags.FILTER_PLANTS, ModItemTags.FOSSIL_SEEDS, ModItemTags.RESTORED_SEEDS);
         addTag(ModItemTags.FILTER_PLANTS, CALAMITES_FOSSIL_SAPLING, CORDAITES_FOSSIL_SAPLING, PALM_FOSSIL_SAPLING, SIGILLARIA_FOSSIL_SAPLING, TEMPSKYA_FOSSIL_SAPLING);
@@ -171,6 +177,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         var allUnique = tag(ModItemTags.UNIQUE_BONES);
         var uncookedMeat = tag(ModItemTags.UNCOOKED_MEAT);
         var cookedMeat = tag(ModItemTags.COOKED_MEAT);
+        var uncookedFish = tag(ModItemTags.UNCOOKED_FISH);
+        var cookedFish = tag(ModItemTags.COOKED_FISH);
         var waterBuckets = tag(ModItemTags.C_WATER_BUCKETS);
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             boolean hasDNA = info.dnaItem != null;
@@ -204,11 +212,19 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 if (hasDNA && info.skullBoneItem == null) bonesDNA.add(info.dnaItem);
             }
             if (info.foodItem != null) {
-                uncookedMeat.add(info.foodItem);
+                if (info.mobType == PrehistoricMobType.FISH) {
+                    uncookedFish.add(info.foodItem);
+                } else {
+                    uncookedMeat.add(info.foodItem);
+                }
                 if (hasDNA) meatDNA.add(info.dnaItem);
             }
             if (info.cookedFoodItem != null) {
-                cookedMeat.add(info.cookedFoodItem);
+                if (info.mobType == PrehistoricMobType.FISH) {
+                    cookedFish.add(info.cookedFoodItem);
+                } else {
+                    cookedMeat.add(info.cookedFoodItem);
+                }
             }
             if (info.spawnEggItem != null) {
                 filterEggs.add(info.spawnEggItem);
@@ -217,6 +233,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 waterBuckets.add(info.bucketItem);
             }
         }
+        addFailuresaurusVariants();
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             boolean hasDNA = info.dnaItem != null;
             if (hasDNA) {
@@ -240,15 +257,75 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addTag(ModItemTags.SIFTER_INPUTS, ItemTags.SAND, ItemTags.DIRT).add(DENSE_SAND.get().asItem(),
                 VOLCANIC_ASH.get().asItem(), Blocks.SOUL_SAND.asItem());
         addTag(ModItemTags.EXTRA_ENCHANT_LEVELS, SCARAB_SWORD, SCARAB_PICKAXE, SCARAB_AXE, SCARAB_SHOVEL, SCARAB_BOW, SCARAB_HELMET, SCARAB_CHESTPLATE, SCARAB_LEGGINGS, SCARAB_BOOTS);
+        addTag(ModItemTags.STICKY_BINDERS, Items.SLIME_BALL, TAR_DROP.get())
+                .addOptionalTag(new ResourceLocation("forge", "slimeballs"))
+                .addOptionalTag(new ResourceLocation("c", "slime_balls"));
+        addTag(ModItemTags.BIO_GOO_ORGANICS, Items.ROTTEN_FLESH, Items.BROWN_MUSHROOM, Items.RED_MUSHROOM);
 
         copy(ModBlockTags.C_GLASS_BLOCKS, ModItemTags.C_GLASS_BLOCKS);
-        addTag(ModItemTags.C_FOODS, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT);
+        addTag(ModItemTags.C_FOODS, ModItemTags.UNCOOKED_MEAT, ModItemTags.COOKED_MEAT, ModItemTags.UNCOOKED_FISH, ModItemTags.COOKED_FISH);
         addTag(ModItemTags.C_FOODS, COOKED_CHICKEN_SOUP, RAW_CHICKEN_SOUP, COOKED_EGG);
         addTag(ModItemTags.C_SWORDS, ANCIENT_SWORD, SCARAB_SWORD);
         addTag(ModItemTags.C_PICKAXES, SCARAB_PICKAXE);
         addTag(ModItemTags.C_AXES, SCARAB_AXE);
         addTag(ModItemTags.C_SHOVELS, SCARAB_SHOVEL);
         addTag(ModItemTags.C_HOES, SCARAB_HOE);
+    }
+
+    private void addFailuresaurusVariants() {
+        var dodo = tag(Failuresaurus.getVariantTag(FossilMod.location("dodo")));
+        var fish = tag(Failuresaurus.getVariantTag(FossilMod.location("fish")));
+        var flying = tag(Failuresaurus.getVariantTag(FossilMod.location("flying")));
+        var sauropod = tag(Failuresaurus.getVariantTag(FossilMod.location("sauropod")));
+        var theropod = tag(Failuresaurus.getVariantTag(FossilMod.location("theropod")));
+        //Who knows if these are correct. I certainly don't
+        List<PrehistoricEntityInfo> theropods = List.of(ACROCANTHOSAURUS, ALLOSAURUS, CERATOSAURUS, CITIPATI, COMPSOGNATHUS, DEINONYCHUS, DILOPHOSAURUS, FALCARIUS,
+                GALLIMIMUS, ORNITHOLESTES, SPINOSAURUS, THERIZINOSAURUS, TYRANNOSAURUS, UTAHRAPTOR, VELOCIRAPTOR);
+        List<PrehistoricEntityInfo> sauropods = List.of(BRACHIOSAURUS, DIPLODOCUS);
+        List<PrehistoricEntityInfo> synapsida = List.of(DIMETRODON, EDAPHOSAURUS, ELASMOTHERIUM, MAMMOTH, MEGALOCEROS, PLATYBELODON, QUAGGA, SMILODON);
+        List<PrehistoricEntityInfo> ornithischia = List.of(ANKYLOSAURUS, DRYOSAURUS, GASTONIA, PACHYCEPHALOSAURUS, PACHYRHINOSAURUS, PARASAUROLOPHUS, PROTOCERATOPS, PSITTACOSAURUS,
+                SAUROPELTA, STEGOSAURUS, TENONTOSAURUS, TRICERATOPS);
+        List<PrehistoricEntityInfo> birds = Arrays.stream(PrehistoricEntityInfo.values()).filter(i -> i.mobType == BIRD && i != DODO).toList();
+        //Anything that doesn't fit goes into sauropod or theropod
+        theropods.forEach(i -> theropod.add(i.dnaItem));
+        synapsida.forEach(i -> theropod.add(i.dnaItem));
+        theropod.add(MEGALANIA.dnaItem);
+
+        infos(ARTHROPOD).forEach(i -> sauropod.add(i.dnaItem()));
+        sauropods.forEach(i -> sauropod.add(i.dnaItem));
+        ornithischia.forEach(i -> sauropod.add(i.dnaItem));
+
+        birds.forEach(i -> flying.add(i.dnaItem));
+        flying.add(DIMORPHODON.dnaItem, PTERANODON.dnaItem, QUETZALCOATLUS.dnaItem);
+
+        infos(FISH).forEach(i -> fish.add(i.dnaItem()));
+        infos(DINOSAUR_FISH).forEach(i -> fish.add(i.dnaItem()));
+        infos(DINOSAUR_AQUATIC).forEach(i -> fish.add(i.dnaItem()));
+
+        dodo.add(DODO.dnaItem);
+
+        List<PrehistoricEntityInfo> pseudosuchia = List.of(DESMATOSUCHUS, POSTOSUCHUS, SARCOSUCHUS);
+        //pseudosuchia.forEach(i -> flying.add(i.dnaItem));
+        sauropod.add(DESMATOSUCHUS.dnaItem);
+        theropod.add(POSTOSUCHUS.dnaItem);
+        fish.add(SARCOSUCHUS.dnaItem);
+        for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
+            if (info.dnaItem == null) {
+                continue;
+            }
+            if (info.mobType == FISH) {
+                fish.add(info.dnaItem);
+            } else if (info.mobType == MAMMAL || info.mobType == OTHER) {
+                sauropod.add(info.dnaItem);
+                theropod.add(info.dnaItem);
+            } else if (info.mobType == VANILLA_BIRD) {
+                flying.add(info.dnaItem);
+            }
+        }
+    }
+
+    private List<? extends EntityInfo> infos(PrehistoricMobType mobType) {
+        return Arrays.stream(PrehistoricEntityInfo.values()).filter(i -> i.mobType == mobType).toList();
     }
 
     @SafeVarargs

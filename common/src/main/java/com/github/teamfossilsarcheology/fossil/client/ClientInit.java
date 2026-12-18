@@ -75,7 +75,6 @@ public class ClientInit {
 
     private static boolean jumpLastTick;
     private static int jumpTriggerTime;
-    private static boolean unlockedCamera;
 
 
     public static void immediate() {
@@ -356,14 +355,7 @@ public class ClientInit {
             Minecraft mc = Minecraft.getInstance();
             if (mc.isPaused()) return;
             if (mc.player != null && mc.player.getVehicle() instanceof PrehistoricFlying flying) {
-                if (flyCameraUnlock.isDown() && !unlockedCamera) {
-                    flying.ridingSystem.setUnlockedCamera(true);
-                    //MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.START_CAMERA_UNLOCK));
-                } else if (!flyCameraUnlock.isDown() && unlockedCamera) {
-                    flying.ridingSystem.setUnlockedCamera(false);
-                    //MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(flying.getId(), C2SRidingActionMessage.Action.STOP_CAMERA_UNLOCK));
-                }
-                unlockedCamera = flyCameraUnlock.isDown();
+                flying.ridingSystem.setUnlockedCamera(flyCameraUnlock.isDown());
                 if (!jumpLastTick && mc.options.keyJump.isDown()) {
                     boolean isFlying = flying.isFlying();
                     if (jumpTriggerTime == 0) {

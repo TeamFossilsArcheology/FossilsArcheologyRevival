@@ -9,6 +9,7 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategor
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimmingBucketable;
+import com.github.teamfossilsarcheology.fossil.entity.variant.Variant;
 import com.github.teamfossilsarcheology.fossil.sounds.ModSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.FluidTags;
@@ -37,11 +38,14 @@ import static software.bernie.geckolib.core.animation.Animation.LoopType.LOOP;
 import static software.bernie.geckolib.core.animation.Animation.LoopType.PLAY_ONCE;
 
 public abstract class Trilobite extends PrehistoricSwimmingBucketable {
+    private final String texturePath;
 
-    protected Trilobite(EntityType<? extends Trilobite> entityType, Level level) {
+    protected Trilobite(EntityType<? extends Trilobite> entityType, Level level, String texture) {
         super(entityType, level, FossilMod.location("animations/entity/trilobite.animation.json"));
         this.setPathfindingMalus(BlockPathTypes.WATER, 0);
         moveControl = new TrilobiteMoveControl();
+        texturePath = texture + "/" + texture;
+        textureLocation = FossilMod.location(String.format("textures/entity/%s/%s.png", texture, texture));
     }
 
     @Override
@@ -74,6 +78,16 @@ public abstract class Trilobite extends PrehistoricSwimmingBucketable {
 
     @Override
     public void refreshTexturePath() {
+        if (!level.isClientSide) {
+            return;
+        }
+        StringBuilder builder = new StringBuilder();
+        builder.append("textures/entity/");
+        builder.append(texturePath);
+        Optional<Variant> variant = getActiveVariant();
+        variant.ifPresent(value -> value.appendTextureString(builder, this));
+        builder.append(".png");
+        textureLocation = FossilMod.location(builder.toString());
     }
 
     @Override
