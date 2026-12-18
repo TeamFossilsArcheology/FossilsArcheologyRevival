@@ -2,5 +2,13 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "fossil:item/paleontology/scarab_gem"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "minecraft:custom_model_data": 1.0
+      },
+      "model": "fossil:item/scarab_gem_crown"
+    }
+  ]
 }

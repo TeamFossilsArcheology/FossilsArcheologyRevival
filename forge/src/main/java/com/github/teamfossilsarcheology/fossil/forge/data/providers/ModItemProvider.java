@@ -27,7 +27,7 @@ import static com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo
 import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class ModItemProvider extends ItemModelProvider {
-    public static final int GOLDEN_EGG_MODEL_DATA = 1;
+    public static final int ADVANCEMENT_ICON_MODEL_DATA = 1;
 
     public ModItemProvider(DataGenerator generator, ExistingFileHelper existingFileHelper) {
         super(generator, FossilMod.MOD_ID, existingFileHelper);
@@ -91,8 +91,7 @@ public class ModItemProvider extends ItemModelProvider {
         // golden egg advancement icon
         ResourceLocation goldenEgg = FossilMod.location("golden_egg");
         eggItem(goldenEgg);
-        getBuilder(PrehistoricEntityInfo.TYRANNOSAURUS.eggItem.getRegistryName().toString()).override().predicate(new ResourceLocation("custom_model_data"), GOLDEN_EGG_MODEL_DATA)
-                .model(getBuilder(goldenEgg.toString())).end();
+        advancementOverride(PrehistoricEntityInfo.TYRANNOSAURUS.eggItem, goldenEgg);
 
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             if (info.dnaItem != null) {
@@ -180,6 +179,10 @@ public class ModItemProvider extends ItemModelProvider {
         handheld(SCARAB_SWORD.get());
         paleoItem(SCARAB_GEM.get());
         paleoItem(AQUATIC_SCARAB_GEM.get());
+        // apex tame advancement icon
+        ResourceLocation scarabGemCrown = FossilMod.location("scarab_gem_crown");
+        paleoItem(scarabGemCrown);
+        advancementOverride(SCARAB_GEM.get(), scarabGemCrown);
         equipmentItem(SKULL_STICK.get());
         archeoItem(STONE_TABLET.get());
         customItem(BLANK_POSTER.get(), "poster");
@@ -317,6 +320,10 @@ public class ModItemProvider extends ItemModelProvider {
         customItem(item, "archeology");
     }
 
+    public void paleoItem(ResourceLocation item) {
+        customItem(item, "paleontology");
+    }
+
     public void paleoItem(Item item) {
         customItem(item, "paleontology");
     }
@@ -329,6 +336,11 @@ public class ModItemProvider extends ItemModelProvider {
     public void simpleItem(ResourceLocation location, String folder, String subFolder) {
         ResourceLocation resourceLocation = key(location, folder, subFolder);
         builder(resourceLocation, location);
+    }
+
+    public void advancementOverride(Item item, ResourceLocation override) {
+        getBuilder(item.getRegistryName().toString()).override().predicate(new ResourceLocation("custom_model_data"), ADVANCEMENT_ICON_MODEL_DATA)
+                .model(getBuilder(override.toString())).end();
     }
 
     public ResourceLocation key(ResourceLocation location, String folder) {

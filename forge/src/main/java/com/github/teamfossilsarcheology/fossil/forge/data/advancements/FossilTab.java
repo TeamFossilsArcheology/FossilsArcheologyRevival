@@ -81,7 +81,7 @@ public class FossilTab extends AdvancementTab {
         Advancement dinopedia = anyItem(dinoEgg, DINOPEDIA);
 
         List<PrehistoricEntityInfo> hatchable = Arrays.stream(PrehistoricEntityInfo.values()).filter(info -> info.eggItem != null || info.cultivatedBirdEggItem != null).toList();
-        Advancement allEggs = builder(dinoEgg, "all_eggs").icon(goldenEggIcon()).challenge().experience(1000)
+        Advancement allEggs = builder(dinoEgg, "all_eggs").icon(customModelData(PrehistoricEntityInfo.TYRANNOSAURUS.eggItem)).challenge().experience(1000)
                 .criteria(hatchable, info -> info.entityType().getRegistryName().toString(), info -> IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()))
                 .save();
 
@@ -93,9 +93,9 @@ public class FossilTab extends AdvancementTab {
                 .save();
     }
 
-    private static ItemStack goldenEggIcon() {
-        ItemStack icon = new ItemStack(PrehistoricEntityInfo.TYRANNOSAURUS.eggItem);
-        icon.getOrCreateTag().putInt("CustomModelData", ModItemProvider.GOLDEN_EGG_MODEL_DATA);
+    private static ItemStack customModelData(Item base) {
+        ItemStack icon = new ItemStack(base);
+        icon.getOrCreateTag().putInt("CustomModelData", ModItemProvider.ADVANCEMENT_ICON_MODEL_DATA);
         return icon;
     }
 
@@ -128,7 +128,7 @@ public class FossilTab extends AdvancementTab {
         List<PrehistoricEntityInfo> apexes = Arrays.stream(PrehistoricEntityInfo.values())
                 .filter(info -> info.data() != null && info.data().ai().taming().isApex()).toList();
         //TODO: Custom scarab texture
-        Advancement allApex = builder(scarabTame, "scarab_tame_all").icon(Items.EMERALD).challenge().experience(500)
+        Advancement allApex = builder(scarabTame, "scarab_tame_all").icon(customModelData(SCARAB_GEM.get())).challenge().experience(500)
                 .criteria(apexes, info -> info.resourceName, info -> TameAnimalTrigger.TriggerInstance.tamedAnimal(entity(info.entityType()).build()))
                 .save();
 

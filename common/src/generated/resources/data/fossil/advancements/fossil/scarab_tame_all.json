@@ -2,7 +2,8 @@
   "parent": "fossil:fossil/scarab_tame",
   "display": {
     "icon": {
-      "item": "minecraft:emerald"
+      "item": "fossil:scarab_gem",
+      "nbt": "{CustomModelData:1}"
     },
     "title": {
       "translate": "advancements.fossil.scarab_tame_all.title"
