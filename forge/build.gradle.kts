@@ -151,7 +151,8 @@ tasks.register<TaskPublishCurseForge>("publishCurseForge") {
     val mainFile = upload(223908, tasks.remapJar)
     mainFile.displayName = "$modVersion for Forge $minecraftVersion"
     mainFile.changelog = rootProject.file("CHANGELOG.md").readText()
-    mainFile.addEnvironment("Forge")
+    mainFile.addEnvironment("Client", "Server")
+    mainFile.addModLoader("Forge")
     mainFile.changelogType = "markdown"
     mainFile.releaseType = releaseType
     mainFile.addRequirement("architectury-api", "geckolib", "terrablender", "more-hitboxes")
