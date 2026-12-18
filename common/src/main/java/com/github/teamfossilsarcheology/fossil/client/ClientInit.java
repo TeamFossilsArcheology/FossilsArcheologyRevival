@@ -327,7 +327,7 @@ public class ClientInit {
 
     private static <T extends PrehistoricFish> void registerFish(RegistrySupplier<EntityType<T>> type) {
         String name = type.getId().getPath();
-        EntityRendererRegistry.register(type, context -> new PrehistoricFishGeoRenderer<>(context, name + ".geo.json", name + ".animation.json", name));
+        EntityRendererRegistry.register(type, context -> new PrehistoricFishGeoRenderer<>(context, name + ".geo.json", name + ".animation.json"));
     }
 
     private static void registerEventHandlers() {

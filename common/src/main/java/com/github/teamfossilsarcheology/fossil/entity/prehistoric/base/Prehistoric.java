@@ -26,7 +26,8 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding.ClientRidingSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.InstructionSystem;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
-import com.github.teamfossilsarcheology.fossil.entity.variant.*;
+import com.github.teamfossilsarcheology.fossil.entity.variant.Variant;
+import com.github.teamfossilsarcheology.fossil.entity.variant.VariantHolder;
 import com.github.teamfossilsarcheology.fossil.food.Diet;
 import com.github.teamfossilsarcheology.fossil.food.FoodMappings;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
@@ -46,7 +47,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.TranslatableComponent;
@@ -112,8 +112,6 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.util.GeckoLibUtil;
 
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Consumer;
 
@@ -148,6 +146,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     public final ProceduralTurnAnimation proceduralTurnAnimation = new ProceduralTurnAnimation(this);
     private final AnimationLogic<Prehistoric> animationLogic = new AnimationLogic<>(this);
     private final InstructionSystem instructionSystem = registerSystem(new InstructionSystem(this));
+    protected final VariantHolder variantHolder = new VariantHolder(this, info().resourceName, DATA_VARIANT);
     public final ResourceLocation animationLocation;
     public ResourceLocation textureLocation;
     public long blinkStart;
@@ -167,7 +166,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     private boolean useLowerFluidJumpThreshold;
     /** Set after loading saved dimensions. The real dimensions will be applied (with collision checks) after the first tick */
     private boolean pendingDimensionRefresh;
-    protected final Map<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> allVariants = new HashMap<>();
 
     protected Prehistoric(EntityType<? extends Prehistoric> entityType, Level level, ResourceLocation animationLocation) {
         super(entityType, level);
@@ -311,14 +309,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
                 refreshDimensions();
             }
         } else if (DATA_CUSTOM_NAME.equals(key)) {
-            for (VariantCondition.WithVariant<NameTagCondition> pair : variantsByCondition(NameTagCondition.class)) {
-                if (pair.condition().test(this)) {
-                    setVariant(VariantRegistry.NAME_TAG, pair);
-                    break;
-                } else if (allVariants.containsKey(VariantRegistry.NAME_TAG) && Objects.equals(allVariants.get(VariantRegistry.NAME_TAG).condition(), pair.condition())) {
-                    clearVariant(VariantRegistry.NAME_TAG);
-                }
-            }
+            variantHolder.onNameChanged();
         }
         if (AGE_TICK.equals(key)) {
             refreshDimensions();
@@ -368,14 +359,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         compound.putByte("Gender", (byte) getGender().ordinal());
         compound.putFloat("Width", dimensions.width);
         compound.putFloat("Height", dimensions.height);
-        ListTag saved = new ListTag();
-        for (Map.Entry<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> entry : allVariants.entrySet()) {
-            //Save condition
-            if (entry.getValue().condition().shouldSave()) {
-                saved.add(entry.getKey().save(new CompoundTag(), entry.getValue()));
-            }
-        }
-        compound.put("Variants", saved);
+        variantHolder.save(compound);
     }
 
     @Override
@@ -414,42 +398,12 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         } else if (compound.contains("Gender", Tag.TAG_ANY_NUMERIC)) {
             setGender(Gender.values()[compound.getByte("Gender")]);
         }
-        ListTag saved = compound.getList("Variants", Tag.TAG_COMPOUND);
-        allVariants.clear();
-        for (Tag savedTag : saved) {
-            CompoundTag tag = (CompoundTag) savedTag;
-            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse(tag);
-            if (type == null) {
-                continue;
-            }
-            String variantId = tag.getString("VariantId");
-            if (variants().containsKey(variantId)) {
-                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load(tag), variants().get(variantId)));
-            }
-        }
+        variantHolder.load(compound);
     }
 
     @Override
     public void load(CompoundTag compound) {
         super.load(compound);
-        allVariants.remove(VariantRegistry.CONFIG);
-        for (VariantCondition.WithVariant<ConfigCondition> pair : variantsByCondition(ConfigCondition.class)) {
-            if (pair.condition().test()) {
-                setVariant(VariantRegistry.CONFIG, pair);
-                break;
-            }
-        }
-        VariantCondition.WithVariant<?> savedDate = allVariants.get(VariantRegistry.DATE);
-        if (savedDate == null || !savedDate.condition().shouldSave()) {
-            allVariants.remove(VariantRegistry.DATE);
-            for (VariantCondition.WithVariant<DateCondition> pair : variantsByCondition(DateCondition.class)) {
-                if (pair.condition().test(random, ZonedDateTime.now(ZoneId.systemDefault()), false)) {
-                    setVariant(VariantRegistry.DATE, pair);
-                    break;
-                }
-            }
-        }
-        refreshVariant();
         if (!level.isClientSide && compound.contains("Width", Tag.TAG_FLOAT) && compound.contains("Height", Tag.TAG_FLOAT)) {
             //Collision checks are not possible while loading. Restore the exact bounding box the mob was saved with
             //and let the normal growth logic in refreshDimensions handle the rest after the first tick
@@ -575,26 +529,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         heal(getMaxHealth());
         setCurrentOrder(OrderType.WANDER);
         setNoAi(false);
-        for (VariantCondition.WithVariant<ConfigCondition> pair : variantsByCondition(ConfigCondition.class)) {
-            if (pair.condition().test()) {
-                setVariant(VariantRegistry.CONFIG, pair);
-                break;
-            }
-        }
-        for (VariantCondition.WithVariant<DateCondition> pair : variantsByCondition(DateCondition.class)) {
-            if (pair.condition().test(random, ZonedDateTime.now(ZoneId.systemDefault()), true)) {
-                setVariant(VariantRegistry.DATE, pair);
-                break;
-            }
-        }
-        if (dataTag != null) {
-            for (VariantCondition.WithVariant<NbtCondition> pair : variantsByCondition(NbtCondition.class)) {
-                if (pair.condition().test(dataTag)) {
-                    setVariant(VariantRegistry.NBT, pair);
-                    break;
-                }
-            }
-        }
+        variantHolder.onSpawn(dataTag);
         return spawnDataIn;
     }
 
@@ -1287,31 +1222,15 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     public @NotNull String getVariantId() {
-        return entityData.get(DATA_VARIANT);
+        return variantHolder.getVariantId();
     }
 
     private void setVariantId(@NotNull String variant) {
         entityData.set(DATA_VARIANT, variant);
     }
 
-    protected void refreshVariant() {
-        setVariantId(VariantRegistry.getHighestPriority(allVariants).map(Variant::getVariantId).orElse(""));
-    }
-
-    private void clearVariant(VariantRegistry.RegistryObject<?> type) {
-        if (allVariants.containsKey(type)) {
-            String removedVariant = allVariants.get(type).variant().getVariantId();
-            if (entityData.get(DATA_VARIANT).equals(removedVariant)) {
-                setVariantId("");
-            }
-        }
-        allVariants.remove(type);
-        VariantRegistry.getHighestPriority(allVariants).ifPresent(variant -> setVariantId(variant.getVariantId()));
-    }
-
-    private <T extends VariantCondition> void setVariant(VariantRegistry.RegistryObject<?> type, @NotNull VariantCondition.WithVariant<T> pair) {
-        allVariants.put(type, pair);
-        VariantRegistry.getHighestPriority(allVariants).ifPresent(variant -> setVariantId(variant.getVariantId()));
+    public Optional<Variant> getActiveVariant() {
+        return variantHolder.getActiveVariant();
     }
 
     public int getClimbingCooldown() {
@@ -1628,9 +1547,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         builder.append(name);
         builder.append("/");
         builder.append(name);
-        String variantId = getVariantId();
-        if (!variantId.isBlank() && variants().containsKey(variantId)) {
-            variants().get(variantId).appendTextureString(builder, this);
+        Optional<Variant> variant = getActiveVariant();
+        if (variant.isPresent()) {
+            variant.get().appendTextureString(builder, this);
         } else {
             if (hasBabyTexture() && isBaby()) {
                 builder.append("_baby");
@@ -1835,14 +1754,6 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
 
     public Item getOrderItem() {
         return data().orderItem();
-    }
-
-    public Map<String, Variant> variants() {
-        return EntityVariantLoader.INSTANCE.getVariants(info().resourceName);
-    }
-
-    public <T extends VariantCondition> List<VariantCondition.WithVariant<T>> variantsByCondition(Class<T> clazz) {
-        return EntityVariantLoader.INSTANCE.getVariantsByCondition(clazz, info().resourceName);
     }
 
     public EntityDataLoader.Data data() {

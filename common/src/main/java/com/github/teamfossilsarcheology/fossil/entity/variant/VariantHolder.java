@@ -1,0 +1,105 @@
+package com.github.teamfossilsarcheology.fossil.entity.variant;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Predicate;
+
+/**
+ * Manages the {@link Variant}s of an entity
+ */
+public class VariantHolder {
+    private final LivingEntity entity;
+    private final String entityName;
+    private final EntityDataAccessor<String> dataAccessor;
+    private final Map<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> allVariants = new HashMap<>();
+
+    public VariantHolder(LivingEntity entity, String entityName, EntityDataAccessor<String> dataAccessor) {
+        this.entity = entity;
+        this.entityName = entityName;
+        this.dataAccessor = dataAccessor;
+    }
+
+    public Optional<Variant> getActiveVariant() {
+        return Optional.ofNullable(variants().get(getVariantId()));
+    }
+
+    public @NotNull String getVariantId() {
+        return entity.getEntityData().get(dataAccessor);
+    }
+
+    public void onSpawn(@Nullable CompoundTag dataTag) {
+        ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
+        testCondition(VariantRegistry.CONFIG, ConfigCondition.class, ConfigCondition::test);
+        testCondition(VariantRegistry.DATE, DateCondition.class, condition -> condition.test(entity.getRandom(), now, true));
+        if (dataTag != null) {
+            testCondition(VariantRegistry.NBT, NbtCondition.class, condition -> condition.test(dataTag));
+        }
+        refresh();
+    }
+
+    public void onNameChanged() {
+        allVariants.remove(VariantRegistry.NAME_TAG);
+        testCondition(VariantRegistry.NAME_TAG, NameTagCondition.class, condition -> condition.test(entity));
+        refresh();
+    }
+
+    public void save(CompoundTag compound) {
+        ListTag saved = new ListTag();
+        allVariants.forEach((type, pair) -> {
+            //Save condition
+            if (pair.condition().shouldSave()) {
+                saved.add(type.save(new CompoundTag(), pair));
+            }
+        });
+        compound.put("Variants", saved);
+    }
+
+    public void load(CompoundTag compound) {
+        allVariants.clear();
+        ListTag saved = compound.getList("Variants", Tag.TAG_COMPOUND);
+        for (Tag savedTag : saved) {
+            CompoundTag tag = (CompoundTag) savedTag;
+            VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse(tag);
+            Variant variant = variants().get(tag.getString("VariantId"));
+            if (type != null && variant != null) {
+                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load(tag), variant));
+            }
+        }
+        testCondition(VariantRegistry.CONFIG, ConfigCondition.class, ConfigCondition::test);
+        VariantCondition.WithVariant<?> savedDate = allVariants.get(VariantRegistry.DATE);
+        if (savedDate == null || !savedDate.condition().shouldSave()) {
+            allVariants.remove(VariantRegistry.DATE);
+            ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
+            testCondition(VariantRegistry.DATE, DateCondition.class, condition -> condition.test(entity.getRandom(), now, false));
+        }
+        onNameChanged();
+    }
+
+    private Map<String, Variant> variants() {
+        return EntityVariantLoader.INSTANCE.getVariants(entityName);
+    }
+
+    private <T extends VariantCondition> void testCondition(VariantRegistry.RegistryObject<T> type, Class<T> clazz, Predicate<T> predicate) {
+        for (VariantCondition.WithVariant<T> pair : EntityVariantLoader.INSTANCE.getVariantsByCondition(clazz, entityName)) {
+            if (predicate.test(pair.condition())) {
+                allVariants.put(type, pair);
+                return;
+            }
+        }
+    }
+
+    private void refresh() {
+        entity.getEntityData().set(dataAccessor, VariantRegistry.getHighestPriority(allVariants).map(Variant::getVariantId).orElse(""));
+    }
+}
