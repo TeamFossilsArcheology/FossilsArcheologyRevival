@@ -44,7 +44,7 @@ import org.apache.logging.log4j.Logger;
 public class FossilMod {
     public static final String MOD_ID = "fossil";
     public static final Logger LOGGER = LogManager.getLogger("Fossils Archeology");
-    public static final int DATA_FIXER_VERSION = 3;
+    public static final int DATA_FIXER_VERSION = 4;
 
     public static ResourceLocation location(String path) {
         return new ResourceLocation(MOD_ID, path);

@@ -24,6 +24,8 @@ public class ClientRidingSystem {
     private boolean prevForward;
     private float playerJumpPendingScale;
     private boolean unlockedCamera;
+    private boolean braking;
+    private boolean diving;
     private boolean wasFlying;
     /** True while a mob that started flying in water is still in the water */
     private boolean takingOffFromWater;
@@ -63,18 +65,25 @@ public class ClientRidingSystem {
     }
 
     private void tickTravel(LivingEntity rider) {
+        boolean air = false;
         if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC && dino.isInWater())) {
             AquaticWaterTravel.tick(dino, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && isLandingInWater(flying)) {
             NonAquaticWaterTravel.tick(dino, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && flying.isFlying()) {
             AirTravel.tick(flying, rider, this);
+            air = true;
         } else if (dino instanceof PrehistoricFlying flying && flying.isFallFlying()) {
             GlideTravel.tick(flying, rider, this);
+            air = true;
         } else if (dino.hasToSwim()) {
             NonAquaticWaterTravel.tick(dino, rider, this);
         } else {
             LandTravel.tick(dino, rider, this);
+        }
+        if (!air && dino.isControlledByLocalInstance()) {
+            setBraking(false);
+            setDiving(false);
         }
     }
 
@@ -191,7 +200,42 @@ public class ClientRidingSystem {
     }
 
     public void setUnlockedCamera(boolean unlockedCamera) {
-        this.unlockedCamera = unlockedCamera;
+        if (this.unlockedCamera != unlockedCamera) {
+            this.unlockedCamera = unlockedCamera;
+            sendAction(unlockedCamera ? C2SRidingActionMessage.Action.START_CAMERA_UNLOCK : C2SRidingActionMessage.Action.STOP_CAMERA_UNLOCK);
+        }
+    }
+
+    public boolean isBraking() {
+        return braking;
+    }
+
+    public void setBraking(boolean braking) {
+        if (this.braking != braking) {
+            this.braking = braking;
+            sendAction(braking ? C2SRidingActionMessage.Action.START_BRAKING : C2SRidingActionMessage.Action.STOP_BRAKING);
+        }
+    }
+
+    public boolean isDiving() {
+        return diving;
+    }
+
+    public void setDiving(boolean diving) {
+        if (this.diving != diving) {
+            this.diving = diving;
+            sendAction(diving ? C2SRidingActionMessage.Action.START_DIVING : C2SRidingActionMessage.Action.STOP_DIVING);
+        }
+    }
+
+    public void resetRidingState() {
+        unlockedCamera = false;
+        braking = false;
+        diving = false;
+    }
+
+    private void sendAction(C2SRidingActionMessage.Action action) {
+        MessageHandler.SYNC_CHANNEL.sendToServer(new C2SRidingActionMessage(dino.getId(), action));
     }
 
     public void setSprinting(boolean sprinting) {

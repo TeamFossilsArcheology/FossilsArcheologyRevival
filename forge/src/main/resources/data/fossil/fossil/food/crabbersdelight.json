@@ -1,0 +1,122 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "crabbersdelight:bisque"
+      },
+      {
+        "item": "crabbersdelight:clam_bake"
+      },
+      {
+        "item": "crabbersdelight:clawster"
+      },
+      {
+        "item": "crabbersdelight:cooked_clawster"
+      },
+      {
+        "item": "crabbersdelight:cooked_crab"
+      },
+      {
+        "item": "crabbersdelight:cooked_glow_squid_tentacles"
+      },
+      {
+        "item": "crabbersdelight:cooked_pufferfish_slice"
+      },
+      {
+        "item": "crabbersdelight:cooked_shrimp"
+      },
+      {
+        "item": "crabbersdelight:cooked_squid_tentacles"
+      },
+      {
+        "item": "crabbersdelight:cooked_tropical_fish"
+      },
+      {
+        "item": "crabbersdelight:cooked_tropical_fish_slice"
+      },
+      {
+        "item": "crabbersdelight:coral_crunch"
+      },
+      {
+        "item": "crabbersdelight:crab"
+      },
+      {
+        "item": "crabbersdelight:crab_cakes"
+      },
+      {
+        "item": "crabbersdelight:crab_legs"
+      },
+      {
+        "item": "crabbersdelight:fish_stick"
+      },
+      {
+        "item": "crabbersdelight:jar_of_pickles"
+      },
+      {
+        "item": "crabbersdelight:pufferfish_slice"
+      },
+      {
+        "item": "crabbersdelight:raw_glow_squid_tentacles"
+      },
+      {
+        "item": "crabbersdelight:raw_squid_tentacles"
+      },
+      {
+        "item": "crabbersdelight:shrimp"
+      },
+      {
+        "item": "crabbersdelight:shrimp_fried_rice"
+      },
+      {
+        "item": "crabbersdelight:shrimp_skewer"
+      },
+      {
+        "item": "crabbersdelight:squid_kebob"
+      },
+      {
+        "item": "crabbersdelight:stuffed_nautilus_shell"
+      },
+      {
+        "item": "crabbersdelight:tropical_fish_slice"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "crabbersdelight:clam_chowder"
+      },
+      {
+        "item": "crabbersdelight:cooked_clam_meat"
+      },
+      {
+        "item": "crabbersdelight:cooked_frog_leg"
+      },
+      {
+        "item": "crabbersdelight:frog_leg_kebob"
+      },
+      {
+        "item": "crabbersdelight:raw_clam_meat"
+      },
+      {
+        "item": "crabbersdelight:raw_frog_leg"
+      },
+      {
+        "item": "crabbersdelight:seafood_gumbo"
+      },
+      {
+        "item": "crabbersdelight:surf_and_turf"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "crabbersdelight:coconut_halve"
+      },
+      {
+        "item": "crabbersdelight:coconut_pudding"
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "parent": "fossil:fossil/place_plant",
+  "criteria": {
+    "calamites_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:calamites_log"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "cordaites_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:cordaites_log"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "palm_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:palm_log"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "sigillaria_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:sigillaria_log"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "tempskya_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:tempskya_log"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.fossil.logs_all.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "fossil:calamites_log"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.fossil.logs_all.title"
+    }
+  },
+  "requirements": [
+    [
+      "calamites_log"
+    ],
+    [
+      "cordaites_log"
+    ],
+    [
+      "palm_log"
+    ],
+    [
+      "sigillaria_log"
+    ],
+    [
+      "tempskya_log"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

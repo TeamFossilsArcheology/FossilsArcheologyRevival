@@ -1,0 +1,22 @@
+{
+  "fish": {
+    "items": [
+      {
+        "tag": "c:foods/cooked_fish"
+      },
+      {
+        "tag": "c:foods/raw_fish"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "tag": "c:foods/cooked_meat"
+      },
+      {
+        "tag": "c:foods/raw_meat"
+      }
+    ]
+  }
+}

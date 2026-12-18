@@ -1,0 +1,225 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "delightful:aged_roe"
+      },
+      {
+        "item": "delightful:caviar"
+      },
+      {
+        "item": "delightful:roe_blini"
+      },
+      {
+        "item": "delightful:roe_roll"
+      },
+      {
+        "item": "delightful:salmon_and_roe_blini"
+      }
+    ]
+  },
+  "meat": {
+    "blocks": [
+      {
+        "block": "delightful:mutton_pie",
+        "value": 84
+      }
+    ],
+    "items": [
+      {
+        "item": "delightful:animal_fat"
+      },
+      {
+        "item": "delightful:cactus_chili"
+      },
+      {
+        "item": "delightful:cheeseburger"
+      },
+      {
+        "item": "delightful:chunkwich"
+      },
+      {
+        "item": "delightful:cooked_goat"
+      },
+      {
+        "item": "delightful:cooked_venison_chops"
+      },
+      {
+        "item": "delightful:crab_rangoon"
+      },
+      {
+        "item": "delightful:deluxe_cheeseburger"
+      },
+      {
+        "item": "delightful:mutton_pie_slice"
+      },
+      {
+        "item": "delightful:raw_goat"
+      },
+      {
+        "item": "delightful:sinigang"
+      },
+      {
+        "item": "delightful:sinigang_cup"
+      },
+      {
+        "item": "delightful:stuffed_cantaloupe"
+      },
+      {
+        "item": "delightful:venison_chops"
+      },
+      {
+        "item": "delightful:venison_stew"
+      },
+      {
+        "item": "delightful:venison_stew_cup"
+      },
+      {
+        "item": "delightful:wrapped_cantaloupe"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "delightful:blueberry_pie",
+        "value": 60
+      },
+      {
+        "block": "delightful:chorus_pie",
+        "value": 60
+      },
+      {
+        "block": "delightful:gloomgourd_pie",
+        "value": 60
+      },
+      {
+        "block": "delightful:green_apple_pie",
+        "value": 60
+      },
+      {
+        "block": "delightful:mulberry_pie",
+        "value": 60
+      },
+      {
+        "block": "delightful:passion_fruit_tart",
+        "value": 60
+      },
+      {
+        "block": "delightful:source_berry_pie",
+        "value": 60
+      }
+    ],
+    "items": [
+      {
+        "item": "delightful:acorn"
+      },
+      {
+        "item": "delightful:baklava",
+        "value": 100
+      },
+      {
+        "item": "delightful:baklava_slice"
+      },
+      {
+        "item": "delightful:blueberry_pie_slice"
+      },
+      {
+        "item": "delightful:cactus_flesh"
+      },
+      {
+        "item": "delightful:cactus_soup"
+      },
+      {
+        "item": "delightful:cactus_soup_cup"
+      },
+      {
+        "item": "delightful:cactus_steak"
+      },
+      {
+        "item": "delightful:cantaloupe_bread"
+      },
+      {
+        "item": "delightful:cantaloupe_popsicle"
+      },
+      {
+        "item": "delightful:cantaloupe_seeds",
+        "value": 5
+      },
+      {
+        "item": "delightful:cantaloupe_slice"
+      },
+      {
+        "item": "delightful:chopped_clover"
+      },
+      {
+        "item": "delightful:chorus_muffin"
+      },
+      {
+        "item": "delightful:chorus_pie_slice"
+      },
+      {
+        "item": "delightful:coconut_curry"
+      },
+      {
+        "item": "delightful:field_salad"
+      },
+      {
+        "item": "delightful:gloomgourd_pie_slice"
+      },
+      {
+        "item": "delightful:glow_jam_cookie"
+      },
+      {
+        "item": "delightful:green_apple_pie_slice"
+      },
+      {
+        "item": "delightful:green_tea_leaf"
+      },
+      {
+        "item": "delightful:honey_glazed_walnut"
+      },
+      {
+        "item": "delightful:matcha"
+      },
+      {
+        "item": "delightful:mulberry_pie_slice"
+      },
+      {
+        "item": "delightful:nut_butter_and_jam_sandwich"
+      },
+      {
+        "item": "delightful:nut_butter_bottle"
+      },
+      {
+        "item": "delightful:nut_dough"
+      },
+      {
+        "item": "delightful:passion_fruit_tart_slice"
+      },
+      {
+        "item": "delightful:roasted_acorn"
+      },
+      {
+        "item": "delightful:salmonberries"
+      },
+      {
+        "item": "delightful:salmonberry_pie",
+        "value": 60
+      },
+      {
+        "item": "delightful:salmonberry_pie_slice"
+      },
+      {
+        "item": "delightful:salmonberry_pips",
+        "value": 5
+      },
+      {
+        "item": "delightful:source_berry_cookie"
+      },
+      {
+        "item": "delightful:source_berry_pie_slice"
+      }
+    ]
+  }
+}

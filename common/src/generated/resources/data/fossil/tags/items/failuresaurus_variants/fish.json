@@ -1,0 +1,30 @@
+{
+  "values": [
+    "fossil:alligator_gar_dna",
+    "fossil:beluga_sturgeon_dna",
+    "fossil:coelacanth_dna",
+    "fossil:longnose_gar_dna",
+    "fossil:nautilus_dna",
+    "fossil:shovelnose_sturgeon_dna",
+    "fossil:white_sturgeon_dna",
+    "fossil:crassigyrinus_dna",
+    "fossil:diplocaulus_dna",
+    "fossil:tiktaalik_dna",
+    "fossil:aquilolamna_dna",
+    "fossil:henodus_dna",
+    "fossil:hybodus_dna",
+    "fossil:ichthyosaurus_dna",
+    "fossil:liopleurodon_dna",
+    "fossil:megalodon_dna",
+    "fossil:mosasaurus_dna",
+    "fossil:plesiosaurus_dna",
+    "fossil:sarcosuchus_dna",
+    "fossil:axolotl_dna",
+    "fossil:cod_dna",
+    "fossil:glow_squid_dna",
+    "fossil:pufferfish_dna",
+    "fossil:salmon_dna",
+    "fossil:squid_dna",
+    "fossil:tropical_fish_dna"
+  ]
+}

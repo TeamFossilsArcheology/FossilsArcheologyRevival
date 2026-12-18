@@ -1,0 +1,101 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "expandeddelight:asparagus_and_bacon_cheesy"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "expandeddelight:cinnamon_sapling",
+        "value": 15
+      }
+    ],
+    "items": [
+      {
+        "item": "expandeddelight:asparagus"
+      },
+      {
+        "item": "expandeddelight:asparagus_seeds",
+        "value": 5
+      },
+      {
+        "item": "expandeddelight:asparagus_soup"
+      },
+      {
+        "item": "expandeddelight:asparagus_soup_creamy"
+      },
+      {
+        "item": "expandeddelight:baked_sweet_potato"
+      },
+      {
+        "item": "expandeddelight:berry_sweet_roll"
+      },
+      {
+        "item": "expandeddelight:chili_pepper"
+      },
+      {
+        "item": "expandeddelight:chili_pepper_seeds",
+        "value": 5
+      },
+      {
+        "item": "expandeddelight:cinnamon_apples"
+      },
+      {
+        "item": "expandeddelight:cinnamon_rice"
+      },
+      {
+        "item": "expandeddelight:glow_berry_jelly_sandwich"
+      },
+      {
+        "item": "expandeddelight:glow_berry_sweet_roll"
+      },
+      {
+        "item": "expandeddelight:ground_cinnamon",
+        "value": 15
+      },
+      {
+        "item": "expandeddelight:peanut"
+      },
+      {
+        "item": "expandeddelight:peanut_butter"
+      },
+      {
+        "item": "expandeddelight:peanut_butter_honey_sandwich"
+      },
+      {
+        "item": "expandeddelight:peanut_butter_sandwich"
+      },
+      {
+        "item": "expandeddelight:peanut_honey_soup"
+      },
+      {
+        "item": "expandeddelight:peanut_salad"
+      },
+      {
+        "item": "expandeddelight:peperonata"
+      },
+      {
+        "item": "expandeddelight:raw_cinnamon",
+        "value": 5
+      },
+      {
+        "item": "expandeddelight:snickerdoodle"
+      },
+      {
+        "item": "expandeddelight:sweet_berry_jelly_sandwich"
+      },
+      {
+        "item": "expandeddelight:sweet_potato"
+      },
+      {
+        "item": "expandeddelight:sweet_potato_salad"
+      },
+      {
+        "item": "expandeddelight:sweet_roll"
+      }
+    ]
+  }
+}

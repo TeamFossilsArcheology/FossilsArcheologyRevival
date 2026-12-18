@@ -1,0 +1,52 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "brewinandchewin:quiche",
+        "value": 112
+      },
+      {
+        "item": "brewinandchewin:quiche_slice"
+      },
+      {
+        "item": "brewinandchewin:vegetable_omelet"
+      }
+    ]
+  },
+  "fish": {
+    "items": [
+      {
+        "item": "brewinandchewin:kippers"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "brewinandchewin:ham_and_cheese_sandwich"
+      },
+      {
+        "item": "brewinandchewin:horror_lasagna"
+      },
+      {
+        "item": "brewinandchewin:jerky"
+      },
+      {
+        "item": "brewinandchewin:pizza_slice"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "brewinandchewin:cocoa_fudge"
+      },
+      {
+        "item": "brewinandchewin:kimchi"
+      },
+      {
+        "item": "brewinandchewin:pickled_pickles"
+      }
+    ]
+  }
+}

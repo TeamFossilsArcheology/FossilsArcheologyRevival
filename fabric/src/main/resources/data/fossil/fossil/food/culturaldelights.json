@@ -1,0 +1,183 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "culturaldelights:egg_roll"
+      }
+    ]
+  },
+  "fish": {
+    "items": [
+      {
+        "item": "culturaldelights:calamari_roll"
+      },
+      {
+        "item": "culturaldelights:cooked_calamari"
+      },
+      {
+        "item": "culturaldelights:cooked_squid"
+      },
+      {
+        "item": "culturaldelights:fish_taco"
+      },
+      {
+        "item": "culturaldelights:glow_squid"
+      },
+      {
+        "item": "culturaldelights:pufferfish_roll"
+      },
+      {
+        "item": "culturaldelights:raw_calamari"
+      },
+      {
+        "item": "culturaldelights:rice_ball"
+      },
+      {
+        "item": "culturaldelights:squid"
+      },
+      {
+        "item": "culturaldelights:tropical_roll"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "culturaldelights:beef_burrito"
+      },
+      {
+        "item": "culturaldelights:chicken_roll"
+      },
+      {
+        "item": "culturaldelights:chicken_roll_slice"
+      },
+      {
+        "item": "culturaldelights:chicken_taco"
+      },
+      {
+        "item": "culturaldelights:mutton_sandwich"
+      },
+      {
+        "item": "culturaldelights:pork_wrap"
+      },
+      {
+        "item": "culturaldelights:spicy_curry"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "culturaldelights:avocado_leaves",
+        "value": 20
+      },
+      {
+        "block": "culturaldelights:avocado_pit",
+        "value": 5
+      },
+      {
+        "block": "culturaldelights:avocado_sapling",
+        "value": 15
+      },
+      {
+        "block": "culturaldelights:fruiting_avocado_leaves",
+        "value": 20
+      }
+    ],
+    "items": [
+      {
+        "item": "culturaldelights:avocado"
+      },
+      {
+        "item": "culturaldelights:avocado_toast"
+      },
+      {
+        "item": "culturaldelights:corn_cob"
+      },
+      {
+        "item": "culturaldelights:corn_dough"
+      },
+      {
+        "item": "culturaldelights:corn_kernels",
+        "value": 5
+      },
+      {
+        "item": "culturaldelights:creamed_corn"
+      },
+      {
+        "item": "culturaldelights:cucumber"
+      },
+      {
+        "item": "culturaldelights:cucumber_seeds",
+        "value": 5
+      },
+      {
+        "item": "culturaldelights:cut_avocado"
+      },
+      {
+        "item": "culturaldelights:cut_cucumber"
+      },
+      {
+        "item": "culturaldelights:cut_eggplant"
+      },
+      {
+        "item": "culturaldelights:cut_pickle"
+      },
+      {
+        "item": "culturaldelights:eggplant"
+      },
+      {
+        "item": "culturaldelights:eggplant_burger"
+      },
+      {
+        "item": "culturaldelights:eggplant_seeds",
+        "value": 5
+      },
+      {
+        "item": "culturaldelights:elote"
+      },
+      {
+        "item": "culturaldelights:fried_eggplant_pasta"
+      },
+      {
+        "item": "culturaldelights:hearty_salad"
+      },
+      {
+        "item": "culturaldelights:midori_roll"
+      },
+      {
+        "item": "culturaldelights:midori_roll_slice"
+      },
+      {
+        "item": "culturaldelights:pickle"
+      },
+      {
+        "item": "culturaldelights:popcorn"
+      },
+      {
+        "item": "culturaldelights:smoked_corn"
+      },
+      {
+        "item": "culturaldelights:smoked_cut_eggplant"
+      },
+      {
+        "item": "culturaldelights:smoked_eggplant"
+      },
+      {
+        "item": "culturaldelights:smoked_tomato"
+      },
+      {
+        "item": "culturaldelights:smoked_white_eggplant"
+      },
+      {
+        "item": "culturaldelights:tortilla"
+      },
+      {
+        "item": "culturaldelights:tortilla_chips"
+      },
+      {
+        "item": "culturaldelights:white_eggplant"
+      }
+    ]
+  }
+}

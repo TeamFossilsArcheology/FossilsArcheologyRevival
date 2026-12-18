@@ -5,6 +5,8 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.control.FishMoveControl
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SwimmingLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import com.github.teamfossilsarcheology.fossil.entity.variant.Variant;
+import com.github.teamfossilsarcheology.fossil.entity.variant.VariantHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -38,15 +40,19 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public abstract class PrehistoricFish extends AbstractFish implements PrehistoricAnimatable<PrehistoricFish>, PrehistoricDebug {
     public static final EntityDataAccessor<CompoundTag> DEBUG = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Boolean> BABY = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> SCALE = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<String> DATA_VARIANT = SynchedEntityData.defineId(PrehistoricFish.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ResourceLocation animationLocation;
     private final AnimationLogic<PrehistoricFish> animationLogic = new AnimationLogic<>(this);
     private final ProceduralTurnAnimation proceduralTurnAnimation = new ProceduralTurnAnimation(this);
+    private final VariantHolder variantHolder = new VariantHolder(this, info().resourceName, DATA_VARIANT);
+    public ResourceLocation textureLocation;
 
     private int absoluteEggCooldown = random.nextInt(12000) + 12000;
     private int age;
@@ -76,6 +82,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         tag.putBoolean("disableLookAI", false);
         entityData.define(DEBUG, tag);
         entityData.define(SCALE, 1f);
+        entityData.define(DATA_VARIANT, "");
     }
 
     @NotNull
@@ -87,6 +94,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         compound.putInt("AbsoluteEggCooldown", absoluteEggCooldown);
         compound.putInt("Age", age);
         compound.putFloat("Scale", entityData.get(SCALE));
+        variantHolder.save(compound);
     }
 
     @Override
@@ -97,6 +105,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         if (compound.contains("Scale", Tag.TAG_FLOAT)) {
             setScale(compound.getFloat("Scale"));
         }
+        variantHolder.load(compound);
     }
 
     @Override
@@ -111,6 +120,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         tag.putInt("AbsoluteEggCooldown", absoluteEggCooldown);
         tag.putInt("Age", age);
         tag.putFloat("Scale", entityData.get(SCALE));
+        variantHolder.save(tag);
     }
 
     @Override
@@ -125,6 +135,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         if (tag.contains("Scale", Tag.TAG_FLOAT)) {
             setScale(tag.getFloat("Scale"));
         }
+        variantHolder.load(tag);
     }
 
     @Override
@@ -159,6 +170,12 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         if (BABY.equals(key) || SCALE.equals(key)) {
             refreshDimensions();
+        }
+        if (DATA_VARIANT.equals(key) || BABY.equals(key)) {
+            refreshTexturePath();
+        }
+        if (!level().isClientSide && DATA_CUSTOM_NAME.equals(key)) {
+            variantHolder.onNameChanged();
         }
         super.onSyncedDataUpdated(key);
     }
@@ -239,6 +256,34 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
         return entityData.get(DEBUG);
     }
 
+    public Optional<Variant> getActiveVariant() {
+        return variantHolder.getActiveVariant();
+    }
+
+    public void refreshTexturePath() {
+        if (!level().isClientSide) {
+            return;
+        }
+        String name = info().resourceName;
+        StringBuilder builder = new StringBuilder();
+        builder.append("textures/entity/");
+        builder.append(name);
+        builder.append("/");
+        Optional<Variant> variant = getActiveVariant();
+        if (variant.isPresent()) {
+            builder.append(name);
+            builder.append("_");
+            builder.append(variant.get().textureName());
+            if (variant.get().hasBabyTexture() && isBaby()) {
+                builder.append("_baby");
+            }
+        } else {
+            builder.append("texturemap");
+        }
+        builder.append(".png");
+        textureLocation = FossilMod.location(builder.toString());
+    }
+
     @Nullable
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
@@ -248,6 +293,7 @@ public abstract class PrehistoricFish extends AbstractFish implements Prehistori
             setAge(0);
         }
         setScale(calculateRandomScale());
+        variantHolder.onSpawn(dataTag);
         return super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
     }
 

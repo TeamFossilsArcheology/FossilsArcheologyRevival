@@ -90,6 +90,10 @@ public class ModDataFixers {
         Schema schemaV3 = builder.addSchema(3, SAME_NAMESPACED);
         // Removes invisible leaves. Diagonal leaves are now connected without them
         builder.addFixer(new InvisibleLeavesFix(schemaV3, false));
+
+        Schema schemaV4 = builder.addSchema(4, SAME_NAMESPACED);
+        // Failuresaurus variants are now data driven resource locations
+        builder.addFixer(new FailuresaurusVariantFix(schemaV4, false));
     }
 
     private static UnaryOperator<String> createRenamer(Map<String, String> renameMap) {

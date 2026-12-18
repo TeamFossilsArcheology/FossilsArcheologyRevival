@@ -22,7 +22,7 @@
       "translate": "advancements.fossil.failuresaurus.description"
     },
     "frame": "task",
-    "hidden": false,
+    "hidden": true,
     "icon": {
       "item": "fossil:failuresaurus_flesh"
     },

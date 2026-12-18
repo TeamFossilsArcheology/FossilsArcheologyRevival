@@ -1,0 +1,476 @@
+{
+  "parent": "fossil:fossil/restored_seeds",
+  "criteria": {
+    "calamites_sapling": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:calamites_sapling"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "cordaites_sapling": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:cordaites_sapling"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "fern_seed": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:fern_seed"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "palm_sapling": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:palm_sapling"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_bennettitales": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_bennettitales"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_cephalotaxus": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_cephalotaxus"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_crataegus": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_crataegus"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_cyathea": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_cyathea"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_dictyophyllum": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_dictyophyllum"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_dillhoffia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_dillhoffia"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_dipteris": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_dipteris"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_duisbergia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_duisbergia"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_ephedra": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_ephedra"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_florissantia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_florissantia"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_foozia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_foozia"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_horsetail": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_horsetail"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_licopodiophyta": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_licopodiophyta"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_osmunda": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_osmunda"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_sagenopteris": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_sagenopteris"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_sarracenia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_sarracenia"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_vaccinium": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_vaccinium"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_welwitschia": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_welwitschia"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "seed_zamites": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:seed_zamites"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "sigillaria_sapling": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:sigillaria_sapling"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "tempskya_sapling": {
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": [
+                "fossil:tempskya_sapling"
+              ]
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.fossil.place_plant_all.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "fossil:florissantia"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.fossil.place_plant_all.title"
+    }
+  },
+  "requirements": [
+    [
+      "fern_seed"
+    ],
+    [
+      "seed_bennettitales"
+    ],
+    [
+      "seed_cephalotaxus"
+    ],
+    [
+      "seed_crataegus"
+    ],
+    [
+      "seed_cyathea"
+    ],
+    [
+      "seed_dictyophyllum"
+    ],
+    [
+      "seed_dillhoffia"
+    ],
+    [
+      "seed_dipteris"
+    ],
+    [
+      "seed_duisbergia"
+    ],
+    [
+      "seed_ephedra"
+    ],
+    [
+      "seed_florissantia"
+    ],
+    [
+      "seed_foozia"
+    ],
+    [
+      "seed_horsetail"
+    ],
+    [
+      "seed_licopodiophyta"
+    ],
+    [
+      "seed_osmunda"
+    ],
+    [
+      "seed_sagenopteris"
+    ],
+    [
+      "seed_sarracenia"
+    ],
+    [
+      "seed_vaccinium"
+    ],
+    [
+      "seed_welwitschia"
+    ],
+    [
+      "seed_zamites"
+    ],
+    [
+      "calamites_sapling"
+    ],
+    [
+      "cordaites_sapling"
+    ],
+    [
+      "palm_sapling"
+    ],
+    [
+      "sigillaria_sapling"
+    ],
+    [
+      "tempskya_sapling"
+    ]
+  ],
+  "rewards": {
+    "experience": 500
+  },
+  "sends_telemetry_event": true
+}

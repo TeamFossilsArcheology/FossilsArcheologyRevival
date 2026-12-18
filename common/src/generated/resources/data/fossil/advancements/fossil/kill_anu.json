@@ -21,7 +21,7 @@
     "description": {
       "translate": "advancements.fossil.kill_anu.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "hidden": false,
     "icon": {
       "item": "fossil:ancient_key"

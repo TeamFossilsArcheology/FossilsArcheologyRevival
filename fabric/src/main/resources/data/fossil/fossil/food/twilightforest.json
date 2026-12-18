@@ -1,0 +1,26 @@
+{
+  "meat": {
+    "entities": [
+      {
+        "entity": "twilightforest:bighorn_sheep",
+        "value": 35
+      },
+      {
+        "entity": "twilightforest:boar",
+        "value": 20
+      },
+      {
+        "entity": "twilightforest:deer",
+        "value": 35
+      },
+      {
+        "entity": "twilightforest:penguin",
+        "value": 10
+      },
+      {
+        "entity": "twilightforest:squirrel",
+        "value": 3
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 
 import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModBlockLootTables;
+import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModChestLootTables;
 import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModEntityLootTables;
 import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModGenericLootTables;
 import net.minecraft.data.PackOutput;
@@ -22,6 +23,7 @@ public class ModLootProvider extends LootTableProvider {
     public ModLootProvider(PackOutput output) {
         super(output, Set.of(), List.of(
                 new SubProviderEntry(ModBlockLootTables::new, LootContextParamSets.BLOCK),
+                new SubProviderEntry(ModChestLootTables::new, LootContextParamSets.CHEST),
                 new SubProviderEntry(ModEntityLootTables::new, LootContextParamSets.ENTITY),
                 new SubProviderEntry(ModGenericLootTables::new, LootContextParamSets.ALL_PARAMS)));
     }

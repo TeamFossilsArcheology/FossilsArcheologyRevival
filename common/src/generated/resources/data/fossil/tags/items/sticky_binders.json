@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:slime_ball",
+    "fossil:tar_drop",
+    {
+      "id": "#forge:slimeballs",
+      "required": false
+    },
+    {
+      "id": "#c:slime_balls",
+      "required": false
+    }
+  ]
+}

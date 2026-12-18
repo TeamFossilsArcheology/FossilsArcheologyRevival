@@ -1,5 +1,5 @@
 {
-  "parent": "fossil:fossil/break_fossil",
+  "parent": "fossil:fossil/root",
   "criteria": {
     "tar_drop": {
       "conditions": {
@@ -22,7 +22,7 @@
     "frame": "task",
     "hidden": false,
     "icon": {
-      "item": "fossil:tar_drop"
+      "item": "fossil:tar_bucket"
     },
     "show_toast": true,
     "title": {

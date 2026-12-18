@@ -1,0 +1,75 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "festive_delight:salmon_verrines"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "festive_delight:festive_chiken"
+      },
+      {
+        "item": "festive_delight:longevity_noodle"
+      },
+      {
+        "item": "festive_delight:spring_rolls"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "festive_delight:cinnamon_bush",
+        "value": 15
+      }
+    ],
+    "items": [
+      {
+        "item": "festive_delight:cinnamon_powder",
+        "value": 10
+      },
+      {
+        "item": "festive_delight:gingerbread_cookie_base_flake"
+      },
+      {
+        "item": "festive_delight:gingerbread_cookie_base_sword"
+      },
+      {
+        "item": "festive_delight:gingerbread_cookie_creeper"
+      },
+      {
+        "item": "festive_delight:gingerbread_cookie_dough_creeper",
+        "value": 10
+      },
+      {
+        "item": "festive_delight:gingerbread_cookie_flake"
+      },
+      {
+        "item": "festive_delight:gingerbread_cookie_sword"
+      },
+      {
+        "item": "festive_delight:gingerbread_dough",
+        "value": 10
+      },
+      {
+        "item": "festive_delight:gingerbread_man"
+      },
+      {
+        "item": "festive_delight:gingerbread_man_base"
+      },
+      {
+        "item": "festive_delight:gingerbread_man_creeper"
+      },
+      {
+        "item": "festive_delight:gingerbread_man_dough",
+        "value": 10
+      },
+      {
+        "item": "festive_delight:sus_bread"
+      }
+    ]
+  }
+}

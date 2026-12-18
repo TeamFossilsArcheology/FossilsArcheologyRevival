@@ -34,9 +34,13 @@ public class IncubateEggTrigger extends SimpleCriterionTrigger<IncubateEggTrigge
     public static class TriggerInstance extends AbstractCriterionTriggerInstance {
         private final ContextAwarePredicate entity;
 
-        public TriggerInstance(ResourceLocation resourceLocation, ContextAwarePredicate composite, ContextAwarePredicate entity) {
-            super(resourceLocation, composite);
+        public TriggerInstance(ResourceLocation resourceLocation, ContextAwarePredicate player, ContextAwarePredicate entity) {
+            super(resourceLocation, player);
             this.entity = entity;
+        }
+
+        public static TriggerInstance incubateAnyEgg() {
+            return new TriggerInstance(ID, ContextAwarePredicate.ANY, ContextAwarePredicate.ANY);
         }
 
         public static TriggerInstance incubateEgg(EntityType<?> entityType) {

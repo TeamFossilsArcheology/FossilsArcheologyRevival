@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cookable_eggs": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "fossil:cookable_eggs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "fossil:cookable_eggs_to_cooked_egg"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_cookable_eggs",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "fossil:cookable_eggs_to_cooked_egg"
+    ]
+  },
+  "sends_telemetry_event": false
+}

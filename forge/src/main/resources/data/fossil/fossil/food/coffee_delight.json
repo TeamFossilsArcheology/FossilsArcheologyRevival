@@ -1,0 +1,39 @@
+{
+  "plant": {
+    "items": [
+      {
+        "item": "coffee_delight:berries_wafer"
+      },
+      {
+        "item": "coffee_delight:coffee_beans"
+      },
+      {
+        "item": "coffee_delight:coffee_beans_cooked"
+      },
+      {
+        "item": "coffee_delight:coffee_berries",
+        "value": 5
+      },
+      {
+        "item": "coffee_delight:coffee_flour",
+        "value": 5
+      },
+      {
+        "item": "coffee_delight:coffee_pie",
+        "value": 60
+      },
+      {
+        "item": "coffee_delight:coffee_pie_side"
+      },
+      {
+        "item": "coffee_delight:coffee_wafer"
+      },
+      {
+        "item": "coffee_delight:quiche_side"
+      },
+      {
+        "item": "coffee_delight:wafer"
+      }
+    ]
+  }
+}

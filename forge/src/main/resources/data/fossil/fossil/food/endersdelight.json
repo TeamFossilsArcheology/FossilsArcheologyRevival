@@ -1,0 +1,71 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "endersdelight:chicken_curry"
+      },
+      {
+        "item": "endersdelight:crawling_sandwich"
+      },
+      {
+        "item": "endersdelight:crispy_skewer"
+      },
+      {
+        "item": "endersdelight:ender_paella"
+      },
+      {
+        "item": "endersdelight:endermite_stew"
+      },
+      {
+        "item": "endersdelight:mite_crust"
+      },
+      {
+        "item": "endersdelight:shulker_filet"
+      },
+      {
+        "item": "endersdelight:shulker_mollusk"
+      },
+      {
+        "item": "endersdelight:steak_fries"
+      },
+      {
+        "item": "endersdelight:uncanny_cookies"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "endersdelight:amberveil_stew"
+      },
+      {
+        "item": "endersdelight:amberveiled_curry"
+      },
+      {
+        "item": "endersdelight:chorus_pie",
+        "value": 60
+      },
+      {
+        "item": "endersdelight:chorus_pie_slice"
+      },
+      {
+        "item": "endersdelight:chorus_stew"
+      },
+      {
+        "item": "endersdelight:pearl_pasta"
+      },
+      {
+        "item": "endersdelight:strange_eclair"
+      },
+      {
+        "item": "endersdelight:stuffed_shulker_bowl"
+      },
+      {
+        "item": "endersdelight:twisted_cereal"
+      },
+      {
+        "item": "endersdelight:veil_of_flames_risotto"
+      }
+    ]
+  }
+}

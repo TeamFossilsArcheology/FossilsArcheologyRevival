@@ -2,10 +2,12 @@ package com.github.teamfossilsarcheology.fossil.entity.monster;
 
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.client.particle.ModParticles;
+import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -23,6 +25,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class TarSlime extends Slime {
 
@@ -45,6 +48,15 @@ public class TarSlime extends Slime {
             stopRiding();
         }
         return super.hurt(source, amount);
+    }
+
+    @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return !FossilConfig.isEnabled(FossilConfig.TAR_SLIMES_IN_PEACEFUL);
+    }
+
+    private boolean isPeaceful(@Nullable Entity entity) {
+        return entity instanceof Player && level().getDifficulty() == Difficulty.PEACEFUL;
     }
 
     @Override
@@ -105,6 +117,10 @@ public class TarSlime extends Slime {
     public void rideTick() {
         super.rideTick();
         Entity vehicle = getVehicle();
+        if (!level().isClientSide && isPeaceful(vehicle)) {
+            stopRiding();
+            return;
+        }
         if (vehicle != null) {
             if (vehicle instanceof LivingEntity livingEntity) {
                 if (!level().isClientSide && !livingEntity.hasEffect(MobEffects.BLINDNESS)) {
@@ -128,7 +144,7 @@ public class TarSlime extends Slime {
 
     @Override
     public void playerTouch(Player player) {
-        if (!isDealsDamage() || player.isCreative() || !player.getPassengers().isEmpty() || getVehicle() != null) {
+        if (!isDealsDamage() || player.isCreative() || isPeaceful(player) || !player.getPassengers().isEmpty() || getVehicle() != null) {
             return;
         }
         if (random.nextInt(6) == 0) {

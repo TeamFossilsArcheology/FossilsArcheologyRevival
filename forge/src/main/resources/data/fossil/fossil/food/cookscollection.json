@@ -1,0 +1,46 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "cookscollection:fish_and_chips"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "cookscollection:fruiting_lemon_leaves",
+        "value": 20
+      },
+      {
+        "block": "cookscollection:lemon_leaves",
+        "value": 20
+      },
+      {
+        "block": "cookscollection:lemon_sapling",
+        "value": 15
+      },
+      {
+        "block": "cookscollection:rustic_loaf",
+        "value": 40
+      }
+    ],
+    "items": [
+      {
+        "item": "cookscollection:chocolate_muffin"
+      },
+      {
+        "item": "cookscollection:fried_potato"
+      },
+      {
+        "item": "cookscollection:lemon"
+      },
+      {
+        "item": "cookscollection:lemon_muffin"
+      },
+      {
+        "item": "cookscollection:rustic_loaf_slice"
+      }
+    ]
+  }
+}

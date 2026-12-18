@@ -1,0 +1,195 @@
+{
+  "egg": {
+    "blocks": [
+      {
+        "block": "naturalist:alligator_egg",
+        "value": 21
+      },
+      {
+        "block": "naturalist:tortoise_egg",
+        "value": 21
+      }
+    ],
+    "items": [
+      {
+        "item": "naturalist:cooked_egg"
+      },
+      {
+        "item": "naturalist:duck_egg",
+        "value": 14
+      }
+    ]
+  },
+  "fish": {
+    "entities": [
+      {
+        "entity": "naturalist:alligator",
+        "value": 25
+      },
+      {
+        "entity": "naturalist:bass",
+        "value": 3
+      },
+      {
+        "entity": "naturalist:catfish",
+        "value": 3
+      }
+    ],
+    "items": [
+      {
+        "item": "naturalist:bass"
+      },
+      {
+        "item": "naturalist:catfish"
+      },
+      {
+        "item": "naturalist:cooked_bass"
+      },
+      {
+        "item": "naturalist:cooked_catfish"
+      }
+    ]
+  },
+  "meat": {
+    "entities": [
+      {
+        "entity": "naturalist:bear",
+        "value": 35
+      },
+      {
+        "entity": "naturalist:bluejay",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:boar",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:butterfly",
+        "value": 2
+      },
+      {
+        "entity": "naturalist:canary",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:cardinal",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:caterpillar",
+        "value": 2
+      },
+      {
+        "entity": "naturalist:coral_snake",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:deer",
+        "value": 40
+      },
+      {
+        "entity": "naturalist:dragonfly",
+        "value": 2
+      },
+      {
+        "entity": "naturalist:duck",
+        "value": 8
+      },
+      {
+        "entity": "naturalist:elephant",
+        "value": 80
+      },
+      {
+        "entity": "naturalist:finch",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:firefly",
+        "value": 2
+      },
+      {
+        "entity": "naturalist:giraffe",
+        "value": 50
+      },
+      {
+        "entity": "naturalist:hippo",
+        "value": 80
+      },
+      {
+        "entity": "naturalist:lion",
+        "value": 40
+      },
+      {
+        "entity": "naturalist:lizard",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:moose",
+        "value": 50
+      },
+      {
+        "entity": "naturalist:rattlesnake",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:rhino",
+        "value": 60
+      },
+      {
+        "entity": "naturalist:robin",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:snail",
+        "value": 3
+      },
+      {
+        "entity": "naturalist:snake",
+        "value": 10
+      },
+      {
+        "entity": "naturalist:sparrow",
+        "value": 5
+      },
+      {
+        "entity": "naturalist:tortoise",
+        "value": 15
+      },
+      {
+        "entity": "naturalist:vulture",
+        "value": 15
+      },
+      {
+        "entity": "naturalist:zebra",
+        "value": 40
+      }
+    ],
+    "items": [
+      {
+        "item": "naturalist:bushmeat"
+      },
+      {
+        "item": "naturalist:cooked_bushmeat"
+      },
+      {
+        "item": "naturalist:cooked_duck"
+      },
+      {
+        "item": "naturalist:cooked_lizard_tail"
+      },
+      {
+        "item": "naturalist:cooked_venison"
+      },
+      {
+        "item": "naturalist:duck"
+      },
+      {
+        "item": "naturalist:lizard_tail"
+      },
+      {
+        "item": "naturalist:venison"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "argentinasdelightreborn:beef_ribs"
+      },
+      {
+        "item": "argentinasdelightreborn:chitterlings"
+      },
+      {
+        "item": "argentinasdelightreborn:choripan"
+      },
+      {
+        "item": "argentinasdelightreborn:chorizo"
+      },
+      {
+        "item": "argentinasdelightreborn:entrecote"
+      },
+      {
+        "item": "argentinasdelightreborn:porklegslice"
+      },
+      {
+        "item": "argentinasdelightreborn:porkloinslice"
+      },
+      {
+        "item": "argentinasdelightreborn:porkribsitem"
+      },
+      {
+        "item": "argentinasdelightreborn:vacio"
+      }
+    ]
+  }
+}

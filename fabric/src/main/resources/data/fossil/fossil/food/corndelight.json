@@ -1,0 +1,64 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "corndelight:classic_corn_dog"
+      },
+      {
+        "item": "corndelight:corn_dog"
+      },
+      {
+        "item": "corndelight:taco"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "corndelight:boiled_corn"
+      },
+      {
+        "item": "corndelight:caramel_popcorn"
+      },
+      {
+        "item": "corndelight:corn"
+      },
+      {
+        "item": "corndelight:corn_seeds"
+      },
+      {
+        "item": "corndelight:corn_soup"
+      },
+      {
+        "item": "corndelight:cornbread"
+      },
+      {
+        "item": "corndelight:cornbread_batter"
+      },
+      {
+        "item": "corndelight:cornbread_stuffing"
+      },
+      {
+        "item": "corndelight:creamed_corn"
+      },
+      {
+        "item": "corndelight:grilled_corn"
+      },
+      {
+        "item": "corndelight:nachos_bowl"
+      },
+      {
+        "item": "corndelight:popcorn"
+      },
+      {
+        "item": "corndelight:raw_tortilla"
+      },
+      {
+        "item": "corndelight:tortilla"
+      },
+      {
+        "item": "corndelight:tortilla_chip"
+      }
+    ]
+  }
+}

@@ -75,10 +75,10 @@ public class PosterRenderer extends EntityRenderer<Poster> implements RendererFa
                 int light = getLightColor(entity, (maxX + minX) / 2.0f, (maxY + minY) / 2.0f);
                 //texture coordinates go bottom -> top and right -> left
                 //vertex coordinates map the textures onto the block with 0 in the middle and go bottom -> top and right -> left
-                float minTexX = (width - blockX * 16) / 64f;
-                float maxTexX = (width - (blockX + 1) * 16) / 64f;
-                float minTexY = (height - blockZ * 16) / 32f;
-                float maxTexY = (height - (blockZ + 1) * 16) / 32f;
+                float minTexX = (width - blockX * 16) / (float) width;
+                float maxTexX = (width - (blockX + 1) * 16) / (float) width;
+                float minTexY = (height - blockZ * 16) / (float) height;
+                float maxTexY = (height - (blockZ + 1) * 16) / (float) height;
                 if (front) {
                     //Front
                     vertex(matrix4f, matrix3f, vertexConsumer, maxX, minY, maxTexX, minTexY, 0.4f, 0, 0, -1, light);//z=0.4f

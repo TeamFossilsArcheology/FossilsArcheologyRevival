@@ -1,0 +1,120 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "casualness_delight:bowl_of_paper_wrapped_fish"
+      },
+      {
+        "item": "casualness_delight:fish_and_chips"
+      },
+      {
+        "item": "casualness_delight:fried_fish"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "casualness_delight:beef_noodles"
+      },
+      {
+        "item": "casualness_delight:bobo_chicken"
+      },
+      {
+        "item": "casualness_delight:bowl_of_fried_dumpling"
+      },
+      {
+        "item": "casualness_delight:chicken_bobo_chicken"
+      },
+      {
+        "item": "casualness_delight:cooked_donkey_meat"
+      },
+      {
+        "item": "casualness_delight:donkey_burger"
+      },
+      {
+        "item": "casualness_delight:fried_chicken_chip"
+      },
+      {
+        "item": "casualness_delight:fried_dumpling"
+      },
+      {
+        "item": "casualness_delight:phantom_dumplings"
+      },
+      {
+        "item": "casualness_delight:quiche_lorraine",
+        "value": 140
+      },
+      {
+        "item": "casualness_delight:quiche_lorraine_slice"
+      },
+      {
+        "item": "casualness_delight:raw_chicken_bobo_chicken",
+        "value": 14
+      },
+      {
+        "item": "casualness_delight:raw_donkey_meat"
+      },
+      {
+        "item": "casualness_delight:raw_fried_dumpling"
+      },
+      {
+        "item": "casualness_delight:raw_spring_roll",
+        "value": 42
+      },
+      {
+        "item": "casualness_delight:spring_roll"
+      },
+      {
+        "item": "casualness_delight:spring_roll_medley",
+        "value": 252
+      },
+      {
+        "item": "casualness_delight:tonkatsu"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "casualness_delight:bowl_of_sweet_rice"
+      },
+      {
+        "item": "casualness_delight:cabbage_bobo_chicken"
+      },
+      {
+        "item": "casualness_delight:gluten"
+      },
+      {
+        "item": "casualness_delight:gluten_skewer"
+      },
+      {
+        "item": "casualness_delight:potato_bobo_chicken"
+      },
+      {
+        "item": "casualness_delight:potato_chip"
+      },
+      {
+        "item": "casualness_delight:potato_slice",
+        "value": 5
+      },
+      {
+        "item": "casualness_delight:raw_cabbage_bobo_chicken",
+        "value": 10
+      },
+      {
+        "item": "casualness_delight:raw_gluten"
+      },
+      {
+        "item": "casualness_delight:raw_potato_bobo_chicken",
+        "value": 5
+      },
+      {
+        "item": "casualness_delight:roast_gluten"
+      },
+      {
+        "item": "casualness_delight:yorkshire_pudding"
+      }
+    ]
+  }
+}
