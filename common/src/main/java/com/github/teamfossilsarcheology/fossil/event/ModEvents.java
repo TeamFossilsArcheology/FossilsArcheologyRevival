@@ -205,6 +205,7 @@ public class ModEvents {
             newQuagga.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health / 3);
             double speed = parent.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() + newQuagga.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() + newQuagga.getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue();
             newQuagga.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed / 3);
+            newQuagga.applyBirthVariants();
         } else if (newEntity instanceof AgeableMob ageableMob) {
             if (parent.getClass().equals(newEntity.getClass())) {
                 newEntity = ((AgeableMob) parent).getBreedOffspring(level, (AgeableMob) parent);

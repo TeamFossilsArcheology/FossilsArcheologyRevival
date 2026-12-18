@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "fossil:block/machine/feeder_bottom",
+    "east": "fossil:block/machine/feeder_side",
+    "north": "fossil:block/machine/feeder_front_meat",
+    "particle": "fossil:block/machine/feeder_front_meat",
+    "south": "fossil:block/machine/feeder_side",
+    "up": "fossil:block/machine/feeder_top_meat",
+    "west": "fossil:block/machine/feeder_side"
+  }
+}

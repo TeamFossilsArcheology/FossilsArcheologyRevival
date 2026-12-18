@@ -1,7 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.client.model;
 
 import com.github.teamfossilsarcheology.fossil.FossilMod;
-import com.github.teamfossilsarcheology.fossil.client.VariantRenderTypes;
 import com.github.teamfossilsarcheology.fossil.compat.geckolib.EmptyAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
@@ -71,10 +70,6 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends DefaultedEntityG
 
     @Override
     public RenderType getRenderType(T animatable, ResourceLocation texture) {
-        String variantId = animatable.getVariantId();
-        if (!variantId.isBlank() && animatable.variants().containsKey(variantId)) {
-            return VariantRenderTypes.resolve(animatable.variants().get(variantId), texture, renderType.apply(texture));
-        }
         return renderType.apply(texture);
     }
 

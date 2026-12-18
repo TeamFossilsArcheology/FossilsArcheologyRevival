@@ -111,6 +111,7 @@ public class Poster extends HangingEntity implements EntitySpawnExtension {
 
     public void setPosition(BlockPos pos) {
         this.pos = pos;
+        recalculateBoundingBox();
     }
 
     @Override
@@ -132,7 +133,14 @@ public class Poster extends HangingEntity implements EntitySpawnExtension {
         if (brokenEntity instanceof Player player && player.getAbilities().instabuild) {
             return;
         }
+        //TODO: Fix for poster that was crafted
         spawnAtLocation(ModItems.BLANK_POSTER.get());
+    }
+
+    @Override
+    public ItemStack getPickResult() {
+        //TODO: All posters should return the correct item
+        return new ItemStack(ModItems.BLANK_POSTER.get());
     }
 
     @Override

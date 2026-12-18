@@ -1,11 +1,13 @@
 package com.github.teamfossilsarcheology.fossil.client.renderer.entity;
 
+import com.github.teamfossilsarcheology.fossil.client.VariantRenderTypes;
 import com.github.teamfossilsarcheology.fossil.client.gui.debug.InstructionTab;
 import com.github.teamfossilsarcheology.fossil.client.model.PrehistoricGeoModel;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Arthropleura;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Tyrannosaurus;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import com.github.teamfossilsarcheology.fossil.entity.variant.Variant;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +19,13 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.core.object.Color;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 public class PrehistoricGeoRenderer<T extends Prehistoric> extends GeoEntityRenderer<T> {
@@ -84,6 +88,16 @@ public class PrehistoricGeoRenderer<T extends Prehistoric> extends GeoEntityRend
     public float getMotionAnimThreshold(T animatable) {
         //TODO: get from animatable
         return Util.SWING_ANIM_THRESHOLD;
+    }
+
+    @Override
+    public RenderType getRenderType(T animatable, ResourceLocation texture, @Nullable MultiBufferSource bufferSource, float partialTick) {
+        RenderType renderType = super.getRenderType(animatable, texture, bufferSource, partialTick);
+        Optional<Variant> variant = animatable.getActiveVariant();
+        if (variant.isPresent()) {
+            return VariantRenderTypes.resolve(variant.get(), texture, renderType);
+        }
+        return renderType;
     }
 
     @Override

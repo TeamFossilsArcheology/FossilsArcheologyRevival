@@ -1,11 +1,4 @@
 {
-  "item.fossil.amber": "Ambr",
-  "item.fossil.bone_arm": "%s Asgwrn Braich",
-  "item.fossil.bone_foot": "%s Troed",
-  "item.fossil.bone_leg": "%s Asgwrn Coes",
-  "item.fossil.bone_ribcage": "%s Asennau",
-  "item.fossil.bone_skull": "%s Penglog",
-  "item.fossil.bone_vertebrae": "%s Fertebrau",
   "item.fossil.failuresaurus_flesh": "Cnawd Methiantsorws",
   "item.fossil.fossil_plant": "Ffosil Planhigyn",
   "item.fossil.fossil_tar": "Ffosil Tar",
@@ -19,6 +12,5 @@
   "item.fossil.iron_javelin": "Gwaywffon Haearn",
   "item.fossil.stone_javelin": "Gwaywffon Carreg",
   "item.fossil.wooden_javelin": "Gwaywffon Pren",
-  "entity.fossil.stone_tablet": "Tabled Craig",
-  "pedia.fossil.diet.none": "Dim"
+  "entity.fossil.stone_tablet": "Tabled Craig"
 }

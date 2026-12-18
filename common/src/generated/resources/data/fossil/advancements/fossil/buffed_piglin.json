@@ -13,7 +13,7 @@
     "description": {
       "translate": "advancements.fossil.buffed_piglin.description"
     },
-    "frame": "task",
+    "frame": "goal",
     "hidden": false,
     "icon": {
       "item": "fossil:scarab_helmet",

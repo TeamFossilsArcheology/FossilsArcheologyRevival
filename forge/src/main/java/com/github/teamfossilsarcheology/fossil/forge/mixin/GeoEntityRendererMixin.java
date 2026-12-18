@@ -27,6 +27,9 @@ public class GeoEntityRendererMixin {
     @Shadow
     protected Entity animatable;
 
+    @Shadow(remap = false)
+    protected Matrix4f entityRenderTranslations;
+
     @ModifyExpressionValue(method = "actuallyRender(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/Entity;Lsoftware/bernie/geckolib/cache/object/BakedGeoModel;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIIFFFF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPassenger()Z"))
     public boolean disableSitting(boolean original) {
@@ -50,7 +53,7 @@ public class GeoEntityRendererMixin {
     private void saveRiderPose(PoseStack poseStack, Entity entity, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer,
                                boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha, CallbackInfo ci) {
         if (bone.getName().equals("rider_pos")) {
-            RidingPlayerRenderer.addPose(animatable, new Matrix4f(poseStack.last().pose()));
+            RidingPlayerRenderer.addPose(animatable, entityRenderTranslations, new Matrix4f(poseStack.last().pose()));
             RidingPlayerRenderer.addBone(animatable, bone);
         }
     }

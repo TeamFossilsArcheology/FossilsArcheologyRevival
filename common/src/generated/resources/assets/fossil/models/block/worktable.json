@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "fossil:block/machine/worktable_bottom",
+    "east": "fossil:block/machine/worktable_left",
+    "north": "fossil:block/machine/worktable_front",
+    "particle": "fossil:block/machine/worktable_front",
+    "south": "fossil:block/machine/worktable_back",
+    "up": "fossil:block/machine/worktable_top",
+    "west": "fossil:block/machine/worktable_right"
+  }
+}
