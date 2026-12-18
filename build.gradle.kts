@@ -12,7 +12,8 @@ plugins {
 }
 
 val minecraftVersion: String by project
-val minecraftVersionRange: String by project
+val minecraftVersionRangeLower: String by project
+val minecraftVersionRangeUpper: String by project
 val forgeLoaderVersionRange: String by project
 val forgeVersionRange: String by project
 
@@ -156,7 +157,8 @@ allprojects {
         }
         val props = mapOf(
             "minecraftVersion" to minecraftVersion,
-            "minecraftVersionRange" to minecraftVersionRange,
+            "minecraftVersionRangeLower" to minecraftVersionRangeLower,
+            "minecraftVersionRangeUpper" to minecraftVersionRangeUpper,
             "modId" to modId,
             "modName" to modName,
             "modLicense" to modLicense,
