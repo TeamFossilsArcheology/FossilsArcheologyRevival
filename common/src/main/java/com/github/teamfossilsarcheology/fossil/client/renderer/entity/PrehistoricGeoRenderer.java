@@ -35,6 +35,9 @@ public class PrehistoricGeoRenderer<T extends Prehistoric> extends GeoEntityRend
     @Override
     public void preRender(PoseStack poseStack, T animatable, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
         withScale(animatable.getScale());
+        if (!isReRender && getGeoModel() instanceof PrehistoricGeoModel<?> prehistoricModel) {
+            prehistoricModel.setPartialTick(partialTick);
+        }
         super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
