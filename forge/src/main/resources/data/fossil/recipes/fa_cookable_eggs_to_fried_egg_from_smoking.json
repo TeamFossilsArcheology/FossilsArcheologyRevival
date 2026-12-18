@@ -12,9 +12,14 @@
         "type": "minecraft:smoking",
         "cookingtime": 100,
         "experience": 0.5,
-        "ingredient": {
-          "tag": "fossil:cookable_eggs"
-        },
+        "ingredient": [
+          {
+            "tag": "fossil:dino_eggs"
+          },
+          {
+            "tag": "fossil:bird_eggs"
+          }
+        ],
         "result": "farmersdelight:fried_egg"
       }
     }

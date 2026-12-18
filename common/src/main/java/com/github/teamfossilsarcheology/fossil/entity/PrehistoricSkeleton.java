@@ -13,6 +13,7 @@ import com.github.teamfossilsarcheology.fossil.util.TimePeriod;
 import dev.architectury.extensions.network.EntitySpawnExtension;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -50,6 +51,7 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
     private static final EntityDataAccessor<String> INFO_TYPE = SynchedEntityData.defineId(PrehistoricSkeleton.class, EntityDataSerializers.STRING);
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
     private boolean droppedBiofossil;
+    private ItemStack fossilItem = ItemStack.EMPTY;
     private float frustumWidthRadius;
     private float frustumHeight;
     private AABB cullingBounds = new AABB(0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
@@ -89,12 +91,22 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
         } catch (IllegalArgumentException e) {
             entityData.set(INFO_TYPE, PrehistoricEntityInfo.TRICERATOPS.name());
         }
+        if (compound.contains("FossilItem", Tag.TAG_COMPOUND)) {
+            fossilItem = ItemStack.of(compound.getCompound("FossilItem"));
+        }
+        if (fossilItem.isEmpty()) {
+            //Skeletons saved before the fossil item was stored
+            fossilItem = defaultFossilItem(info());
+        }
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag compound) {
         compound.putInt("Age", getAge());
         compound.putString("Type", entityData.get(INFO_TYPE));
+        if (!fossilItem.isEmpty()) {
+            compound.put("FossilItem", fossilItem.save(new CompoundTag()));
+        }
     }
 
     @Override
@@ -155,13 +167,7 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
             level.playSound(null, blockPosition(), SoundEvents.SKELETON_HURT, SoundSource.NEUTRAL, 1, (random.nextFloat() - random.nextFloat()) * 0.2f + 1.5f);
             if (!level.isClientSide) {
                 if (!droppedBiofossil) {
-                    if (info().timePeriod == TimePeriod.CENOZOIC) {
-                        spawnAtLocation(ModItems.TAR_FOSSIL.get(), 1);
-                    } else if (info().timePeriod == TimePeriod.PALEOZOIC) {
-                        spawnAtLocation(ModItems.SHALE_FOSSIL.get(), 1);
-                    } else {
-                        spawnAtLocation(ModItems.BIO_FOSSIL.get(), 1);
-                    }
+                    spawnAtLocation(fossilItem.isEmpty() ? defaultFossilItem(info()) : fossilItem.copy(), 1);
                     spawnAtLocation(new ItemStack(Items.BONE, Math.min(getAge(), data().adultAgeDays())), 1);
                     droppedBiofossil = true;
                 }
@@ -270,6 +276,24 @@ public class PrehistoricSkeleton extends Entity implements IAnimatable, EntitySp
 
     public void setInfoType(PrehistoricEntityInfo info) {
         entityData.set(INFO_TYPE, info.name());
+    }
+
+    /**
+     * Should only be called on creation.
+     */
+    public void setFossilItem(ItemStack stack) {
+        ItemStack copy = stack.copy();
+        copy.setCount(1);
+        fossilItem = copy;
+    }
+
+    private static ItemStack defaultFossilItem(PrehistoricEntityInfo info) {
+        if (info.timePeriod == TimePeriod.CENOZOIC) {
+            return new ItemStack(ModItems.TAR_FOSSIL.get());
+        } else if (info.timePeriod == TimePeriod.PALEOZOIC) {
+            return new ItemStack(ModItems.SHALE_FOSSIL.get());
+        }
+        return new ItemStack(ModItems.BIO_FOSSIL.get());
     }
 
     public PrehistoricEntityInfo info() {

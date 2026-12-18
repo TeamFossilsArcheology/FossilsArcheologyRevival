@@ -6,12 +6,10 @@ import net.minecraft.resources.ResourceLocation;
 public class PrehistoricFishGeoModel<T extends PrehistoricFish> extends PrehistoricAnimatableModel<T> {
     private final ResourceLocation modelLocation;
     private final ResourceLocation animationLocation;
-    private final ResourceLocation textureLocation;
 
-    public PrehistoricFishGeoModel(ResourceLocation modelLocation, ResourceLocation animationLocation, ResourceLocation textureLocation) {
+    public PrehistoricFishGeoModel(ResourceLocation modelLocation, ResourceLocation animationLocation) {
         this.modelLocation = modelLocation;
         this.animationLocation = animationLocation;
-        this.textureLocation = textureLocation;
     }
 
     @Override
@@ -21,7 +19,10 @@ public class PrehistoricFishGeoModel<T extends PrehistoricFish> extends Prehisto
 
     @Override
     public ResourceLocation getTextureResource(T object) {
-        return textureLocation;
+        if (object.textureLocation == null) {
+            object.refreshTexturePath();
+        }
+        return object.textureLocation;
     }
 
     @Override

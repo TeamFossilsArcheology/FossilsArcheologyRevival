@@ -7,6 +7,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Arthropleura;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.Tyrannosaurus;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
+import com.github.teamfossilsarcheology.fossil.entity.variant.Variant;
 import com.github.teamfossilsarcheology.fossil.util.Version;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -21,6 +22,7 @@ import net.minecraft.util.Mth;
 import software.bernie.geckolib3.core.util.Color;
 import software.bernie.geckolib3.renderers.geo.GeoEntityRenderer;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 public class PrehistoricGeoRenderer<T extends Prehistoric> extends GeoEntityRenderer<T> {
@@ -81,9 +83,9 @@ public class PrehistoricGeoRenderer<T extends Prehistoric> extends GeoEntityRend
 
     @Override
     public RenderType getRenderType(T animatable, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, VertexConsumer buffer, int packedLight, ResourceLocation texture) {
-        String variantId = animatable.getVariantId();
-        if (!variantId.isBlank() && animatable.variants().containsKey(variantId)) {
-            return VariantRenderTypes.resolve(animatable.variants().get(variantId), texture, renderType.apply(texture));
+        Optional<Variant> variant = animatable.getActiveVariant();
+        if (variant.isPresent()) {
+            return VariantRenderTypes.resolve(variant.get(), texture, renderType.apply(texture));
         }
         return renderType.apply(texture);
     }

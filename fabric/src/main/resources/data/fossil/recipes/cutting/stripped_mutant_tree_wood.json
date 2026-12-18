@@ -1,23 +1,23 @@
 {
   "type": "create:cutting",
-  "ingredients": [
-    {
-      "item": "fossil:stripped_mutant_tree_wood"
-    }
-  ],
-  "results": [
-    {
-      "item": "fossil:mutant_tree_planks",
-      "count": 6
-    }
-  ],
-  "processingTime": 50,
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "create"
       ]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "fossil:stripped_mutant_tree_wood"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 6,
+      "item": "fossil:mutant_tree_planks"
     }
   ]
 }

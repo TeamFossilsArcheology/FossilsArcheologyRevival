@@ -1,0 +1,211 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "argentinas_delight:achurasitem"
+      },
+      {
+        "item": "argentinas_delight:alitasdepollo"
+      },
+      {
+        "item": "argentinas_delight:brochetaasada"
+      },
+      {
+        "item": "argentinas_delight:brochetascrudasitem"
+      },
+      {
+        "item": "argentinas_delight:caimanalaparrilla"
+      },
+      {
+        "item": "argentinas_delight:carnedecaiman"
+      },
+      {
+        "item": "argentinas_delight:chinchulinesitem"
+      },
+      {
+        "item": "argentinas_delight:choripan"
+      },
+      {
+        "item": "argentinas_delight:chorizoitem"
+      },
+      {
+        "item": "argentinas_delight:chorizos_crudositem"
+      },
+      {
+        "item": "argentinas_delight:corderocrudo"
+      },
+      {
+        "item": "argentinas_delight:corderoitem"
+      },
+      {
+        "item": "argentinas_delight:cortemardelplata"
+      },
+      {
+        "item": "argentinas_delight:costeletaitem"
+      },
+      {
+        "item": "argentinas_delight:costillar"
+      },
+      {
+        "item": "argentinas_delight:costillasdechancho"
+      },
+      {
+        "item": "argentinas_delight:hamburguesasanguche"
+      },
+      {
+        "item": "argentinas_delight:hamburguesasola"
+      },
+      {
+        "item": "argentinas_delight:mandibulabloque"
+      },
+      {
+        "item": "argentinas_delight:megadibu"
+      },
+      {
+        "item": "argentinas_delight:milanesa"
+      },
+      {
+        "item": "argentinas_delight:milanesacruda"
+      },
+      {
+        "item": "argentinas_delight:muslosdepollo"
+      },
+      {
+        "item": "argentinas_delight:nalga"
+      },
+      {
+        "item": "argentinas_delight:pancetaitem"
+      },
+      {
+        "item": "argentinas_delight:pancontuco"
+      },
+      {
+        "item": "argentinas_delight:papas_rusticas"
+      },
+      {
+        "item": "argentinas_delight:patadechanchotool"
+      },
+      {
+        "item": "argentinas_delight:patadepollo"
+      },
+      {
+        "item": "argentinas_delight:patamusloitem"
+      },
+      {
+        "item": "argentinas_delight:pechugacruda"
+      },
+      {
+        "item": "argentinas_delight:pescadoasadoitem"
+      },
+      {
+        "item": "argentinas_delight:polentaconpajarito"
+      },
+      {
+        "item": "argentinas_delight:polentaconsalsaitem"
+      },
+      {
+        "item": "argentinas_delight:polentaitem"
+      },
+      {
+        "item": "argentinas_delight:polloloco"
+      },
+      {
+        "item": "argentinas_delight:sanguchedemilanesa"
+      },
+      {
+        "item": "argentinas_delight:tirasdeasado"
+      },
+      {
+        "item": "argentinas_delight:tirasdechancho"
+      },
+      {
+        "item": "argentinas_delight:tuco"
+      },
+      {
+        "item": "argentinas_delight:vacio"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "argentinas_delight:batata"
+      },
+      {
+        "item": "argentinas_delight:batataalhorno"
+      },
+      {
+        "item": "argentinas_delight:batatafrita"
+      },
+      {
+        "item": "argentinas_delight:batatasadaitem"
+      },
+      {
+        "item": "argentinas_delight:bolasdefraile"
+      },
+      {
+        "item": "argentinas_delight:calabazitarellena"
+      },
+      {
+        "item": "argentinas_delight:chicharron"
+      },
+      {
+        "item": "argentinas_delight:choclo"
+      },
+      {
+        "item": "argentinas_delight:dulcebatatabloque"
+      },
+      {
+        "item": "argentinas_delight:espinacaitem"
+      },
+      {
+        "item": "argentinas_delight:harinadetrigo"
+      },
+      {
+        "item": "argentinas_delight:harinamaiz"
+      },
+      {
+        "item": "argentinas_delight:levadura"
+      },
+      {
+        "item": "argentinas_delight:membrillo"
+      },
+      {
+        "item": "argentinas_delight:membrillobloque"
+      },
+      {
+        "item": "argentinas_delight:pancaseroporcion"
+      },
+      {
+        "item": "argentinas_delight:panconchicharronitem"
+      },
+      {
+        "item": "argentinas_delight:papasfritas"
+      },
+      {
+        "item": "argentinas_delight:postre_vigilantebatata"
+      },
+      {
+        "item": "argentinas_delight:purebatataitem"
+      },
+      {
+        "item": "argentinas_delight:rodajasdecalabazasitem"
+      },
+      {
+        "item": "argentinas_delight:rosquita"
+      },
+      {
+        "item": "argentinas_delight:tomatitos_cherry"
+      },
+      {
+        "item": "argentinas_delight:torreja"
+      },
+      {
+        "item": "argentinas_delight:tostadacondulcedeleche"
+      },
+      {
+        "item": "argentinas_delight:tostaditas"
+      }
+    ]
+  }
+}

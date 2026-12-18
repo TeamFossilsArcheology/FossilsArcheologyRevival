@@ -200,6 +200,7 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
         super.addAdditionalSaveData(compound);
         compound.putInt("HatchingTime", getHatchingTime());
         compound.putString("PrehistoricEntityInfo", getPrehistoricEntityInfo().name());
+        compound.putBoolean("GoldenEgg", isGoldenEgg());
     }
 
     @Override
@@ -207,6 +208,7 @@ public class DinosaurEgg extends LivingEntity implements EntitySpawnExtension {
         super.readAdditionalSaveData(compound);
         setHatchingTime(compound.getInt("HatchingTime"));
         setPrehistoricEntityInfo(PrehistoricEntityInfo.valueOf(compound.getString("PrehistoricEntityInfo")));
+        setGoldenEgg(compound.getBoolean("GoldenEgg"));
     }
 
     public int getHatchingTime() {

@@ -17,12 +17,6 @@ public class FailuresaurusRenderer extends GeoEntityRenderer<Failuresaurus> {
 
     @Override
     public RenderType getRenderType(Failuresaurus animatable, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, VertexConsumer buffer, int packedLight, ResourceLocation texture) {
-        if (animatable.getVariant().equals(Failuresaurus.Variant.FLYING.name())) {
-            return RenderType.entityCutoutNoCull(texture);
-        }
-        if (animatable.getVariant().equals(Failuresaurus.Variant.SAUROPOD.name())) {
-            return RenderType.entityCutoutNoCull(texture);
-        }
-        return RenderType.entityCutout(texture);
+        return RenderType.entityCutoutNoCull(texture);
     }
 }

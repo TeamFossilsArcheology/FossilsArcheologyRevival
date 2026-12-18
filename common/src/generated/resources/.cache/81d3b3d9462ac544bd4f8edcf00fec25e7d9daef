@@ -1,13 +1,16 @@
-// 1.19.2	2026-12-04T20:15:43.532866	Item Models: fossil
+// 1.19.2	2026-12-18T14:44:25.4600167	Item Models: fossil
 370955b022b99d2b5d5a7ef4e95622b57f7c91b1 assets/fossil/models/item/acrocanthosaurus_dna.json
 85278cf934a028444f8b185c2c311b061e0ea0bd assets/fossil/models/item/alligator_gar_dna.json
 51ab511af360e56776aeb0c4922c7c04017afa87 assets/fossil/models/item/allosaurus_dna.json
+df68133c041121d77d48a8603ba7d3b46c7f226d assets/fossil/models/item/ancient_chest.json
 a7007bc62b4d7b844fded17040a8eb2c465414ef assets/fossil/models/item/ancient_clock.json
 3a42a69393d465abfaea6ab10e45cd04b66174a8 assets/fossil/models/item/ancient_helmet.json
 3f97ff85fcb956ace450a610d2c827a887187add assets/fossil/models/item/ancient_javelin.json
 ea7ca537839095266cb07d4ba0b89841f2e13858 assets/fossil/models/item/ancient_key.json
 5e9a1dac316ceb4e9c0cb9ba6ae1e42be9e2b257 assets/fossil/models/item/ancient_sword.json
 7479d6547547a6569fb486a85a75cd7fd3a2c826 assets/fossil/models/item/ankylosaurus_dna.json
+f132aada64ae30cb5e4b30e202c6235ee671ffb5 assets/fossil/models/item/anubite_statue.json
+f0aeb243a71a3ae34782ff7e3972b11b7092ba19 assets/fossil/models/item/anu_statue.json
 d5377ddca021719792e0f76cf17549bff4b0a50f assets/fossil/models/item/aquilolamna_dna.json
 7dc4a6a0de3feaa408465847818a5eb472605167 assets/fossil/models/item/arthropleura_dna.json
 d9b0bd6b60dd76d97992ef4788c51de2c16e212e assets/fossil/models/item/artificial_honeycomb.json
@@ -343,7 +346,7 @@ d5f4fdc5367de5113e17696536bfa23770c39457 assets/fossil/models/item/egg_item_tikt
 d178288fcd1d94f28395d6e19f11ed708a630b19 assets/fossil/models/item/egg_item_titanis.json
 c29f70954bba479c6088c089d4fbcd1f6b2b0b4d assets/fossil/models/item/egg_item_triceratops.json
 6dff5e5d466cd079cfcb8d5a074d59adebbbdc0e assets/fossil/models/item/egg_item_tropical_fish.json
-a33311c88690b02ec6a76960138cf832b5cd10d8 assets/fossil/models/item/egg_item_tyrannosaurus.json
+0f84ebf879ec249129ed6a76cda5427684ece8d2 assets/fossil/models/item/egg_item_tyrannosaurus.json
 8daaa428a29b73669c691feb8cd0b07b7e7b9e2b assets/fossil/models/item/egg_item_utahraptor.json
 0231760b941c1959b6762dc73623e82ad8cc4cf9 assets/fossil/models/item/egg_item_velociraptor.json
 7191cb30eaa7765445d9d1ccbe3c6bdb46d79658 assets/fossil/models/item/egg_item_walliserops.json
@@ -356,6 +359,7 @@ b655df9842a1106ff265ccbbe2242ec9fad4d938 assets/fossil/models/item/essence_chick
 64f712591d974f4cde29f0f6a2ca346305e4ae9e assets/fossil/models/item/essence_stunted.json
 b590aaea51361bf13698b8326ae9fbbf4bd73fa9 assets/fossil/models/item/failuresaurus_flesh.json
 500da5879eef24e7090a177fbf8de7556cd6588d assets/fossil/models/item/falcarius_dna.json
+00010f26012afe61cfbdb09d9cf403f72b240218 assets/fossil/models/item/fern_seed.json
 1b1968292b4e313aabb9c6e415a48a8933b5aeaf assets/fossil/models/item/fossil_bio.json
 e12ed710418c74ca337d49c3de88edadcdb41ed2 assets/fossil/models/item/fossil_plant.json
 d7c28eb608add8869eaf6b4efde8cb64668707eb assets/fossil/models/item/fossil_sapling_calamites.json
@@ -372,6 +376,7 @@ d89f834f35b18996b163b89a52c8fd4368074caa assets/fossil/models/item/fossil_seed_c
 3e15e912334ee90668815f3daf16a9fa6e6a15c4 assets/fossil/models/item/fossil_seed_dipteris.json
 8cd2cb6a62af37749bb25dacf1f46d2868d54127 assets/fossil/models/item/fossil_seed_duisbergia.json
 a0f9a16d2da3e9cedc528e78032c879a4548e6fd assets/fossil/models/item/fossil_seed_ephedra.json
+dcd7525090071d752ee933d059513e56c59f09dc assets/fossil/models/item/fossil_seed_fern.json
 717cbc1a7a17155eec4ac4f7957ced18cd99c508 assets/fossil/models/item/fossil_seed_florissantia.json
 8dd5aa91799e6289dc3759d8527ce1be4d791ed8 assets/fossil/models/item/fossil_seed_foozia.json
 7a96e51d2c0067d1338f6c9ca9b7ca8367371ffd assets/fossil/models/item/fossil_seed_horsetail.json
@@ -395,6 +400,7 @@ f5c6e041b736970a2439d0de222ce7c5e947426a assets/fossil/models/item/gastonia_dna.
 90d686a254f178e80fcf0cba77b55d8d1b99f3dc assets/fossil/models/item/gastornis_dna.json
 6a26cca4c01bbd79d7fd18a0208af57414790e09 assets/fossil/models/item/glow_squid_dna.json
 87bf8549242fa26e9ed548a0b3907fdc5106aa08 assets/fossil/models/item/goat_dna.json
+36631749c3c347590547d1699041331ea3ff6b44 assets/fossil/models/item/golden_egg.json
 1ff7c94fe79041685b12041bb5c09018e6d7a910 assets/fossil/models/item/gold_javelin.json
 b9d2c72b034169250cdb4bd40fb0a2a55d03e5c4 assets/fossil/models/item/henodus_dna.json
 acafe73a05f24941b59f215e366266517644230e assets/fossil/models/item/hoglin_dna.json
@@ -402,6 +408,7 @@ e6a4f8d371e628bafecdfa24aae6c7cbf1df6024 assets/fossil/models/item/horse_dna.jso
 97b6fc5c6dd4394c8fc93c30d4344ba5ae50d71b assets/fossil/models/item/hybodus_dna.json
 1d306ddf7bce027cf874169255fac6b9facc2e41 assets/fossil/models/item/ichthyosaurus_dna.json
 eabcf75cda190ea4f17bd6514c9d78dba94542b1 assets/fossil/models/item/iron_javelin.json
+f61793ba5bf0176380af13e8e104fd4010b75235 assets/fossil/models/item/javelin.json
 63912859c6fa1532fc36ebe3ba3f18331bc6cd9a assets/fossil/models/item/kelenken_dna.json
 1921c3dc4f50f8cba2dff6ffd33484b2e4f39600 assets/fossil/models/item/liopleurodon_dna.json
 ae66cca10d5dffe0f56ac3769339fc60ba6f382f assets/fossil/models/item/llama_dna.json
@@ -553,13 +560,15 @@ ca94eaf831604c284a2a4e0647b9e014805d4bfb assets/fossil/models/item/pufferfish_dn
 5b62b5e351b9dd54136c62970c99f14855a5953c assets/fossil/models/item/rabbit_dna.json
 e65e0ef2d3bdddb4f829fd57189119dc34f121aa assets/fossil/models/item/relic_scrap.json
 7a13d594dd46ed9f6ee8640d1ed923bbed8bc10c assets/fossil/models/item/salmon_dna.json
+f0aeb243a71a3ae34782ff7e3972b11b7092ba19 assets/fossil/models/item/sarcophagus.json
 5c20dc84ee4236407239c9eb184a9dbafb5bed92 assets/fossil/models/item/sarcosuchus_dna.json
 44311eb1f9d531870f2e0c647c44be8b0a389af8 assets/fossil/models/item/sauropelta_dna.json
 f8f0602646f363126dbbc871c4990edc87deebde assets/fossil/models/item/scarab_axe.json
 10b4fc618169278d147ec54f9acc59f64ed3b882 assets/fossil/models/item/scarab_boots.json
 101985b64921020d1b1423a256cffb2bf34e2234 assets/fossil/models/item/scarab_chestplate.json
-699ea1557d2366b9f6ef3ba0adb06c1d246903d5 assets/fossil/models/item/scarab_gem.json
+988e374140544d5b82438e1aa8af1374682cb691 assets/fossil/models/item/scarab_gem.json
 d0b0614a5d04648630e0fb8f9af5033a263ae5e6 assets/fossil/models/item/scarab_gem_aquatic.json
+95b35099849f709247c25bed651419710683dcd6 assets/fossil/models/item/scarab_gem_crown.json
 23e80939619bcedc69ec788a391afab5a535b149 assets/fossil/models/item/scarab_helmet.json
 31c3885ca21192a375af6d39abcd5e14714669ca assets/fossil/models/item/scarab_hoe.json
 e9f88313ce865f1ddc8bccff2ae35523e97279c5 assets/fossil/models/item/scarab_leggings.json
@@ -706,6 +715,7 @@ dd3f3e7bd972cde70a276f4af09c15ec0c62756d assets/fossil/models/item/tenontosaurus
 09435dedd5892b506dae57baa8b9657c2e8eada1 assets/fossil/models/item/therizinosaurus_dna.json
 c868c324008a3ee7076af8bd9cd133b1b3342a39 assets/fossil/models/item/tiktaalik_dna.json
 f863f76cbaabec53fbf29043bb912033029c8db6 assets/fossil/models/item/titanis_dna.json
+a0ea3972e9ef8c154dae4c08502dde94ad0a5d9f assets/fossil/models/item/tooth_dagger.json
 8f554f68e69b17e9ebadc6a56432d80e9a4527e5 assets/fossil/models/item/toy_ball.json
 d6b2277e9b5bcb76fa3d1641849046b20726b1bc assets/fossil/models/item/toy_ball_black.json
 0e4a5f6de4570da65a5a1a2a2120d2c2b20b352c assets/fossil/models/item/toy_ball_blue.json

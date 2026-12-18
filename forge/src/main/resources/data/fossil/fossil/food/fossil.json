@@ -1,0 +1,108 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "fossil:failuresaurus_flesh",
+        "value": 21
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "fossil:bennettitales_large",
+        "value": 30
+      },
+      {
+        "block": "fossil:bennettitales_small",
+        "value": 15
+      },
+      {
+        "block": "fossil:cephalotaxus",
+        "value": 15
+      },
+      {
+        "block": "fossil:crataegus",
+        "value": 35
+      },
+      {
+        "block": "fossil:cyathea",
+        "value": 60
+      },
+      {
+        "block": "fossil:dictyophyllum",
+        "value": 15
+      },
+      {
+        "block": "fossil:dillhoffia",
+        "value": 15
+      },
+      {
+        "block": "fossil:dipteris",
+        "value": 30
+      },
+      {
+        "block": "fossil:duisbergia",
+        "value": 30
+      },
+      {
+        "block": "fossil:ephedra",
+        "value": 25
+      },
+      {
+        "block": "fossil:florissantia",
+        "value": 15
+      },
+      {
+        "block": "fossil:foozia",
+        "value": 30
+      },
+      {
+        "block": "fossil:horsetail_large",
+        "value": 30
+      },
+      {
+        "block": "fossil:horsetail_small",
+        "value": 15
+      },
+      {
+        "block": "fossil:licopodiophyta",
+        "value": 15
+      },
+      {
+        "block": "fossil:osmunda",
+        "value": 15
+      },
+      {
+        "block": "fossil:plant_ferns",
+        "value": 15
+      },
+      {
+        "block": "fossil:sagenopteris",
+        "value": 15
+      },
+      {
+        "block": "fossil:sarracenia",
+        "value": 30
+      },
+      {
+        "block": "fossil:vaccinium",
+        "value": 35
+      },
+      {
+        "block": "fossil:welwitschia",
+        "value": 15
+      },
+      {
+        "block": "fossil:zamites",
+        "value": 30
+      }
+    ],
+    "items": [
+      {
+        "item": "fossil:fern_seed",
+        "value": 5
+      }
+    ]
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "top": "fossil:block/machine/analyzer_top",
-    "front": "fossil:block/machine/analyzer_front",
-    "side": "fossil:block/machine/analyzer_sides",
-    "bottom": "fossil:block/machine/analyzer_bottom"
-  }
-}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "fossil:block/machine/analyzer_bottom",
+    "east": "fossil:block/machine/analyzer_side",
+    "north": "fossil:block/machine/analyzer_front_active",
+    "particle": "fossil:block/machine/analyzer_front_active",
+    "south": "fossil:block/machine/analyzer_side",
+    "up": "fossil:block/machine/analyzer_top",
+    "west": "fossil:block/machine/analyzer_side"
+  }
+}

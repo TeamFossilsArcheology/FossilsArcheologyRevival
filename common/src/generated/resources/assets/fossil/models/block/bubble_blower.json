@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "fossil:block/machine/bubble_blower_bottom",
+    "east": "fossil:block/machine/bubble_blower_side",
+    "north": "fossil:block/machine/bubble_blower_front",
+    "particle": "fossil:block/machine/bubble_blower_front",
+    "south": "fossil:block/machine/bubble_blower_back",
+    "up": "fossil:block/machine/bubble_blower_top",
+    "west": "fossil:block/machine/bubble_blower_side"
+  }
+}

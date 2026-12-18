@@ -1,0 +1,75 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "brewinandchewin:scarlet_pierogies"
+      },
+      {
+        "item": "brewinandchewin:vegetable_omelet"
+      }
+    ]
+  },
+  "fish": {
+    "items": [
+      {
+        "item": "brewinandchewin:kippers"
+      }
+    ]
+  },
+  "meat": {
+    "blocks": [
+      {
+        "block": "brewinandchewin:quiche",
+        "value": 21
+      }
+    ],
+    "items": [
+      {
+        "item": "brewinandchewin:fiery_fondue"
+      },
+      {
+        "item": "brewinandchewin:ham_and_cheese_sandwich"
+      },
+      {
+        "item": "brewinandchewin:horror_lasagna"
+      },
+      {
+        "item": "brewinandchewin:jerky"
+      },
+      {
+        "item": "brewinandchewin:pizza_slice"
+      },
+      {
+        "item": "brewinandchewin:quiche_slice"
+      },
+      {
+        "item": "brewinandchewin:scarlet_pierogies"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "brewinandchewin:cheesy_pasta"
+      },
+      {
+        "item": "brewinandchewin:cocoa_fudge"
+      },
+      {
+        "item": "brewinandchewin:creamy_onion_soup"
+      },
+      {
+        "item": "brewinandchewin:kimchi"
+      },
+      {
+        "item": "brewinandchewin:kimchi"
+      },
+      {
+        "item": "brewinandchewin:pickled_pickles"
+      },
+      {
+        "item": "brewinandchewin:quiche_slice"
+      }
+    ]
+  }
+}

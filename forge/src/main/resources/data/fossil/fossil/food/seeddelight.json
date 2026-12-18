@@ -1,0 +1,104 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "seeddelight:cherry_pork"
+      },
+      {
+        "item": "seeddelight:pinenut_with_meatballs"
+      },
+      {
+        "item": "seeddelight:roasted_beef_with_seed"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "seeddelight:acorn",
+        "value": 5
+      },
+      {
+        "item": "seeddelight:acorn_bread"
+      },
+      {
+        "item": "seeddelight:acorn_kernel"
+      },
+      {
+        "item": "seeddelight:acorn_tofu"
+      },
+      {
+        "item": "seeddelight:cherry"
+      },
+      {
+        "item": "seeddelight:cherry_jam_sandwich"
+      },
+      {
+        "item": "seeddelight:dried_watermelon_seed"
+      },
+      {
+        "item": "seeddelight:dried_watermelon_seed"
+      },
+      {
+        "item": "seeddelight:fried_sunflower_seed"
+      },
+      {
+        "item": "seeddelight:milk_cherry_mouss"
+      },
+      {
+        "item": "seeddelight:pine_nut_kernel"
+      },
+      {
+        "item": "seeddelight:pinecone",
+        "value": 5
+      },
+      {
+        "item": "seeddelight:pinenut_cake"
+      },
+      {
+        "item": "seeddelight:pinenut_gruel"
+      },
+      {
+        "item": "seeddelight:raw_acorn_noodle"
+      },
+      {
+        "item": "seeddelight:rose_cookie"
+      },
+      {
+        "item": "seeddelight:rosehip"
+      },
+      {
+        "item": "seeddelight:rosehip_cake"
+      },
+      {
+        "item": "seeddelight:rosehip_jam_sandwich"
+      },
+      {
+        "item": "seeddelight:rosehip_pie",
+        "value": 20
+      },
+      {
+        "item": "seeddelight:rosehip_pie_slice"
+      },
+      {
+        "item": "seeddelight:seed_rosehip_pie"
+      },
+      {
+        "item": "seeddelight:seed_tart"
+      },
+      {
+        "item": "seeddelight:stir_fried_cabbage_with_acorn"
+      },
+      {
+        "item": "seeddelight:sunflower_seed",
+        "value": 5
+      },
+      {
+        "item": "seeddelight:sunflower_seed_crisp"
+      },
+      {
+        "item": "seeddelight:sunflower_seed_toast"
+      }
+    ]
+  }
+}

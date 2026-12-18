@@ -1,30 +1,30 @@
 {
   "type": "create:milling",
-  "ingredients": [
-    {
-      "item": "fossil:foozia"
-    }
-  ],
-  "results": [
-    {
-      "item": "minecraft:green_dye"
-    },
-    {
-      "item": "minecraft:green_dye",
-      "chance": 0.25
-    },
-    {
-      "item": "minecraft:yellow_dye",
-      "chance": 0.25
-    }
-  ],
-  "processingTime": 50,
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "create"
       ]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "fossil:foozia"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "minecraft:green_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:green_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:yellow_dye"
     }
   ]
 }

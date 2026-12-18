@@ -1,17 +1,22 @@
 package com.github.teamfossilsarcheology.fossil.entity.monster;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -27,6 +32,7 @@ import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -40,7 +46,18 @@ import software.bernie.geckolib3.core.manager.AnimationData;
 import software.bernie.geckolib3.core.manager.AnimationFactory;
 import software.bernie.geckolib3.util.GeckoLibUtil;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
+
+/**
+ * Variants are data driven: a variant {@code namespace:name} exists if the item tag {@code namespace:failuresaurus_variants/name} exists.
+ * The client loads the assets from {@code namespace:geo/entity/failuresaurus_name.geo.json}, {@code namespace:animations/failuresaurus_name.animation.json} and
+ * {@code namespace:textures/entity/failuresaurus/failuresaurus_name.png}
+ */
 public class Failuresaurus extends Monster implements IAnimatable {
+    private static final String VARIANT_TAG_PREFIX = "failuresaurus_variants/";
+    public static final ResourceLocation DEFAULT_VARIANT = FossilMod.location("theropod");
     private static final EntityDataAccessor<Byte> CLIMBING = SynchedEntityData.defineId(Failuresaurus.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<String> VARIANT = SynchedEntityData.defineId(Failuresaurus.class, EntityDataSerializers.STRING);
     private final AnimationFactory factory = GeckoLibUtil.createFactory(this);
@@ -59,7 +76,7 @@ public class Failuresaurus extends Monster implements IAnimatable {
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(CLIMBING, (byte) 0);
-        entityData.define(VARIANT, Variant.DODO.name());
+        entityData.define(VARIANT, DEFAULT_VARIANT.toString());
     }
 
     @Override
@@ -132,20 +149,41 @@ public class Failuresaurus extends Monster implements IAnimatable {
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         String variant = compound.getString("Variant");
-        boolean known = false;
-        for (Variant value : Variant.values()) {
-            if (value.name().equals(variant)) {
-                known = true;
-                break;
-            }
-        }
-        setVariant(known ? variant : Variant.DODO.name());
+        ResourceLocation location = variant.isEmpty() ? null : ResourceLocation.tryParse(variant);
+        setVariant(location != null ? location.toString() : DEFAULT_VARIANT.toString());
+    }
+
+    /**
+     * @return if multiple variants match, one is picked at random. Defaults to {@link #DEFAULT_VARIANT}
+     */
+    public static ResourceLocation getVariantForDNA(ItemStack dna, RandomSource random) {
+        List<ResourceLocation> matching = getVariantTags().filter(dna::is).map(Failuresaurus::getVariantId).toList();
+        return matching.isEmpty() ? DEFAULT_VARIANT : matching.get(random.nextInt(matching.size()));
+    }
+
+    public static List<ResourceLocation> getVariants() {
+        return getVariantTags().map(Failuresaurus::getVariantId).toList();
+    }
+
+    public static TagKey<Item> getVariantTag(ResourceLocation variant) {
+        return TagKey.create(Registry.ITEM_REGISTRY, new ResourceLocation(variant.getNamespace(), VARIANT_TAG_PREFIX + variant.getPath()));
+    }
+
+    private static Stream<TagKey<Item>> getVariantTags() {
+        return Registry.ITEM.getTagNames().filter(tag -> tag.location().getPath().startsWith(VARIANT_TAG_PREFIX))
+                .sorted(Comparator.comparing(tag -> tag.location().toString()));
+    }
+
+    private static ResourceLocation getVariantId(TagKey<Item> tag) {
+        ResourceLocation location = tag.location();
+        return new ResourceLocation(location.getNamespace(), location.getPath().substring(VARIANT_TAG_PREFIX.length()));
     }
 
     @Nullable
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag) {
-        setVariant(Util.getRandom(Variant.values(), random).name());
+        List<ResourceLocation> variants = getVariants();
+        setVariant(variants.isEmpty() ? DEFAULT_VARIANT.toString() : Util.getRandom(variants, random).toString());
         return super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
     }
 
@@ -210,9 +248,5 @@ public class Failuresaurus extends Monster implements IAnimatable {
     @Override
     public AnimationFactory getFactory() {
         return factory;
-    }
-
-    public enum Variant {
-        DODO, FISH, FLYING, SAUROPOD, THEROPOD
     }
 }

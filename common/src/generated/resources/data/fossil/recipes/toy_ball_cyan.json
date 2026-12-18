@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "B": {
-      "item": "minecraft:slime_ball"
+      "tag": "fossil:sticky_binders"
     },
     "S": {
       "item": "minecraft:string"

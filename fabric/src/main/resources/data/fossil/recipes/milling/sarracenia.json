@@ -1,31 +1,31 @@
 {
   "type": "create:milling",
-  "ingredients": [
-    {
-      "item": "fossil:sarracenia"
-    }
-  ],
-  "results": [
-    {
-      "item": "minecraft:red_dye",
-      "count": 2
-    },
-    {
-      "item": "minecraft:red_dye",
-      "chance": 0.25
-    },
-    {
-      "item": "minecraft:green_dye",
-      "chance": 0.05
-    }
-  ],
-  "processingTime": 50,
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "create"
       ]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "fossil:sarracenia"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:red_dye"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:red_dye"
+    },
+    {
+      "chance": 0.05,
+      "item": "minecraft:green_dye"
     }
   ]
 }

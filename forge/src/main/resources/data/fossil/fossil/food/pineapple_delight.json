@@ -1,0 +1,32 @@
+{
+  "plant": {
+    "blocks": [
+      {
+        "block": "pineapple_delight:pineapple_crop",
+        "value": 15
+      },
+      {
+        "block": "pineapple_delight:pineapple_pie",
+        "value": 60
+      },
+      {
+        "block": "pineapple_delight:pineapple_wild_crop",
+        "value": 15
+      }
+    ],
+    "items": [
+      {
+        "item": "pineapple_delight:pineapple"
+      },
+      {
+        "item": "pineapple_delight:pineapple_fried_rice"
+      },
+      {
+        "item": "pineapple_delight:pineapple_pie_side"
+      },
+      {
+        "item": "pineapple_delight:pineapple_side"
+      }
+    ]
+  }
+}

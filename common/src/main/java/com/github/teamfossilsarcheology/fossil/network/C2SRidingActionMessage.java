@@ -70,12 +70,20 @@ public class C2SRidingActionMessage {
                 case STOP_SPRINTING -> {
                     entity.setSprinting(false);
                 }
-                case START_CAMERA_UNLOCK -> {
-                    //TODO: Implement server side so that other clients can see head turn?
-                    //dino.ridingSystem.setUnlockedCamera(true);
+                case START_CAMERA_UNLOCK, STOP_CAMERA_UNLOCK -> {
+                    if (entity instanceof PrehistoricFlying flying) {
+                        flying.setUnlockedCamera(action == Action.START_CAMERA_UNLOCK);
+                    }
                 }
-                case STOP_CAMERA_UNLOCK -> {
-                    //dino.ridingSystem.setUnlockedCamera(false);
+                case START_BRAKING, STOP_BRAKING -> {
+                    if (entity instanceof PrehistoricFlying flying) {
+                        flying.setBraking(action == Action.START_BRAKING);
+                    }
+                }
+                case START_DIVING, STOP_DIVING -> {
+                    if (entity instanceof PrehistoricFlying flying) {
+                        flying.setDiving(action == Action.START_DIVING);
+                    }
                 }
                 case ATTACK -> {
                     dino.attackSystem.startRidingAttack();
@@ -95,6 +103,10 @@ public class C2SRidingActionMessage {
         STOP_SPRINTING,
         START_CAMERA_UNLOCK,
         STOP_CAMERA_UNLOCK,
-        ATTACK
+        ATTACK,
+        START_BRAKING,
+        STOP_BRAKING,
+        START_DIVING,
+        STOP_DIVING
     }
 }

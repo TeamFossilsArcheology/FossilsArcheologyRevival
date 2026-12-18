@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
@@ -30,32 +31,20 @@ import java.util.stream.Collectors;
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(FossilMod.MOD_ID, Registry.ITEM_REGISTRY);
 
-    public static final RegistrySupplier<Item> LASER_POINTER = ITEMS.register("laser_pointer",
-            () -> new LaserPointerItem(new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> TAR_BUCKET = ITEMS.register("tar_bucket",
             () -> new ArchitecturyBucketItem(ModFluids.TAR, new Item.Properties().stacksTo(1).craftRemainder(Items.BUCKET).tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> TAR_DROP = ITEMS.register("tar_drop",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
-    public static final RegistrySupplier<RecordItem> MUSIC_DISC_BONES = ITEMS.register("music_disc_bones",
-            () -> CustomRecordItem.get(0, ModSounds.MUSIC_BONES, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 196));
-    public static final RegistrySupplier<RecordItem> MUSIC_DISC_ANU = ITEMS.register("music_disc_anu",
-            () -> CustomRecordItem.get(1, ModSounds.MUSIC_ANU, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 221));
-    public static final RegistrySupplier<RecordItem> MUSIC_DISC_SCARAB = ITEMS.register("music_disc_scarab",
-            () -> CustomRecordItem.get(2, ModSounds.MUSIC_SCARAB, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 153));
-    public static final RegistrySupplier<RecordItem> MUSIC_DISC_DISCOVERY = ITEMS.register("music_disc_discovery",
-            () -> CustomRecordItem.get(3, ModSounds.MUSIC_DISCOVERY, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 250));
     public static final RegistrySupplier<Item> BIO_FOSSIL = ITEMS.register("fossil_bio", () -> new FossilItem(TimePeriod.MESOZOIC));
-    public static final RegistrySupplier<Item> PlANT_FOSSIL = ITEMS.register("fossil_plant", () -> new FossilItem(null));
     public static final RegistrySupplier<Item> SHALE_FOSSIL = ITEMS.register("fossil_shale", () -> new FossilItem(TimePeriod.PALEOZOIC));
     public static final RegistrySupplier<Item> TAR_FOSSIL = ITEMS.register("fossil_tar", () -> new FossilItem(TimePeriod.CENOZOIC));
+    public static final RegistrySupplier<Item> PlANT_FOSSIL = ITEMS.register("fossil_plant", () -> new FossilItem(null));
 
     public static final RegistrySupplier<Item> RELIC_SCRAP = ITEMS.register("relic_scrap",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
-    public static final RegistrySupplier<Item> BLANK_POSTER = ITEMS.register("poster", () -> new PosterItem(Poster.Variant.BLANK));
-    public static final RegistrySupplier<Item> FAILURESAURUS_POSTER = ITEMS.register("poster_failuresaurus", () -> new PosterItem(Poster.Variant.FAILURESAURUS));
     public static final RegistrySupplier<Item> STONE_TABLET = ITEMS.register("stone_tablet",
             () -> new StoneTabletItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
-    public static final RegistrySupplier<Item> SKULL_STICK = ITEMS.register("skull_stick",
+    public static final RegistrySupplier<Item> POTTERY_SHARD = ITEMS.register("pottery_shard",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> BROKEN_SWORD = ITEMS.register("broken_sword", () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> BROKEN_HELMET = ITEMS.register("broken_helmet", () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
@@ -95,13 +84,17 @@ public class ModItems {
             () -> new ArmorItem(ModArmorMaterials.BONE, EquipmentSlot.LEGS, new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> BONE_BOOTS = ITEMS.register("bone_boots",
             () -> new ArmorItem(ModArmorMaterials.BONE, EquipmentSlot.FEET, new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> LASER_POINTER = ITEMS.register("laser_pointer",
+            () -> new LaserPointerItem(new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> SKULL_STICK = ITEMS.register("skull_stick",
+            () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<Item> DINOPEDIA = ITEMS.register("dinopedia",
+            () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> WHIP = ITEMS.register("whip", WhipItem::new);
     public static final RegistrySupplier<Item> CHICKEN_ESSENCE = ITEMS.register("essence_chicken",
             () -> new DescriptiveItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> STUNTED_ESSENCE = ITEMS.register("essence_stunted",
             () -> new DescriptiveItem(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
-    public static final RegistrySupplier<Item> POTTERY_SHARD = ITEMS.register("pottery_shard",
-            () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> BIO_GOO = ITEMS.register("bio_goo",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> SCARAB_GEM = ITEMS.register("scarab_gem",
@@ -112,8 +105,16 @@ public class ModItems {
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
     public static final RegistrySupplier<Item> ANCIENT_CLOCK = ITEMS.register("ancient_clock",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
-    public static final RegistrySupplier<Item> DINOPEDIA = ITEMS.register("dinopedia",
-            () -> new Item(new Item.Properties().tab(ModTabs.FA_OTHER_ITEM_TAB)));
+    public static final RegistrySupplier<RecordItem> MUSIC_DISC_BONES = ITEMS.register("music_disc_bones",
+            () -> CustomRecordItem.get(0, ModSounds.MUSIC_BONES, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 196));
+    public static final RegistrySupplier<RecordItem> MUSIC_DISC_ANU = ITEMS.register("music_disc_anu",
+            () -> CustomRecordItem.get(1, ModSounds.MUSIC_ANU, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 221));
+    public static final RegistrySupplier<RecordItem> MUSIC_DISC_SCARAB = ITEMS.register("music_disc_scarab",
+            () -> CustomRecordItem.get(2, ModSounds.MUSIC_SCARAB, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 153));
+    public static final RegistrySupplier<RecordItem> MUSIC_DISC_DISCOVERY = ITEMS.register("music_disc_discovery",
+            () -> CustomRecordItem.get(3, ModSounds.MUSIC_DISCOVERY, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 250));
+    public static final RegistrySupplier<Item> BLANK_POSTER = ITEMS.register("poster", () -> new PosterItem(Poster.Variant.BLANK));
+    public static final RegistrySupplier<Item> FAILURESAURUS_POSTER = ITEMS.register("poster_failuresaurus", () -> new PosterItem(Poster.Variant.FAILURESAURUS));
 
     public static final RegistrySupplier<Item> ELASMOTHERIUM_FUR = ITEMS.register("fur_elasmotherium",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB)));
@@ -122,7 +123,7 @@ public class ModItems {
     public static final RegistrySupplier<Item> THERIZINOSAURUS_DOWN = ITEMS.register("fur_therizinosaurus",
             () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> FAILURESAURUS_FLESH = ITEMS.register("failuresaurus_flesh",
-            () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB)));
+            () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB).food(Foods.ROTTEN_FLESH)));
     public static final RegistrySupplier<Item> MAGIC_CONCH = ITEMS.register("magic_conch",
             () -> new Item(new Item.Properties().tab(ModTabs.FA_MOB_ITEM_TAB)));
     public static final RegistrySupplier<Item> RAW_CHICKEN_SOUP = ITEMS.register("chicken_soup_raw",

@@ -35,7 +35,8 @@ public record AnimationCategory(String name, @Nullable AnimationCategory backup,
     public static final AnimationCategory ROTATION = register("rotation", null);
 
     public boolean canMapAnimation(String key) {
-        return predicate.test(key) && !key.contains("!") && !key.contains("demo");
+        String name = key.substring(key.lastIndexOf('.') + 1);
+        return predicate.test(name) && !key.contains("!") && !key.contains("demo");
     }
 
     public static int getTransitionLength(AnimationCategory from, AnimationCategory to) {

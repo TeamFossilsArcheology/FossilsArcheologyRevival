@@ -51,10 +51,10 @@ public class AirTravel {
 
     public static void tick(PrehistoricFlying dino, @NotNull LivingEntity rider, ClientRidingSystem ridingSystem) {
         double direction = Mth.sign(rider.zza);
-        float targetXRot = ridingSystem.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
+        float targetXRot = dino.isUnlockedCamera() ? dino.getXRot() : rider.getXRot();
         float brake = calculateBrakeFactor(dino, ridingSystem, targetXRot);
         float visualTargetXRot = calculateBrakePitch(targetXRot, brake);
-        float targetYRot = ridingSystem.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
+        float targetYRot = dino.isUnlockedCamera() ? dino.getYRot() : rider.getYRot();
         float maxTurn = dino.getMaxTurnDistancePerTick();
         rotateVehicle(dino, direction, visualTargetXRot, targetYRot, maxTurn);
 
@@ -92,11 +92,22 @@ public class AirTravel {
     }
 
     public static float calculateBrakeFactor(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float riderXRot) {
+        boolean braking = dino.isBraking();
+        if (dino.isControlledByLocalInstance()) {
+            braking = shouldBrake(dino, ridingSystem, riderXRot, braking);
+            ridingSystem.setBraking(braking);
+        }
+        float target = braking ? 1f : 0f;
+        float factor = Mth.approach(dino.getBrakeDegree(), target, braking ? BRAKE_RAMP_UP : BRAKE_RAMP_DOWN);
+        dino.setBrakeDegree(factor);
+        return factor;
+    }
+
+    private static boolean shouldBrake(PrehistoricFlying dino, ClientRidingSystem ridingSystem, float riderXRot, boolean braking) {
         Vec3 pos = dino.position();
         Vec3 last = ridingSystem.getPrevPos();
         Vec3 vel = pos.subtract(last);
 
-        boolean braking = dino.isBraking();
         if (vel.lengthSqr() > 25) {
             braking = false;
         } else if (!braking) {
@@ -115,11 +126,7 @@ public class AirTravel {
             boolean pullUp = riderXRot < BRAKE_RIDER_RELEASE_PITCH;
             braking = !pullUp && groundDistance(dino, BRAKE_RELEASE_DISTANCE) < BRAKE_RELEASE_DISTANCE;
         }
-        dino.setBraking(braking);
-        float target = braking ? 1f : 0f;
-        float factor = Mth.approach(dino.getBrakeDegree(), target, braking ? BRAKE_RAMP_UP : BRAKE_RAMP_DOWN);
-        dino.setBrakeDegree(factor);
-        return factor;
+        return braking;
     }
 
     public static float calculateBrakePitch(float riderXRot, float brake) {
@@ -180,9 +187,9 @@ public class AirTravel {
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (ridingSystem.isSprinting() ? dino.attributes().sprintMod() * 2 : 2);
         Vec3 look = Vec3.directionFromRotation(targetXRot, dino.getYRot());
         if (look.y < -0.75 && direction != 0 && brake <= 0 && !dino.isDiving() && groundDistance(dino, DIVE_MIN_DISTANCE) >= DIVE_MIN_DISTANCE) {
-            dino.setDiving(true);
+            ridingSystem.setDiving(true);
         } else if (look.y > -0.5 || direction == 0 || brake > 0) {
-            dino.setDiving(false);
+            ridingSystem.setDiving(false);
         }
         speed *= Mth.lerp(updateDiveBoost(dino, ridingSystem), 1, DIVE_BOOST);
         double acceleration = direction * speed / accelerationTicks;

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "cookingtime": 600,
+  "experience": 0.7,
+  "ingredient": {
+    "tag": "fossil:cookable_eggs"
+  },
+  "result": "fossil:cooked_egg"
+}

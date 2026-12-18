@@ -1,0 +1,70 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "oceansdelight:baked_tentacle_on_a_stick"
+      },
+      {
+        "item": "oceansdelight:bowl_of_guardian_soup"
+      },
+      {
+        "item": "oceansdelight:cabbage_wrapped_elder_guardian"
+      },
+      {
+        "item": "oceansdelight:cooked_elder_guardian_slice"
+      },
+      {
+        "item": "oceansdelight:cooked_guardian_tail"
+      },
+      {
+        "item": "oceansdelight:cooked_stuffed_cod"
+      },
+      {
+        "item": "oceansdelight:cut_tentacles"
+      },
+      {
+        "item": "oceansdelight:elder_guardian_roll"
+      },
+      {
+        "item": "oceansdelight:elder_guardian_slab"
+      },
+      {
+        "item": "oceansdelight:elder_guardian_slice"
+      },
+      {
+        "item": "oceansdelight:fugu_roll"
+      },
+      {
+        "item": "oceansdelight:fugu_slice"
+      },
+      {
+        "item": "oceansdelight:guardian_tail"
+      },
+      {
+        "item": "oceansdelight:squid_rings"
+      },
+      {
+        "item": "oceansdelight:stuffed_cod"
+      },
+      {
+        "item": "oceansdelight:tentacle_on_a_stick"
+      },
+      {
+        "item": "oceansdelight:tentacles"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "oceansdelight:braised_sea_pickle"
+      },
+      {
+        "item": "oceansdelight:honey_fried_kelp"
+      },
+      {
+        "item": "oceansdelight:seagrass_salad"
+      }
+    ]
+  }
+}

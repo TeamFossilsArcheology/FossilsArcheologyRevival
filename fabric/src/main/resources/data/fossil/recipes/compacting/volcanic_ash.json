@@ -1,5 +1,14 @@
 {
   "type": "create:compacting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
+  "heatRequirement": "heated",
   "ingredients": [
     {
       "item": "fossil:volcanic_ash"
@@ -17,15 +26,6 @@
   "results": [
     {
       "item": "fossil:volcanic_rock"
-    }
-  ],
-  "heatRequirement": "heated",
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "create"
-      ]
     }
   ]
 }

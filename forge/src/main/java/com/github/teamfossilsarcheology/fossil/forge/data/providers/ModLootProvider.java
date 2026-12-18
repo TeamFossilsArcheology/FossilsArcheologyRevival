@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.providers;
 
 import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModBlockLootTables;
+import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModChestLootTables;
 import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModEntityLootTables;
 import com.github.teamfossilsarcheology.fossil.forge.data.loot.ModGenericLootTables;
 import com.google.common.collect.ImmutableList;
@@ -26,6 +27,7 @@ public class ModLootProvider extends LootTableProvider {
     private final List<Pair<Supplier<Consumer<BiConsumer<ResourceLocation, LootTable.Builder>>>, LootContextParamSet>>
             lootTables = ImmutableList.of(
             Pair.of(ModBlockLootTables::new, LootContextParamSets.BLOCK),
+            Pair.of(ModChestLootTables::new, LootContextParamSets.CHEST),
             Pair.of(ModEntityLootTables::new, LootContextParamSets.ENTITY),
             Pair.of(ModGenericLootTables::new, LootContextParamSets.ALL_PARAMS));
 

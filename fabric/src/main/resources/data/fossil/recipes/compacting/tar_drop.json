@@ -1,5 +1,13 @@
 {
   "type": "create:compacting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
   "ingredients": [
     {
       "item": "fossil:tar_drop"
@@ -20,14 +28,6 @@
   "results": [
     {
       "item": "fossil:tar_bucket"
-    }
-  ],
-  "fabric:load_conditions": [
-    {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "create"
-      ]
     }
   ]
 }

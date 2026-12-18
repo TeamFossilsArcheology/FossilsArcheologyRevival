@@ -1,22 +1,22 @@
 {
   "type": "create:cutting",
-  "ingredients": [
-    {
-      "item": "fossil:tempskya_wood"
-    }
-  ],
-  "results": [
-    {
-      "item": "fossil:stripped_tempskya_wood"
-    }
-  ],
-  "processingTime": 50,
   "fabric:load_conditions": [
     {
       "condition": "fabric:all_mods_loaded",
       "values": [
         "create"
       ]
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "fossil:tempskya_wood"
+    }
+  ],
+  "processingTime": 50,
+  "results": [
+    {
+      "item": "fossil:stripped_tempskya_wood"
     }
   ]
 }

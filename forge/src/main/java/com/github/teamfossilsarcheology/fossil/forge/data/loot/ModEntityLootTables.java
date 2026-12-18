@@ -3,6 +3,7 @@ package com.github.teamfossilsarcheology.fossil.forge.data.loot;
 import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricMobType;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import com.github.teamfossilsarcheology.fossil.loot.CustomizeToDinoFunction;
 import net.minecraft.data.loot.EntityLoot;
@@ -15,6 +16,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.LootingEnchantFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import org.jetbrains.annotations.NotNull;
@@ -27,7 +30,7 @@ public class ModEntityLootTables extends EntityLoot {
     protected void addTables() {
         for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
             if (info.hasBones() && info.skullBoneItem != null) {
-                add(FossilMod.location("entities/" + info.resourceName), defaultLoot(info));
+                add(info.entityType(), defaultLoot(info));
             } else if (info.uniqueBoneItem != null) {
                 var meat = LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(info.foodItem)
                         .apply(CustomizeToDinoFunction.apply(LootContext.EntityTarget.THIS))
@@ -36,12 +39,18 @@ public class ModEntityLootTables extends EntityLoot {
                         .apply(CustomizeToDinoFunction.apply(LootContext.EntityTarget.THIS))
                         .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0, 1))));
                 var unique = LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(info.uniqueBoneItem));
-                add(FossilMod.location("entities/" + info.resourceName), LootTable.lootTable().withPool(meat).withPool(unique).withPool(bone));
+                add(info.entityType(), LootTable.lootTable().withPool(meat).withPool(unique).withPool(bone));
+            } else if (info.mobType == PrehistoricMobType.FISH) {
+                var meat = LootItem.lootTableItem(info.foodItem)
+                        .apply(CustomizeToDinoFunction.apply(LootContext.EntityTarget.THIS))
+                        .apply(SmeltItemFunction.smelted().when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE)));
+                add(info.entityType(), LootTable.lootTable().withPool(
+                        LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(meat)));
             } else if (info.foodItem != null) {
                 var meat = LootItem.lootTableItem(info.foodItem)
                         .apply(CustomizeToDinoFunction.apply(LootContext.EntityTarget.THIS))
                         .apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0, 1)));
-                add(FossilMod.location("entities/" + info.resourceName), LootTable.lootTable().withPool(
+                add(info.entityType(), LootTable.lootTable().withPool(
                         LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(meat)));
             }
         }

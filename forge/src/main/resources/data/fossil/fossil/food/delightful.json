@@ -1,0 +1,118 @@
+{
+  "meat": {
+    "items": [
+      {
+        "item": "delightful:animal_fat"
+      },
+      {
+        "item": "delightful:cheeseburger"
+      },
+      {
+        "item": "delightful:chunk_nugget"
+      },
+      {
+        "item": "delightful:chunkwich"
+      },
+      {
+        "item": "delightful:cooked_goat"
+      },
+      {
+        "item": "delightful:cooked_venison_chops"
+      },
+      {
+        "item": "delightful:crab_rangoon"
+      },
+      {
+        "item": "delightful:deluxe_cheeseburger"
+      },
+      {
+        "item": "delightful:raw_goat"
+      },
+      {
+        "item": "delightful:sinigang"
+      },
+      {
+        "item": "delightful:venison_chops"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "ars_nouveau:source_berry_pie",
+        "value": 60
+      },
+      {
+        "item": "byg:blueberry_pie",
+        "value": 60
+      },
+      {
+        "item": "byg:crimson_berry_pie",
+        "value": 60
+      },
+      {
+        "item": "byg:green_apple_pie",
+        "value": 60
+      },
+      {
+        "item": "byg:nightshade_berry_pie",
+        "value": 60
+      },
+      {
+        "item": "delightful:acorn"
+      },
+      {
+        "item": "delightful:blueberry_pie_slice"
+      },
+      {
+        "item": "delightful:cactus_flesh"
+      },
+      {
+        "item": "delightful:cactus_steak"
+      },
+      {
+        "item": "delightful:cantaloupe_slice"
+      },
+      {
+        "item": "delightful:chopped_clover"
+      },
+      {
+        "item": "delightful:coconut_curry"
+      },
+      {
+        "item": "delightful:crimson_berry_pie_slice"
+      },
+      {
+        "item": "delightful:field_salad"
+      },
+      {
+        "item": "delightful:green_apple_pie_slice"
+      },
+      {
+        "item": "delightful:green_tea_leaf"
+      },
+      {
+        "item": "delightful:honey_glazed_walnut"
+      },
+      {
+        "item": "delightful:nightshade_berry_pie_slice"
+      },
+      {
+        "item": "delightful:nut_butter_bottle"
+      },
+      {
+        "item": "delightful:pumpkin_pie_slice"
+      },
+      {
+        "item": "delightful:salmonberries"
+      },
+      {
+        "item": "delightful:salmonberry_pie",
+        "value": 60
+      },
+      {
+        "item": "delightful:source_berry_pie_slice"
+      }
+    ]
+  }
+}

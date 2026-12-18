@@ -1,0 +1,38 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "brewinandchewin:kippers"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "brewinandchewin:ham_and_cheese_sandwich"
+      },
+      {
+        "item": "brewinandchewin:jerky"
+      },
+      {
+        "item": "brewinandchewin:pizza_slice"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "brewinandchewin:cocoa_fudge"
+      },
+      {
+        "item": "brewinandchewin:kimchi"
+      },
+      {
+        "item": "brewinandchewin:kimchi"
+      },
+      {
+        "item": "brewinandchewin:pickled_pickles"
+      }
+    ]
+  }
+}

@@ -1,11 +1,21 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cookable_eggs": {
+    "has_bird_eggs": {
       "conditions": {
         "items": [
           {
-            "tag": "fossil:cookable_eggs"
+            "tag": "fossil:bird_eggs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_dino_eggs": {
+      "conditions": {
+        "items": [
+          {
+            "tag": "fossil:dino_eggs"
           }
         ]
       },
@@ -28,7 +38,8 @@
   ],
   "requirements": [
     [
-      "has_cookable_eggs",
+      "has_dino_eggs",
+      "has_bird_eggs",
       "has_the_recipe"
     ]
   ],

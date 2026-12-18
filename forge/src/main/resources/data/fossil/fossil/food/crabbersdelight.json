@@ -1,0 +1,81 @@
+{
+  "fish": {
+    "items": [
+      {
+        "item": "crabbersdelight:bisque"
+      },
+      {
+        "item": "crabbersdelight:clam_bake"
+      },
+      {
+        "item": "crabbersdelight:clawster"
+      },
+      {
+        "item": "crabbersdelight:cooked_clawster"
+      },
+      {
+        "item": "crabbersdelight:cooked_crab"
+      },
+      {
+        "item": "crabbersdelight:cooked_shrimp"
+      },
+      {
+        "item": "crabbersdelight:cooked_tropical_fish"
+      },
+      {
+        "item": "crabbersdelight:cooked_tropical_fish_slice"
+      },
+      {
+        "item": "crabbersdelight:crab"
+      },
+      {
+        "item": "crabbersdelight:crab_cakes"
+      },
+      {
+        "item": "crabbersdelight:crab_legs"
+      },
+      {
+        "item": "crabbersdelight:fish_stick"
+      },
+      {
+        "item": "crabbersdelight:shrimp"
+      },
+      {
+        "item": "crabbersdelight:shrimp_skewer"
+      },
+      {
+        "item": "crabbersdelight:stuffed_nautilus_shell"
+      },
+      {
+        "item": "crabbersdelight:tropical_fish_slice"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "crabbersdelight:clam_chowder"
+      },
+      {
+        "item": "crabbersdelight:cooked_clam_meat"
+      },
+      {
+        "item": "crabbersdelight:raw_clam_meat"
+      },
+      {
+        "item": "crabbersdelight:seafood_gumbo"
+      },
+      {
+        "item": "crabbersdelight:surf_and_turf"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "crabbersdelight:kelp_shake",
+        "value": 25
+      }
+    ]
+  }
+}

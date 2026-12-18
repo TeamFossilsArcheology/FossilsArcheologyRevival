@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "tag": "fossil:sticky_binders"
+    },
+    "S": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "item": "minecraft:brown_wool"
+    }
+  },
+  "pattern": [
+    "SWS",
+    "WBW",
+    "SWS"
+  ],
+  "result": {
+    "item": "fossil:toy_ball_brown"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "meat": {
+    "blocks": [
+      {
+        "block": "italian_delight:pizza_diavola",
+        "value": 84
+      },
+      {
+        "block": "italian_delight:pizza_prosciutto",
+        "value": 105
+      }
+    ],
+    "items": [
+      {
+        "item": "italian_delight:pizza_dante_slice"
+      },
+      {
+        "item": "italian_delight:pizza_prosciutto_slice"
+      },
+      {
+        "item": "italian_delight:salami"
+      },
+      {
+        "item": "italian_delight:salami_raw"
+      },
+      {
+        "item": "italian_delight:salami_slice"
+      }
+    ]
+  },
+  "plant": {
+    "blocks": [
+      {
+        "block": "italian_delight:pizza_dante",
+        "value": 90
+      },
+      {
+        "block": "italian_delight:pizza_funghi",
+        "value": 45
+      },
+      {
+        "block": "italian_delight:pizza_margherita",
+        "value": 60
+      },
+      {
+        "block": "italian_delight:wild_grapes",
+        "value": 30
+      },
+      {
+        "block": "italian_delight:wild_herbs",
+        "value": 15
+      }
+    ],
+    "items": [
+      {
+        "item": "italian_delight:berry_delight"
+      },
+      {
+        "item": "italian_delight:grape_seeds",
+        "value": 5
+      },
+      {
+        "item": "italian_delight:grapes"
+      },
+      {
+        "item": "italian_delight:herb_leaves"
+      },
+      {
+        "item": "italian_delight:mozzarella_panini"
+      },
+      {
+        "item": "italian_delight:mozzarella_salad"
+      },
+      {
+        "item": "italian_delight:olives"
+      },
+      {
+        "item": "italian_delight:pandoro",
+        "value": 20
+      },
+      {
+        "item": "italian_delight:pandoro_dough"
+      },
+      {
+        "item": "italian_delight:pandoro_slice"
+      },
+      {
+        "item": "italian_delight:panettone"
+      },
+      {
+        "item": "italian_delight:panettone_slice"
+      },
+      {
+        "item": "italian_delight:pasta_al_pesto"
+      },
+      {
+        "item": "italian_delight:pasta_al_tomato"
+      },
+      {
+        "item": "italian_delight:pizza_diavola_slice"
+      },
+      {
+        "item": "italian_delight:pizza_funghi_slice"
+      },
+      {
+        "item": "italian_delight:pizza_margherita_slice"
+      },
+      {
+        "item": "italian_delight:risotto_al_funghi"
+      },
+      {
+        "item": "italian_delight:risotto_al_sugo"
+      },
+      {
+        "item": "italian_delight:tiramisu"
+      }
+    ]
+  }
+}
