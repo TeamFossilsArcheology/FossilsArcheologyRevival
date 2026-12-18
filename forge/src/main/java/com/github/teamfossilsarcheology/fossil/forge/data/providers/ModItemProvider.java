@@ -27,6 +27,8 @@ import static com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo
 import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class ModItemProvider extends ItemModelProvider {
+    public static final int GOLDEN_EGG_MODEL_DATA = 1;
+
     public ModItemProvider(DataGenerator generator, ExistingFileHelper existingFileHelper) {
         super(generator, FossilMod.MOD_ID, existingFileHelper);
     }
@@ -86,6 +88,12 @@ public class ModItemProvider extends ItemModelProvider {
                 customItem(info.posterItem.getRegistryName(), "poster");
             }
         }
+        // golden egg advancement icon
+        ResourceLocation goldenEgg = FossilMod.location("golden_egg");
+        eggItem(goldenEgg);
+        getBuilder(PrehistoricEntityInfo.TYRANNOSAURUS.eggItem.getRegistryName().toString()).override().predicate(new ResourceLocation("custom_model_data"), GOLDEN_EGG_MODEL_DATA)
+                .model(getBuilder(goldenEgg.toString())).end();
+
         for (VanillaEntityInfo info : VanillaEntityInfo.values()) {
             if (info.dnaItem != null) {
                 dnaItem(Objects.requireNonNull(info.dnaItem.getRegistryName()));

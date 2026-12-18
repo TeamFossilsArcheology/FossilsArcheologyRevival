@@ -1,0 +1,157 @@
+{
+  "parent": "fossil:fossil/restore_vase",
+  "display": {
+    "icon": {
+      "item": "fossil:vase_amphora_restored"
+    },
+    "title": {
+      "translate": "advancements.fossil.restore_all.title"
+    },
+    "description": {
+      "translate": "advancements.fossil.restore_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vase_amphora_restored": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:vase_amphora_restored"
+            ]
+          }
+        ]
+      }
+    },
+    "vase_kylix_restored": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:vase_kylix_restored"
+            ]
+          }
+        ]
+      }
+    },
+    "vase_volute_restored": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:vase_volute_restored"
+            ]
+          }
+        ]
+      }
+    },
+    "figurine_anu_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_anu_pristine"
+            ]
+          }
+        ]
+      }
+    },
+    "figurine_enderman_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_enderman_pristine"
+            ]
+          }
+        ]
+      }
+    },
+    "figurine_piglin_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_piglin_pristine"
+            ]
+          }
+        ]
+      }
+    },
+    "figurine_skeleton_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_skeleton_pristine"
+            ]
+          }
+        ]
+      }
+    },
+    "figurine_steve_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_steve_pristine"
+            ]
+          }
+        ]
+      }
+    },
+    "figurine_zombie_pristine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:figurine_zombie_pristine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vase_amphora_restored"
+    ],
+    [
+      "vase_kylix_restored"
+    ],
+    [
+      "vase_volute_restored"
+    ],
+    [
+      "figurine_anu_pristine"
+    ],
+    [
+      "figurine_enderman_pristine"
+    ],
+    [
+      "figurine_piglin_pristine"
+    ],
+    [
+      "figurine_skeleton_pristine"
+    ],
+    [
+      "figurine_steve_pristine"
+    ],
+    [
+      "figurine_zombie_pristine"
+    ]
+  ]
+}

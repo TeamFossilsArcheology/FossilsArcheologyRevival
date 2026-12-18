@@ -1,5 +1,5 @@
 {
-  "parent": "fossil:fossil/break_fossil",
+  "parent": "fossil:fossil/analyzer",
   "display": {
     "icon": {
       "item": "fossil:frozen_meat"

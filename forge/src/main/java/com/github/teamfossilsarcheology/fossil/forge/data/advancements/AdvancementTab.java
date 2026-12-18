@@ -8,6 +8,7 @@ import net.minecraft.advancements.critereon.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.npc.VillagerProfession;
@@ -24,13 +25,21 @@ public abstract class AdvancementTab {
     protected static final String REQUIREMENT = "requirement";
     protected final Consumer<Advancement> consumer;
     protected final String folderKey;
+    protected final String folderName;
 
     protected AdvancementTab(Consumer<Advancement> consumer, String folderName) {
         this.consumer = consumer;
+        this.folderName = folderName;
         this.folderKey = FossilMod.MOD_ID + ":" + folderName + "/";
     }
 
     public abstract void generate(Advancement root);
+
+    public Advancement root(Item icon, ResourceLocation background, ItemLike... trigger) {
+        return Advancement.Builder.advancement().display(icon, title("root"), description("root"), background, FrameType.TASK, true, false, false)
+                .addCriterion(REQUIREMENT, InventoryChangeTrigger.TriggerInstance.hasItems(trigger))
+                .save(consumer, folderKey + "root");
+    }
 
     protected Node builder(Advancement parent, String key) {
         return new Node(key, parent);
@@ -108,11 +117,11 @@ public abstract class AdvancementTab {
     }
 
     protected Component title(String key) {
-        return new TranslatableComponent(String.format("advancements.%s.%s.title", FossilMod.MOD_ID, key));
+        return new TranslatableComponent(String.format("advancements.%s.%s.%s.title", FossilMod.MOD_ID, folderName, key));
     }
 
     protected Component description(String key) {
-        return new TranslatableComponent(String.format("advancements.%s.%s.description", FossilMod.MOD_ID, key));
+        return new TranslatableComponent(String.format("advancements.%s.%s.%s.description", FossilMod.MOD_ID, folderName, key));
     }
 
     protected static NbtPredicate professionPredicate(RegistrySupplier<VillagerProfession> profession) {

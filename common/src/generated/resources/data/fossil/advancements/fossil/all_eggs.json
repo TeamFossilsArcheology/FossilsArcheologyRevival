@@ -2,7 +2,8 @@
   "parent": "fossil:fossil/dino_eggs",
   "display": {
     "icon": {
-      "item": "fossil:egg_item_tyrannosaurus"
+      "item": "fossil:egg_item_tyrannosaurus",
+      "nbt": "{CustomModelData:1}"
     },
     "title": {
       "translate": "advancements.fossil.all_eggs.title"

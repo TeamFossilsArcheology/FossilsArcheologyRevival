@@ -1,0 +1,63 @@
+{
+  "parent": "fossil:fossil/worktable",
+  "display": {
+    "icon": {
+      "item": "fossil:vase_amphora_restored"
+    },
+    "title": {
+      "translate": "advancements.fossil.restore_vase.title"
+    },
+    "description": {
+      "translate": "advancements.fossil.restore_vase.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vase_amphora_restored": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:vase_amphora_restored"
+            ]
+          }
+        ]
+      }
+    },
+    "vase_kylix_restored": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:vase_kylix_restored"
+            ]
+          }
+        ]
+      }
+    },
+    "vase_volute_restored": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:vase_volute_restored"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "vase_amphora_restored",
+      "vase_kylix_restored",
+      "vase_volute_restored"
+    ]
+  ]
+}

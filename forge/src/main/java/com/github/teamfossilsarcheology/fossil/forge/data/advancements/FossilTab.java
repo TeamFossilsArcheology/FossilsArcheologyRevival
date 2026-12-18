@@ -1,10 +1,12 @@
 package com.github.teamfossilsarcheology.fossil.forge.data.advancements;
 
+import com.github.teamfossilsarcheology.fossil.FossilMod;
 import com.github.teamfossilsarcheology.fossil.advancements.*;
 import com.github.teamfossilsarcheology.fossil.block.PrehistoricPlantInfo;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
+import com.github.teamfossilsarcheology.fossil.forge.data.providers.ModItemProvider;
 import com.github.teamfossilsarcheology.fossil.tags.ModItemTags;
 import com.github.teamfossilsarcheology.fossil.villager.ModVillagers;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
@@ -12,7 +14,10 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
 import net.minecraft.advancements.critereon.*;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +29,8 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import static com.github.teamfossilsarcheology.fossil.block.ModBlocks.*;
-import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.*;
+import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.MAMMOTH;
+import static com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo.TRICERATOPS;
 import static com.github.teamfossilsarcheology.fossil.item.ModItems.*;
 
 public class FossilTab extends AdvancementTab {
@@ -72,11 +78,11 @@ public class FossilTab extends AdvancementTab {
 
         Advancement embryo = tag(cultureVat, ModItemTags.EMBRYOS, MAMMOTH.embryoItem);
         Advancement dinoEgg = tag(cultureVat, "dino_eggs", ModItemTags.ALL_EGGS, TRICERATOPS.eggItem);
+        //TODO: Remove these 3
         Advancement dinopedia = anyItem(dinoEgg, DINOPEDIA);
 
-        //TODO: Golden egg texture
         List<PrehistoricEntityInfo> hatchable = Arrays.stream(PrehistoricEntityInfo.values()).filter(info -> info.eggItem != null || info.cultivatedBirdEggItem != null).toList();
-        Advancement allEggs = builder(dinoEgg, "all_eggs").icon(TYRANNOSAURUS.eggItem).challenge().experience(1000)
+        Advancement allEggs = builder(dinoEgg, "all_eggs").icon(goldenEggIcon()).challenge().experience(1000)
                 .criteria(hatchable, info -> info.entityType().getRegistryName().toString(), info -> IncubateEggTrigger.TriggerInstance.incubateEgg(info.entityType()))
                 .save();
 
@@ -85,6 +91,12 @@ public class FossilTab extends AdvancementTab {
         Advancement allEmbryos = builder(embryo, "all_embryos").icon(MAMMOTH.embryoItem).challenge().experience(500)
                 .criteria(embryos, item -> item.getRegistryName().toString(), ImplantEmbryoTrigger.TriggerInstance::implantEmbryo)
                 .save();
+    }
+
+    private static ItemStack goldenEggIcon() {
+        ItemStack icon = new ItemStack(PrehistoricEntityInfo.TYRANNOSAURUS.eggItem);
+        icon.getOrCreateTag().putInt("CustomModelData", ModItemProvider.GOLDEN_EGG_MODEL_DATA);
+        return icon;
     }
 
     private void plantPath(Advancement parent) {
@@ -140,5 +152,16 @@ public class FossilTab extends AdvancementTab {
         Advancement ancientSword = anyItem(worktable, ANCIENT_SWORD, ANCIENT_HELMET);
         Advancement friendlyPiglin = trigger(ancientSword, "tamed_piglin", ANCIENT_HELMET, FriendlyPiglinTrigger.TriggerInstance.tamed());
         Advancement friendlyPiglinBuffed = trigger(friendlyPiglin, "buffed_piglin", SCARAB_HELMET, FrameType.GOAL, FriendlyPiglinTrigger.TriggerInstance.buffed());
+    }
+
+    @Override
+    protected Component title(String key) {
+        //Don't want to break every single translation on crowdin rn
+        return new TranslatableComponent(String.format("advancements.%s.%s.title", FossilMod.MOD_ID, key));
+    }
+
+    @Override
+    protected Component description(String key) {
+        return new TranslatableComponent(String.format("advancements.%s.%s.description", FossilMod.MOD_ID, key));
     }
 }

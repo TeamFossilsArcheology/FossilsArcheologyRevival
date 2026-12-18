@@ -1,5 +1,5 @@
 {
-  "parent": "fossil:fossil/break_fossil",
+  "parent": "fossil:fossil/root",
   "display": {
     "icon": {
       "item": "fossil:tar_drop"

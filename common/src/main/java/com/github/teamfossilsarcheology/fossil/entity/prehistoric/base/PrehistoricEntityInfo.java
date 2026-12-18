@@ -121,7 +121,7 @@ public enum PrehistoricEntityInfo implements EntityInfo {
     public final @NotNull RegistrySupplier<? extends EntityType<? extends Mob>> entitySupplier;
     public final int backgroundEggColor;
     public final int highlightEggColor;
-    public final boolean bucketable;
+    private final boolean bucketable;
     public Item dnaItem;
     public Item eggItem;
     public Item embryoItem;
@@ -235,6 +235,10 @@ public enum PrehistoricEntityInfo implements EntityInfo {
     @Override
     public PrehistoricMobType mobType() {
         return mobType;
+    }
+
+    public boolean isBucketable() {
+        return bucketable;
     }
 
     @Override

@@ -1,0 +1,54 @@
+{
+  "parent": "fossil:fossil/root",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.fossil.trade.title"
+    },
+    "description": {
+      "translate": "advancements.fossil.trade.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "archeologist": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "nbt": "{VillagerData:{profession:\"fossil:archeologist\"}}"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "paleontologist": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "nbt": "{VillagerData:{profession:\"fossil:paleontologist\"}}"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "archeologist",
+      "paleontologist"
+    ]
+  ]
+}

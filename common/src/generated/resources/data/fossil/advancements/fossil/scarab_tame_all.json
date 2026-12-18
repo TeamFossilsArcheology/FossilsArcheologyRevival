@@ -1,0 +1,161 @@
+{
+  "parent": "fossil:fossil/scarab_tame",
+  "display": {
+    "icon": {
+      "item": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.fossil.scarab_tame_all.title"
+    },
+    "description": {
+      "translate": "advancements.fossil.scarab_tame_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 500
+  },
+  "criteria": {
+    "acrocanthosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:acrocanthosaurus"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "allosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:allosaurus"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "megalania": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:megalania"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "megalodon": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:megalodon"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "mosasaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:mosasaurus"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "sarcosuchus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:sarcosuchus"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "spinosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:spinosaurus"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    },
+    "tyrannosaurus": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "predicate": {
+              "type": "fossil:tyrannosaurus"
+            },
+            "entity": "this"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "acrocanthosaurus"
+    ],
+    [
+      "allosaurus"
+    ],
+    [
+      "megalania"
+    ],
+    [
+      "megalodon"
+    ],
+    [
+      "mosasaurus"
+    ],
+    [
+      "sarcosuchus"
+    ],
+    [
+      "spinosaurus"
+    ],
+    [
+      "tyrannosaurus"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "fossil:fossil/root",
+  "display": {
+    "icon": {
+      "item": "fossil:sifter"
+    },
+    "title": {
+      "translate": "advancements.fossil.sifter.title"
+    },
+    "description": {
+      "translate": "advancements.fossil.sifter.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sifter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fossil:sifter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sifter"
+    ]
+  ]
+}

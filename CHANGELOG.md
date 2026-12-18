@@ -163,6 +163,11 @@
 ### Misc
 - It is no longer possible to place blocks in the Anu Lair before defeating Anu
 - Almost all texture and sound files have been optimized with [PackSquash](https://github.com/ComunidadAylas/PackSquash) and as a result the file size has been reduced from 29MB to 20MB
+- Multiple changes to advancements:
+  - 9 new advancements have been added
+  - 5 advancements have been changed to goals
+  - 18 advancements have updated titles or descriptions
+  - Some advancements have been moved around
 
 ## Fixed
 - Fixed berry items not placing their bush block when used
