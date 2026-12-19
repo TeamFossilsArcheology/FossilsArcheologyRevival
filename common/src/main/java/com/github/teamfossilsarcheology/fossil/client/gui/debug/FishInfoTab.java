@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.network.debug.SyncDebugInfoMessag
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
@@ -32,9 +33,11 @@ public class FishInfoTab extends DebugTab<PrehistoricFish> {
                 entity.setScale((float) scale);
             }
         });
-        addWidget(new Button(20, yPos += 30, 150, 20, Component.literal("Set Info"), button -> {
-            MessageHandler.DEBUG_CHANNEL.sendToServer(new SyncDebugInfoMessage(entity.getId(), "", baby ? -1 : 0, (int) Math.round(scale * 1000), 0, 0, 0, 0));
-        }, (button, poseStack, i, j) -> debugScreen.renderTooltip(poseStack, Component.literal("Set the info above on the server"), i, j)));
+        addWidget(Button.builder(Component.literal("Set Info"), button -> {
+                    MessageHandler.DEBUG_CHANNEL.sendToServer(new SyncDebugInfoMessage(entity.getId(), "", baby ? -1 : 0, (int) Math.round(scale * 1000), 0, 0, 0, 0));
+                })
+                .bounds(20, yPos += 30, 150, 20)
+                .tooltip(Tooltip.create(Component.literal("Set the info above on the server"))).build());
     }
 
     @Override

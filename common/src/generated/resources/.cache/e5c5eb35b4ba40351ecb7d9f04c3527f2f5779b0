@@ -1,8 +1,8 @@
-// 1.19.3	2026-12-18T15:22:47.4039813	Advancements
+// 1.19.3	2026-12-19T22:23:43.8645748	Advancements
 c0aece650ca93d1e5846f3f31d6e09ecc5f42a4c data/fossil/advancements/fossil/all_eggs.json
 85e20a94e7a24b1e579a77899199a8a1052223c5 data/fossil/advancements/fossil/all_embryos.json
 5bde4d8a2d2d55a84b90ce965f8dd933cf01d55d data/fossil/advancements/fossil/analyzer.json
-9b33049ca7153d4149f419aea44482dc39c3f280 data/fossil/advancements/fossil/ancient_clock.json
+9a67326cc811d2afbe77461c2ed1b4b27ed5afc9 data/fossil/advancements/fossil/ancient_clock.json
 8052a4b5278b904ef43ccd39b29f977544387524 data/fossil/advancements/fossil/ancient_sword.json
 fc51005b9c38453c436a15a14fc8b81404a27c49 data/fossil/advancements/fossil/anubite.json
 91b403f3a7aa1a8af5ffb70539aabcc50560f63b data/fossil/advancements/fossil/anu_lair.json
@@ -39,5 +39,5 @@ a762d4b46f1fad804771303d7d4dc39c184178c3 data/fossil/advancements/fossil/scarab_
 b58ce796aeb6ae8218a59735d646c86528738be0 data/fossil/advancements/fossil/tamed_piglin.json
 ec57cba91b662bd887d1030eee52339c5c988aa7 data/fossil/advancements/fossil/tar_drop.json
 71c7c4becb4c5af663e7c46d0816a2fe0f703067 data/fossil/advancements/fossil/tar_slime.json
-7acdd24a37e5c363a763bde8fd035cd25425dcfb data/fossil/advancements/fossil/trade.json
+d88cdfeeb9ecbd78a3db3a7aab688872a9e5f035 data/fossil/advancements/fossil/trade.json
 7f86fb9448404755fe294a401674c1c49eca184c data/fossil/advancements/fossil/worktable.json
