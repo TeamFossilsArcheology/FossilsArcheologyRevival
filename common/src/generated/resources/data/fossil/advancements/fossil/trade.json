@@ -19,7 +19,7 @@
     "archeologist": {
       "trigger": "minecraft:villager_trade",
       "conditions": {
-        "player": [
+        "villager": [
           {
             "condition": "minecraft:entity_properties",
             "predicate": {
@@ -33,7 +33,7 @@
     "paleontologist": {
       "trigger": "minecraft:villager_trade",
       "conditions": {
-        "player": [
+        "villager": [
           {
             "condition": "minecraft:entity_properties",
             "predicate": {

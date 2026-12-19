@@ -1656,7 +1656,7 @@ a083e6ed4b857d87010db118a6bca1af10f9ff3d data/c/tags/items/pickaxes.json
 603587b1d05ca1dc20427ee1b27d185807ebf68f data/fossil/advancements/fossil/all_eggs.json
 634501dac42e00ea4eea9fe6ee868fbca9e55068 data/fossil/advancements/fossil/all_embryos.json
 8c8885c9815df080ee35659bd7a716862cee7186 data/fossil/advancements/fossil/analyzer.json
-e2a14fd1205d453ab99dcf4e64deb8ec39b0fcc1 data/fossil/advancements/fossil/ancient_clock.json
+b0a2a0e4f725bff5ac640a1f61c04719bec193f2 data/fossil/advancements/fossil/ancient_clock.json
 96fb84ed234cdeb550a82aceb0ed4f0f7ff95287 data/fossil/advancements/fossil/ancient_sword.json
 84e48ae8c9284692376e22e5edbac23376198c45 data/fossil/advancements/fossil/anu_lair.json
 870ce1e8013ed82e9b369abc444cbf641e22f21b data/fossil/advancements/fossil/anubite.json
@@ -1693,7 +1693,7 @@ fd73f5a15d8dfcf5955453ed942e56d29de94dfa data/fossil/advancements/fossil/scarab_
 e10afc99acc43dad32fd9be99bb43192f7709606 data/fossil/advancements/fossil/tamed_piglin.json
 c3ae13dc8c5394457ea9928679d07c3c7e371f53 data/fossil/advancements/fossil/tar_drop.json
 b71f1548cbd046460d86c0d0672306f69e51305e data/fossil/advancements/fossil/tar_slime.json
-b14aef4ebc6d5e4185d07bf35242b6f9c8d1fe07 data/fossil/advancements/fossil/trade.json
+c4940913af1c2a6164b199683f53dde7455a033c data/fossil/advancements/fossil/trade.json
 0f7de894aae5e755be03c2474b10dfb91c627dd7 data/fossil/advancements/fossil/worktable.json
 79835bebeaa13f7b0590bbf3cfff35a13ac5e5e0 data/fossil/advancements/recipes/fossil.fa_block_tab/amber_block.json
 1ba90814497ae68dfcbc1a41b051a0baf1194e52 data/fossil/advancements/recipes/fossil.fa_block_tab/amber_chunk.json

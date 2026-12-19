@@ -48,7 +48,8 @@ public class FossilTab extends AdvancementTab {
         //Trade with any F&A villager
         Advancement trader = builder(root, "trade").icon(Items.EMERALD).any().criteria(List.of(ModVillagers.ARCHEOLOGIST, ModVillagers.PALEONTOLOGIST),
                         profession -> profession.getId().getPath(),
-                        profession -> TradeTrigger.TriggerInstance.tradedWithVillager(EntityPredicate.Builder.entity().nbt(professionPredicate(profession))))
+                        profession -> new TradeTrigger.TriggerInstance(EntityPredicate.Composite.ANY,
+                                EntityPredicate.Composite.wrap(EntityPredicate.Builder.entity().nbt(professionPredicate(profession)).build()), ItemPredicate.ANY))
                 .save();
     }
 
@@ -118,7 +119,10 @@ public class FossilTab extends AdvancementTab {
         Advancement anubite = kill(anuLair, "anubite", ANUBITE_STATUE, ModEntities.ANUBITE.get());
         Advancement sarcophagus = trigger(anuLair, "sarcophagus", SARCOPHAGUS, OpenSarcophagusTrigger.TriggerInstance.useScarab());
         Advancement killAnu = trigger(sarcophagus, "kill_anu", ANCIENT_KEY, FrameType.GOAL, KilledTrigger.TriggerInstance.playerKilledEntity(entity(ModEntities.ANU_BOSS.get())));
-        Advancement ancientClock = anyItem(killAnu, ANCIENT_CLOCK);
+        Advancement ancientChest = trigger(killAnu, "ancient_clock", ANCIENT_CHEST,
+                ItemUsedOnBlockTrigger.TriggerInstance.itemUsedOnBlock(
+                        LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(ANCIENT_CHEST.get()).build()),
+                        ItemPredicate.Builder.item().of(ANCIENT_KEY.get())));
     }
 
     private void scarabPath(Advancement parent) {
