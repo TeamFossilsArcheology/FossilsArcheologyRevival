@@ -118,6 +118,7 @@
 - The unique bone can now be used to change the skeleton displayed by a fossil entity
 - Most spawn eggs have new colors matching the colors of the F&A dino eggs
 - Lowered the piercing level of javelins. From 16 across all tiers to 1, 2, 4, 6, 8, 16
+- Updated the texture for Megaloceros and Quagga Embryo
 
 ### Mobs
 - Aquilolamna is now a passive feeder
