@@ -23,6 +23,9 @@ public class SleepSystem extends AISystem {
 
     @Override
     public void serverTick() {
+        if (mob.isNoAi()) {
+            return;
+        }
         if (cathermalSleepCooldown > 0) {
             cathermalSleepCooldown--;
         }
@@ -102,6 +105,10 @@ public class SleepSystem extends AISystem {
      */
     public void setSleepForced(boolean sleepForced) {
         this.sleepForced = sleepForced;
+    }
+
+    public boolean isSleepForced() {
+        return sleepForced;
     }
 
     public void setSleeping(boolean sleeping) {
