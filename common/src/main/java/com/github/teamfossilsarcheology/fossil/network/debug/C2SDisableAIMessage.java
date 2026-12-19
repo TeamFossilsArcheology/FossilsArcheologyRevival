@@ -6,6 +6,7 @@ import dev.architectury.networking.NetworkChannel;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 
 import java.util.function.Supplier;
 
@@ -38,6 +39,8 @@ public class C2SDisableAIMessage {
             Entity entity = contextSupplier.get().getPlayer().level.getEntity(id);
             if (entity instanceof PrehistoricDebug prehistoric) {
                 prehistoric.disableCustomAI(type, disableAI);
+            } else if (entity instanceof Mob mob && type == 0) {
+                mob.setNoAi(disableAI);
             }
         });
     }

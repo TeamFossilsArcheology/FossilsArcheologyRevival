@@ -57,7 +57,7 @@ public class ProceduralBoneRotations {
             addRotation(bones.pitchRoot, turnAnimation.getBodyXRot(partialTick), 0, modelTracker, boneSnapshots);
             addCurveYRot(bones.front, 0, 1, turnAnimation::getFrontXRot, null, partialTick, modelTracker, boneSnapshots);
         }
-        if (mob.canRotateHeadProcedurally() && bones.head != null) {
+        if ((turnAnimation.isFrozen() || mob.canRotateHeadProcedurally()) && bones.head != null) {
             float headYRot = turnAnimation.getHeadYRot(partialTick);
             if (!bones.frontBody.isEmpty()) {
                 float frontYRot = headYRot * FRONT_BODY_SHARE / bones.frontBody.size();

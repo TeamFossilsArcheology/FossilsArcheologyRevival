@@ -2,10 +2,7 @@ package com.github.teamfossilsarcheology.fossil.client.gui.debug;
 
 import com.github.teamfossilsarcheology.fossil.capabilities.ModCapabilities;
 import com.github.teamfossilsarcheology.fossil.entity.PrehistoricSkeleton;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.DinosaurEgg;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
-import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricDebug;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.*;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.debug.*;
 import com.mojang.blaze3d.platform.Window;
@@ -140,6 +137,8 @@ public class DebugScreen extends Screen {
         var builder = CycleButton.onOffBuilder();
         if (entity instanceof Prehistoric prehistoric) {
             tabs.add(new InfoTab(this, prehistoric));
+        } else if (entity instanceof PrehistoricFish fish) {
+            tabs.add(new FishInfoTab(this, fish));
         } else if (entity instanceof TamableAnimal || entity instanceof AbstractHorse) {
             addRenderableWidget(new Button(275, 55, 50, 20, Component.literal("Tame"), button -> {
                 MessageHandler.DEBUG_CHANNEL.sendToServer(new C2STameMessage(entity.getId()));
@@ -154,12 +153,14 @@ public class DebugScreen extends Screen {
         if (entity instanceof Animal animal && ModCapabilities.hasEmbryo(animal)) {
             tabs.add(new EmbryoTab(this, animal));
         }
-        if (entity instanceof Mob mob && entity instanceof PrehistoricDebug prehistoric) {
+        if (entity instanceof Mob mob) {
             builder.withInitialValue(mob.isNoAi());
             disableAI = builder.create(width / 2 - 225, height - 95, 130, 20, Component.literal("Disable AI"), (cycleButton, object) -> {
                 MessageHandler.DEBUG_CHANNEL.sendToServer(new C2SDisableAIMessage(entity.getId(), (Boolean) cycleButton.getValue(), (byte) 0));
             });
             this.addRenderableWidget(disableAI);
+        }
+        if (entity instanceof Mob && entity instanceof PrehistoricDebug prehistoric) {
             builder.withInitialValue(prehistoric.getDebugTag().getBoolean("disableGoalAI"));
             this.addRenderableWidget(builder.create(width / 2 - 225, height - 70, 130, 20, Component.literal("Disable Goal AI"), (cycleButton, object) -> {
                 MessageHandler.DEBUG_CHANNEL.sendToServer(new C2SDisableAIMessage(entity.getId(), (Boolean) cycleButton.getValue(), (byte) 1));
@@ -175,6 +176,8 @@ public class DebugScreen extends Screen {
         }
         if (entity instanceof Mob mob && mob instanceof PrehistoricAnimatable<?>) {
             tabs.add(new AnimationTab(this, mob));
+        } else if (entity instanceof Mob) {
+            tabs.add(new TransformTab<>(this, entity));
         }
         if (entity instanceof Prehistoric prehistoric) {
             tabs.add(new InstructionTab(this, prehistoric));

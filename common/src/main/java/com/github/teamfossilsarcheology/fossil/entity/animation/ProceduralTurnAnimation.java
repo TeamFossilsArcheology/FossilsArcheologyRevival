@@ -33,6 +33,12 @@ public class ProceduralTurnAnimation {
     private float bodyXRot;
     private float bodyXRotO;
     private boolean initialized;
+    //Debug Settings
+    private boolean frozen;
+    private float frozenHeadYRot;
+    private float frozenHeadXRot;
+    private float frozenFlyingPitch;
+    private float frozenFlyingRoll;
 
     public ProceduralTurnAnimation(Mob mob) {
         this.mob = mob;
@@ -42,6 +48,9 @@ public class ProceduralTurnAnimation {
      * Should be called on the client after the super.tick() call
      */
     public void tick() {
+        if (frozen) {
+            return;
+        }
         float yBodyRot = mob.yBodyRot;
         float targetXRot = mob instanceof PrehistoricAnimatable<?> animatable ? animatable.getProceduralBodyXRot() : 0;
         if (!initialized) {
@@ -66,6 +75,9 @@ public class ProceduralTurnAnimation {
      * @return yRot of the head relative to the body in degrees
      */
     public float getHeadYRot(float partialTick) {
+        if (frozen) {
+            return frozenHeadYRot;
+        }
         float head = Mth.rotLerp(partialTick, mob.yHeadRotO, mob.yHeadRot);
         float body = Mth.rotLerp(partialTick, mob.yBodyRotO, mob.yBodyRot);
         float debugmaxRotation = 60;
@@ -76,6 +88,9 @@ public class ProceduralTurnAnimation {
      * @return xRot of the head in degrees, positive is looking down
      */
     public float getHeadXRot(float partialTick) {
+        if (frozen) {
+            return frozenHeadXRot;
+        }
         if (!(mob instanceof Prehistoric prehistoric)) {
             return 0;
         }
@@ -121,6 +136,90 @@ public class ProceduralTurnAnimation {
      */
     public float getFrontXRot(float position, float partialTick) {
         return -getTailXRot(position, partialTick) * pitchSettings.frontLead();
+    }
+
+    public float getFlyingPitch(float partialTick) {
+        if (frozen) {
+            return frozenFlyingPitch;
+        }
+        if (mob instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
+            return Mth.lerp(partialTick, flying.prevPitch, flying.currentPitch);
+        }
+        return 0;
+    }
+
+    public float getFlyingRoll(float partialTick) {
+        if (frozen) {
+            return frozenFlyingRoll;
+        }
+        if (mob instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
+            return Mth.lerp(partialTick, flying.prevYaw, flying.currentYaw);
+        }
+        return 0;
+    }
+
+    public void setFrozen(boolean frozen) {
+        if (this.frozen == frozen) {
+            return;
+        }
+        if (frozen) {
+            if (!initialized) {
+                tick();
+            }
+            boolean canRotateHead = !(mob instanceof PrehistoricAnimatable<?> animatable) || animatable.canRotateHeadProcedurally();
+            frozenHeadYRot = canRotateHead ? getHeadYRot(1) : 0;
+            frozenHeadXRot = canRotateHead ? getHeadXRot(1) : 0;
+            frozenFlyingPitch = getFlyingPitch(1);
+            frozenFlyingRoll = getFlyingRoll(1);
+            bodyXRotO = bodyXRot;
+            tailYRot.freeze();
+            tailXRot.freeze();
+        } else {
+            tailYRot.unfreeze(mob.yBodyRot);
+            tailXRot.unfreeze(bodyXRot);
+        }
+        this.frozen = frozen;
+    }
+
+    public boolean isFrozen() {
+        return frozen;
+    }
+
+    public void setFrozenHeadRot(float xRot, float yRot) {
+        frozenHeadXRot = xRot;
+        frozenHeadYRot = yRot;
+    }
+
+    public void setFrozenFlyingRot(float pitch, float roll) {
+        frozenFlyingPitch = pitch;
+        frozenFlyingRoll = roll;
+    }
+
+    public void setFrozenBodyXRot(float xRot) {
+        if (frozen) {
+            bodyXRot = xRot;
+            bodyXRotO = xRot;
+        }
+    }
+
+    public void setFrozenTailYRot(float tipRot) {
+        if (frozen) {
+            tailYRot.bend(tipRot);
+        }
+    }
+
+    public void setFrozenTailXRot(float tipRot) {
+        if (frozen) {
+            tailXRot.bend(tipRot);
+        }
+    }
+
+    public float getMaxTailYRot() {
+        return tailYRot.maxAngle();
+    }
+
+    public float getMaxTailXRot() {
+        return TAIL_SEGMENTS * pitchSettings.maxSegmentAngle();
     }
 
     /**
@@ -178,6 +277,27 @@ public class ProceduralTurnAnimation {
 
         private float lerpOffset(int index, float partialTick) {
             return Mth.lerp(partialTick, offsetPrev[index], offset[index]);
+        }
+
+        private float maxAngle() {
+            return segments * maxSegmentAngle;
+        }
+
+        private void freeze() {
+            System.arraycopy(offset, 0, offsetPrev, 0, segments);
+        }
+
+        private void unfreeze(float bodyRot) {
+            for (int i = 0; i < segments; i++) {
+                worldRot[i] = Mth.wrapDegrees(bodyRot + offset[i]);
+            }
+        }
+
+        private void bend(float tipRot) {
+            for (int i = 0; i < segments; i++) {
+                offset[i] = tipRot * (i + 1) / segments;
+                offsetPrev[i] = offset[i];
+            }
         }
     }
 }
