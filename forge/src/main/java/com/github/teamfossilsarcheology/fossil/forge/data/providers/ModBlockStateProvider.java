@@ -597,7 +597,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void vineBlock(VineBlock block) {
         ModelFile vine = existingModel(key(block).getPath());
-        itemModels().simpleItem(key(block), "block", "");
+        itemModels().simpleItem(key(block), "block", "wood");
         var builder = getMultipartBuilder(block);
         record Face(BooleanProperty property, int x, int y, boolean uvLock) {
 
