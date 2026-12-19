@@ -1,4 +1,4 @@
-// 1.19.2	2026-12-18T14:44:25.4475063	Block States: fossil
+// 1.19.2	2026-12-19T22:20:10.9285034	Block States: fossil
 805849328c7062a65316df201558ec51bbd277cf assets/fossil/blockstates/amber_block.json
 5bb9b693ef38846bf308579e3c5471073d027db2 assets/fossil/blockstates/amber_chunk.json
 f931772a26e9c2986cd61453d371e35924afbb90 assets/fossil/blockstates/amber_chunk_dominican.json
@@ -772,7 +772,7 @@ b7aca749586666e62cfdb6fc2c2c44f9ea2c65a2 assets/fossil/models/item/mutant_tree_s
 ddbc9cc5692467cd8356901e385907acde2e04fc assets/fossil/models/item/mutant_tree_slab.json
 8a97f53d30b9375eb2c22f7af6f7535ae1917524 assets/fossil/models/item/mutant_tree_stairs.json
 b6d09fd129b809d1f3aedca907129d7823f1e9a1 assets/fossil/models/item/mutant_tree_trapdoor.json
-91633ba554f98e465dd2efc4be2476351a7253a5 assets/fossil/models/item/mutant_tree_vine.json
+ca60062d3931930df1d5b98a2a44c22c3ffeff8c assets/fossil/models/item/mutant_tree_vine.json
 8a104a906ca7de8d8489a24c4be5575b3f72a7a9 assets/fossil/models/item/mutant_tree_wood.json
 0807af922429a47619f678246ff6caa787a19f14 assets/fossil/models/item/obsidian_spikes.json
 892e71ae776e0d9887b24aa814860e9ad45310d6 assets/fossil/models/item/osmunda.json

@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Triggers whenever a {@link com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric Prehistoric} is tamed with a {@link ModItems#SCARAB_GEM}
  */
-public class ScarabTameTrigger extends SimpleCriterionTrigger<OpenSarcophagusTrigger.TriggerInstance> {
+public class ScarabTameTrigger extends SimpleCriterionTrigger<ScarabTameTrigger.TriggerInstance> {
     private static final ResourceLocation ID = FossilMod.location("scarab_tame");
 
     public void trigger(ServerPlayer player) {
@@ -22,8 +22,8 @@ public class ScarabTameTrigger extends SimpleCriterionTrigger<OpenSarcophagusTri
     }
 
     @Override
-    protected @NotNull OpenSarcophagusTrigger.TriggerInstance createInstance(JsonObject json, EntityPredicate.Composite player, DeserializationContext context) {
-        return new OpenSarcophagusTrigger.TriggerInstance(ID, player);
+    protected @NotNull TriggerInstance createInstance(JsonObject json, EntityPredicate.Composite player, DeserializationContext context) {
+        return new TriggerInstance(ID, player);
     }
 
     @Override
@@ -37,8 +37,8 @@ public class ScarabTameTrigger extends SimpleCriterionTrigger<OpenSarcophagusTri
             super(resourceLocation, composite);
         }
 
-        public static OpenSarcophagusTrigger.TriggerInstance useScarab() {
-            return new OpenSarcophagusTrigger.TriggerInstance(ID, EntityPredicate.Composite.ANY);
+        public static TriggerInstance useScarab() {
+            return new TriggerInstance(ID, EntityPredicate.Composite.ANY);
         }
     }
 }

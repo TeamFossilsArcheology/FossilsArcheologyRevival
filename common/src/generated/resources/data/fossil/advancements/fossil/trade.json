@@ -3,7 +3,7 @@
   "criteria": {
     "archeologist": {
       "conditions": {
-        "player": [
+        "villager": [
           {
             "condition": "minecraft:entity_properties",
             "entity": "this",
@@ -17,7 +17,7 @@
     },
     "paleontologist": {
       "conditions": {
-        "player": [
+        "villager": [
           {
             "condition": "minecraft:entity_properties",
             "entity": "this",
