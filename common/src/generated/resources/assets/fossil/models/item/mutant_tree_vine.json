@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "fossil:block/mutant_tree_vine"
+    "layer0": "fossil:block/wood/mutant_tree_vine"
   }
 }

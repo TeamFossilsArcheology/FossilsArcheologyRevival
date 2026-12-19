@@ -19,6 +19,9 @@ public class SitSystem extends AISystem {
 
     @Override
     public void serverTick() {
+        if (mob.isNoAi()) {
+            return;
+        }
         if (sitCooldown > 0) {
             sitCooldown--;
         }

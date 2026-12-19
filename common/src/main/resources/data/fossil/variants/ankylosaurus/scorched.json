@@ -1,9 +1,9 @@
 {
-  "textureName": "scorpio",
+  "textureName": "scorched",
   "conditions": [
     {
       "type": "nametag",
-      "name": "Scorpio"
+      "name": "Scorched"
     }
   ]
 }
