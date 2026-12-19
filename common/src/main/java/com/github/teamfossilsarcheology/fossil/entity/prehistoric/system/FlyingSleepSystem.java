@@ -23,6 +23,9 @@ public class FlyingSleepSystem extends SleepSystem {
 
     @Override
     protected void trySleeping() {
+        if (mob.isNoAi()) {
+            return;
+        }
         if (nextTryTick == -1) {
             if (!mob.isFlying() && !mob.isTakingOff()) {
                 super.trySleeping();

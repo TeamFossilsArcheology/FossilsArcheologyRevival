@@ -137,7 +137,8 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     debugMode = true
     def mainFile = upload(223908, tasks.remapJar)
     mainFile.displayName = "$mod_version for Forge $minecraft_version"
-    mainFile.addEnvironment("Forge")
+    mainFile.addEnvironment("Client", "Server")
+    mainFile.addModLoader("Forge")
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
     mainFile.releaseType = rootProject.releaseType

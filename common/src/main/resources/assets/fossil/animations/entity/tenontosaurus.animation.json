@@ -4468,7 +4468,7 @@
 						"vector": [1, 0.6, 1]
 					}
 				},
-				"neck_hitbox": {
+				"head_hitbox": {
 					"position": {
 						"vector": [0, 0, 3]
 					}
@@ -4815,7 +4815,7 @@
 						"vector": [1, 0.6, 1]
 					}
 				},
-				"neck_hitbox": {
+				"head_hitbox": {
 					"position": {
 						"vector": [0.6, 2, -4]
 					}

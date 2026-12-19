@@ -144,7 +144,8 @@ tasks.register('publishCurseForge', TaskPublishCurseForge) {
     apiToken = project.findProperty("CURSEFORGE_TOKEN") ?: "no value"
     debugMode = true
     def mainFile = upload(223908, tasks.remapJar)
-    mainFile.addEnvironment("Fabric")
+    mainFile.addEnvironment("Client", "Server")
+    mainFile.addModLoader("Fabric")
     mainFile.displayName = "$mod_version for Fabric $minecraft_version"
     mainFile.changelog = rootProject.file("CHANGELOG.md").text
     mainFile.changelogType = "markdown"
