@@ -2,84 +2,93 @@ package com.github.teamfossilsarcheology.fossil.client.gui.debug;
 
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
+import com.github.teamfossilsarcheology.fossil.entity.animation.ProceduralTurnAnimation;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricAnimatable;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.network.debug.C2SForceAnimationMessage;
-import com.github.teamfossilsarcheology.fossil.network.debug.C2SRotationMessage;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.CycleOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.network.chat.TextComponent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib3.core.controller.AnimationController;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.DoubleConsumer;
 
-public class AnimationTab<T extends Mob & PrehistoricAnimatable<?>> extends DebugTab<T> {
-    private float rotYBase;
-    private float rotXBase;
+public class AnimationTab<T extends Mob & PrehistoricAnimatable<?>> extends TransformTab<T> {
 
     protected AnimationTab(DebugScreen debugScreen, @NotNull T mob) {
         super(debugScreen, mob);
-        this.rotYBase = mob.yBodyRot;
-        this.rotXBase = mob.getXRot();
     }
 
     @Override
     protected void init(int width, int height) {
         super.init(width, height);
-        int yLeft = 0;
-        DebugSlider sliderY = addWidget(
-                new DebugSlider(20, 30 + (yLeft++) * 30, width / 4, 20, new TextComponent("Rotation Y: "), new TextComponent(""), 0, 360, 0, 5, 3,
-                        true) {
-                    @Override
-                    protected void applyValue() {
-                        float rotY = (float) (stepSize * Math.round(Mth.lerp(value, minValue, maxValue) / stepSize));
-                        float newRot = (rotYBase + rotY) % 360;
-                        MessageHandler.DEBUG_CHANNEL.sendToServer(new C2SRotationMessage(entity.getId(), newRot, C2SRotationMessage.Y_ROT));
-                        entity.setYBodyRot(newRot);
-                        entity.setYRot(newRot);
-                        entity.setYHeadRot(newRot);
-                    }
-                });
-        DebugSlider sliderX = addWidget(
-                new DebugSlider(20, 30 + (yLeft++) * 30, width / 4, 20, new TextComponent("Rotation X: "), new TextComponent(""), 0, 360, 0, 5, 3,
-                        true) {
-                    @Override
-                    protected void applyValue() {
-                        float rotX = (float) (stepSize * Math.round(Mth.lerp(value, minValue, maxValue) / stepSize));
-                        float newRot = (rotXBase + rotX) % 360;
-                        MessageHandler.DEBUG_CHANNEL.sendToServer(new C2SRotationMessage(entity.getId(), newRot, C2SRotationMessage.X_ROT));
-                        entity.setXRot(newRot);
-                    }
-                });
-        addWidget(new Button(20, 30 + (yLeft++) * 30, width / 6, 20, new TextComponent("Reset Rotation"), button -> {
-            rotYBase = 0;
-            rotXBase = 0;
-            sliderY.setSliderValue(0, true);
-            sliderX.setSliderValue(0, true);
-        }, (button, poseStack, i, j) -> {
-            debugScreen.renderTooltip(poseStack, new TextComponent("client side only"), i, j);
-        }));
+        addProceduralWidgets(30 + width / 4, width / 4 - 40);
         Map<String, AnimationController> controllers = entity.getFactory().getOrCreateAnimationData(entity.getId()).getAnimationControllers();
         addWidget(new AnimationList(width - width / 4 + 20, entity.getAllAnimations(), controllers, minecraft, animationObject -> {
             MessageHandler.DEBUG_CHANNEL.sendToServer(new C2SForceAnimationMessage(animationObject.controller(), entity.getId(), animationObject.name(), animationObject.speed(), animationObject.transitionLength(), animationObject.loop()));
         }));
     }
 
-    @Override
-    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
-        super.render(poseStack, mouseX, mouseY, partialTick);
-        drawString(poseStack, minecraft.font, new TextComponent("Rotation: " + entity.getYRot()), 20, 160, 16777215);
-        drawString(poseStack, minecraft.font, new TextComponent("Rotation Body: " + entity.yBodyRot), 20, 180, 16777215);
-        drawString(poseStack, minecraft.font, new TextComponent("Rotation Head: " + entity.getYHeadRot()), 20, 200, 16777215);
+    private void addProceduralWidgets(int x, int widgetWidth) {
+        ProceduralTurnAnimation turnAnimation = entity.getProceduralTurnAnimation();
+        int y = 30;
+        int rowHeight = 22;
+        DebugSlider headYaw = createPoseSlider(x, y + rowHeight, widgetWidth, "Head Yaw: ", 60, value -> turnAnimation.setFrozenHeadRot(turnAnimation.getHeadXRot(1), (float) value));
+        DebugSlider headPitch = createPoseSlider(x, y + rowHeight * 2, widgetWidth, "Head Pitch: ", 45, value -> turnAnimation.setFrozenHeadRot((float) value, turnAnimation.getHeadYRot(1)));
+        DebugSlider tailYaw = createPoseSlider(x, y + rowHeight * 3, widgetWidth, "Tail Yaw: ", turnAnimation.getMaxTailYRot(), value -> turnAnimation.setFrozenTailYRot((float) value));
+        DebugSlider tailPitch = createPoseSlider(x, y + rowHeight * 4, widgetWidth, "Tail Pitch: ", turnAnimation.getMaxTailXRot(), value -> turnAnimation.setFrozenTailXRot((float) value));
+        DebugSlider bodyPitch = createPoseSlider(x, y + rowHeight * 5, widgetWidth, "Body Pitch: ", 90, value -> turnAnimation.setFrozenBodyXRot((float) value));
+        DebugSlider flyingRoll = createPoseSlider(x, y + rowHeight * 6, widgetWidth, "Fly Roll: ", 60, value -> turnAnimation.setFrozenFlyingRot(turnAnimation.getFlyingPitch(1), (float) value));
+        DebugSlider flyingPitch = createPoseSlider(x, y + rowHeight * 7, widgetWidth, "Fly Pitch: ", 90, value -> turnAnimation.setFrozenFlyingRot((float) value, turnAnimation.getFlyingRoll(1)));
+        List<DebugSlider> sliders = new ArrayList<>(List.of(headYaw, headPitch, tailYaw, tailPitch, bodyPitch));
+        if (entity instanceof PrehistoricFlying) {
+            sliders.add(flyingRoll);
+            sliders.add(flyingPitch);
+        }
+        Button reset = addWidget(new Button(x, y + rowHeight * (sliders.size() + 1), widgetWidth, 20, new TextComponent("Reset Pose"), button -> {
+            sliders.forEach(slider -> slider.setSliderValue(0.5, true));
+        }));
+        Runnable refresh = () -> {
+            boolean frozen = turnAnimation.isFrozen();
+            sliders.forEach(slider -> slider.visible = frozen);
+            reset.visible = frozen;
+            headYaw.setValue(turnAnimation.getHeadYRot(1));
+            headPitch.setValue(turnAnimation.getHeadXRot(1));
+            tailYaw.setValue(turnAnimation.getTailYRot(1, 1));
+            tailPitch.setValue(turnAnimation.getTailXRot(1, 1));
+            bodyPitch.setValue(turnAnimation.getBodyXRot(1));
+            flyingRoll.setValue(turnAnimation.getFlyingRoll(1));
+            flyingPitch.setValue(turnAnimation.getFlyingPitch(1));
+        };
+        CycleButton<Boolean> freeze = addWidget(CycleButton.onOffBuilder(turnAnimation.isFrozen())
+                .create(x, y, widgetWidth, 20, new TextComponent("Freeze Pose"), (cycleButton, frozen) -> {
+                    turnAnimation.setFrozen(frozen);
+                    refresh.run();
+                }));
+        sliders.forEach(this::addWidget);
+        addWidget(reset);
+        refresh.run();
+    }
+
+    private static DebugSlider createPoseSlider(int x, int y, int width, String name, double maxAngle, DoubleConsumer setter) {
+        return new DebugSlider(x, y, width, 20, new TextComponent(name), new TextComponent(""), -maxAngle, maxAngle, 0, 1, 3, true) {
+            @Override
+            protected void applyValue() {
+                setter.accept(getValue());
+            }
+        };
     }
 
     private static class AnimationList extends AbstractAnimationList {

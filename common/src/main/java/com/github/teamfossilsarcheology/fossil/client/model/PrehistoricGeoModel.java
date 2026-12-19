@@ -6,7 +6,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.molang.MolangParser;
@@ -30,22 +29,20 @@ public class PrehistoricGeoModel<T extends Prehistoric> extends PrehistoricAnima
     public void setCustomAnimations(T animatable, int instanceId, AnimationEvent animationEvent) {
         final float partial = animationEvent.getPartialTick();
         MolangParser molangParser = GeckoLibCache.getInstance().parser;
-        molangParser.setValue("rider_rot_x", () -> 0);
-        molangParser.setValue("rider_rot_z", () -> 0);
         molangParser.setValue("head_delta_y", () -> 0);
         molangParser.setValue("tail_delta_y", () -> 0);
         molangParser.setValue("rotation_slowdown", () -> 1);
+        ProceduralTurnAnimation turnAnimation = animatable.proceduralTurnAnimation;
         if (animatable instanceof PrehistoricFlying flying && flying.getControllingPassenger() instanceof Player) {
             IBone root = getAnimationProcessor().getBone("pitch_root");
             if (root != null) {
                 //TODO: In 1.21.1 https://github.com/bernie-g/geckolib/blob/1.21.1/common/src/main/java/software/bernie/geckolib/loading/math/MolangQueries.java
-                molangParser.setValue("rider_rot_x", () -> Mth.lerp(partial, flying.prevPitch, flying.currentPitch));
-                molangParser.setValue("rider_rot_z", () -> Mth.lerp(partial, flying.prevYaw, flying.currentYaw));
+                molangParser.setValue("rider_rot_x", () -> turnAnimation.getFlyingPitch(partial));
+                molangParser.setValue("rider_rot_z", () -> turnAnimation.getFlyingRoll(partial));
             }
         }
 
         //ProceduralTurnAnimation handles y rotation of head, neck, tail and body bones. These are for the remaining bones and z/x axes in the rotation animation
-        ProceduralTurnAnimation turnAnimation = animatable.proceduralTurnAnimation;
         float maxRotation = 45;
         float delta = -Util.clampedMap(turnAnimation.getHeadYRot(partial), maxRotation, 1);
         molangParser.setValue("head_delta_y", () -> delta);

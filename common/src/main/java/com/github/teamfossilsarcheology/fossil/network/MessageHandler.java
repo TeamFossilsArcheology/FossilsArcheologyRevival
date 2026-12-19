@@ -27,6 +27,7 @@ public class MessageHandler {
             C2SDiscardMessage.register(DEBUG_CHANNEL);
             C2SForceAnimationMessage.register(DEBUG_CHANNEL);
             C2SRotationMessage.register(DEBUG_CHANNEL);
+            C2SPositionMessage.register(DEBUG_CHANNEL);
             C2SSlowMessage.register(DEBUG_CHANNEL);
             C2SStructureMessage.register(DEBUG_CHANNEL);
             C2STameMessage.register(DEBUG_CHANNEL);

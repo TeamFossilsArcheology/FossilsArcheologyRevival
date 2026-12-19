@@ -6,6 +6,7 @@ import com.github.teamfossilsarcheology.fossil.entity.PrehistoricSkeleton;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.DinosaurEgg;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import dev.architectury.networking.NetworkChannel;
@@ -90,6 +91,9 @@ public class SyncDebugInfoMessage {
                 } else if (player.level.getEntity(entityId) instanceof Animal animal && ModCapabilities.hasEmbryo(animal)) {
                     ModCapabilities.setEmbryoProgress(animal, age);
                     ModCapabilities.syncMammalWithClient(animal, age, ModCapabilities.getEmbryo(animal));
+                } else if (player.level.getEntity(entityId) instanceof PrehistoricFish fisj) {
+                    fisj.setAge(age);
+                    fisj.setScale(((float) matingCooldown) / 1000);
                 }
             }
         });
