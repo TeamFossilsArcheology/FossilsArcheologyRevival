@@ -8,8 +8,8 @@ import net.minecraft.util.RandomSource;
 public class RandomScale {
     public static final RandomScale WHITE_STURGEON = new RandomScale(0.5, 2, 0.1);
     public static final RandomScale BELUGA_STURGEON = new RandomScale(0.5, 2.4, 0.1);
-    private static final double LEFT_PROB = 0.3;
-    private static final double MID_PROB = 0.4;
+    private static final double LEFT_PROB = 0.35;
+    private static final double MID_PROB = 0.45;
     private static final double RIGHT_PROB = 1 - (LEFT_PROB + MID_PROB);
     /** chance that the end of the tail is picked */
     private static final double END_CHANCE = 0.001f;

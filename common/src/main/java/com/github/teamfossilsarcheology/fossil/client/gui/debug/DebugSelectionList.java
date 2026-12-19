@@ -59,8 +59,8 @@ public class DebugSelectionList<E extends ContainerObjectSelectionList.Entry<E>>
     }
 
     @Override
-    protected void renderList(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.renderList(guiGraphics, mouseX, mouseY, partialTick);
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderables.forEach(renderable -> renderable.render(guiGraphics, mouseX, mouseY, partialTick));
     }
 

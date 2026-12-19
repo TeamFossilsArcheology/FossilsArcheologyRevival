@@ -86,8 +86,9 @@ public class DebugSlider extends AbstractSliderButton {
             if (stepSize <= 0D) {
                 this.setSliderValue(this.value + (f / (this.width - 8)), false);
             } else {
-                this.setValue(this.getValue() + f * this.stepSize);
+                this.setSliderValue((this.getValue() + f * this.stepSize - this.minValue) / (this.maxValue - this.minValue), false);
             }
+            return true;
         }
 
         return false;

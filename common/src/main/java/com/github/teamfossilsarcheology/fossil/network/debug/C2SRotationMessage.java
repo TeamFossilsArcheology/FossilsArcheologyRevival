@@ -43,13 +43,16 @@ public class C2SRotationMessage {
                     if (entity instanceof LivingEntity) {
                         entity.setYBodyRot((float) rotation);
                         entity.setYHeadRot((float) rotation);
-                    } else {
+                    }
+                    if (entity != null) {
                         entity.setYRot((float) rotation);
+                        entity.hasImpulse = true;
                     }
                 }
                 case 1 -> {
                     if (entity != null) {
                         entity.setXRot((float) rotation);
+                        entity.hasImpulse = true;
                     }
                 }
             }

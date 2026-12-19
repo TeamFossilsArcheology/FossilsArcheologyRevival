@@ -7,12 +7,12 @@
 
 ## Added
 ### Mobs
-- Added 7 new mesozoic creatures
+- Added 8 new mesozoic creatures
   - Acrocanthosaurus
   - Desmatosuchus
   - Falcarius
   - Gastonia
-  - Hybodus (Aquatic ...)
+  - Hybodus
   - Sauropelta
   - Tenontosaurus
   - Utahraptor
@@ -236,6 +236,7 @@
 - Fixed outdated player configs not updating their outdated values
 - Fixed configs not resetting to the player's values when leaving a server
 - Fixed a memory leak in creative tab filters that kept the world loaded
+- Fixed time in Anu Lair and Treasure Room dimension
 - Fixed tiny aquatic mobs suffocating on mud (1.19.2+)
 
 ## Internal/API
@@ -287,3 +288,4 @@
   - Untamed Wilds
 - Fixed other mods not being able to set dinos as babys using vanilla methods (For example Mob Control)
 - JEI/REI/EMI now show fuel and recipe duration for our recipes
+- The minimum version for geckolib has been increased to 3.0.73 (Fabric) and 3.0.55 (Forge)

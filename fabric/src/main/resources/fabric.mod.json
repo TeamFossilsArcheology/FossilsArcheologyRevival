@@ -48,7 +48,7 @@
   "depends": {
     "fabricloader": ">=${fabric_loader_min}",
     "fabric": "*",
-    "minecraft": "~${minecraft_version_range_lower}",
+    "minecraft": ">=${minecraft_version_range_lower} <${minecraft_version_range_upper}",
     "java": ">=${java_version}",
     "architectury": ">=${architectury_min}",
     "geckolib": ">=${geckolib_min}",
