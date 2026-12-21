@@ -10,9 +10,9 @@
   ],
   "mixins": [
     "AbstractArrowMixin", "AbstractFishMixin", "AnimatableManagerAccessor", "AnimationControllerAccessor", "AnimationControllerMixin", "AnimationProcessorMixin", "AnvilMenuMixin",
-    "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "CreativeModeTabMixin", "DataFixTypesMixin", "EnchantmentHelperMixin", "ExplosionMixin", "JigsawPlacementMixin",
-    "JigsawStructureMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "RecipeManagerMixin", "ServerEntityMixin",
-    "SyncedEntityDataMixin"
+    "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "CreativeModeTabMixin", "DataFixTypesMixin", "EnchantCommandMixin", "EnchantmentHelperMixin", "ExplosionMixin",
+    "JigsawPlacementMixin", "JigsawStructureMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "RecipeManagerMixin",
+    "ServerEntityMixin", "SyncedEntityDataMixin"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.FossilMixinPlugin",
   "injectors": {

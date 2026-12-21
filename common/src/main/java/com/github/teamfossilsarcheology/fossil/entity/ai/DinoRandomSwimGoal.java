@@ -8,6 +8,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -16,6 +17,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public class DinoRandomSwimGoal<T extends Prehistoric & SwimmingAnimal> extends RandomSwimmingGoal {
     private final T dino;
+    @Nullable
+    private Path path;
 
     public DinoRandomSwimGoal(T dino, double speedModifier) {
         super(dino, speedModifier, 10);
@@ -27,7 +30,20 @@ public class DinoRandomSwimGoal<T extends Prehistoric & SwimmingAnimal> extends 
         if (!dino.isInWater() || !dino.canSwim() || dino.getTarget() != null || dino.getCurrentOrder() != OrderType.WANDER) {
             return false;
         }
-        return super.canUse();
+        if (!super.canUse()) {
+            return false;
+        }
+        path = dino.getNavigation().createPath(wantedX, wantedY, wantedZ, 1);
+        return path != null && endsInWater(path);
+    }
+
+    @Override
+    public void start() {
+        dino.getNavigation().moveTo(path, speedModifier);
+    }
+
+    private boolean endsInWater(Path path) {
+        return path.getEndNode() != null && dino.level().getFluidState(path.getEndNode().asBlockPos()).is(FluidTags.WATER);
     }
 
     @Nullable
