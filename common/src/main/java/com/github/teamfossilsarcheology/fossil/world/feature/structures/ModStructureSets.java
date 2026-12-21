@@ -39,7 +39,7 @@ public class ModStructureSets {
                 new ConcentricRingsStructurePlacement(1, 1, 1, HolderSet.direct(biomes.getOrThrow(ModBiomes.TREASURE_ROOM_KEY)))));
 
         context.register(AZTEC_TEMPLE_KEY, new StructureSet(structures.getOrThrow(ModStructures.AZTEC_TEMPLE_KEY),
-                new RandomSpreadStructurePlacement(16, 8, RandomSpreadType.LINEAR, 1770839626)));
+                new RandomSpreadStructurePlacement(40, 20, RandomSpreadType.LINEAR, 1770839626)));
 
         context.register(AZTEC_WEAPON_SHOP_KEY, new StructureSet(structures.getOrThrow(ModStructures.AZTEC_WEAPON_SHOP_KEY),
                 new RandomSpreadStructurePlacement(32, 12, RandomSpreadType.LINEAR, 2011799054)));

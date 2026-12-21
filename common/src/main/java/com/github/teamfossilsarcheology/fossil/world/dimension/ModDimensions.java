@@ -27,7 +27,7 @@ public class ModDimensions {
     public static final ResourceKey<DimensionType> TREASURE_ROOM_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, TREASURE_ROOM.location());
     public static final ResourceKey<DimensionType> ANU_LAIR_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, ANU_LAIR.location());
     public static final DimensionType CUSTOM = new DimensionType(
-            OptionalLong.of(6000), // fixed_time
+            OptionalLong.of(18000), // fixed_time
             false, // has_skylight
             false, // has_ceiling
             true, // ultrawarm
