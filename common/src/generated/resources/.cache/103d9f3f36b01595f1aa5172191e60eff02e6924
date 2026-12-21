@@ -1,7 +1,7 @@
-// 1.19.4	2026-12-11T14:31:07.4386215	Registries
+// 1.19.4	2026-12-21T15:19:31.6412052	Registries
 1a7a829524ea52685fb92fe64ce72b0ab8bf2f9d data/fossil/damage_type/aquatic_suffocate.json
-0a18cb6c39dcc0e3f588b34606cabd656e0c267f data/fossil/dimension_type/anu_lair.json
-0a18cb6c39dcc0e3f588b34606cabd656e0c267f data/fossil/dimension_type/treasure_room.json
+aadd88ea48fd90321810f28d282616cd9ae6b556 data/fossil/dimension_type/anu_lair.json
+aadd88ea48fd90321810f28d282616cd9ae6b556 data/fossil/dimension_type/treasure_room.json
 eefddb2d735ff27de5b9245ab31bce2543e1bb6c data/fossil/forge/biome_modifier/add_moai_statue.json
 d972bb53849047a56912d9ff1a86f6d78dcbc97b data/fossil/worldgen/biome/anu_lair.json
 559f35e3870df00c56c2590dc3633cd1414faa61 data/fossil/worldgen/biome/treasure_room.json
@@ -54,7 +54,7 @@ a07a8852a04d665fcf6e45f286ab1615ef6a0892 data/fossil/worldgen/structure/tar_site
 a49f6c55edc3a5b1720f370c366d758fa3071231 data/fossil/worldgen/structure/tar_site_tent_snowy.json
 5c4d27510e2fc0c95444b1bc11fa41db1ee1e4fb data/fossil/worldgen/structure/treasure_room.json
 b58f10c2b8244622578b1ad562bd64b155f110cd data/fossil/worldgen/structure_set/anu_castle.json
-4e9108b1635440b65961dc49cac56222a1d22557 data/fossil/worldgen/structure_set/aztec_temple.json
+a0ffa7bc6dc498b8ac33cfb824c40865237ec213 data/fossil/worldgen/structure_set/aztec_temple.json
 8c5f8176c8fe01294bded6aadabeb0e7461895ee data/fossil/worldgen/structure_set/aztec_weapon_shop.json
 e0fa0904643a54efb463088bb8922490cb602ff7 data/fossil/worldgen/structure_set/egyptian_academy.json
 dc7aab603c68dc3d5451e674bf4e6f275cc62826 data/fossil/worldgen/structure_set/fossil_site.json

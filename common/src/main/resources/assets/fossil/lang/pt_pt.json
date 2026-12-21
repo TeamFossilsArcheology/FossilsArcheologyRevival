@@ -395,9 +395,9 @@
   "fossil.midnightconfig.anuBlockPlacing.tooltip": "\"True\" para que Anu consiga colocar blocos",
   "fossil.midnightconfig.anubiteHasCooldown.tooltip": "\"True\" para que as Estátuas de Anúbis não desapareçam após a ativação; em vez disso, começam a recarregar",
   "advancements.fossil.root.description": "Dinossauros, artefatos, e restos do passado",
-  "advancements.fossil.ancient_clock.title": "Máquina do Tempo",
   "advancements.fossil.break_fossil.description": "Obtenha um Fóssil ou um Fragmento de Relíquia de Blocos com Fósseis",
+  "advancements.fossil.restored_seeds.description": "Reviva sementes fossilizadas usando o Cultivador",
   "advancements.fossil.dna.title": "Bingo! DNA De Dinossauro!",
   "advancements.fossil.dna.description": "Obtenha ADN, geralmente a partir da análise de Fósseis",
-  "advancements.fossil.restored_seeds.description": "Reviva sementes fossilizadas usando o Cultivador"
+  "advancements.fossil.ancient_clock.title": "Máquina do Tempo"
 }

@@ -1,4 +1,4 @@
-// 1.19.4	2026-12-19T22:29:22.1871377	Tags for minecraft:item mod id fossil
+// 1.19.4	2026-12-21T15:19:31.6386805	Tags for minecraft:item mod id fossil
 7a8c6e94e8ad2b59ed83171a301ca362b3acc662 data/c/tags/items/axes.json
 c90408643deccb869b791b697c698036c376f3f1 data/c/tags/items/foods.json
 5577d5d63db3b6e3f2dcc9cb41e56407369c7fb2 data/c/tags/items/glass_blocks.json
@@ -25,7 +25,7 @@ d1f17a11c999bb99266d914b55378c38715eb457 data/fossil/tags/items/dna.json
 bfc1f335618389891fe704b3a7b329e2ee36c0b4 data/fossil/tags/items/dna_plants.json
 f738af123c7f13a297505eb5c318ccff147cec96 data/fossil/tags/items/embryos.json
 c7c31a896bef6a005441aecbaf6224ddc4a76eaf data/fossil/tags/items/embryo_dna.json
-e4fcbd145a2e140bdeac98f72abb8862ebcd3706 data/fossil/tags/items/extra_enchant_levels.json
+dbfd2a5d70b4240a27077cf2482a24c5107de5c7 data/fossil/tags/items/extra_enchant_levels.json
 e4f4846950134ffcd284e36db4e7edec9be41895 data/fossil/tags/items/failuresaurus_variants/dodo.json
 720b765075001e5e930bcb895672eebdb670d17e data/fossil/tags/items/failuresaurus_variants/fish.json
 38c2b2beeeffabff8ad2443def7befd0cf8aed39 data/fossil/tags/items/failuresaurus_variants/flying.json

@@ -11,8 +11,9 @@
   ],
   "mixins": [
     "AbstractArrowMixin", "AbstractFishMixin", "AnimatableManagerAccessor", "AnimationControllerAccessor", "AnimationControllerMixin", "AnimationProcessorMixin", "AnvilMenuMixin",
-    "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "CreativeModeTabMixin", "DataFixTypesMixin", "EnchantmentHelperMixin", "ExplosionMixin", "JigsawPlacementMixin",
-    "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "RecipeManagerMixin", "ServerEntityMixin", "SyncedEntityDataMixin"
+    "CatMixin", "ChunkSerializerMixin", "ChunkStatusMixin", "CreativeModeTabMixin", "DataFixTypesMixin", "EnchantCommandMixin", "EnchantmentHelperMixin", "ExplosionMixin",
+    "JigsawPlacementMixin", "MobMixin", "NaturalSpawnerMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin", "RecipeManagerMixin", "ServerEntityMixin",
+    "SyncedEntityDataMixin"
   ],
   "injectors": {
     "defaultRequire": 1
