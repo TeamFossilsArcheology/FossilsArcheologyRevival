@@ -87,6 +87,10 @@
   - This can be achieved naturally through the enchanting table (but only if the math works out. Enchantment math is weird so no guarantees) 
   - or by combining 2 items in the anvil.
   - To offset that existing Scarab Tools have had their speed and damage nerved and their enchantability raised
+- Scarab gear now uses the Scarab Upgrade Smithing Template which can be found: (1.20.1+)
+  - in Egyptian Academies
+  - in Archeologist Houses
+  - as a reward for defeating Anu
 #### Peaceful mode
 - The Culture Vat recipe now also accepts tar instead of slime balls
 - The Bio Goo recipe now also accepts brown and red mushrooms instead of meat
