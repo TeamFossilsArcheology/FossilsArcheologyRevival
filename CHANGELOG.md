@@ -2,8 +2,10 @@
 ### Breaking changes
 - All bone items except for skull and unique bones will turn into regular Minecraft bones
 - All Sturgeon will transform into the White Sturgeon
+- All Failuresaurus will change how their variants are stored
+- All Prehistoric Trees will change how their leaves are despawned
 
-**Both of these changes will not be reversible when downgrading**
+**All four of these changes will not be reversed when downgrading**
 
 ## Added
 ### Mobs
