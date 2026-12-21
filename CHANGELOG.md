@@ -31,6 +31,7 @@
   - Allosaurus
   - Parasaurolophus
   - Plesiosaurus
+  - Quetzalcoatlus
   - Sarcosuchus
   - Smilodon
   - Spinosaurus
@@ -49,13 +50,13 @@
   - Aquatic mobs will additionally be able to change their pitch when swimming up and down
 
 ### Items
-- Added new prehistoric posters for 33 mobs
+- Added new prehistoric posters for 33 mobs. To get them craft a blank poster and right click it with dna or craft it directly (in that case you will lose the dna)
 - Added Scarab Armor
   - Stats: Durability between diamond and netherite. Otherwise, slightly weaker than diamond 
   - Increased enchantability and +1 max level on enchantments (i.e. Protection V instead of IV)
   - Full armor set buffs nearby Friendly Piglins
 - Added the Scarab Bow
-  - Increased enchantability and +1 max level on enchantments (i.e. Protection V instead of IV)
+  - Increased enchantability and +1 max level on enchantments (i.e. Power VI instead of V)
   - Capable of piercing the hide of an apex creature (see Mechanics)
 
 ### Mechanics
@@ -85,6 +86,7 @@
 - The max level of enchantments on Scarab Gear has been increased by 1
   - This can be achieved naturally through the enchanting table (but only if the math works out. Enchantment math is weird so no guarantees) 
   - or by combining 2 items in the anvil.
+  - To offset that existing Scarab Tools have had their speed and damage nerved and their enchantability raised
 #### Peaceful mode
 - The Culture Vat recipe now also accepts tar instead of slime balls
 - The Bio Goo recipe now also accepts brown and red mushrooms instead of meat
@@ -94,7 +96,7 @@
 ### Textures
 - All mobs with sleeping textures will now periodically blink
 - Added new texture for feathered Ceratosaurus
-- Added 6 new mystery variants
+- Added 7 new mystery variants
 
 ### Misc
 - Added new advancements that should help introduce some of the new features
@@ -112,12 +114,16 @@
 - Machine recipes are now cached, improving performance
 - Using Bonemeal on Ferns is more reliable
 - Our custom tree leaves now count their neigbours diagonally which will prevent despawning if only connected on the corners. The previous method of spawning invisible leaves has been removed
+- The maximum value for the config option `machineMaxEnergy` has been lowered to 32767
 
 ### Items
 - All bones except for the skull and unique bone have been removed. **All removed bone items will be turned into regular bones**
 - The unique bone can now be used to change the skeleton displayed by a fossil entity
 - Most spawn eggs have new colors matching the colors of the F&A dino eggs
 - Lowered the piercing level of javelins. From 16 across all tiers to 1, 2, 4, 6, 8, 16
+- Updated the texture for Megaloceros and Quagga Embryo
+- The crafting recipe for Bone Armor has been changed to only use skull, unique and vanilla bones
+- Failuresaurus Flesh is now edible (if you consider Rotten Flesh to be edible...)
 
 ### Mobs
 - Aquilolamna is now a passive feeder
@@ -140,6 +146,13 @@
 - Improved hitboxes for many mobs
 - Mammals will now get tamed on birth if the parents owner was nearby
 - Elasmotherium now also gets the weakness debuff if it not sheared and in a warm biome
+- Added a few more new easter egg sounds and textures
+- Friendly Zombie Piglin Changes:
+  - They are now spawned when killing a pig or piglin and no longer just on any hit
+  - They will no longer be able to attack their owners other tames
+  - They will receive a regeneration buff if the owner is wearing full scarab gear
+- The amount of meat and bones dropped now depends on the size of the mob, not the age
+- Burning fish now drop cooked meat
 
 ### Animations
 - Added support for Catmull-Rom/Smooth easing in animations. GeckoLib only added this in version 4 so until now the 1.18.2 version only ran "limited" animations
@@ -168,6 +181,8 @@
   - 5 advancements have been changed to goals
   - 18 advancements have updated titles or descriptions
   - Some advancements have been moved around
+- The Creative Tabs have been resorted. The mob items are now sorted by mobs (use the filter to sort by category)
+- Some of the names of blocks, advancements and items have fixed
 
 ## Fixed
 - Fixed berry items not placing their bush block when used
@@ -197,6 +212,7 @@
 - Fixed Meganeura continuing to move when their navigation fails
 - Fixed dinosaur eggs not spawning particles when hatching
 - Fixed aquatic eggs not working in water
+- Fixed dinosaur eggs not saving their `golden egg` status
 - Fixed Apex mobs not adjusting their bounding box when knocked out
 - Fixed the loot tables for fish
 - Fixed mobs being able to sit at the bottom of the ocean
@@ -212,11 +228,14 @@
 - Fixed flying mobs getting stuck when trying to reach a Feeder
 - Fixed amphibian mobs getting stuck when trying to leave the water
 - Fixed amphibian mobs getting stuck in an upright rotation
+- Fixed amphibian mobs getting stuck when trying to reach disconnected water
+- Fixed amphibian mobs getting stuck on walls and in narrow passages
 - Fixed navigation issues with the LeaveWater and EnterWater goals
 - Fixed mobs moving into south-east corners over time (This will not fix the vanilla bug of mobs climbing to higher places. See https://www.curseforge.com/minecraft/mc-mods/stupid-cow-stop-climbing instead)
 - Fixed mobs getting stuck on fences
 - Fixed small mobs falling into holes
 - Fixed the swimming height of mobs not resetting
+- Fixed aquatic mobs teleporting onto land when following their owner
 - Fixed Deinonychus and Velociraptor being able to attach themselves to the laser point
 - Fixed baby Gallimimus and Megaloceros not being scared when attacked
 - Fixed flocking mobs not following the player if they had a nearby leader
@@ -237,10 +256,17 @@
 - Fixed configs not resetting to the player's values when leaving a server
 - Fixed a memory leak in creative tab filters that kept the world loaded
 - Fixed time in Anu Lair and Treasure Room dimension
+- Fixed some issues when teleporting out from the Anu Lair using the portal
+- Fixed mobs still being able to sit or sleep with their AI disabled
+- Fixed P**sit**tacosaurus playing a random animation while sitting
 - Fixed tiny aquatic mobs suffocating on mud (1.19.2+)
 
 ## Internal/API
-- Multiple custom DataFixers have been added. One maps the old bone items to minecraft:bone and another renames the sturgeon
+- Multiple custom DataFixers have been added:
+  - ItemBoneFix maps the old bone items to minecraft:bone
+  - SturgeonRenameFix renames the sturgeon to white_sturgeon
+  - InvisibleLeavesFix removes the old invisible leaves
+  - FailuresaurusVariantFix maps the failuresaurus variants to the new data driven schema
 - Improved some of the debug screens
 - Fixed debug renderers not working
 - Debug actions on a server now require the user to be an operator even if the server allows them
@@ -256,17 +282,21 @@
 - Variants can now set a different render type via the `renderType` field. Most entity render types are supported (See `VariantRenderTypes#TYPES`)
 - Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
 - Variants now also work for Fish, Quagga and Trilobite
+- Broken Variant will now be logged instead of breaking loading
 - Any gear with the `#fossil:extra_enchant_levels` tag will now have its maximum enchantment level increase by one
 - Most item and block textures have been moved into new folders
 - Most machine textures have been renamed and Sifter is now a `HorizontalDirectionalBlock`
-- Inside the entity_info file of a mob the `canBeRidden` field has been moved to a `riding` block. 
+- The `entity_info` file has new entries:
+  - The `canBeRidden` field has been moved to a `riding` block
+  - The order item of a mob can now be set with `orderItem`
+  - The turn speed of a mob can be set with `turnSpeedBase` and `turnSpeedMax`. If the value is 0 or not set it will be calculated based on size
 - Additionally, a `moveCamera` field has been added to the `riding` block. If set to true the game while move the camera outwards depending on the size of the mob
 - Added a Blockbench plugin for exporting the `assets/animation_data` files responsible for the walk animation speed
 - Culture Vat and Worktable fuels are now data driven with the new `fossil:culture_vat_fuel` and `fossil:worktable_fuel` recipe types (`fuel` ingredient and `duration` in ticks)
 - The remaining analyzer recipes are now data driven (bones, eggs, meat)
-- The tags `#fossil:meat_uncooked` and `#fossil:meat_cooked` no longer hold the fish meat
-  - Instead, these are in `#fossil:fish_uncooked` and `#fossil:fish_cooked`
+- The tags `#fossil:meat_uncooked` and `#fossil:meat_cooked` no longer hold the fish meat which have been moved into `#fossil:fish_uncooked` and `#fossil:fish_cooked`
 - The tags `#fossil:bio_goo_organics` and `#fossil:sticky_binders` have been added which are the flesh and slime ball replacements for our recipes
+- The tags `#fossil:bones_all`, `#fossil:bones_arm`, `#fossil:bones_foot`, `#fossil:bones_leg`, `#fossil:bones_ribcage`, `#fossil:bones_tail` and `#fossil:bones_vertebrae` have been removed
 - Failuresaurus variants are now data driven with item tags. Each dna item tag in the `failuresaurus_variants/` folder will have a matching failuresaurus variant
   - The model, texture and animation files will be based on the name of the tag so `#namespace:name.json` in `data/namespace/tags/items/failuresaurus_variants/name.json` will be
     - `assets/namespace/geo/entity/failuresaurus_name.geo.json`
