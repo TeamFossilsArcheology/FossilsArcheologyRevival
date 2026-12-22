@@ -16,14 +16,14 @@
 		},
 		{
 			"name": "tail",
-			"pos": [0, 17.4, -14.6],
+			"pos": [0, 18.4, -15.6],
 			"width": 11.2,
 			"height": 8,
 			"ref": "tail_hitbox"
 		},
 		{
 			"name": "rider_pos",
-			"pos": [0, 30, 4],
+			"pos": [0, 31.06245, 3.98553],
 			"ref": "rider_pos",
 			"is_anchor": true
 		}
