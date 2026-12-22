@@ -118,6 +118,11 @@
 					]
 				},
 				{
+					"name": "rider_pos",
+					"parent": "lowerBody_cube",
+					"pivot": [0, 19.87358, -1.69828]
+				},
+				{
 					"name": "upperBody",
 					"parent": "lowerBody",
 					"pivot": [0, 15.48221, 0.00088],
@@ -160,6 +165,11 @@
 					"cubes": [
 						{"origin": [-1.5, 13.28221, -26.59912], "size": [3, 2, 6], "inflate": -0.02, "uv": [84, 14]}
 					]
+				},
+				{
+					"name": "eat_pos",
+					"parent": "lowerJaw",
+					"pivot": [0, 15.03221, -24.09912]
 				},
 				{
 					"name": "head_hitbox",
