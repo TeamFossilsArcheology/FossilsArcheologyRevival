@@ -139,7 +139,7 @@
 				{
 					"name": "rider_pos",
 					"parent": "UpperBody",
-					"pivot": [0, 13.92192, -2.41784]
+					"pivot": [0, 14.92192, -2.41784]
 				},
 				{
 					"name": "body1_hitbox",
