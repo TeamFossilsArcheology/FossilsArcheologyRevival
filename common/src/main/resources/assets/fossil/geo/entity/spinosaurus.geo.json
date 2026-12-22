@@ -89,6 +89,11 @@
 					]
 				},
 				{
+					"name": "eat_pos",
+					"parent": "lowerJaw",
+					"pivot": [0, 19.39529, -47.36014]
+				},
+				{
 					"name": "grab_pos",
 					"parent": "lowerJaw",
 					"pivot": [0, 19.39529, -47.36014]
@@ -188,6 +193,11 @@
 					"parent": "upperBody",
 					"pivot": [0, 9.04111, -16.30659],
 					"cubes": []
+				},
+				{
+					"name": "rider_pos",
+					"parent": "upperBody",
+					"pivot": [0, 22.78147, -23.14906]
 				},
 				{
 					"name": "tail1",
