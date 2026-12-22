@@ -30,7 +30,7 @@
 		},
 		{
 			"name": "rider_pos",
-			"pos": [0, 17.5, 0],
+			"pos": [0, 16.01776, 0.71817],
 			"ref": "rider_pos",
 			"is_anchor": true
 		}
