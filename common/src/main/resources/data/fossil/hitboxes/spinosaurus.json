@@ -36,6 +36,12 @@
 			"ref": "neck_hitbox"
 		},
 		{
+			"name": "rider_pos",
+			"pos": [0, 22.78147, 23.14906],
+			"ref": "rider_pos",
+			"is_anchor": true
+		},
+		{
 			"name": "grab_pos",
 			"pos": [0, 19.39529, 47.36014],
 			"ref": "grab_pos",
