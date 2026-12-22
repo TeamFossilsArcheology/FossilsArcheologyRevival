@@ -839,7 +839,7 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         updatePose();
 
         if (!level.isClientSide) {
-            if (synTime > 0 && synTime >= level.getGameTime()) {
+            if (synTime > 0 && level.getGameTime() >= synTime) {
                 synTime = -1;
                 //TLDR: Idk why but on fabric if the entity gets loaded in, the ClientboundSetEntityDataPacket gets handled faster than the Architectury SpawnEntityPacket. To me: see trello for detailed reason
                 ((SyncedEntityDataHelper) getEntityData()).fossilsArcheologyRevival$markNonDefaultAsDirty();
