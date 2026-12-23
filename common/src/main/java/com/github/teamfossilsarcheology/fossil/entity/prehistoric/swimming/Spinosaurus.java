@@ -63,6 +63,9 @@ public class Spinosaurus extends PrehistoricSwimming {
         if (random.nextInt(10000) == 0) {
             return ModSounds.SPINOSAURUS_EASTER_EGG.get();
         }
+        if (isAdult()) {
+            return random.nextFloat() < 0.05f ? ModSounds.SPINOSAURUS_AMBIENT_RARE.get() : ModSounds.SPINOSAURUS_AMBIENT.get();
+        }
         return ModSounds.SPINOSAURUS_AMBIENT.get();
     }
 

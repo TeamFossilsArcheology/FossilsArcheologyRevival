@@ -148,6 +148,7 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> PLATYBELODON_AMBIENT = registerSound("platybelodon_ambient");
     public static final RegistrySupplier<SoundEvent> PLATYBELODON_HURT = registerSound("platybelodon_hurt");
     public static final RegistrySupplier<SoundEvent> PLATYBELODON_DEATH = registerSound("platybelodon_death");
+    public static final RegistrySupplier<SoundEvent> PLATYBELODON_ROAR = registerSound("platybelodon_roar");
     public static final RegistrySupplier<SoundEvent> PLESIOSAURUS_AMBIENT_OUTSIDE = registerSound("plesiosaurus_ambient_outside");
     public static final RegistrySupplier<SoundEvent> PLESIOSAURUS_AMBIENT_INSIDE = registerSound("plesiosaurus_ambient_inside");
     public static final RegistrySupplier<SoundEvent> PLESIOSAURUS_HURT = registerSound("plesiosaurus_hurt");
@@ -174,6 +175,7 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> SMILODON_HURT = registerSound("smilodon_hurt");
     public static final RegistrySupplier<SoundEvent> SMILODON_DEATH = registerSound("smilodon_death");
     public static final RegistrySupplier<SoundEvent> SMILODON_EASTER_EGG = registerSound("smilodon_easter_egg");
+    public static final RegistrySupplier<SoundEvent> SPINOSAURUS_AMBIENT_RARE = registerSound("spinosaurus_ambient_rare");
     public static final RegistrySupplier<SoundEvent> SPINOSAURUS_AMBIENT = registerSound("spinosaurus_ambient");
     public static final RegistrySupplier<SoundEvent> SPINOSAURUS_HURT = registerSound("spinosaurus_hurt");
     public static final RegistrySupplier<SoundEvent> SPINOSAURUS_DEATH = registerSound("spinosaurus_death");
@@ -187,6 +189,8 @@ public class ModSounds {
     public static final RegistrySupplier<SoundEvent> TERROR_BIRD_AMBIENT = registerSound("terror_bird_ambient");
     public static final RegistrySupplier<SoundEvent> TERROR_BIRD_HURT = registerSound("terror_bird_hurt");
     public static final RegistrySupplier<SoundEvent> TERROR_BIRD_DEATH = registerSound("terror_bird_death");
+    public static final RegistrySupplier<SoundEvent> THERIZINOSAURUS_TEEN_AMBIENT = registerSound("therizinosaurus_teen_ambient");
+    public static final RegistrySupplier<SoundEvent> THERIZINOSAURUS_AMBIENT_RARE = registerSound("therizinosaurus_ambient_rare");
     public static final RegistrySupplier<SoundEvent> THERIZINOSAURUS_AMBIENT = registerSound("therizinosaurus_ambient");
     public static final RegistrySupplier<SoundEvent> THERIZINOSAURUS_HURT = registerSound("therizinosaurus_hurt");
     public static final RegistrySupplier<SoundEvent> THERIZINOSAURUS_DEATH = registerSound("therizinosaurus_death");

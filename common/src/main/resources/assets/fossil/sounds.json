@@ -692,21 +692,23 @@
     "category": "neutral",
     "sounds": [
       "fossil:prehistoric/ichthyosaurus_ambient1",
-      "fossil:prehistoric/ichthyosaurus_ambient2"
+      "fossil:prehistoric/ichthyosaurus_ambient2",
+      "fossil:prehistoric/ichthyosaurus_ambient3"
     ],
     "subtitle": "subtitle.fossil.ichthyosaurus_ambient"
   },
   "ichthyosaurus_hurt": {
     "category": "neutral",
     "sounds": [
-      "fossil:prehistoric/ichthyosaurus_hurt1"
+      "fossil:prehistoric/ichthyosaurus_hurt1",
+      "fossil:prehistoric/ichthyosaurus_hurt2"
     ],
     "subtitle": "subtitle.fossil.ichthyosaurus_hurt"
   },
   "ichthyosaurus_death": {
     "category": "neutral",
     "sounds": [
-      "fossil:prehistoric/ichthyosaurus_hurt1"
+      "fossil:prehistoric/ichthyosaurus_death"
     ],
     "subtitle": "subtitle.fossil.ichthyosaurus_death"
   },
@@ -1026,23 +1028,32 @@
     "sounds": [
       "fossil:prehistoric/platybelodon_ambient1",
       "fossil:prehistoric/platybelodon_ambient2",
-      "fossil:prehistoric/platybelodon_ambient3"
+      "fossil:prehistoric/platybelodon_ambient3",
+      "fossil:prehistoric/platybelodon_ambient4"
     ],
     "subtitle": "subtitle.fossil.platybelodon_ambient"
   },
   "platybelodon_hurt": {
     "category": "neutral",
     "sounds": [
-      "fossil:prehistoric/platybelodon_hurt1"
+      "fossil:prehistoric/platybelodon_hurt1",
+      "fossil:prehistoric/platybelodon_hurt2"
     ],
     "subtitle": "subtitle.fossil.platybelodon_hurt"
   },
   "platybelodon_death": {
     "category": "neutral",
     "sounds": [
-      "fossil:prehistoric/platybelodon_death1"
+      "fossil:prehistoric/platybelodon_death"
     ],
     "subtitle": "subtitle.fossil.platybelodon_death"
+  },
+  "platybelodon_roar": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/platybelodon_roar"
+    ],
+    "subtitle": "subtitle.fossil.platybelodon_roar"
   },
   "plesiosaurus_ambient_inside": {
     "category": "neutral",
@@ -1262,6 +1273,13 @@
     ],
     "subtitle": "subtitle.fossil.smilodon_ambient"
   },
+  "spinosaurus_ambient_rare": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/spinosaurus_ambient_rare"
+    ],
+    "subtitle": "subtitle.fossil.spinosaurus_ambient"
+  },
   "spinosaurus_ambient": {
     "category": "neutral",
     "sounds": [
@@ -1366,12 +1384,30 @@
     ],
     "subtitle": "subtitle.fossil.terror_bird_death"
   },
+  "therizinosaurus_teen_ambient": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/therizinosaurus_teen_ambient1",
+      "fossil:prehistoric/therizinosaurus_teen_ambient2",
+      "fossil:prehistoric/therizinosaurus_teen_ambient3"
+    ],
+    "subtitle": "subtitle.fossil.therizinosaurus_teen_ambient"
+  },
+  "therizinosaurus_ambient_rare": {
+    "category": "neutral",
+    "sounds": [
+      "fossil:prehistoric/therizinosaurus_bellow"
+    ],
+    "subtitle": "subtitle.fossil.therizinosaurus_ambient_rare"
+  },
   "therizinosaurus_ambient": {
     "category": "neutral",
     "sounds": [
       "fossil:prehistoric/therizinosaurus_ambient1",
       "fossil:prehistoric/therizinosaurus_ambient2",
-      "fossil:prehistoric/therizinosaurus_ambient3"
+      "fossil:prehistoric/therizinosaurus_ambient3",
+      "fossil:prehistoric/therizinosaurus_ambient4",
+      "fossil:prehistoric/therizinosaurus_ambient5"
     ],
     "subtitle": "subtitle.fossil.therizinosaurus_ambient"
   },
@@ -1386,8 +1422,7 @@
   "therizinosaurus_death": {
     "category": "neutral",
     "sounds": [
-      "fossil:prehistoric/therizinosaurus_death1",
-      "fossil:prehistoric/therizinosaurus_death2"
+      "fossil:prehistoric/therizinosaurus_death"
     ],
     "subtitle": "subtitle.fossil.therizinosaurus_death"
   },

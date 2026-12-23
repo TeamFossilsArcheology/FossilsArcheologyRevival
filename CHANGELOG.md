@@ -31,12 +31,16 @@
   - Tyrannosaurus
 - Added new sounds for these mobs:
   - Allosaurus
+  - Dodo
+  - Ichthyosaurus
   - Parasaurolophus
+  - Platybelodon
   - Plesiosaurus
   - Quetzalcoatlus
   - Sarcosuchus
   - Smilodon
   - Spinosaurus
+  - Therizinosaurus
   - Trilobite variants
   - Tyrannosaurus
 - Many new particles that will help visualize the mobs' status. A clientside config option has been added to disable them
