@@ -4,6 +4,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -45,6 +46,7 @@ public class VariantHolder {
         if (dataTag != null) {
             testCondition(VariantRegistry.NBT, NbtCondition.class, condition -> condition.test(dataTag));
         }
+        testTemporaryDate(now);
         refresh();
     }
 
@@ -77,13 +79,18 @@ public class VariantHolder {
             }
         }
         testCondition(VariantRegistry.CONFIG, ConfigCondition.class, ConfigCondition::test);
-        VariantCondition.WithVariant<?> savedDate = allVariants.get(VariantRegistry.DATE);
-        if (savedDate == null || !savedDate.condition().shouldSave()) {
-            allVariants.remove(VariantRegistry.DATE);
-            ZonedDateTime now = ZonedDateTime.now(ZoneId.systemDefault());
-            testCondition(VariantRegistry.DATE, DateCondition.class, condition -> condition.test(entity.getRandom(), now, false));
-        }
+        testCondition(VariantRegistry.NBT, NbtCondition.class, condition -> condition.test(compound));
+        testTemporaryDate(ZonedDateTime.now(ZoneId.systemDefault()));
         onNameChanged();
+    }
+
+    private void testTemporaryDate(ZonedDateTime now) {
+        VariantCondition.WithVariant<?> current = allVariants.get(VariantRegistry.DATE);
+        if (current == null || !current.condition().shouldSave()) {
+            allVariants.remove(VariantRegistry.DATE);
+            RandomSource sessionRandom = DateCondition.sessionRandom(entity.getUUID());
+            testCondition(VariantRegistry.DATE, DateCondition.class, condition -> condition.test(sessionRandom, now, false));
+        }
     }
 
     private Map<String, Variant> variants() {

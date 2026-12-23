@@ -5,8 +5,12 @@
   },
   "outputs": [
     {
+      "item": "fossil:cat_dna",
+      "weight": 2.5
+    },
+    {
       "item": "fossil:strider_dna",
-      "weight": 5.0
+      "weight": 2.5
     }
   ],
   "total": 100.0

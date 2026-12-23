@@ -73,6 +73,11 @@ public class FossilConfig {
     }
 
     @ExpectPlatform
+    public static boolean hasBoolean(String field) {
+        return false;
+    }
+
+    @ExpectPlatform
     public static int getInt(String field) {
         return 0;
     }

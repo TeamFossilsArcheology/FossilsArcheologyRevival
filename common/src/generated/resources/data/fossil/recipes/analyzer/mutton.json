@@ -6,7 +6,11 @@
   "outputs": [
     {
       "item": "fossil:sheep_dna",
-      "weight": 100.0
+      "weight": 97.5
+    },
+    {
+      "item": "fossil:wolf_dna",
+      "weight": 2.5
     }
   ]
 }

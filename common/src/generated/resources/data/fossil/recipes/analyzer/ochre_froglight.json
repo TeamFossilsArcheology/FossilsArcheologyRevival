@@ -1,12 +1,12 @@
 {
   "type": "fossil:analyzer",
   "input": {
-    "item": "minecraft:lily_pad"
+    "item": "minecraft:ochre_froglight"
   },
   "outputs": [
     {
       "item": "fossil:frog_dna",
-      "weight": 5.0
+      "weight": 50.0
     }
   ],
   "total": 100.0
