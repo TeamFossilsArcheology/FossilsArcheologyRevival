@@ -126,6 +126,18 @@
 - Updated the texture for Megaloceros and Quagga Embryo
 - The crafting recipe for Bone Armor has been changed to only use skull, unique and vanilla bones
 - Failuresaurus Flesh is now edible (if you consider Rotten Flesh to be edible...)
+- The following dna sources have been added or changed:
+  - Bamboo: Panda 2.5%
+  - Chicken: Ocelot 2.5%. Chicken 100% -> 97.5%
+  - Cod: Dolphin 5%. Polar Bear 10% -> 2.5%
+  - Feather: Chicken 95% -> 90%. Parrot 5% -> 10%
+  - Glow Berries: Bat 2.5%
+  - Mutton: Wolf 2.5%. Sheep 100% -> 97.5%
+  - Pufferfish: Pufferfish 90% -> 97.5%. Polar Bear 10% -> 2.5%
+  - Salmon: Salmon 90% -> 97.5%. Polar Bear 10% -> 2.5%
+  - String: Cat 2.5%. Strider 5% -> 2.5%
+  - Sweet Berries: Fox 5%
+  - Tropical Fish: Axolotl 2.5%. Tropical Fish 90% -> 95%. Polar Bear 10% -> 2.5%
 
 ### Mobs
 - Aquilolamna is now a passive feeder

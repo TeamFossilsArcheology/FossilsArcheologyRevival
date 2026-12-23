@@ -1,0 +1,13 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "minecraft:bamboo"
+  },
+  "outputs": [
+    {
+      "item": "fossil:panda_dna",
+      "weight": 2.5
+    }
+  ],
+  "total": 100.0
+}
