@@ -5,10 +5,13 @@ import com.github.teamfossilsarcheology.fossil.entity.variant.Variant;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 public final class VariantRenderTypes {
+    private static final Set<String> WARNED = new HashSet<>();
     private static final Map<String, Function<ResourceLocation, RenderType>> TYPES = Map.ofEntries(
             Map.entry("solid", location -> RenderType.solid()),
             Map.entry("cutout_mipped", location -> RenderType.cutoutMipped()),
@@ -34,7 +37,9 @@ public final class VariantRenderTypes {
         }
         var type = TYPES.get(variant.renderType());
         if (type == null) {
-            FossilMod.LOGGER.warn("Unknown render type '{}' for variant '{}'", variant.renderType(), variant.variantId());
+            if (WARNED.add(variant.variantId() + "/" + variant.renderType())) {
+                FossilMod.LOGGER.warn("Unknown render type '{}' for variant '{}'", variant.renderType(), variant.variantId());
+            }
             return fallback;
         }
         return type.apply(texture);
