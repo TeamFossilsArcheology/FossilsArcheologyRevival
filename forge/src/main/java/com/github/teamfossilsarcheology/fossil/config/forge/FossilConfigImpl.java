@@ -19,6 +19,10 @@ public class FossilConfigImpl {
         return ForgeConfig.MAPPED_BOOLS.get(field).get();
     }
 
+    public static boolean hasBoolean(String field) {
+        return ForgeConfig.MAPPED_BOOLS.containsKey(field);
+    }
+
     public static int getInt(String field) {
         if (INTEGER_OVERRIDES.containsKey(field)) {
             return INTEGER_OVERRIDES.get(field);
