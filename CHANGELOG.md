@@ -284,6 +284,10 @@
 - Date variants can now be marked as permanent or temporary with the `permanent` field. Temporary variants will disappear once the date condition is no longer met
 - Variants now also work for Fish, Quagga and Trilobite
 - Broken Variant will now be logged instead of breaking loading
+- Variants have been moved to `data/<namespace>/fossil/variants/<entity>/<variant>.json`. Files in the old `data/fossil/variants` folder are still loaded
+  - Variants can now be added outside the `fossil` namespace and in subfolders
+- Temporary date variants are now also applied when a mob spawns and are only rolled again after reloading the world
+- The `nbt` variant condition now also works with `/summon`
 - Any gear with the `#fossil:extra_enchant_levels` tag will now have its maximum enchantment level increase by one
 - Most item and block textures have been moved into new folders
 - Most machine textures have been renamed and Sifter is now a `HorizontalDirectionalBlock`
