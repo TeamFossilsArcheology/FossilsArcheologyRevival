@@ -417,7 +417,9 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.TROPICAL_FISH).addOutput(TROPICAL_FISH.dnaItem, 95).addOutput(POLAR_BEAR.dnaItem, 2.5).addOutput(AXOLOTL.dnaItem, 2.5).save(consumer);
             analyzed(Items.SCUTE).addOutput(TURTLE.dnaItem, 100).save(consumer);
             analyzed(Blocks.TURTLE_EGG).addOutput(TURTLE.dnaItem, 100).save(consumer);
-            analyzed(Items.LILY_PAD).addOutput(FROG.dnaItem, 5).nothing(95).save(consumer);
+            analyzed(Items.OCHRE_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
+            analyzed(Items.VERDANT_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
+            analyzed(Items.PEARLESCENT_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
             analyzed(Items.BAMBOO).addOutput(PANDA.dnaItem, 2.5).nothing(97.5).save(consumer);
             analyzed(Items.SWEET_BERRIES).addOutput(FOX.dnaItem, 5).nothing(95).save(consumer);
             analyzed(Items.GLOW_BERRIES).addOutput(BAT.dnaItem, 2.5).nothing(97.5).save(consumer);

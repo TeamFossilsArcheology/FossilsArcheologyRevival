@@ -138,6 +138,8 @@
   - String: Cat 2.5%. Strider 5% -> 2.5%
   - Sweet Berries: Fox 5%
   - Tropical Fish: Axolotl 2.5%. Tropical Fish 90% -> 95%. Polar Bear 10% -> 2.5%
+  - Lilypad: Frog: 5% -> 0% (1.19.2+)
+  - Froglight blocks: Frog: 50% (1.19.2+)
 
 ### Mobs
 - Aquilolamna is now a passive feeder

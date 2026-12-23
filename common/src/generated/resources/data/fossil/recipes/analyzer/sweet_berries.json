@@ -6,7 +6,7 @@
   "outputs": [
     {
       "item": "fossil:fox_dna",
-      "weight": 5
+      "weight": 5.0
     }
   ],
   "total": 100.0
