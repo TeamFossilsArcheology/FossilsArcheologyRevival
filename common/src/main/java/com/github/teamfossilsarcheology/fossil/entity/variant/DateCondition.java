@@ -11,6 +11,8 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.time.ZonedDateTime;
 import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * With this condition a variant may be applied on a certain date.
@@ -25,6 +27,7 @@ public class DateCondition extends VariantCondition {
     private static final int MONTH_AND_DAY = 2;
     private static final String MONTH_KEY = "month";
     private static final String DAY_KEY = "day";
+    private static volatile long sessionSeed;
     private final int mode;
     private final LocalDate date;
     private final boolean permanent;
@@ -34,6 +37,17 @@ public class DateCondition extends VariantCondition {
         this.mode = mode;
         this.date = date;
         this.permanent = permanent;
+    }
+
+    /**
+     * Causes all temporary date variants to be rolled again
+     */
+    public static void startNewSession() {
+        sessionSeed = ThreadLocalRandom.current().nextLong();
+    }
+
+    public static RandomSource sessionRandom(UUID entity) {
+        return RandomSource.create(sessionSeed ^ entity.getMostSignificantBits() ^ entity.getLeastSignificantBits());
     }
 
     @Override

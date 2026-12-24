@@ -397,29 +397,35 @@ public class ModRecipeProvider extends RecipeProvider {
                     .addOutput(Items.WHEAT_SEEDS, 1).addOutput(Items.BEETROOT_SEEDS, 1).addOutput(Items.PUMPKIN_SEEDS, 1).addOutput(Items.MELON_SEEDS, 1)
                     .addOutput(CALAMITES_FOSSIL_SAPLING.get(), 1).addOutput(CORDAITES_FOSSIL_SAPLING.get(), 1).addOutput(PALM_FOSSIL_SAPLING.get(), 1).addOutput(SIGILLARIA_FOSSIL_SAPLING.get(), 1).addOutput(TEMPSKYA_FOSSIL_SAPLING.get(), 1).save(consumer);
             analyzed(Items.HONEYCOMB).addOutput(BEE.dnaItem, 100).save(consumer);
-            analyzed(Items.CHICKEN).addOutput(CHICKEN.dnaItem, 100).save(consumer);
+            analyzed(Items.CHICKEN).addOutput(CHICKEN.dnaItem, 97.5).addOutput(OCELOT.dnaItem, 2.5).save(consumer);
             analyzed(Items.EGG).addOutput(CHICKEN.dnaItem, 25).nothing(75).save(consumer);
-            analyzed(Items.FEATHER).addOutput(CHICKEN.dnaItem, 95).addOutput(PARROT.dnaItem, 5).save(consumer);
-            analyzed(Items.COD).addOutput(COD.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
+            analyzed(Items.FEATHER).addOutput(CHICKEN.dnaItem, 90).addOutput(PARROT.dnaItem, 10).save(consumer);
+            analyzed(Items.COD).addOutput(COD.dnaItem, 92.5).addOutput(POLAR_BEAR.dnaItem, 2.5).addOutput(DOLPHIN.dnaItem, 5).save(consumer);
             analyzed(Items.BEEF).addOutput(COW.dnaItem, 99).addOutput(MOOSHROOM.dnaItem, 1).save(consumer);
             analyzed(Items.LEATHER).addOutput(COW.dnaItem, 57).addOutput(DONKEY.dnaItem, 10).addOutput(HORSE.dnaItem, 27).addOutput(HOGLIN.dnaItem, 5).addOutput(MOOSHROOM.dnaItem, 1).save(consumer);
             analyzed(Items.GLOW_INK_SAC).addOutput(GLOW_SQUID.dnaItem, 40).nothing(60).save(consumer);
             analyzed(Items.GOAT_HORN).addOutput(GOAT.dnaItem, 100).save(consumer);
             analyzed(Items.PORKCHOP).addOutput(PIG.dnaItem, 95).addOutput(HOGLIN.dnaItem, 5).save(consumer);
-            analyzed(Items.PUFFERFISH).addOutput(PUFFERFISH.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
+            analyzed(Items.PUFFERFISH).addOutput(PUFFERFISH.dnaItem, 97.5).addOutput(POLAR_BEAR.dnaItem, 2.5).save(consumer);
             analyzed(Items.RABBIT).addOutput(RABBIT.dnaItem, 100).save(consumer);
             analyzed(Items.RABBIT_FOOT).addOutput(RABBIT.dnaItem, 100).save(consumer);
             analyzed(Items.RABBIT_HIDE).addOutput(RABBIT.dnaItem, 100).save(consumer);
-            analyzed(Items.SALMON).addOutput(SALMON.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
-            analyzed(Items.MUTTON).addOutput(SHEEP.dnaItem, 100).save(consumer);
+            analyzed(Items.SALMON).addOutput(SALMON.dnaItem, 97.5).addOutput(POLAR_BEAR.dnaItem, 2.5).save(consumer);
+            analyzed(Items.MUTTON).addOutput(SHEEP.dnaItem, 97.5).addOutput(WOLF.dnaItem, 2.5).save(consumer);
             analyzed(ItemTags.WOOL).addOutput(Items.STRING, 3, 50).addOutput(SHEEP.dnaItem, 27).addOutput(LLAMA.dnaItem, 13).addOutput(GOAT.dnaItem, 10).save(consumer);
             analyzed(Items.INK_SAC).addOutput(SQUID.dnaItem, 20).nothing(80).save(consumer);
-            analyzed(Items.STRING).addOutput(STRIDER.dnaItem, 5).nothing(95).save(consumer);
-            analyzed(Items.TROPICAL_FISH).addOutput(TROPICAL_FISH.dnaItem, 90).addOutput(POLAR_BEAR.dnaItem, 10).save(consumer);
+            analyzed(Items.STRING).addOutput(STRIDER.dnaItem, 2.5).addOutput(CAT.dnaItem, 2.5).nothing(95).save(consumer);
+            analyzed(Items.TROPICAL_FISH).addOutput(TROPICAL_FISH.dnaItem, 95).addOutput(POLAR_BEAR.dnaItem, 2.5).addOutput(AXOLOTL.dnaItem, 2.5).save(consumer);
             analyzed(Items.SNIFFER_EGG).addOutput(SNIFFER.dnaItem, 100).save(consumer);
             analyzed(Items.SCUTE).addOutput(TURTLE.dnaItem, 100).save(consumer);
             analyzed(Items.TURTLE_EGG).addOutput(TURTLE.dnaItem, 100).save(consumer);
-            analyzed(Items.LILY_PAD).addOutput(FROG.dnaItem, 5).nothing(95).save(consumer);
+            analyzed(Items.OCHRE_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
+            analyzed(Items.VERDANT_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
+            analyzed(Items.PEARLESCENT_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
+            analyzed(Items.BAMBOO).addOutput(PANDA.dnaItem, 2.5).nothing(97.5).save(consumer);
+            analyzed(Items.SWEET_BERRIES).addOutput(FOX.dnaItem, 5).nothing(95).save(consumer);
+            analyzed(Items.GLOW_BERRIES).addOutput(BAT.dnaItem, 2.5).nothing(97.5).save(consumer);
+            analyzed(Blocks.CACTUS).addOutput(CAMEL.dnaItem, 2.5).nothing(97.5).save(consumer);
 
             analyzed(RELIC_SCRAP.get()).addOutput(Blocks.GRAVEL, 30).addOutput(Items.FLINT, 18).addOutput(POTTERY_SHARD.get(), 4).addOutput(BROKEN_HELMET.get(), 4).addOutput(BROKEN_SWORD.get(), 4).addOutput(STONE_TABLET.get(), 30)
                     .addOutput(ANU_FIGURINE_DESTROYED.get(), 4).addOutput(ENDERMAN_FIGURINE_DESTROYED.get(), 4).addOutput(PIGLIN_FIGURINE_DESTROYED.get(), 4).addOutput(SKELETON_FIGURINE_DESTROYED.get(), 4).addOutput(STEVE_FIGURINE_DESTROYED.get(), 4).addOutput(ZOMBIE_FIGURINE_DESTROYED.get(), 4)

@@ -65,10 +65,15 @@ public class FossilConfig {
     public static final String FERN_TICK_RATE = "fernTickRate";
     public static final String VERSION = "version";
     //Update when adding a new field, removing a field or changing the default value
-    public static final int VERSION_VALUE = 4;
+    public static final int VERSION_VALUE = 5;
 
     @ExpectPlatform
     public static boolean isEnabled(String field) {
+        return false;
+    }
+
+    @ExpectPlatform
+    public static boolean hasBoolean(String field) {
         return false;
     }
 

@@ -6,11 +6,15 @@
   "outputs": [
     {
       "item": "fossil:cod_dna",
-      "weight": 90.0
+      "weight": 92.5
+    },
+    {
+      "item": "fossil:dolphin_dna",
+      "weight": 5.0
     },
     {
       "item": "fossil:polar_bear_dna",
-      "weight": 10.0
+      "weight": 2.5
     }
   ]
 }
