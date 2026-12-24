@@ -16,3 +16,4 @@
 
 ## Mod Compatibility
 - Fixed a crash with Optifine
+- Fixed a crash with Apotheosis. Its enchantment table changes now have priority over the scarab +1 enchantment lvl
