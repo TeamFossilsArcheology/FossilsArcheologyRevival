@@ -13,10 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-@Mixin(EnchantmentHelper.class)
+/**
+ * The higher priority prevents a crash when injecting into the overwritten method and require = 0 lets the injection be skipped.
+ * Needed for mods like Apotheosis
+ */
+@Mixin(value = EnchantmentHelper.class, priority = 1100)
 public class EnchantmentHelperMixin {
 
-    @Inject(method = "getAvailableEnchantmentResults", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/Enchantment;getMaxLevel()I"))
+    @Inject(method = "getAvailableEnchantmentResults", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/Enchantment;getMaxLevel()I"))
     private static void increaseMaxLevelForScarabBow(int level, ItemStack stack, boolean allowTreasure, CallbackInfoReturnable<List<EnchantmentInstance>> cir, @Local List<EnchantmentInstance> list, @Local Enchantment enchantment) {
         EnchantmentUtil.increaseMaxLevelForTable(level, stack, list, enchantment);
     }
