@@ -423,7 +423,8 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.BAMBOO).addOutput(PANDA.dnaItem, 2.5).nothing(97.5).save(consumer);
             analyzed(Items.SWEET_BERRIES).addOutput(FOX.dnaItem, 5).nothing(95).save(consumer);
             analyzed(Items.GLOW_BERRIES).addOutput(BAT.dnaItem, 2.5).nothing(97.5).save(consumer);
-
+            analyzed(Blocks.CACTUS).addOutput(CAMEL.dnaItem, 2.5).nothing(97.5).save(consumer);
+            
             analyzed(RELIC_SCRAP.get()).addOutput(Blocks.GRAVEL, 30).addOutput(Items.FLINT, 18).addOutput(POTTERY_SHARD.get(), 4).addOutput(BROKEN_HELMET.get(), 4).addOutput(BROKEN_SWORD.get(), 4).addOutput(STONE_TABLET.get(), 30)
                     .addOutput(ANU_FIGURINE_DESTROYED.get(), 4).addOutput(ENDERMAN_FIGURINE_DESTROYED.get(), 4).addOutput(PIGLIN_FIGURINE_DESTROYED.get(), 4).addOutput(SKELETON_FIGURINE_DESTROYED.get(), 4).addOutput(STEVE_FIGURINE_DESTROYED.get(), 4).addOutput(ZOMBIE_FIGURINE_DESTROYED.get(), 4).save(consumer);
 

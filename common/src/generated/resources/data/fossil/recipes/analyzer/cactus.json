@@ -1,0 +1,13 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "minecraft:cactus"
+  },
+  "outputs": [
+    {
+      "item": "fossil:camel_dna",
+      "weight": 2.5
+    }
+  ],
+  "total": 100.0
+}
