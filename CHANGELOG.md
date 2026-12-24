@@ -149,6 +149,8 @@
   - Lilypad: Frog: 5% -> 0% (1.19.2+)
   - Froglight blocks: Frog: 50% (1.19.2+)
   - Cactus: Camel 2.5% (1.19.3+)
+  - Sniffer Egg: Sniffer 100% -> 0%
+  - Snort Pottery Sherd: Sniffer 25%
 
 ### Mobs
 - Aquilolamna is now a passive feeder

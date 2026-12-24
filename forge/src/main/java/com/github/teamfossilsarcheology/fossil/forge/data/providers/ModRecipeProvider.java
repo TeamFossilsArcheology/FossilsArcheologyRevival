@@ -416,7 +416,6 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.INK_SAC).addOutput(SQUID.dnaItem, 20).nothing(80).save(consumer);
             analyzed(Items.STRING).addOutput(STRIDER.dnaItem, 2.5).addOutput(CAT.dnaItem, 2.5).nothing(95).save(consumer);
             analyzed(Items.TROPICAL_FISH).addOutput(TROPICAL_FISH.dnaItem, 95).addOutput(POLAR_BEAR.dnaItem, 2.5).addOutput(AXOLOTL.dnaItem, 2.5).save(consumer);
-            analyzed(Items.SNIFFER_EGG).addOutput(SNIFFER.dnaItem, 100).save(consumer);
             analyzed(Items.SCUTE).addOutput(TURTLE.dnaItem, 100).save(consumer);
             analyzed(Items.TURTLE_EGG).addOutput(TURTLE.dnaItem, 100).save(consumer);
             analyzed(Items.OCHRE_FROGLIGHT).addOutput(FROG.dnaItem, 50).nothing(50).save(consumer);
@@ -426,6 +425,7 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.SWEET_BERRIES).addOutput(FOX.dnaItem, 5).nothing(95).save(consumer);
             analyzed(Items.GLOW_BERRIES).addOutput(BAT.dnaItem, 2.5).nothing(97.5).save(consumer);
             analyzed(Blocks.CACTUS).addOutput(CAMEL.dnaItem, 2.5).nothing(97.5).save(consumer);
+            analyzed(Items.SNORT_POTTERY_SHERD).addOutput(SNIFFER.dnaItem, 25).nothing(75).save(consumer);
 
             analyzed(RELIC_SCRAP.get()).addOutput(Blocks.GRAVEL, 30).addOutput(Items.FLINT, 18).addOutput(POTTERY_SHARD.get(), 4).addOutput(BROKEN_HELMET.get(), 4).addOutput(BROKEN_SWORD.get(), 4).addOutput(STONE_TABLET.get(), 30)
                     .addOutput(ANU_FIGURINE_DESTROYED.get(), 4).addOutput(ENDERMAN_FIGURINE_DESTROYED.get(), 4).addOutput(PIGLIN_FIGURINE_DESTROYED.get(), 4).addOutput(SKELETON_FIGURINE_DESTROYED.get(), 4).addOutput(STEVE_FIGURINE_DESTROYED.get(), 4).addOutput(ZOMBIE_FIGURINE_DESTROYED.get(), 4)

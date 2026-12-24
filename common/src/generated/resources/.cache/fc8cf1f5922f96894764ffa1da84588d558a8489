@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-18T15:49:18.3782776	Tags for minecraft:item mod id fossil
+// 1.20.1	2026-12-24T03:03:51.213254	Tags for minecraft:item mod id fossil
 7a8c6e94e8ad2b59ed83171a301ca362b3acc662 data/c/tags/items/axes.json
 c90408643deccb869b791b697c698036c376f3f1 data/c/tags/items/foods.json
 5577d5d63db3b6e3f2dcc9cb41e56407369c7fb2 data/c/tags/items/glass_blocks.json
@@ -23,9 +23,9 @@ d1f17a11c999bb99266d914b55378c38715eb457 data/fossil/tags/items/dna.json
 0e343381adbcbf1b6fd37b11bbee5c6e268bee78 data/fossil/tags/items/dna_insects.json
 4e5cc1329ca50e95be748454d25b77af9b639df5 data/fossil/tags/items/dna_limbless.json
 bfc1f335618389891fe704b3a7b329e2ee36c0b4 data/fossil/tags/items/dna_plants.json
-f738af123c7f13a297505eb5c318ccff147cec96 data/fossil/tags/items/embryos.json
 c7c31a896bef6a005441aecbaf6224ddc4a76eaf data/fossil/tags/items/embryo_dna.json
-e4fcbd145a2e140bdeac98f72abb8862ebcd3706 data/fossil/tags/items/extra_enchant_levels.json
+f738af123c7f13a297505eb5c318ccff147cec96 data/fossil/tags/items/embryos.json
+dbfd2a5d70b4240a27077cf2482a24c5107de5c7 data/fossil/tags/items/extra_enchant_levels.json
 e4f4846950134ffcd284e36db4e7edec9be41895 data/fossil/tags/items/failuresaurus_variants/dodo.json
 720b765075001e5e930bcb895672eebdb670d17e data/fossil/tags/items/failuresaurus_variants/fish.json
 38c2b2beeeffabff8ad2443def7befd0cf8aed39 data/fossil/tags/items/failuresaurus_variants/flying.json
@@ -50,9 +50,9 @@ dd39694e4d8e7de66c49c0688d383171637a1951 data/fossil/tags/items/fish_cooked.json
 db9be0ff5c8f39ca73e011ceaa19c7d4a6d1e7ab data/fossil/tags/items/fish_dna.json
 03b11bae859fb5434189be8082043e9e831b9519 data/fossil/tags/items/fish_eggs.json
 f34b9316b5861eb249f568f87e6f00950e02ba07 data/fossil/tags/items/fish_uncooked.json
-4f5fc5f0319db02e9015fee4def548e8800f6ba8 data/fossil/tags/items/fossils.json
 db413a2c67f848eb6ec96eb8cca0ae1e99de4360 data/fossil/tags/items/fossil_saplings.json
 2211394c43cb2538482c652931f8adf6adc1b793 data/fossil/tags/items/fossil_seeds.json
+4f5fc5f0319db02e9015fee4def548e8800f6ba8 data/fossil/tags/items/fossils.json
 40eaf1cb77535646a032481539179d0c89c73a47 data/fossil/tags/items/meat_cooked.json
 fbb308ef6b9ecef1d93f53e6ed3cad65fdf28074 data/fossil/tags/items/meat_dna.json
 7a7a0898ed4300d10b9f9c8a9edba67733ef40aa data/fossil/tags/items/meat_uncooked.json
