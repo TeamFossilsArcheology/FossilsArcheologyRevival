@@ -31,12 +31,16 @@
   - Tyrannosaurus
 - Added new sounds for these mobs:
   - Allosaurus
+  - Dodo
+  - Ichthyosaurus
   - Parasaurolophus
+  - Platybelodon
   - Plesiosaurus
   - Quetzalcoatlus
   - Sarcosuchus
   - Smilodon
   - Spinosaurus
+  - Therizinosaurus
   - Trilobite variants
   - Tyrannosaurus
 - Many new particles that will help visualize the mobs' status. A clientside config option has been added to disable them
@@ -140,6 +144,7 @@
   - Tropical Fish: Axolotl 2.5%. Tropical Fish 90% -> 95%. Polar Bear 10% -> 2.5%
   - Lilypad: Frog: 5% -> 0% (1.19.2+)
   - Froglight blocks: Frog: 50% (1.19.2+)
+  - Cactus: Camel 2.5% (1.19.3+)
 
 ### Mobs
 - Aquilolamna is now a passive feeder
@@ -223,6 +228,7 @@
 - Fixed Tar Slimes never really spawning from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
 - Fixed villagers in our tent structures spawning with fixed trades and poi sites
 - Fixed our structures spawning in rivers
+- Fixed Hell Ships/Nether Ships spawning in terrain
 - Fixed fossil entities not syncing their model and age on load
 - Fixed mobs (including Meganeura) glitching through walls (hopefully) (~~this is the third or fourth attempt~~)
 - Fixed Meganeura continuing to move when their navigation fails
