@@ -122,7 +122,8 @@ public class DateCondition extends VariantCondition {
         @Override
         public DateCondition load(CompoundTag tag) {
             LocalDate date = LocalDate.of(LocalDate.now().getYear(), tag.getInt("Month"), tag.getInt("Day"));
-            return new DateCondition(tag.getDouble("Chance"), tag.getInt("Mode"), date, tag.getBoolean("Permanent"));
+            boolean permanent = !tag.contains("Permanent") || tag.getBoolean("Permanent");
+            return new DateCondition(tag.getDouble("Chance"), tag.getInt("Mode"), date, permanent);
         }
 
         @Override

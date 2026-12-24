@@ -10,10 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Random;
+import java.util.*;
 import java.util.function.Predicate;
 
 /**
@@ -24,6 +21,8 @@ public class VariantHolder {
     private final String entityName;
     private final EntityDataAccessor<String> dataAccessor;
     private final Map<VariantRegistry.RegistryObject<?>, VariantCondition.WithVariant<?>> allVariants = new HashMap<>();
+    /** Saved entries where the variant could not be found. They are saved again so that the variant isn't lost */
+    private final List<CompoundTag> unresolved = new ArrayList<>();
 
     public VariantHolder(LivingEntity entity, String entityName, EntityDataAccessor<String> dataAccessor) {
         this.entity = entity;
@@ -64,18 +63,30 @@ public class VariantHolder {
                 saved.add(type.save(new CompoundTag(), pair));
             }
         });
+        unresolved.forEach(tag -> saved.add(tag.copy()));
         compound.put("Variants", saved);
     }
 
     public void load(CompoundTag compound) {
         allVariants.clear();
+        unresolved.clear();
         ListTag saved = compound.getList("Variants", Tag.TAG_COMPOUND);
         for (Tag savedTag : saved) {
             CompoundTag tag = (CompoundTag) savedTag;
             VariantRegistry.RegistryObject<? extends VariantCondition> type = VariantRegistry.RegistryObject.parse(tag);
-            Variant variant = variants().get(tag.getString("VariantId"));
-            if (type != null && variant != null) {
-                allVariants.put(type, VariantCondition.WithVariant.of(type.serializer().load(tag), variant));
+            Variant variant = EntityVariantLoader.INSTANCE.findSavedVariant(entityName, tag.getString("VariantId")).orElse(null);
+            if (type == null) {
+                unresolved.add(tag.copy());
+                continue;
+            }
+            VariantCondition condition = type.serializer().load(tag);
+            if (!condition.shouldSave()) {
+                continue;
+            }
+            if (variant != null) {
+                allVariants.put(type, VariantCondition.WithVariant.of(condition, variant));
+            } else {
+                unresolved.add(tag.copy());
             }
         }
         testCondition(VariantRegistry.CONFIG, ConfigCondition.class, ConfigCondition::test);
