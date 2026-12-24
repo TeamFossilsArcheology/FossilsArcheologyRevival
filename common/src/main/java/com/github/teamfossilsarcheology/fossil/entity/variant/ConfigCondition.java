@@ -4,6 +4,7 @@ import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonSyntaxException;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
@@ -54,7 +55,11 @@ public class ConfigCondition extends VariantCondition {
     public static class Serializer implements VariantCondition.Serializer<ConfigCondition> {
         @Override
         public ConfigCondition deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-            return new ConfigCondition(GsonHelper.getAsString(json.getAsJsonObject(), "configKey"));
+            String configKey = GsonHelper.getAsString(json.getAsJsonObject(), "configKey");
+            if (!FossilConfig.hasBoolean(configKey)) {
+                throw new JsonSyntaxException("Unknown boolean config option: " + configKey);
+            }
+            return new ConfigCondition(configKey);
         }
 
         @Override

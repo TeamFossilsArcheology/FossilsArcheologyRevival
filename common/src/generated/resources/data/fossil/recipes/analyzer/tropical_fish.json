@@ -5,12 +5,16 @@
   },
   "outputs": [
     {
+      "item": "fossil:axolotl_dna",
+      "weight": 2.5
+    },
+    {
       "item": "fossil:polar_bear_dna",
-      "weight": 10.0
+      "weight": 2.5
     },
     {
       "item": "fossil:tropical_fish_dna",
-      "weight": 90.0
+      "weight": 95.0
     }
   ]
 }

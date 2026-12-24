@@ -141,7 +141,10 @@ public class Therizinosaurus extends Prehistoric implements PrehistoricShearable
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.THERIZINOSAURUS_AMBIENT.get();
+        if (isAdult()) {
+            return random.nextFloat() < 0.05f ? ModSounds.THERIZINOSAURUS_AMBIENT_RARE.get() : ModSounds.THERIZINOSAURUS_AMBIENT.get();
+        }
+        return ModSounds.THERIZINOSAURUS_TEEN_AMBIENT.get();
     }
 
     @Nullable

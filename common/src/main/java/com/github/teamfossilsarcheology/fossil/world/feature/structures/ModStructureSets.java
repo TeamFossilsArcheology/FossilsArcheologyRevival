@@ -48,7 +48,7 @@ public class ModStructureSets {
                 new RandomSpreadStructurePlacement(48, 16, RandomSpreadType.LINEAR, 473717084)));
 
         context.register(HELL_BOAT_KEY, new StructureSet(structures.getOrThrow(ModStructures.HELL_BOAT_KEY),
-                new RandomSpreadStructurePlacement(24, 5, RandomSpreadType.LINEAR, 92182587)));
+                new RandomSpreadStructurePlacement(18, 5, RandomSpreadType.LINEAR, 92182587)));
 
         context.register(FOSSIL_SITE_KEY, new StructureSet(List.of(
                 StructureSet.entry(structures.getOrThrow(ModStructures.FOSSIL_SITE_BADLANDS_KEY)),

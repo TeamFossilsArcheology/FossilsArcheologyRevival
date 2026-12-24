@@ -49,7 +49,7 @@ public class NameTagCondition extends VariantCondition {
     }
 
     public boolean test(Entity entity) {
-        return test(entity.getName());
+        return entity.getCustomName() != null && test(entity.getCustomName());
     }
 
     public static class Serializer implements VariantCondition.Serializer<NameTagCondition> {

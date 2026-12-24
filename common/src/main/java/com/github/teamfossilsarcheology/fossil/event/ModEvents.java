@@ -13,6 +13,7 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.EntityInf
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.VanillaEntityInfo;
+import com.github.teamfossilsarcheology.fossil.entity.variant.DateCondition;
 import com.github.teamfossilsarcheology.fossil.food.FoodType;
 import com.github.teamfossilsarcheology.fossil.item.MammalEmbryoItem;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
@@ -63,6 +64,7 @@ public class ModEvents {
         });
         BlockEvent.PLACE.register((level, pos, state, entity) -> testAnuBlockInteraction(level, entity, state, true));
         BlockEvent.BREAK.register((level, pos, state, player, xp) -> testAnuBlockInteraction(level, player, state, false));
+        LifecycleEvent.SERVER_BEFORE_START.register(server -> DateCondition.startNewSession());
         LifecycleEvent.SETUP.register(() -> {
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
                 if (info.birdEggItem != null) {

@@ -151,6 +151,11 @@ public class FossilConfigImpl extends MidnightConfig {
         }
     }
 
+    public static boolean hasBoolean(String field) {
+        Field entry = MAPPED_ENTRIES.get(field);
+        return entry != null && entry.getType() == boolean.class;
+    }
+
     public static int getInt(String field) {
         if (INTEGER_OVERRIDES.containsKey(field)) {
             return INTEGER_OVERRIDES.get(field);
