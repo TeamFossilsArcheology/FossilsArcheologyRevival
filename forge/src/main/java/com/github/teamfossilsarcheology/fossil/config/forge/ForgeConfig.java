@@ -98,7 +98,7 @@ public class ForgeConfig {
         GENERATE_VOLCANO_BIOME = COMMON.boolEntry("True if Volcano Biomes are to generate naturally", FossilConfig.GENERATE_VOLCANO_BIOME, true);
         FOSSIL_ORE_RARITY = COMMON.intEntry("Rarity of Fossil ore. Higher number = more tries per chunk", FossilConfig.FOSSIL_ORE_RARITY, 13, 1, 500);
         PERMAFROST_RARITY = COMMON.intEntry("Rarity of Permafrost. Higher number = more tries per chunk", FossilConfig.PERMAFROST_RARITY, 12, 1, 500);
-        HELL_SHIP_SPACING = COMMON.intEntry("Maximum number of chunks between Ship Structures", FossilConfig.HELL_SHIP_SPACING, 24, 1, 100000000);
+        HELL_SHIP_SPACING = COMMON.intEntry("Maximum number of chunks between Ship Structures", FossilConfig.HELL_SHIP_SPACING, 18, 1, 100000000);
         HELL_SHIP_SEPARATION = COMMON.intEntry("Minimum number of chunks between Ship Structures", FossilConfig.HELL_SHIP_SEPARATION, 5, 1, 100000000);
         MOAI_RARITY = COMMON.intEntry("Rarity of Moai Statues. Higher number = more rare", FossilConfig.MOAI_RARITY, 400, 1, 100000000);
         VOLCANO_BIOME_RARITY = COMMON.intEntry("Volcano Biome Weight. Higher number = more common", FossilConfig.VOLCANO_BIOME_RARITY, 7, 1, 10000);
