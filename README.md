@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="https://i.imgur.com/G18YFWC.jpeg" alt="Banner"/>
+    <img src="https://cdn.modrinth.com/data/cached_images/60d56d428638faadb75263e2ca41553838758783.jpeg" alt="Banner"/>
 </p>
 <p align="center">
     <a href="https://discord.gg/fossils-archaeology-revival-252498968695537664">

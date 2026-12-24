@@ -24,6 +24,7 @@ public class VariantRegistry {
     public static final RegistryObject<NbtCondition> NBT = register("nbt", new NbtCondition.Serializer(), NbtCondition.class);
     public static final RegistryObject<DateCondition> DATE = register("date", new DateCondition.Serializer(), DateCondition.class);
     public static final RegistryObject<ConfigCondition> CONFIG = register("config", new ConfigCondition.Serializer(), ConfigCondition.class);
+    public static final RegistryObject<PermanentCondition> PERMANENT = register("permanent", new PermanentCondition.Serializer(), PermanentCondition.class);
 
     private VariantRegistry() {
     }

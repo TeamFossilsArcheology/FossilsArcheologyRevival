@@ -13,11 +13,7 @@ import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -108,6 +104,24 @@ public class EntityVariantLoader extends SimpleJsonResourceReloadListener {
     @NotNull
     public Map<String, Variant> getVariants(String entityName) {
         return variants.getOrDefault(entityName, Map.of());
+    }
+
+    /**
+     * Finds the variant for an id that was saved with an entity. Before version 10 variants could only be in the fossil
+     * namespace so an id without a namespace may belong to a variant that has since been moved to another namespace
+     *
+     * @param entityName the registry name of the entity
+     * @param savedId    the saved variant id
+     * @return the variant or empty if there is no match or more than one namespace has a matching variant
+     */
+    public Optional<Variant> findSavedVariant(String entityName, String savedId) {
+        Map<String, Variant> entityVariants = getVariants(entityName);
+        Variant exact = entityVariants.get(savedId);
+        if (exact != null || savedId.isEmpty() || savedId.indexOf(':') != -1) {
+            return Optional.ofNullable(exact);
+        }
+        List<Variant> moved = entityVariants.values().stream().filter(variant -> variant.variantId().endsWith(":" + savedId)).toList();
+        return moved.size() == 1 ? Optional.of(moved.get(0)) : Optional.empty();
     }
 
     /**

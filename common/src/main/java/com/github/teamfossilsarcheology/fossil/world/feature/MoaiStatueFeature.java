@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.world.feature;
 
 import com.github.teamfossilsarcheology.fossil.block.ModBlocks;
+import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.WorldGenLevel;
@@ -20,6 +21,9 @@ public class MoaiStatueFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        if (!FossilConfig.isEnabled(FossilConfig.GENERATE_MOAI)) {
+            return false;
+        }
         WorldGenLevel level = context.level();
         BlockPos pos = context.origin();
         if (level.isWaterAt(pos.below())) {
