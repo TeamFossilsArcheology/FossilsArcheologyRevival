@@ -22,7 +22,7 @@ import software.bernie.geckolib.core.state.BoneSnapshot;
 
 import java.util.Map;
 
-@Mixin(AnimationProcessor.class)
+@Mixin(value = AnimationProcessor.class, priority = 1100)
 public class AnimationProcessorMixin<T extends GeoAnimatable> {
 
     @Shadow
@@ -38,9 +38,9 @@ public class AnimationProcessorMixin<T extends GeoAnimatable> {
 
     @Inject(method = "tickAnimation", remap = false, at = @At(value = "INVOKE", target = "Lsoftware/bernie/geckolib/core/animation/AnimatableManager;getAnimationControllers()Ljava/util/Map;"))
     public void tickAdditiveAnimations(T animatable, CoreGeoModel<T> model, AnimatableManager<T> animatableManager, double animTime, AnimationState<T> state, boolean crashWhenCantFindBone, CallbackInfo ci,
-                                       @Local AnimatableManager<T> manager, @Local(name = "boneSnapshots") Map<String, BoneSnapshot> boneSnapshots) {
+                                       @Local Map<String, BoneSnapshot> boneSnapshots) {
         if (animatable instanceof PrehistoricAnimatable<?>) {
-            AnimationProcessorOverride.tickAdditiveAnimations(animatable, model, animTime, state, reloadAnimations, bones, crashWhenCantFindBone, manager, boneSnapshots);
+            AnimationProcessorOverride.tickAdditiveAnimations(animatable, model, animTime, state, reloadAnimations, bones, crashWhenCantFindBone, animatableManager, boneSnapshots);
         }
     }
 
