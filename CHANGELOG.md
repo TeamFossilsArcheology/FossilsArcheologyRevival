@@ -31,12 +31,16 @@
   - Tyrannosaurus
 - Added new sounds for these mobs:
   - Allosaurus
+  - Dodo
+  - Ichthyosaurus
   - Parasaurolophus
+  - Platybelodon
   - Plesiosaurus
   - Quetzalcoatlus
   - Sarcosuchus
   - Smilodon
   - Spinosaurus
+  - Therizinosaurus
   - Trilobite variants
   - Tyrannosaurus
 - Many new particles that will help visualize the mobs' status. A clientside config option has been added to disable them
@@ -199,6 +203,7 @@
   - Some advancements have been moved around
 - The Creative Tabs have been resorted. The mob items are now sorted by mobs (use the filter to sort by category)
 - Some of the names of blocks, advancements and items have fixed
+- The default value for the config option `hellShipSpacing` has been reduced from 24 to 18 because the structure is now stricter with its terrain checks. Config values in the range 18-24 will be automatically changed to 18
 
 ## Fixed
 - Fixed berry items not placing their bush block when used
@@ -223,6 +228,7 @@
 - Fixed Tar Slimes never really spawning from tar. Previously they would only be able to spawn on the tick the fluid was newly placed
 - Fixed villagers in our tent structures spawning with fixed trades and poi sites
 - Fixed our structures spawning in rivers
+- Fixed Hell Ships/Nether Ships spawning in terrain
 - Fixed fossil entities not syncing their model and age on load
 - Fixed mobs (including Meganeura) glitching through walls (hopefully) (~~this is the third or fourth attempt~~)
 - Fixed Meganeura continuing to move when their navigation fails

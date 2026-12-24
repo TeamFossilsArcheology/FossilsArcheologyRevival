@@ -21,6 +21,7 @@ public class FabricConfigFix {
         add(1, FossilConfig.PERMAFROST_RARITY, 12, oldValue -> oldValue < 12);
         add(1, FossilConfig.FOSSIL_ORE_RARITY, 13, oldValue -> oldValue < 13);
         add(3, FossilConfig.MACHINE_MAX_ENERGY, (int) Short.MAX_VALUE, oldValue -> oldValue > Short.MAX_VALUE);
+        add(5, FossilConfig.HELL_SHIP_SPACING, 18, oldValue -> oldValue > 18 && oldValue <= 24);
     }
 
     private static <T> void add(int version, String name, T newValue, Predicate<T> predicate) {

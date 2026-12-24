@@ -21,7 +21,7 @@ public class FossilConfigImpl extends MidnightConfig {
     @MidnightConfig.Entry
     public static boolean generateHellShips = true;
     @MidnightConfig.Entry(min = 1, max = 1000000)
-    public static int hellShipSpacing = 24;
+    public static int hellShipSpacing = 18;
     @MidnightConfig.Entry(min = 1, max = 1000000)
     public static int hellShipSeparation = 5;
     @MidnightConfig.Entry
