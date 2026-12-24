@@ -15,4 +15,4 @@
 
 
 ## Mod Compatibility
-
+- Fixed a crash with Optifine
