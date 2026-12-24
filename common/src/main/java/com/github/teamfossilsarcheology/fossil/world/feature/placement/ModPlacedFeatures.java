@@ -54,9 +54,9 @@ public class ModPlacedFeatures {
                 RarityFilter.onAverageOnceEvery(30), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome());
         ventVolcano = PlacementUtils.register("volcano_vent", ModConfiguredFeatures.VOLCANO_VENT,
                 CountPlacement.of(1), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
-        var moaiStatuePlaced = PlacementUtils.register("moai_statue", ModConfiguredFeatures.MOAI_STATUE, BiomeFilter.biome(),
+        var moaiStatuePlaced = PlacementUtils.register("moai_statue", ModConfiguredFeatures.MOAI_STATUE,
                 new LazyRarityFilter(FossilConfig.MOAI_RARITY), InSquarePlacement.spread(),
-                PlacementUtils.HEIGHTMAP_WORLD_SURFACE);
+                PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome());
 
         var upperFossilBlockPlaced = PlacementUtils.register("fossil_block_no_sandstone_placed_upper", ModOreFeatures.FOSSIL_BLOCK_NO_SANDSTONE,
                 commonOrePlacement(FossilConfig.FOSSIL_ORE_RARITY, // VeinsPerChunk
@@ -93,7 +93,7 @@ public class ModPlacedFeatures {
             mutable.getGenerationProperties().addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, oreAmber);
             mutable.getGenerationProperties().addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, oreAmberBuried);
             if (mutable.getCategory() == Biome.BiomeCategory.BEACH) {
-                if (FossilConfig.isEnabled(FossilConfig.GENERATE_MOAI) && mutable.getClimateProperties().getTemperature() > 0.2) {
+                if (mutable.getClimateProperties().getTemperature() > 0.2) {
                     mutable.getGenerationProperties().addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, moaiStatuePlaced);
                 }
             } else if (mutable.getCategory() == Biome.BiomeCategory.SWAMP) {

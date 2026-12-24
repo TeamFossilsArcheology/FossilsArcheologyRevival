@@ -4,6 +4,8 @@
 
 ## Fixed
 - Fixed custom variants not loading and saving correctly. Any variant that is not found will also be saved
+- Fixed the config option for Moai Statues not working correctly
+- Fixed the placement of Moai Statues
 
 ## Internal/API
 - A custom DataFixer for variants has been added:
