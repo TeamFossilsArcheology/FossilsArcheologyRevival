@@ -94,6 +94,10 @@ public class ModDataFixers {
         Schema schemaV4 = builder.addSchema(4, SAME_NAMESPACED);
         // Failuresaurus variants are now data driven resource locations
         builder.addFixer(new FailuresaurusVariantFix(schemaV4, false));
+
+        Schema schemaV5 = builder.addSchema(5, SAME_NAMESPACED);
+        // The active variant is now only saved in the variant list and date variants can be temporary
+        builder.addFixer(new PrehistoricVariantFix(schemaV5, false));
     }
 
     private static UnaryOperator<String> createRenamer(Map<String, String> renameMap) {
