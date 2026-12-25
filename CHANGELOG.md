@@ -3,6 +3,7 @@
 ## Changed
 
 ## Fixed
+- Fixed Archeology and Paleontology level 4 not actually giving better fossil drops
 
 ## Internal/API
 

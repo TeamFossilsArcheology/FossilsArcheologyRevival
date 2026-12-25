@@ -41,6 +41,8 @@ public class ModGenericLootTables implements Consumer<BiConsumer<ResourceLocatio
                 group(12, 12);//1095
         var archList3 = scarab(16).broken(16).skullBlock(144).mobFossil(BIO_FOSSIL, 50).plant(25).relic(820).bone(0).
                 group(12, 12);//1095
+        var archList4 = scarab(24).broken(32).skullBlock(180).mobFossil(BIO_FOSSIL, 50).plant(25).relic(744).bone(0).
+                group(12, 12);//1111
 
         var paleList1 = scarab(1).broken(5).skullBlock(55).mobFossil(BIO_FOSSIL, 375).plant(145).relic(20).bone(440)
                 .group(15, 15);//1071
@@ -48,14 +50,18 @@ public class ModGenericLootTables implements Consumer<BiConsumer<ResourceLocatio
                 .group(30, 30);//1067
         var paleList3 = scarab(1).broken(5).skullBlock(36).mobFossil(BIO_FOSSIL, 510).plant(205).relic(0).bone(210)
                 .group(40, 40);//1047
+        var paleList4 = scarab(1).broken(5).skullBlock(36).mobFossil(BIO_FOSSIL, 510).plant(205).relic(0).bone(130)
+                .group(80, 80);//1052
 
         map.put(FossilMod.location("regular_fossil"), basic(defaultList));
         map.put(FossilMod.location("regular_fossil_arch_1"), basic(archList1));
         map.put(FossilMod.location("regular_fossil_arch_2"), basic(archList2));
         map.put(FossilMod.location("regular_fossil_arch_3"), basic(archList3));
+        map.put(FossilMod.location("regular_fossil_arch_4"), basic(archList4));
         map.put(FossilMod.location("regular_fossil_paleo_1"), basic(paleList1));
         map.put(FossilMod.location("regular_fossil_paleo_2"), basic(paleList2));
         map.put(FossilMod.location("regular_fossil_paleo_3"), basic(paleList3));
+        map.put(FossilMod.location("regular_fossil_paleo_4"), basic(paleList4));
 
         defaultList = scarab(1).broken(5).skullBlock(34).mobFossil(SHALE_FOSSIL, 300).plant(85).relic(200).bone(440)
                 .group();
@@ -65,6 +71,8 @@ public class ModGenericLootTables implements Consumer<BiConsumer<ResourceLocatio
                 group();
         archList3 = scarab(16).broken(13).skullBlock(110).mobFossil(SHALE_FOSSIL, 120).plant(0).relic(820).bone(0).
                 group();
+        archList4 = scarab(24).broken(26).skullBlock(138).mobFossil(SHALE_FOSSIL, 120).plant(0).relic(758).bone(0).
+                group();
 
         paleList1 = scarab(1).broken(5).skullBlock(55).mobFossil(SHALE_FOSSIL, 405).plant(115).relic(20).bone(440)
                 .group();
@@ -72,13 +80,17 @@ public class ModGenericLootTables implements Consumer<BiConsumer<ResourceLocatio
                 .group();
         paleList3 = scarab(1).broken(5).skullBlock(36).mobFossil(SHALE_FOSSIL, 540).plant(200).relic(0).bone(210)
                 .group();
+        paleList4 = scarab(1).broken(5).skullBlock(36).mobFossil(SHALE_FOSSIL, 595).plant(230).relic(0).bone(125)
+                .group();
         map.put(FossilMod.location("deep_fossil"), basic(defaultList));
         map.put(FossilMod.location("deep_fossil_arch_1"), basic(archList1));
         map.put(FossilMod.location("deep_fossil_arch_2"), basic(archList2));
         map.put(FossilMod.location("deep_fossil_arch_3"), basic(archList3));
+        map.put(FossilMod.location("deep_fossil_arch_4"), basic(archList4));
         map.put(FossilMod.location("deep_fossil_paleo_1"), basic(paleList1));
         map.put(FossilMod.location("deep_fossil_paleo_2"), basic(paleList2));
         map.put(FossilMod.location("deep_fossil_paleo_3"), basic(paleList3));
+        map.put(FossilMod.location("deep_fossil_paleo_4"), basic(paleList4));
     }
 
     @Override

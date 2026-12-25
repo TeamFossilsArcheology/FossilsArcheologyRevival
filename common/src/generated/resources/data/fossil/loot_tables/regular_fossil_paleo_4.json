@@ -1,0 +1,64 @@
+{
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:group",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "fossil:scarab_gem"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 5,
+              "name": "fossil:broken_sword"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 5,
+              "name": "fossil:broken_helmet"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 36,
+              "name": "fossil:skull"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 510,
+              "name": "fossil:fossil_bio"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 0,
+              "name": "fossil:relic_scrap"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 130,
+              "name": "minecraft:bone"
+            },
+            {
+              "type": "minecraft:item",
+              "weight": 205,
+              "name": "fossil:fossil_plant"
+            },
+            {
+              "type": "minecraft:dynamic",
+              "weight": 80,
+              "name": "fossil:bones_skull"
+            },
+            {
+              "type": "minecraft:dynamic",
+              "weight": 80,
+              "name": "fossil:bones_unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
