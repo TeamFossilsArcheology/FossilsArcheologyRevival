@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:group",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "fossil:scarab_gem"
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fossil:broken_sword",
+              "weight": 5
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fossil:broken_helmet",
+              "weight": 5
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fossil:skull",
+              "weight": 36
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fossil:fossil_shale",
+              "weight": 595
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fossil:relic_scrap",
+              "weight": 0
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:bone",
+              "weight": 125
+            },
+            {
+              "type": "minecraft:item",
+              "name": "fossil:fossil_plant",
+              "weight": 230
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

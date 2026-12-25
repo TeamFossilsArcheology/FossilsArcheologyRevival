@@ -88,6 +88,25 @@
                       "predicate": {
                         "enchantments": [
                           {
+                            "enchantment": "fossil:archeology",
+                            "levels": {
+                              "min": 4
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "name": "fossil:regular_fossil_arch_4"
+                },
+                {
+                  "type": "minecraft:loot_table",
+                  "conditions": [
+                    {
+                      "condition": "minecraft:match_tool",
+                      "predicate": {
+                        "enchantments": [
+                          {
                             "enchantment": "fossil:paleontology",
                             "levels": 1
                           }
@@ -130,6 +149,25 @@
                     }
                   ],
                   "name": "fossil:regular_fossil_paleo_3"
+                },
+                {
+                  "type": "minecraft:loot_table",
+                  "conditions": [
+                    {
+                      "condition": "minecraft:match_tool",
+                      "predicate": {
+                        "enchantments": [
+                          {
+                            "enchantment": "fossil:paleontology",
+                            "levels": {
+                              "min": 4
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "name": "fossil:regular_fossil_paleo_4"
                 },
                 {
                   "type": "minecraft:loot_table",

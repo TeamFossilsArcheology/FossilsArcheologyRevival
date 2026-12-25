@@ -103,9 +103,11 @@ public class ModBlockLootTables extends BlockLoot {
                 fossilReference("regular_fossil_arch_1", enchant(ARCHEOLOGY.get(), 1)),
                 fossilReference("regular_fossil_arch_2", enchant(ARCHEOLOGY.get(), 2)),
                 fossilReference("regular_fossil_arch_3", enchant(ARCHEOLOGY.get(), 3)),
+                fossilReference("regular_fossil_arch_4", enchant(ARCHEOLOGY.get(), 4)),
                 fossilReference("regular_fossil_paleo_1", enchant(PALEONTOLOGY.get(), 1)),
                 fossilReference("regular_fossil_paleo_2", enchant(PALEONTOLOGY.get(), 2)),
                 fossilReference("regular_fossil_paleo_3", enchant(PALEONTOLOGY.get(), 3)),
+                fossilReference("regular_fossil_paleo_4", enchant(PALEONTOLOGY.get(), 4)),
                 fossilReference("regular_fossil", null));
         CALCITE_FOSSIL.ifPresent(block -> addCustom(block, createSilkTouchDispatchTable(block, applyExplosionCondition(block, fossils))));
         DRIPSTONE_FOSSIL.ifPresent(block -> addCustom(block, createSilkTouchDispatchTable(block, applyExplosionCondition(block, fossils))));
@@ -117,9 +119,11 @@ public class ModBlockLootTables extends BlockLoot {
                 fossilReference("deep_fossil_arch_1", enchant(ARCHEOLOGY.get(), 1)),
                 fossilReference("deep_fossil_arch_2", enchant(ARCHEOLOGY.get(), 2)),
                 fossilReference("deep_fossil_arch_3", enchant(ARCHEOLOGY.get(), 3)),
+                fossilReference("deep_fossil_arch_4", enchant(ARCHEOLOGY.get(), 4)),
                 fossilReference("deep_fossil_paleo_1", enchant(PALEONTOLOGY.get(), 1)),
                 fossilReference("deep_fossil_paleo_2", enchant(PALEONTOLOGY.get(), 2)),
                 fossilReference("deep_fossil_paleo_3", enchant(PALEONTOLOGY.get(), 3)),
+                fossilReference("deep_fossil_paleo_4", enchant(PALEONTOLOGY.get(), 4)),
                 fossilReference("deep_fossil", null));
         DEEPSLATE_FOSSIL.ifPresent(block -> addCustom(block, createSilkTouchDispatchTable(block, applyExplosionCondition(block, deepSlateFossils))));
         TUFF_FOSSIL.ifPresent(block -> addCustom(block, createSilkTouchDispatchTable(block, applyExplosionCondition(block, deepSlateFossils))));
@@ -174,7 +178,8 @@ public class ModBlockLootTables extends BlockLoot {
     }
 
     private LootItemCondition.Builder enchant(Enchantment enchantment, int value) {
-        return MatchTool.toolMatches(ItemPredicate.Builder.item().hasEnchantment(new EnchantmentPredicate(enchantment, MinMaxBounds.Ints.exactly(value))));
+        MinMaxBounds.Ints levels = value > enchantment.getMaxLevel() ? MinMaxBounds.Ints.atLeast(value) : MinMaxBounds.Ints.exactly(value);
+        return MatchTool.toolMatches(ItemPredicate.Builder.item().hasEnchantment(new EnchantmentPredicate(enchantment, levels)));
     }
 
     private LootTable.Builder berryBlock(PrehistoricPlantInfo info) {
