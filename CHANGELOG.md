@@ -1,6 +1,7 @@
 ## Added
 
 ## Changed
+- The block protection in Anu Lair now also prevents operators and singleplayer world with cheats enabled, unless they are in creative mode
 
 ## Fixed
 - Fixed Archeology and Paleontology level 4 not actually giving better fossil drops
