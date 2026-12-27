@@ -1,9 +1,17 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "c:eggs"
-    },
+    [
+      {
+        "tag": "c:eggs"
+      },
+      {
+        "tag": "fossil:dino_eggs"
+      },
+      {
+        "item": "minecraft:egg"
+      }
+    ],
     {
       "item": "minecraft:wheat"
     },
