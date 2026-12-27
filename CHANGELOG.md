@@ -1,6 +1,9 @@
 ## Added
 
 ## Changed
+- Analyzing Tar fossils and Frozen Meat now longer produce any vanilla mob dna
+  - Instead, each F&A mob dna had its chance increase from 1.09% to 1.92%
+- Vanilla bones now produce vanilla mob dna with a 5% chance for any dna and a 10% chance for bone meal
 
 ## Fixed
 - Fixed Anu music not stopping on player death

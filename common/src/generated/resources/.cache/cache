@@ -2610,6 +2610,7 @@ edce562b12acff52a0091b2e54588673e3f6e8d6 data/fossil/recipes/analyzer.json
 c4bbf71beb092c1fb590b7d2e4146b5ad2a7b4fd data/fossil/recipes/analyzer/amber_chunk_dominican.json
 1c926b1397d94dab7a24d6877f23f4e374dc54ac data/fossil/recipes/analyzer/bamboo.json
 82786308a9723d481b9dba77a4a38b05a2106609 data/fossil/recipes/analyzer/beef.json
+1cb3ead98d179b17bf91f282d50900c02002fa94 data/fossil/recipes/analyzer/bone.json
 4e5afbeeca34e4fca46caaf163c74efc4af77c9a data/fossil/recipes/analyzer/bone_skull_acrocanthosaurus.json
 84465499d726c1ad278fbaf885268645cf5dd79f data/fossil/recipes/analyzer/bone_skull_allosaurus.json
 71778da23b5b4a838759b0f9a2fa391cc072a9a7 data/fossil/recipes/analyzer/bone_skull_ankylosaurus.json
@@ -2820,8 +2821,8 @@ ff15f1c355f250c31c2a3b9d5f051637572dfc7c data/fossil/recipes/analyzer/egg_item_w
 01e7a64700ddbdcd121c99b0e971a90f0d451c61 data/fossil/recipes/analyzer/fossil_bio.json
 4a8ae40ff1e3ea6a487f2785450d83f3275cf612 data/fossil/recipes/analyzer/fossil_plant.json
 ce5516d9a0f35599f48389b22fab748308a76bdc data/fossil/recipes/analyzer/fossil_shale.json
-7eafa0f0ca42a64863632d046e626519728f1e80 data/fossil/recipes/analyzer/fossil_tar.json
-a34970f1ff65b07f54596f3431bd8953b036a6aa data/fossil/recipes/analyzer/frozen_meat.json
+2257f49fa2f99db4484ca7a17c1bb7da9aa07036 data/fossil/recipes/analyzer/fossil_tar.json
+4407e132a30a3c17e55ba91aa173c47f4066ae8f data/fossil/recipes/analyzer/frozen_meat.json
 3feff5b7168b4dc3e38224b32397a434ca39e3f4 data/fossil/recipes/analyzer/glow_berries.json
 7ddbad5ec61effe912211e3b0d38e65331c0020f data/fossil/recipes/analyzer/glow_ink_sac.json
 1421bf9c4136bb481233dfae85cb28b7b5b0da15 data/fossil/recipes/analyzer/honeycomb.json
@@ -3738,7 +3739,7 @@ d0e5c6d1657285a4b0969cb80e9b05d841b908ea data/minecraft/tags/blocks/fence_gates.
 629beb169f945e980193dc4405b976f9251ff570 data/minecraft/tags/blocks/logs_that_burn.json
 da20b4e941729738bd5679e4e8e094833caf17f7 data/minecraft/tags/blocks/mineable/axe.json
 5bfb811528237ccb2695d5a79d74c1cdbff7b65a data/minecraft/tags/blocks/mineable/hoe.json
-9a785e3d007e4e4dfb1cda087844572c59e98853 data/minecraft/tags/blocks/mineable/pickaxe.json
+3d3755e90289ce44466e285442550bbf6884df5d data/minecraft/tags/blocks/mineable/pickaxe.json
 6ecb8e203cb0e9002618db17224839595f953d8d data/minecraft/tags/blocks/mineable/shovel.json
 8c47626d790c6e8924254d659bf8a98856916473 data/minecraft/tags/blocks/needs_diamond_tool.json
 00c30973d1ca199d9526feaf3e82f3e6205532dd data/minecraft/tags/blocks/needs_iron_tool.json
