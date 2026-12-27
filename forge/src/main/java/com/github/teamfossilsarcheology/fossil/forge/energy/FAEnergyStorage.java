@@ -51,7 +51,16 @@ public abstract class FAEnergyStorage extends EnergyStorage implements CommonEne
 
     @Override
     public void extractEnergy(int maxExtract) {
-        extractEnergy(maxExtract, false);
+        int extracted = Math.min(energy, Math.min(this.maxExtract, maxExtract));
+        if (extracted > 0) {
+            energy -= extracted;
+            onChange();
+        }
+    }
+
+    @Override
+    public boolean canExtract() {
+        return false;
     }
 
     @Override

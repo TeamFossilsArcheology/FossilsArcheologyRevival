@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -113,7 +114,7 @@ public class WorktableTests extends MachineTests {
             var recipe = list.get(i);
             Item fuelItem = ModRecipes.getDisplayFuel(helper.getLevel().getRecipeManager(), recipe).getItems()[0].getItem();
             Item inputItem = recipe.getInput().getItems()[0].getItem();
-            int fuelNeeded = recipe.getDuration() / ModRecipes.getWorktableFuelDuration(helper.getLevel(), new ItemStack(fuelItem));
+            int fuelNeeded = Math.max(1, Mth.ceil((float) recipe.getDuration() / ModRecipes.getWorktableFuelDuration(helper.getLevel(), new ItemStack(fuelItem))));
             long startTick = i * 3L;
             helper.runAtTickTime(startTick, () -> {
                 be.setItem(WorktableMenu.FUEL_SLOT_ID, new ItemStack(fuelItem, fuelNeeded));
@@ -140,7 +141,7 @@ public class WorktableTests extends MachineTests {
         Item fuelItem = fuelItem();
         Item inputItem = inputItem();
         var recipe = ModRecipes.getWorktableRecipeForItem(new WithFuelRecipe.ContainerWithAnyFuel(new ItemStack(inputItem), new ItemStack(fuelItem)), helper.getLevel());
-        int fuelNeeded = recipe.getDuration() / ModRecipes.getWorktableFuelDuration(helper.getLevel(), new ItemStack(fuelItem));
+        int fuelNeeded = Math.max(1, Mth.ceil((float) recipe.getDuration() / ModRecipes.getWorktableFuelDuration(helper.getLevel(), new ItemStack(fuelItem))));
         be.setItem(WorktableMenu.FUEL_SLOT_ID, new ItemStack(fuelItem, fuelNeeded));
         be.setItem(WorktableMenu.INPUT_SLOT_ID, new ItemStack(inputItem));
         ContainerData dataAccess = be.getDataAccess();

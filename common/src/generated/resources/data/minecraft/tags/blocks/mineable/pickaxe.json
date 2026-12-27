@@ -37,6 +37,8 @@
     "fossil:amber_chunk_dominican",
     "fossil:amber_chunk_mosquito",
     "fossil:shell",
+    "fossil:large_chain_fence",
+    "fossil:small_chain_fence",
     "fossil:vase_volute_damaged",
     "fossil:vase_volute_restored",
     "fossil:vase_kylix_damaged",

@@ -42,7 +42,7 @@ public class S2CMusicMessage {
     }
 
     private static Music getMusic(SoundEvent soundEvent) {
-        if (soundEvent == ModSounds.MUSIC_ANU.get()) {
+        if (soundEvent == ModSounds.ANU_MUSIC.get()) {
             return ModMusic.ANU;
         } else if (soundEvent == ModSounds.MUSIC_FIRST_DINOSAUR.get()) {
             return ModMusic.FIRST_DINOSAUR;

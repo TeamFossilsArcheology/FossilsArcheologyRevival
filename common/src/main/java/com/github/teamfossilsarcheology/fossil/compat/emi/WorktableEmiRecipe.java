@@ -34,12 +34,12 @@ public class WorktableEmiRecipe extends WithFuelEmiRecipe<WorktableRecipe> {
     public void addWidgets(WidgetHolder widgets) {
         super.addWidgets(widgets);
         widgets.addTexture(EMPTY_FUEL, 41, 20);
-        widgets.addAnimatedTexture(FULL_FUEL, 41, 20, fuelDuration * 50, false, true, true).tooltip((mx, my) -> {
+        widgets.addAnimatedTexture(FULL_FUEL, 41, 20, Math.max(1, fuelDuration) * 50, false, true, true).tooltip((mx, my) -> {
             return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", fuelDuration / 20f).getVisualOrderText()));
         });
 
         widgets.addTexture(EMPTY_PROGRESS, 35, 3);
-        widgets.addAnimatedTexture(FULL_PROGRESS, 36, 4, recipe.getDuration() * 50, true, false, false).tooltip((mx, my) -> {
+        widgets.addAnimatedTexture(FULL_PROGRESS, 36, 4, Math.max(1, recipe.getDuration()) * 50, true, false, false).tooltip((mx, my) -> {
             return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", recipe.getDuration() / 20f).getVisualOrderText()));
         });
     }

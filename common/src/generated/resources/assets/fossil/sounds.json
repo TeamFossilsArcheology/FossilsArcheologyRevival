@@ -1,60 +1,66 @@
 {
   "anu_cough": {
+    "subtitle": "subtitle.fossil.anu_cough",
     "sounds": [
       "fossil:anu_cough"
-    ],
-    "subtitle": "subtitle.fossil.anu_cough"
+    ]
   },
   "anu_death": {
+    "subtitle": "subtitle.fossil.anu_death",
     "sounds": [
       "fossil:anu_death"
-    ],
-    "subtitle": "subtitle.fossil.anu_death"
+    ]
   },
   "anu_laugh": {
+    "subtitle": "subtitle.fossil.anu_laugh",
     "sounds": [
       "fossil:anu_laugh_1",
       "fossil:anu_laugh_2",
       "fossil:anu_laugh_3",
       "fossil:anu_laugh_4"
-    ],
-    "subtitle": "subtitle.fossil.anu_laugh"
+    ]
   },
   "anu_totem": {
+    "subtitle": "subtitle.fossil.anu_totem",
     "sounds": [
       "fossil:anu_totem"
-    ],
-    "subtitle": "subtitle.fossil.anu_totem"
+    ]
   },
   "drum_single": {
+    "subtitle": "subtitle.fossil.drum_single",
     "sounds": [
       "fossil:drum_single"
-    ],
-    "subtitle": "subtitle.fossil.drum_single"
+    ]
   },
   "tar": {
+    "subtitle": "subtitle.fossil.tar",
     "sounds": [
       "fossil:tar"
-    ],
-    "subtitle": "subtitle.fossil.tar"
+    ]
   },
   "whip": {
+    "subtitle": "subtitle.fossil.whip",
     "sounds": [
       "fossil:whip"
-    ],
-    "subtitle": "subtitle.fossil.whip"
+    ]
   },
-  "music_anu": {
-    "category": "record",
+  "music_anu_boss": {
     "sounds": [
       {
-        "name": "fossil:music_anu",
+        "name": "fossil:music_anu_boss",
+        "stream": true
+      }
+    ]
+  },
+  "music_anu_disc": {
+    "sounds": [
+      {
+        "name": "fossil:music_anu_disc",
         "stream": true
       }
     ]
   },
   "music_bones": {
-    "category": "record",
     "sounds": [
       {
         "name": "fossil:music_bones",
@@ -63,7 +69,6 @@
     ]
   },
   "music_discovery": {
-    "category": "record",
     "sounds": [
       {
         "name": "fossil:music_discovery",
@@ -72,7 +77,6 @@
     ]
   },
   "music_scarab": {
-    "category": "record",
     "sounds": [
       {
         "name": "fossil:music_scarab",
@@ -81,7 +85,6 @@
     ]
   },
   "music_first_dinosaur": {
-    "category": "record",
     "sounds": [
       {
         "name": "fossil:music_first_dinosaur",
@@ -90,7 +93,6 @@
     ]
   },
   "music_mating": {
-    "category": "record",
     "sounds": [
       {
         "name": "fossil:music_mating_0",
@@ -107,79 +109,70 @@
     ]
   },
   "acrocanthosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.acrocanthosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/acrocanthosaurus_ambient1",
       "fossil:prehistoric/acrocanthosaurus_ambient2",
       "fossil:prehistoric/acrocanthosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.acrocanthosaurus_ambient"
+    ]
   },
   "acrocanthosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.acrocanthosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/acrocanthosaurus_hurt1",
       "fossil:prehistoric/acrocanthosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.acrocanthosaurus_hurt"
+    ]
   },
   "acrocanthosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.acrocanthosaurus_death",
     "sounds": [
       "fossil:prehistoric/acrocanthosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.acrocanthosaurus_death"
+    ]
   },
   "allosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.allosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/allosaurus_ambient1",
       "fossil:prehistoric/allosaurus_ambient2",
       "fossil:prehistoric/allosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.allosaurus_ambient"
+    ]
   },
   "allosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.allosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/allosaurus_hurt1",
       "fossil:prehistoric/allosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.allosaurus_hurt"
+    ]
   },
   "allosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.allosaurus_death",
     "sounds": [
       "fossil:prehistoric/allosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.allosaurus_death"
+    ]
   },
   "ankylosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ankylosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/ankylosaurus_ambient1",
       "fossil:prehistoric/ankylosaurus_ambient2",
       "fossil:prehistoric/ankylosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.ankylosaurus_ambient"
+    ]
   },
   "ankylosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ankylosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/ankylosaurus_hurt1",
       "fossil:prehistoric/ankylosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.ankylosaurus_hurt"
+    ]
   },
   "ankylosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ankylosaurus_death",
     "sounds": [
       "fossil:prehistoric/ankylosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.ankylosaurus_death"
+    ]
   },
   "arthropleura_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.arthropleura_ambient",
     "sounds": [
       "fossil:prehistoric/arthropleura_ambient1",
       "fossil:prehistoric/arthropleura_ambient2",
@@ -188,40 +181,36 @@
       "fossil:prehistoric/arthropleura_ambient5",
       "fossil:prehistoric/arthropleura_ambient6",
       "fossil:prehistoric/arthropleura_ambient7"
-    ],
-    "subtitle": "subtitle.fossil.arthropleura_ambient"
+    ]
   },
   "arthropleura_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.arthropleura_hurt",
     "sounds": [
       "fossil:prehistoric/arthropleura_hurt1",
       "fossil:prehistoric/arthropleura_hurt2",
       "fossil:prehistoric/arthropleura_hurt3",
       "fossil:prehistoric/arthropleura_hurt4",
       "fossil:prehistoric/arthropleura_hurt5"
-    ],
-    "subtitle": "subtitle.fossil.arthropleura_hurt"
+    ]
   },
   "arthropleura_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.arthropleura_death",
     "sounds": [
       "fossil:prehistoric/arthropleura_death1"
-    ],
-    "subtitle": "subtitle.fossil.arthropleura_death"
+    ]
   },
   "arthropleura_walk": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.arthropleura_walk",
     "sounds": [
       "fossil:prehistoric/arthropleura_walk1",
       "fossil:prehistoric/arthropleura_walk2",
       "fossil:prehistoric/arthropleura_walk3",
       "fossil:prehistoric/arthropleura_walk4",
       "fossil:prehistoric/arthropleura_walk5"
-    ],
-    "subtitle": "subtitle.fossil.arthropleura_walk"
+    ]
   },
   "brachiosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.brachiosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/brachiosaurus_ambient1",
       "fossil:prehistoric/brachiosaurus_ambient2",
@@ -232,49 +221,43 @@
       "fossil:prehistoric/brachiosaurus_ambient7",
       "fossil:prehistoric/brachiosaurus_ambient8",
       "fossil:prehistoric/brachiosaurus_ambient9"
-    ],
-    "subtitle": "subtitle.fossil.brachiosaurus_ambient"
+    ]
   },
   "brachiosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.brachiosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/brachiosaurus_hurt1"
-    ],
-    "subtitle": "subtitle.fossil.brachiosaurus_hurt"
+    ]
   },
   "brachiosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.brachiosaurus_death",
     "sounds": [
       "fossil:prehistoric/brachiosaurus_death1"
-    ],
-    "subtitle": "subtitle.fossil.brachiosaurus_death"
+    ]
   },
   "ceratosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ceratosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/ceratosaurus_ambient1",
       "fossil:prehistoric/ceratosaurus_ambient2",
       "fossil:prehistoric/ceratosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.ceratosaurus_ambient"
+    ]
   },
   "ceratosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ceratosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/ceratosaurus_hurt1",
       "fossil:prehistoric/ceratosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.ceratosaurus_hurt"
+    ]
   },
   "ceratosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ceratosaurus_death",
     "sounds": [
       "fossil:prehistoric/ceratosaurus_death1"
-    ],
-    "subtitle": "subtitle.fossil.ceratosaurus_death"
+    ]
   },
   "citipati_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.citipati_ambient",
     "sounds": [
       "fossil:prehistoric/citipati_ambient1",
       "fossil:prehistoric/citipati_ambient2",
@@ -283,151 +266,126 @@
       "fossil:prehistoric/citipati_ambient5",
       "fossil:prehistoric/citipati_ambient6",
       "fossil:prehistoric/citipati_ambient7"
-    ],
-    "subtitle": "subtitle.fossil.citipati_ambient"
+    ]
   },
   "citipati_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.citipati_hurt",
     "sounds": [
       "fossil:prehistoric/citipati_hurt1",
       "fossil:prehistoric/citipati_hurt2",
       "fossil:prehistoric/citipati_hurt3"
-    ],
-    "subtitle": "subtitle.fossil.citipati_hurt"
+    ]
   },
   "citipati_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.citipati_death",
     "sounds": [
       "fossil:prehistoric/citipati_death1"
-    ],
-    "subtitle": "subtitle.fossil.citipati_death"
+    ]
   },
   "compsognathus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.compsognathus_ambient",
     "sounds": [
       "fossil:prehistoric/compsognathus_ambient1",
       "fossil:prehistoric/compsognathus_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.compsognathus_ambient"
+    ]
   },
   "compsognathus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.compsognathus_hurt",
     "sounds": [
       "fossil:prehistoric/compsognathus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.compsognathus_hurt"
+    ]
   },
   "compsognathus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.compsognathus_death",
     "sounds": [
       "fossil:prehistoric/compsognathus_death"
-    ],
-    "subtitle": "subtitle.fossil.compsognathus_death"
+    ]
   },
   "confuciusornis_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.confuciusornis_ambient",
     "sounds": [
       "fossil:prehistoric/confuciusornis_ambient1",
       "fossil:prehistoric/confuciusornis_ambient2",
       "fossil:prehistoric/confuciusornis_ambient3",
       "fossil:prehistoric/confuciusornis_ambient4",
       "fossil:prehistoric/confuciusornis_ambient5"
-    ],
-    "subtitle": "subtitle.fossil.confuciusornis_ambient"
+    ]
   },
   "confuciusornis_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.confuciusornis_hurt",
     "sounds": [
       "fossil:prehistoric/confuciusornis_hurt1",
       "fossil:prehistoric/confuciusornis_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.confuciusornis_hurt"
+    ]
   },
   "confuciusornis_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.confuciusornis_death",
     "sounds": [
       "fossil:prehistoric/confuciusornis_death1",
       "fossil:prehistoric/confuciusornis_death2"
-    ],
-    "subtitle": "subtitle.fossil.confuciusornis_death"
+    ]
   },
   "deinonychus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.deinonychus_ambient",
     "sounds": [
       "fossil:prehistoric/deinonychus_ambient1",
       "fossil:prehistoric/deinonychus_ambient2",
       "fossil:prehistoric/deinonychus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.deinonychus_ambient"
+    ]
   },
   "deinonychus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.deinonychus_hurt",
     "sounds": [
       "fossil:prehistoric/deinonychus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.deinonychus_hurt"
+    ]
   },
   "deinonychus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.deinonychus_death",
     "sounds": [
       "fossil:prehistoric/deinonychus_death"
-    ],
-    "subtitle": "subtitle.fossil.deinonychus_death"
+    ]
   },
   "desmatosuchus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.desmatosuchus_ambient",
     "sounds": [
       "fossil:prehistoric/desmatosuchus_ambient1",
       "fossil:prehistoric/desmatosuchus_ambient2",
       "fossil:prehistoric/desmatosuchus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.desmatosuchus_ambient"
+    ]
   },
   "desmatosuchus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.desmatosuchus_hurt",
     "sounds": [
       "fossil:prehistoric/desmatosuchus_hurt1",
       "fossil:prehistoric/desmatosuchus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.desmatosuchus_hurt"
+    ]
   },
   "desmatosuchus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.desmatosuchus_death",
     "sounds": [
       "fossil:prehistoric/desmatosuchus_death"
-    ],
-    "subtitle": "subtitle.fossil.desmatosuchus_death"
+    ]
   },
   "dilophosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dilophosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/dilophosaurus_ambient"
-    ],
-    "subtitle": "subtitle.fossil.dilophosaurus_ambient"
+    ]
   },
   "dilophosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dilophosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/dilophosaurus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.dilophosaurus_hurt"
-  },
-  "dilophosaurus_call": {
-    "category": "neutral",
-    "sounds": [
-      "fossil:prehistoric/dilophosaurus_call1",
-      "fossil:prehistoric/dilophosaurus_call2"
     ]
   },
   "dilophosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dilophosaurus_death",
     "sounds": [
       "fossil:prehistoric/dilophosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.dilophosaurus_death"
+    ]
   },
   "diplodocus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.diplodocus_ambient",
     "sounds": [
       "fossil:prehistoric/diplodocus_ambient1",
       "fossil:prehistoric/diplodocus_ambient2",
@@ -438,74 +396,65 @@
       "fossil:prehistoric/diplodocus_ambient7",
       "fossil:prehistoric/diplodocus_ambient8",
       "fossil:prehistoric/diplodocus_ambient9"
-    ],
-    "subtitle": "subtitle.fossil.diplodocus_ambient"
+    ]
   },
   "diplodocus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.diplodocus_hurt",
     "sounds": [
       "fossil:prehistoric/diplodocus_hurt1",
       "fossil:prehistoric/diplodocus_hurt2",
       "fossil:prehistoric/diplodocus_hurt3",
       "fossil:prehistoric/diplodocus_hurt4"
-    ],
-    "subtitle": "subtitle.fossil.diplodocus_hurt"
+    ]
   },
   "diplodocus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.diplodocus_death",
     "sounds": [
       "fossil:prehistoric/diplodocus_death1"
-    ],
-    "subtitle": "subtitle.fossil.diplodocus_death"
+    ]
   },
   "dodo_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dodo_ambient",
     "sounds": [
       "fossil:prehistoric/dodo_ambient1",
       "fossil:prehistoric/dodo_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.dodo_ambient"
+    ]
   },
   "dodo_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dodo_hurt",
     "sounds": [
       "fossil:prehistoric/dodo_hurt1"
-    ],
-    "subtitle": "subtitle.fossil.dodo_hurt"
+    ]
   },
   "dodo_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dodo_death",
     "sounds": [
       "fossil:prehistoric/dodo_death1"
-    ],
-    "subtitle": "subtitle.fossil.dodo_death"
+    ]
   },
   "dryosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dryosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/dryosaurus_ambient1",
       "fossil:prehistoric/dryosaurus_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.dryosaurus_ambient"
+    ]
   },
   "dryosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dryosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/dryosaurus_hurt1",
       "fossil:prehistoric/dryosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.dryosaurus_hurt"
+    ]
   },
   "dryosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.dryosaurus_death",
     "sounds": [
       "fossil:prehistoric/dryosaurus_death1",
       "fossil:prehistoric/dryosaurus_death2"
-    ],
-    "subtitle": "subtitle.fossil.dryosaurus_death"
+    ]
   },
   "edaphosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.edaphosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/edaphosaurus_ambient1",
       "fossil:prehistoric/edaphosaurus_ambient2",
@@ -514,436 +463,375 @@
       "fossil:prehistoric/edaphosaurus_ambient5",
       "fossil:prehistoric/edaphosaurus_ambient6",
       "fossil:prehistoric/edaphosaurus_ambient7"
-    ],
-    "subtitle": "subtitle.fossil.edaphosaurus_ambient"
+    ]
   },
   "edaphosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.edaphosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/edaphosaurus_hurt1",
       "fossil:prehistoric/edaphosaurus_hurt2",
       "fossil:prehistoric/edaphosaurus_hurt3",
       "fossil:prehistoric/edaphosaurus_hurt4"
-    ],
-    "subtitle": "subtitle.fossil.edaphosaurus_hurt"
+    ]
   },
   "edaphosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.edaphosaurus_death",
     "sounds": [
       "fossil:prehistoric/edaphosaurus_death1"
-    ],
-    "subtitle": "subtitle.fossil.edaphosaurus_death"
+    ]
   },
   "elasmotherium_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.elasmotherium_ambient",
     "sounds": [
       "fossil:prehistoric/elasmotherium_ambient1"
-    ],
-    "subtitle": "subtitle.fossil.elasmotherium_ambient"
+    ]
   },
   "elasmotherium_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.elasmotherium_hurt",
     "sounds": [
       "fossil:prehistoric/elasmotherium_hurt1"
-    ],
-    "subtitle": "subtitle.fossil.elasmotherium_hurt"
+    ]
   },
   "elasmotherium_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.elasmotherium_death",
     "sounds": [
       "fossil:prehistoric/elasmotherium_death1"
-    ],
-    "subtitle": "subtitle.fossil.elasmotherium_death"
+    ]
   },
   "falcarius_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.falcarius_ambient",
     "sounds": [
       "fossil:prehistoric/falcarius_ambient1",
       "fossil:prehistoric/falcarius_ambient2",
       "fossil:prehistoric/falcarius_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.falcarius_ambient"
+    ]
   },
   "falcarius_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.falcarius_hurt",
     "sounds": [
       "fossil:prehistoric/falcarius_hurt1",
       "fossil:prehistoric/falcarius_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.falcarius_hurt"
+    ]
   },
   "falcarius_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.falcarius_death",
     "sounds": [
       "fossil:prehistoric/falcarius_death"
-    ],
-    "subtitle": "subtitle.fossil.falcarius_death"
+    ]
   },
   "gallimimus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gallimimus_ambient",
     "sounds": [
       "fossil:prehistoric/gallimimus_ambient"
-    ],
-    "subtitle": "subtitle.fossil.gallimimus_ambient"
+    ]
   },
   "gallimimus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gallimimus_hurt",
     "sounds": [
       "fossil:prehistoric/gallimimus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.gallimimus_hurt"
+    ]
   },
   "gallimimus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gallimimus_death",
     "sounds": [
       "fossil:prehistoric/gallimimus_death"
-    ],
-    "subtitle": "subtitle.fossil.gallimimus_death"
+    ]
   },
   "gallimimus_aprilfools_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gallimimus_ambient",
     "sounds": [
       "fossil:prehistoric/gallimimus_aprilfools_ambient1",
       "fossil:prehistoric/gallimimus_aprilfools_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.gallimimus_ambient"
+    ]
   },
   "gallimimus_aprilfools_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gallimimus_death",
     "sounds": [
       "fossil:prehistoric/gallimimus_aprilfools_death"
-    ],
-    "subtitle": "subtitle.fossil.gallimimus_death"
+    ]
   },
   "gastonia_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gastonia_ambient",
     "sounds": [
       "fossil:prehistoric/gastonia_ambient1",
       "fossil:prehistoric/gastonia_ambient2",
       "fossil:prehistoric/gastonia_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.gastonia_ambient"
+    ]
   },
   "gastonia_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gastonia_hurt",
     "sounds": [
       "fossil:prehistoric/gastonia_hurt1",
       "fossil:prehistoric/gastonia_hurt2",
       "fossil:prehistoric/gastonia_hurt3"
-    ],
-    "subtitle": "subtitle.fossil.gastonia_hurt"
+    ]
   },
   "gastonia_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.gastonia_death",
     "sounds": [
       "fossil:prehistoric/gastonia_death"
-    ],
-    "subtitle": "subtitle.fossil.gastonia_death"
+    ]
   },
   "henodus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.henodus_ambient",
     "sounds": [
       "fossil:prehistoric/henodus_ambient1",
       "fossil:prehistoric/henodus_ambient2",
       "fossil:prehistoric/henodus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.henodus_ambient"
+    ]
   },
   "henodus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.henodus_hurt",
     "sounds": [
       "fossil:prehistoric/henodus_hurt1",
       "fossil:prehistoric/henodus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.henodus_hurt"
+    ]
   },
   "henodus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.henodus_death",
     "sounds": [
       "fossil:prehistoric/henodus_death1"
-    ],
-    "subtitle": "subtitle.fossil.henodus_death"
+    ]
   },
   "hybodus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.hybodus_ambient",
     "sounds": [
       "fossil:prehistoric/hybodus_ambient1",
       "fossil:prehistoric/hybodus_ambient2",
       "fossil:prehistoric/hybodus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.hybodus_ambient"
+    ]
   },
   "hybodus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.hybodus_hurt",
     "sounds": [
       "fossil:prehistoric/hybodus_hurt1",
       "fossil:prehistoric/hybodus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.hybodus_hurt"
+    ]
   },
   "hybodus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.hybodus_death",
     "sounds": [
       "fossil:prehistoric/hybodus_death"
-    ],
-    "subtitle": "subtitle.fossil.hybodus_death"
+    ]
   },
   "ichthyosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ichthyosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/ichthyosaurus_ambient1",
       "fossil:prehistoric/ichthyosaurus_ambient2",
       "fossil:prehistoric/ichthyosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.ichthyosaurus_ambient"
+    ]
   },
   "ichthyosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ichthyosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/ichthyosaurus_hurt1",
       "fossil:prehistoric/ichthyosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.ichthyosaurus_hurt"
+    ]
   },
   "ichthyosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ichthyosaurus_death",
     "sounds": [
       "fossil:prehistoric/ichthyosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.ichthyosaurus_death"
+    ]
   },
   "ichthyosaurus_outside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ichthyosaurus_outside",
     "sounds": [
       "fossil:prehistoric/ichthyosaurus_outside1",
       "fossil:prehistoric/ichthyosaurus_outside2"
-    ],
-    "subtitle": "subtitle.fossil.ichthyosaurus_outside"
+    ]
   },
   "liopleurodon_ambient_inside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.liopleurodon_ambient_inside",
     "sounds": [
       "fossil:prehistoric/mosasaurus_ambient1",
       "fossil:prehistoric/mosasaurus_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.liopleurodon_ambient_inside"
+    ]
   },
   "liopleurodon_ambient_outside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.liopleurodon_ambient_outside",
     "sounds": [
       "fossil:prehistoric/mosasaurus_outside1",
       "fossil:prehistoric/mosasaurus_outside2",
       "fossil:prehistoric/mosasaurus_outside3",
       "fossil:prehistoric/mosasaurus_outside4"
-    ],
-    "subtitle": "subtitle.fossil.liopleurodon_ambient_outside"
+    ]
   },
   "liopleurodon_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.liopleurodon_hurt",
     "sounds": [
       "fossil:prehistoric/mosasaurus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.liopleurodon_hurt"
-  },
-  "liopleurodon_attack": {
-    "category": "neutral",
-    "sounds": [
-      "fossil:prehistoric/mosasaurus_attack1"
-    ],
-    "subtitle": "subtitle.fossil.liopleurodon_attack"
+    ]
   },
   "liopleurodon_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.liopleurodon_death",
     "sounds": [
       "fossil:prehistoric/mosasaurus_death1",
       "fossil:prehistoric/mosasaurus_death2"
-    ],
-    "subtitle": "subtitle.fossil.liopleurodon_death"
+    ]
   },
   "mammoth_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mammoth_ambient",
     "sounds": [
       "fossil:prehistoric/mammoth_ambient"
-    ],
-    "subtitle": "subtitle.fossil.mammoth_ambient"
+    ]
   },
   "mammoth_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mammoth_hurt",
     "sounds": [
       "fossil:prehistoric/mammoth_hurt"
-    ],
-    "subtitle": "subtitle.fossil.mammoth_hurt"
+    ]
   },
   "mammoth_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mammoth_death",
     "sounds": [
       "fossil:prehistoric/mammoth_death"
-    ],
-    "subtitle": "subtitle.fossil.mammoth_death"
+    ]
   },
   "megalania_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalania_ambient",
     "sounds": [
       "fossil:prehistoric/megalania_ambient1",
       "fossil:prehistoric/megalania_ambient2",
       "fossil:prehistoric/megalania_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.megalania_ambient"
+    ]
   },
   "megalania_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalania_hurt",
     "sounds": [
       "fossil:prehistoric/megalania_hurt1",
       "fossil:prehistoric/megalania_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.megalania_hurt"
+    ]
   },
   "megalania_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalania_death",
     "sounds": [
       "fossil:prehistoric/megalania_death1",
       "fossil:prehistoric/megalania_death2"
-    ],
-    "subtitle": "subtitle.fossil.megalania_death"
+    ]
   },
   "megaloceros_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megaloceros_ambient",
     "sounds": [
       "fossil:prehistoric/megaloceros_ambient1",
       "fossil:prehistoric/megaloceros_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.megaloceros_ambient"
+    ]
   },
   "megaloceros_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megaloceros_hurt",
     "sounds": [
       "fossil:prehistoric/megaloceros_hurt1",
       "fossil:prehistoric/megaloceros_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.megaloceros_hurt"
+    ]
   },
   "megaloceros_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megaloceros_death",
     "sounds": [
       "fossil:prehistoric/megaloceros_death1"
-    ],
-    "subtitle": "subtitle.fossil.megaloceros_death"
+    ]
   },
   "megalodon_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalodon_ambient",
     "sounds": [
       "fossil:prehistoric/megalodon_ambient1",
       "fossil:prehistoric/megalodon_ambient2",
       "fossil:prehistoric/megalodon_ambient3",
       "fossil:prehistoric/megalodon_ambient4",
       "fossil:prehistoric/megalodon_ambient5"
-    ],
-    "subtitle": "subtitle.fossil.megalodon_ambient"
+    ]
   },
   "megalodon_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalodon_hurt",
     "sounds": [
       "fossil:prehistoric/megalodon_hurt0",
       "fossil:prehistoric/megalodon_hurt1"
-    ],
-    "subtitle": "subtitle.fossil.megalodon_hurt"
+    ]
   },
   "megalodon_hurt_outside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalodon_hurt_outside",
     "sounds": [
       "fossil:prehistoric/megalodon_hurt0_outside",
       "fossil:prehistoric/megalodon_hurt1_outside"
-    ],
-    "subtitle": "subtitle.fossil.megalodon_hurt_outside"
+    ]
   },
   "megalodon_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalodon_death",
     "sounds": [
       "fossil:prehistoric/megalodon_hurt0_outside"
-    ],
-    "subtitle": "subtitle.fossil.megalodon_death"
+    ]
   },
   "megalograptus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalograptus_ambient",
     "sounds": [
       "fossil:prehistoric/megalograptus_ambient1",
       "fossil:prehistoric/megalograptus_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.megalograptus_ambient"
+    ]
   },
   "megalograptus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalograptus_hurt",
     "sounds": [
       "fossil:prehistoric/megalograptus_hurt1",
       "fossil:prehistoric/megalograptus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.megalograptus_hurt"
+    ]
   },
   "megalograptus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.megalograptus_death",
     "sounds": [
       "fossil:prehistoric/megalograptus_death1"
-    ],
-    "subtitle": "subtitle.fossil.megalograptus_death"
+    ]
   },
   "meganeura_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.meganeura_ambient",
     "sounds": [
       "fossil:prehistoric/meganeura_ambient1",
       "fossil:prehistoric/meganeura_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.meganeura_ambient"
+    ]
   },
   "meganeura_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.meganeura_hurt",
     "sounds": [
       "fossil:prehistoric/meganeura_hurt1",
       "fossil:prehistoric/meganeura_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.meganeura_hurt"
+    ]
   },
   "meganeura_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.meganeura_death",
     "sounds": [
       "fossil:prehistoric/meganeura_death1"
-    ],
-    "subtitle": "subtitle.fossil.meganeura_death"
+    ]
   },
   "mosasaurus_ambient_inside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mosasaurus_ambient_inside",
     "sounds": [
       "fossil:prehistoric/mosasaurus_ambient1",
       "fossil:prehistoric/mosasaurus_ambient2"
-    ],
-    "subtitle": "subtitle.fossil.mosasaurus_ambient_inside"
+    ]
   },
   "mosasaurus_ambient_outside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mosasaurus_ambient_outside",
     "sounds": [
       "fossil:prehistoric/mosasaurus_outside1",
       "fossil:prehistoric/mosasaurus_outside2",
       "fossil:prehistoric/mosasaurus_outside3",
       "fossil:prehistoric/mosasaurus_outside4"
-    ],
-    "subtitle": "subtitle.fossil.mosasaurus_ambient_outside"
+    ]
   },
   "mosasaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mosasaurus_hurt",
     "sounds": [
       "fossil:prehistoric/mosasaurus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.mosasaurus_hurt"
+    ]
   },
   "mosasaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.mosasaurus_death",
     "sounds": [
       "fossil:prehistoric/mosasaurus_death1",
       "fossil:prehistoric/mosasaurus_death2"
-    ],
-    "subtitle": "subtitle.fossil.mosasaurus_death"
+    ]
   },
   "ornitholestes_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ornitholestes_ambient",
     "sounds": [
       "fossil:prehistoric/ornitholestes_ambient1",
       "fossil:prehistoric/ornitholestes_ambient2",
@@ -956,166 +844,146 @@
       "fossil:prehistoric/ornitholestes_ambient9",
       "fossil:prehistoric/ornitholestes_ambient10",
       "fossil:prehistoric/ornitholestes_ambient11"
-    ],
-    "subtitle": "subtitle.fossil.ornitholestes_ambient"
+    ]
   },
   "ornitholestes_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ornitholestes_hurt",
     "sounds": [
       "fossil:prehistoric/ornitholestes_hurt1",
       "fossil:prehistoric/ornitholestes_hurt2",
       "fossil:prehistoric/ornitholestes_hurt3"
-    ],
-    "subtitle": "subtitle.fossil.ornitholestes_hurt"
+    ]
   },
   "ornitholestes_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.ornitholestes_death",
     "sounds": [
       "fossil:prehistoric/ornitholestes_death1"
-    ],
-    "subtitle": "subtitle.fossil.ornitholestes_death"
+    ]
   },
   "pachycephalosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.pachycephalosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/pachycephalosaurus_ambient1",
       "fossil:prehistoric/pachycephalosaurus_ambient2",
       "fossil:prehistoric/pachycephalosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.pachycephalosaurus_ambient"
+    ]
   },
   "pachycephalosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.pachycephalosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/pachycephalosaurus_hurt1",
       "fossil:prehistoric/pachycephalosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.pachycephalosaurus_hurt"
+    ]
   },
   "pachycephalosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.pachycephalosaurus_death",
     "sounds": [
       "fossil:prehistoric/pachycephalosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.pachycephalosaurus_death"
+    ]
   },
   "parasaurolophus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.parasaurolophus_ambient",
     "sounds": [
       "fossil:prehistoric/parasaurolophus_ambient1",
       "fossil:prehistoric/parasaurolophus_ambient2",
       "fossil:prehistoric/parasaurolophus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.parasaurolophus_ambient"
+    ]
   },
   "parasaurolophus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.parasaurolophus_hurt",
     "sounds": [
       "fossil:prehistoric/parasaurolophus_hurt1",
       "fossil:prehistoric/parasaurolophus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.parasaurolophus_hurt"
+    ]
   },
   "parasaurolophus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.parasaurolophus_death",
     "sounds": [
       "fossil:prehistoric/parasaurolophus_death"
-    ],
-    "subtitle": "subtitle.fossil.parasaurolophus_death"
+    ]
   },
   "platybelodon_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.platybelodon_ambient",
     "sounds": [
       "fossil:prehistoric/platybelodon_ambient1",
       "fossil:prehistoric/platybelodon_ambient2",
       "fossil:prehistoric/platybelodon_ambient3",
       "fossil:prehistoric/platybelodon_ambient4"
-    ],
-    "subtitle": "subtitle.fossil.platybelodon_ambient"
+    ]
   },
   "platybelodon_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.platybelodon_hurt",
     "sounds": [
       "fossil:prehistoric/platybelodon_hurt1",
       "fossil:prehistoric/platybelodon_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.platybelodon_hurt"
+    ]
   },
   "platybelodon_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.platybelodon_death",
     "sounds": [
       "fossil:prehistoric/platybelodon_death"
-    ],
-    "subtitle": "subtitle.fossil.platybelodon_death"
+    ]
   },
   "platybelodon_roar": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.platybelodon_roar",
     "sounds": [
       "fossil:prehistoric/platybelodon_roar"
-    ],
-    "subtitle": "subtitle.fossil.platybelodon_roar"
+    ]
   },
   "plesiosaurus_ambient_inside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.plesiosaurus_ambient_inside",
     "sounds": [
       "fossil:prehistoric/plesiosaurus_ambient1",
       "fossil:prehistoric/plesiosaurus_ambient2",
       "fossil:prehistoric/plesiosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.plesiosaurus_ambient_inside"
+    ]
   },
   "plesiosaurus_ambient_outside": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.plesiosaurus_ambient_outside",
     "sounds": [
       "fossil:prehistoric/plesiosaurus_ambient1",
       "fossil:prehistoric/plesiosaurus_ambient2",
       "fossil:prehistoric/plesiosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.plesiosaurus_ambient_outside"
+    ]
   },
   "plesiosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.plesiosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/plesiosaurus_hurt1",
       "fossil:prehistoric/plesiosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.plesiosaurus_hurt"
+    ]
   },
   "plesiosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.plesiosaurus_death",
     "sounds": [
       "fossil:prehistoric/plesiosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.plesiosaurus_death"
+    ]
   },
   "pteranodon_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.pteranodon_ambient",
     "sounds": [
       "fossil:prehistoric/pteranodon_ambient1",
       "fossil:prehistoric/pteranodon_ambient2",
       "fossil:prehistoric/pteranodon_ambient3",
       "fossil:prehistoric/pteranodon_ambient4"
-    ],
-    "subtitle": "subtitle.fossil.pteranodon_ambient"
+    ]
   },
   "pteranodon_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.pteranodon_hurt",
     "sounds": [
       "fossil:prehistoric/pteranodon_hurt1",
       "fossil:prehistoric/pteranodon_hurt2",
       "fossil:prehistoric/pteranodon_hurt3"
-    ],
-    "subtitle": "subtitle.fossil.pteranodon_hurt"
+    ]
   },
   "pteranodon_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.pteranodon_death",
     "sounds": [
       "fossil:prehistoric/pteranodon_death"
-    ],
-    "subtitle": "subtitle.fossil.pteranodon_death"
+    ]
   },
   "quagga_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.quagga_ambient",
     "sounds": [
       "fossil:prehistoric/quagga_ambient1",
       "fossil:prehistoric/quagga_ambient2",
@@ -1127,433 +995,372 @@
       "fossil:prehistoric/quagga_ambient8",
       "fossil:prehistoric/quagga_ambient9",
       "fossil:prehistoric/quagga_ambient10"
-    ],
-    "subtitle": "subtitle.fossil.quagga_ambient"
+    ]
   },
   "quagga_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.quagga_hurt",
     "sounds": [
       "fossil:prehistoric/quagga_hurt1",
       "fossil:prehistoric/quagga_hurt2",
       "fossil:prehistoric/quagga_hurt3"
-    ],
-    "subtitle": "subtitle.fossil.quagga_hurt"
+    ]
   },
   "quagga_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.quagga_death",
     "sounds": [
       "fossil:prehistoric/quagga_death"
-    ],
-    "subtitle": "subtitle.fossil.quagga_death"
+    ]
   },
   "quetzalcoatlus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.quetzalcoatlus_ambient",
     "sounds": [
       "fossil:prehistoric/quetzalcoatlus_ambient1",
       "fossil:prehistoric/quetzalcoatlus_ambient2",
       "fossil:prehistoric/quetzalcoatlus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.quetzalcoatlus_ambient"
+    ]
   },
   "quetzalcoatlus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.quetzalcoatlus_hurt",
     "sounds": [
       "fossil:prehistoric/quetzalcoatlus_hurt1",
       "fossil:prehistoric/quetzalcoatlus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.quetzalcoatlus_hurt"
+    ]
   },
   "quetzalcoatlus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.quetzalcoatlus_death",
     "sounds": [
       "fossil:prehistoric/quetzalcoatlus_death"
-    ],
-    "subtitle": "subtitle.fossil.quetzalcoatlus_death"
+    ]
   },
   "sarcosuchus_baby_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sarcosuchus_baby_ambient",
     "sounds": [
       "fossil:prehistoric/sarcosuchus_baby_ambient1",
       "fossil:prehistoric/sarcosuchus_baby_ambient2",
       "fossil:prehistoric/sarcosuchus_baby_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.sarcosuchus_baby_ambient"
+    ]
   },
   "sarcosuchus_baby_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sarcosuchus_hurt",
     "sounds": [
       "fossil:prehistoric/sarcosuchus_baby_hurt_death"
-    ],
-    "subtitle": "subtitle.fossil.sarcosuchus_hurt"
+    ]
   },
   "sarcosuchus_baby_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sarcosuchus_death",
     "sounds": [
       "fossil:prehistoric/sarcosuchus_baby_hurt_death"
-    ],
-    "subtitle": "subtitle.fossil.sarcosuchus_death"
+    ]
   },
   "sarcosuchus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sarcosuchus_ambient",
     "sounds": [
       "fossil:prehistoric/sarcosuchus_ambient1",
       "fossil:prehistoric/sarcosuchus_ambient2",
       "fossil:prehistoric/sarcosuchus_ambient3",
       "fossil:prehistoric/sarcosuchus_ambient4"
-    ],
-    "subtitle": "subtitle.fossil.sarcosuchus_ambient"
+    ]
   },
   "sarcosuchus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sarcosuchus_hurt",
     "sounds": [
       "fossil:prehistoric/sarcosuchus_hurt1",
       "fossil:prehistoric/sarcosuchus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.sarcosuchus_hurt"
+    ]
   },
   "sarcosuchus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sarcosuchus_death",
     "sounds": [
       "fossil:prehistoric/sarcosuchus_death1"
-    ],
-    "subtitle": "subtitle.fossil.sarcosuchus_death"
+    ]
   },
   "sauropelta_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sauropelta_ambient",
     "sounds": [
       "fossil:prehistoric/sauropelta_ambient1",
       "fossil:prehistoric/sauropelta_ambient2",
       "fossil:prehistoric/sauropelta_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.sauropelta_ambient"
+    ]
   },
   "sauropelta_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sauropelta_hurt",
     "sounds": [
       "fossil:prehistoric/sauropelta_hurt1",
       "fossil:prehistoric/sauropelta_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.sauropelta_hurt"
+    ]
   },
   "sauropelta_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.sauropelta_death",
     "sounds": [
       "fossil:prehistoric/sauropelta_death"
-    ],
-    "subtitle": "subtitle.fossil.sauropelta_death"
+    ]
   },
   "smilodon_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.smilodon_ambient",
     "sounds": [
       "fossil:prehistoric/smilodon_ambient1",
       "fossil:prehistoric/smilodon_ambient2",
       "fossil:prehistoric/smilodon_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.smilodon_ambient"
+    ]
   },
   "smilodon_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.smilodon_hurt",
     "sounds": [
       "fossil:prehistoric/smilodon_hurt1",
       "fossil:prehistoric/smilodon_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.smilodon_hurt"
+    ]
   },
   "smilodon_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.smilodon_death",
     "sounds": [
       "fossil:prehistoric/smilodon_death"
-    ],
-    "subtitle": "subtitle.fossil.smilodon_death"
+    ]
   },
   "smilodon_easter_egg": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.smilodon_ambient",
     "sounds": [
       "fossil:prehistoric/smilodon_easter_egg"
-    ],
-    "subtitle": "subtitle.fossil.smilodon_ambient"
+    ]
   },
   "spinosaurus_ambient_rare": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.spinosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/spinosaurus_ambient_rare"
-    ],
-    "subtitle": "subtitle.fossil.spinosaurus_ambient"
+    ]
   },
   "spinosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.spinosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/spinosaurus_ambient1",
       "fossil:prehistoric/spinosaurus_ambient2",
       "fossil:prehistoric/spinosaurus_ambient3",
       "fossil:prehistoric/spinosaurus_ambient4",
-      "fossil:prehistoric/spinosaurus_ambient5",
-      "fossil:prehistoric/spinosaurus_ambient6"
-    ],
-    "subtitle": "subtitle.fossil.spinosaurus_ambient"
+      "fossil:prehistoric/spinosaurus_ambient5"
+    ]
   },
   "spinosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.spinosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/spinosaurus_hurt1",
       "fossil:prehistoric/spinosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.spinosaurus_hurt"
+    ]
   },
   "spinosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.spinosaurus_death",
     "sounds": [
       "fossil:prehistoric/spinosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.spinosaurus_death"
+    ]
   },
   "spinosaurus_easter_egg": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.spinosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/spinosaurus_rare_easter_egg"
-    ],
-    "subtitle": "subtitle.fossil.spinosaurus_ambient"
+    ]
   },
   "stegosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.stegosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/stegosaurus_ambient1",
       "fossil:prehistoric/stegosaurus_ambient2",
       "fossil:prehistoric/stegosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.stegosaurus_ambient"
+    ]
   },
   "stegosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.stegosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/stegosaurus_hurt"
-    ],
-    "subtitle": "subtitle.fossil.stegosaurus_hurt"
+    ]
   },
   "stegosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.stegosaurus_death",
     "sounds": [
       "fossil:prehistoric/stegosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.stegosaurus_death"
+    ]
   },
   "tenontosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tenontosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/tenontosaurus_ambient1",
       "fossil:prehistoric/tenontosaurus_ambient2",
       "fossil:prehistoric/tenontosaurus_ambient3",
       "fossil:prehistoric/tenontosaurus_ambient4"
-    ],
-    "subtitle": "subtitle.fossil.tenontosaurus_ambient"
+    ]
   },
   "tenontosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tenontosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/tenontosaurus_hurt1",
       "fossil:prehistoric/tenontosaurus_hurt2",
       "fossil:prehistoric/tenontosaurus_hurt3"
-    ],
-    "subtitle": "subtitle.fossil.tenontosaurus_hurt"
+    ]
   },
   "tenontosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tenontosaurus_death",
     "sounds": [
       "fossil:prehistoric/tenontosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.tenontosaurus_death"
+    ]
   },
   "terror_bird_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.terror_bird_ambient",
     "sounds": [
       "fossil:prehistoric/terror_bird_ambient"
-    ],
-    "subtitle": "subtitle.fossil.terror_bird_ambient"
+    ]
   },
   "terror_bird_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.terror_bird_hurt",
     "sounds": [
       "fossil:prehistoric/terror_bird_hurt"
-    ],
-    "subtitle": "subtitle.fossil.terror_bird_hurt"
+    ]
   },
   "terror_bird_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.terror_bird_death",
     "sounds": [
       "fossil:prehistoric/terror_bird_death"
-    ],
-    "subtitle": "subtitle.fossil.terror_bird_death"
+    ]
   },
   "therizinosaurus_teen_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.therizinosaurus_teen_ambient",
     "sounds": [
       "fossil:prehistoric/therizinosaurus_teen_ambient1",
       "fossil:prehistoric/therizinosaurus_teen_ambient2",
       "fossil:prehistoric/therizinosaurus_teen_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.therizinosaurus_teen_ambient"
+    ]
   },
   "therizinosaurus_ambient_rare": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.therizinosaurus_ambient_rare",
     "sounds": [
       "fossil:prehistoric/therizinosaurus_bellow"
-    ],
-    "subtitle": "subtitle.fossil.therizinosaurus_ambient_rare"
+    ]
   },
   "therizinosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.therizinosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/therizinosaurus_ambient1",
       "fossil:prehistoric/therizinosaurus_ambient2",
       "fossil:prehistoric/therizinosaurus_ambient3",
       "fossil:prehistoric/therizinosaurus_ambient4",
       "fossil:prehistoric/therizinosaurus_ambient5"
-    ],
-    "subtitle": "subtitle.fossil.therizinosaurus_ambient"
+    ]
   },
   "therizinosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.therizinosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/therizinosaurus_hurt1",
       "fossil:prehistoric/therizinosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.therizinosaurus_hurt"
+    ]
   },
   "therizinosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.therizinosaurus_death",
     "sounds": [
       "fossil:prehistoric/therizinosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.therizinosaurus_death"
+    ]
   },
   "tiktaalik_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tiktaalik_ambient",
     "sounds": [
       "fossil:prehistoric/tiktaalik_ambient1",
       "fossil:prehistoric/tiktaalik_ambient2",
       "fossil:prehistoric/tiktaalik_ambient3",
       "fossil:prehistoric/tiktaalik_ambient4"
-    ],
-    "subtitle": "subtitle.fossil.tiktaalik_ambient"
+    ]
   },
   "tiktaalik_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tiktaalik_hurt",
     "sounds": [
       "fossil:prehistoric/tiktaalik_hurt1",
       "fossil:prehistoric/tiktaalik_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.tiktaalik_hurt"
+    ]
   },
   "tiktaalik_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tiktaalik_death",
     "sounds": [
       "fossil:prehistoric/tiktaalik_death1",
       "fossil:prehistoric/tiktaalik_death2"
-    ],
-    "subtitle": "subtitle.fossil.tiktaalik_death"
+    ]
   },
   "triceratops_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.triceratops_ambient",
     "sounds": [
       "fossil:prehistoric/triceratops_ambient1",
       "fossil:prehistoric/triceratops_ambient2",
       "fossil:prehistoric/triceratops_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.triceratops_ambient"
+    ]
   },
   "triceratops_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.triceratops_hurt",
     "sounds": [
       "fossil:prehistoric/triceratops_hurt"
-    ],
-    "subtitle": "subtitle.fossil.triceratops_hurt"
+    ]
   },
   "triceratops_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.triceratops_death",
     "sounds": [
       "fossil:prehistoric/triceratops_death"
-    ],
-    "subtitle": "subtitle.fossil.triceratops_death"
+    ]
   },
   "trilobite_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.trilobite_hurt",
     "sounds": [
       "fossil:prehistoric/trilobite_hurt1",
       "fossil:prehistoric/trilobite_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.trilobite_hurt"
+    ]
   },
   "trilobite_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.trilobite_death",
     "sounds": [
       "fossil:prehistoric/trilobite_death"
-    ],
-    "subtitle": "subtitle.fossil.trilobite_death"
+    ]
   },
   "tyrannosaurus_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tyrannosaurus_ambient",
     "sounds": [
       "fossil:prehistoric/tyrannosaurus_ambient1",
       "fossil:prehistoric/tyrannosaurus_ambient2",
       "fossil:prehistoric/tyrannosaurus_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.tyrannosaurus_ambient"
+    ]
   },
   "tyrannosaurus_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tyrannosaurus_hurt",
     "sounds": [
       "fossil:prehistoric/tyrannosaurus_hurt1",
       "fossil:prehistoric/tyrannosaurus_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.tyrannosaurus_hurt"
+    ]
   },
   "tyrannosaurus_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tyrannosaurus_death",
     "sounds": [
       "fossil:prehistoric/tyrannosaurus_death"
-    ],
-    "subtitle": "subtitle.fossil.tyrannosaurus_death"
-  },
-  "tyrannosaurus_roar": {
-    "category": "neutral",
-    "sounds": [
-      "fossil:prehistoric/tyrannosaurus_roar"
-    ],
-    "subtitle": "subtitle.fossil.tyrannosaurus_roar"
+    ]
   },
   "tyrannosaurus_weak": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.tyrannosaurus_weak",
     "sounds": [
       "fossil:prehistoric/tyrannosaurus_weak"
-    ],
-    "subtitle": "subtitle.fossil.tyrannosaurus_weak"
+    ]
   },
   "utahraptor_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.utahraptor_ambient",
     "sounds": [
       "fossil:prehistoric/utahraptor_ambient1",
       "fossil:prehistoric/utahraptor_ambient2",
       "fossil:prehistoric/utahraptor_ambient3"
-    ],
-    "subtitle": "subtitle.fossil.utahraptor_ambient"
+    ]
   },
   "utahraptor_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.utahraptor_hurt",
     "sounds": [
       "fossil:prehistoric/utahraptor_hurt1",
       "fossil:prehistoric/utahraptor_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.utahraptor_hurt"
+    ]
   },
   "utahraptor_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.utahraptor_death",
     "sounds": [
       "fossil:prehistoric/utahraptor_death"
-    ],
-    "subtitle": "subtitle.fossil.utahraptor_death"
+    ]
   },
   "velociraptor_ambient": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.velociraptor_ambient",
     "sounds": [
       "fossil:prehistoric/velociraptor_ambient1",
       "fossil:prehistoric/velociraptor_ambient2",
@@ -1561,22 +1368,37 @@
       "fossil:prehistoric/velociraptor_ambient4",
       "fossil:prehistoric/velociraptor_ambient5",
       "fossil:prehistoric/velociraptor_ambient6"
-    ],
-    "subtitle": "subtitle.fossil.velociraptor_ambient"
+    ]
   },
   "velociraptor_hurt": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.velociraptor_hurt",
     "sounds": [
       "fossil:prehistoric/velociraptor_hurt1",
       "fossil:prehistoric/velociraptor_hurt2"
-    ],
-    "subtitle": "subtitle.fossil.velociraptor_hurt"
+    ]
   },
   "velociraptor_death": {
-    "category": "neutral",
+    "subtitle": "subtitle.fossil.velociraptor_death",
     "sounds": [
       "fossil:prehistoric/velociraptor_death1"
-    ],
-    "subtitle": "subtitle.fossil.velociraptor_death"
+    ]
+  },
+  "dilophosaurus_call": {
+    "sounds": [
+      "fossil:prehistoric/dilophosaurus_call1",
+      "fossil:prehistoric/dilophosaurus_call2"
+    ]
+  },
+  "liopleurodon_attack": {
+    "subtitle": "subtitle.fossil.liopleurodon_attack",
+    "sounds": [
+      "fossil:prehistoric/mosasaurus_attack1"
+    ]
+  },
+  "tyrannosaurus_roar": {
+    "subtitle": "subtitle.fossil.tyrannosaurus_roar",
+    "sounds": [
+      "fossil:prehistoric/tyrannosaurus_roar"
+    ]
   }
 }

@@ -14,7 +14,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
-import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import org.jetbrains.annotations.NotNull;
@@ -44,7 +43,11 @@ public class TreasureRoomStructure extends Structure {
         private static final ResourceLocation STRUCTURE = FossilMod.location("treasure_room");
 
         public TreasureRoomPiece(StructureTemplateManager structureTemplateManager, BlockPos blockPos, Rotation rotation) {
-            super(StructurePieceType.NETHER_FOSSIL, 0, structureTemplateManager, STRUCTURE, STRUCTURE.toString(), makeSettings(rotation), blockPos);
+            super(ModStructurePieceTypes.TREASURE_ROOM.get(), 0, structureTemplateManager, STRUCTURE, STRUCTURE.toString(), makeSettings(rotation), blockPos);
+        }
+
+        public TreasureRoomPiece(StructureTemplateManager structureTemplateManager, CompoundTag compoundTag) {
+            super(ModStructurePieceTypes.TREASURE_ROOM.get(), compoundTag, structureTemplateManager, resourceLocation -> makeSettings(Rotation.valueOf(compoundTag.getString("Rot"))));
         }
 
         private static StructurePlaceSettings makeSettings(Rotation rotation) {
