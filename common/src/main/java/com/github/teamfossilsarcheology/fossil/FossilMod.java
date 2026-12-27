@@ -27,6 +27,7 @@ import com.github.teamfossilsarcheology.fossil.villager.ModVillagers;
 import com.github.teamfossilsarcheology.fossil.world.dimension.ModDimensions;
 import com.github.teamfossilsarcheology.fossil.world.effect.ModEffects;
 import com.github.teamfossilsarcheology.fossil.world.feature.ModFeatures;
+import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructurePieceTypes;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructures;
 import com.github.teamfossilsarcheology.fossil.world.feature.village.ModVillages;
 import dev.architectury.registry.ReloadListenerRegistry;
@@ -61,6 +62,7 @@ public class FossilMod {
         ModBlockEntities.register();
         ModParticles.register();
         ModFeatures.register();
+        ModStructurePieceTypes.register();
         ModStructures.register();
         ModVillages.register();
         ModDimensions.register();

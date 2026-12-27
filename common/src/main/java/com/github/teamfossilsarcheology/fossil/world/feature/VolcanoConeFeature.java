@@ -57,7 +57,7 @@ public class VolcanoConeFeature extends Feature<NoneFeatureConfiguration> {
                         level.setBlock(lavaPos, lava, 3);
                         Direction.Plane.HORIZONTAL.stream().map(lavaPos::relative)
                                 .filter(fixPos -> level.getBlockState(fixPos).isAir())
-                                .forEach(fixPos -> level.setBlock(lavaPos, rock, 18));
+                                .forEach(fixPos -> level.setBlock(fixPos, rock, 18));
                     } else {
                         level.setBlock(lavaPos, lava, 18);
                     }

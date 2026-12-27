@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
-import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureManager;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 
@@ -19,11 +18,11 @@ public class HellBoatPiece extends TemplateStructurePiece {
     static final ResourceLocation STRUCTURE = FossilMod.location("hell_boat");
 
     public HellBoatPiece(StructureManager structureManager, BlockPos blockPos, Rotation rotation) {
-        super(StructurePieceType.NETHER_FOSSIL, 0, structureManager, STRUCTURE, STRUCTURE.toString(), makeSettings(rotation), blockPos);
+        super(ModStructurePieceTypes.HELL_BOAT.get(), 0, structureManager, STRUCTURE, STRUCTURE.toString(), makeSettings(rotation), blockPos);
     }
 
     public HellBoatPiece(StructureManager structureManager, CompoundTag compoundTag) {
-        super(StructurePieceType.NETHER_FOSSIL, compoundTag, structureManager,
+        super(ModStructurePieceTypes.HELL_BOAT.get(), compoundTag, structureManager,
                 (ResourceLocation resourceLocation) -> makeSettings(Rotation.valueOf(compoundTag.getString("Rot"))));
     }
 
