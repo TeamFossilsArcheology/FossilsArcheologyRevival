@@ -16,7 +16,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 public abstract class CustomTreeFeature extends Feature<NoneFeatureConfiguration> {
-    private final Set<BlockPos> placedLeaves = new LinkedHashSet<>();
+    private final ThreadLocal<Set<BlockPos>> placedLeaves = ThreadLocal.withInitial(LinkedHashSet::new);
 
     protected CustomTreeFeature() {
         super(NoneFeatureConfiguration.CODEC);
@@ -24,13 +24,14 @@ public abstract class CustomTreeFeature extends Feature<NoneFeatureConfiguration
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        placedLeaves.clear();
+        Set<BlockPos> leaves = placedLeaves.get();
+        leaves.clear();
         if (placeTree(context)) {
             WorldGenLevel level = context.level();
             //Neighbour updates don't happen during worldgen, so repeat until max distance
             for (int pass = 0; pass < 7; pass++) {
                 boolean changed = false;
-                for (BlockPos pos : placedLeaves) {
+                for (BlockPos pos : leaves) {
                     BlockState current = level.getBlockState(pos);
                     if (current.getBlock() instanceof FossilLeavesBlock) {
                         BlockState updated = FossilLeavesBlock.updateDistance(current, level, pos);
@@ -44,21 +45,31 @@ public abstract class CustomTreeFeature extends Feature<NoneFeatureConfiguration
                     break;
                 }
             }
+            leaves.clear();
             return true;
         }
+        leaves.clear();
         return false;
     }
 
     protected abstract boolean placeTree(FeaturePlaceContext<NoneFeatureConfiguration> context);
 
     protected void placeLeaf(WorldGenLevel level, BlockPos pos, BlockState state) {
-        level.setBlock(pos, state, 19);
-        placedLeaves.add(pos.immutable());
+        if (TreeFeature.validTreePos(level, pos)) {
+            level.setBlock(pos, state, 19);
+            placedLeaves.get().add(pos.immutable());
+        }
+    }
+
+    protected void placeLog(WorldGenLevel level, BlockPos pos, BlockState state) {
+        if (TreeFeature.validTreePos(level, pos)) {
+            level.setBlock(pos, state, 19);
+        }
     }
 
     protected void removeLeaf(WorldGenLevel level, BlockPos pos) {
         level.removeBlock(pos, false);
-        placedLeaves.remove(pos.immutable());
+        placedLeaves.get().remove(pos.immutable());
     }
 
     protected int getMaxFreeTreeHeight(LevelSimulatedReader level, int trunkHeight, BlockPos topPosition) {
