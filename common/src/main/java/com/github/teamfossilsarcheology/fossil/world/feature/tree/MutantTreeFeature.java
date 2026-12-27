@@ -32,7 +32,7 @@ public class MutantTreeFeature extends CustomTreeFeature {
         BlockState vine = ModBlocks.MUTANT_TREE_VINE.get().defaultBlockState();
         //BlockState tumor = ModBlocks.MUTANT_TREE_TUMOR.get().defaultBlockState();
         for (int i = 0; i < treeHeight - 1; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
         }
         int trunk = treeHeight - foliageHeight;
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
@@ -64,7 +64,7 @@ public class MutantTreeFeature extends CustomTreeFeature {
                     float dY = diff.getY() / steps;
                     float dZ = diff.getZ() / steps;
                     for (int i = 1; i <= steps; i++) {
-                        level.setBlock(mutable.setWithOffset(belowFoliage, (int) (0.5 + dX * i), (int) (dY * i), (int) (0.5 + dZ * i)), log.setValue(RotatedPillarBlock.AXIS, getLogAxis(belowFoliage, mutable)), 19);
+                        placeLog(level, mutable.setWithOffset(belowFoliage, (int) (0.5 + dX * i), (int) (dY * i), (int) (0.5 + dZ * i)), log.setValue(RotatedPillarBlock.AXIS, getLogAxis(belowFoliage, mutable)));
                     }
                 } else if (level.getRandom().nextInt(5) == 0 && (x != 0 || z != 0)) {
                     if (level.getBlockState(mutable.setWithOffset(belowFoliage, x, 1, z)).is(leaves.getBlock())) {

@@ -47,6 +47,7 @@ public class DataGenerators {
         generator.addProvider(event.includeServer(), (DataProvider.Factory<DataProvider>) ModLootProvider::new);
         generator.addProvider(event.includeServer(), (DataProvider.Factory<DataProvider>) output -> new ModWorldGenProvider(output, lookup));
         generator.addProvider(event.includeServer(), (DataProvider.Factory<DataProvider>) ModFoodValueProvider::new);
+        generator.addProvider(event.includeClient(), (DataProvider.Factory<DataProvider>) output -> new ModSoundProvider(output, efh));
     }
 
     private static void loadEntityData(ExistingFileHelper helper) {

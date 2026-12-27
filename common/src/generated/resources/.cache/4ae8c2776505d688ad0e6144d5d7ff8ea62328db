@@ -1,4 +1,4 @@
-// 1.19.4	2026-06-07T22:43:01.4716134	Fossil Block Tags
+// 1.19.4	2026-12-27T23:19:10.498491	Fossil Block Tags
 5577d5d63db3b6e3f2dcc9cb41e56407369c7fb2 data/c/tags/blocks/glass_blocks.json
 748289a71b4a14833170e105ad945e76cf90203b data/fossil/tags/blocks/ancient_wood_logs.json
 24bcf1f9f4f02ad0bd3cd4561158d1ff2e9abbc6 data/fossil/tags/blocks/calamites_logs.json
@@ -15,13 +15,13 @@ d1c009d4e38b6b3a4df5c73a4516bf388cfe6f1e data/fossil/tags/blocks/tempskya_logs.j
 e814a1677220034b3098db241c4ac5be34d347de data/minecraft/tags/blocks/beds.json
 b073ead4e2979920491052056fbe5dcd66df529f data/minecraft/tags/blocks/climbable.json
 6eea4c0b436bcee131d04661adf48758b0cdf781 data/minecraft/tags/blocks/dirt.json
-ab1602db5665ac031b04d8997c144f033d09da8c data/minecraft/tags/blocks/fences.json
 1f61f94009fe6820f6145791125dd0c9fa1a5a22 data/minecraft/tags/blocks/fence_gates.json
+ab1602db5665ac031b04d8997c144f033d09da8c data/minecraft/tags/blocks/fences.json
 e118939ff14d26961ca9d0b3b53862c5cb9371dc data/minecraft/tags/blocks/leaves.json
 56207fd550ed838065cb05396162e04e658d6280 data/minecraft/tags/blocks/logs_that_burn.json
 98fa1b648e85e9106482758beaa00e6ab56bf175 data/minecraft/tags/blocks/mineable/axe.json
 e118939ff14d26961ca9d0b3b53862c5cb9371dc data/minecraft/tags/blocks/mineable/hoe.json
-1ef9e16bd6958f8f98a874da08da911320d4a9b4 data/minecraft/tags/blocks/mineable/pickaxe.json
+b5122b125bfec18430580d3da491ec34669d45e5 data/minecraft/tags/blocks/mineable/pickaxe.json
 8df645a08017e64387c55dc5f9d1268296b5797d data/minecraft/tags/blocks/mineable/shovel.json
 aa0950470feead770f6ff70a4cd90d67b9a8b415 data/minecraft/tags/blocks/needs_diamond_tool.json
 5091cee1fc32f297f4132b53ff429db25e78214c data/minecraft/tags/blocks/needs_iron_tool.json

@@ -31,6 +31,7 @@ import com.github.teamfossilsarcheology.fossil.world.effect.ModEffects;
 import com.github.teamfossilsarcheology.fossil.world.feature.ModFeatures;
 import com.github.teamfossilsarcheology.fossil.world.feature.placement.ModPlacedFeatures;
 import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructureType;
+import com.github.teamfossilsarcheology.fossil.world.feature.structures.ModStructurePieceTypes;
 import com.github.teamfossilsarcheology.fossil.world.feature.village.ModVillages;
 import dev.architectury.registry.ReloadListenerRegistry;
 import net.minecraft.resources.ResourceLocation;
@@ -67,6 +68,7 @@ public class FossilMod {
         ModRecipes.register();
         ModVillagers.register();
         ModFeatures.register();
+        ModStructurePieceTypes.register();
         ModStructureType.register();
         ModChunkGenerators.register();
         ModPlacedFeatures.register(); //Biome modifications

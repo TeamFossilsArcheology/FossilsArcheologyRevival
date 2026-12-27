@@ -12,13 +12,18 @@ import com.github.teamfossilsarcheology.fossil.fabric.capabilities.FirstHatchCom
 import com.github.teamfossilsarcheology.fossil.fabric.capabilities.MammalComponent;
 import com.github.teamfossilsarcheology.fossil.fabric.world.biome.FabricBiomeModifiers;
 import com.github.teamfossilsarcheology.fossil.fabric.world.biome.FabricFossilRegion;
+import com.github.teamfossilsarcheology.fossil.world.effect.ComfyBedEffect;
+import com.github.teamfossilsarcheology.fossil.world.effect.ModEffects;
 import com.github.teamfossilsarcheology.fossil.world.surfacerules.ModSurfaceRules;
 import dev.onyxstudios.cca.api.v3.entity.EntityComponentFactoryRegistry;
 import dev.onyxstudios.cca.api.v3.entity.EntityComponentInitializer;
 import dev.onyxstudios.cca.api.v3.entity.RespawnCopyStrategy;
 import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -28,6 +33,8 @@ import terrablender.api.RegionType;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
 import terrablender.api.TerraBlenderApi;
+
+import java.util.Optional;
 
 public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityComponentInitializer {
     private static boolean initialized = false;
@@ -50,6 +57,17 @@ public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityC
         ModRegistries.register();
         ComposterRegistry.register();
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> FossilMod.syncData(player));
+        EntitySleepEvents.ALLOW_SLEEP_TIME.register((player, sleepingPos, vanillaResult) -> {
+            if (ComfyBedEffect.canApply(Optional.of(sleepingPos), player.level)) {
+                return InteractionResult.sidedSuccess(player.level.isClientSide);
+            }
+            return InteractionResult.PASS;
+        });
+        EntitySleepEvents.STOP_SLEEPING.register((entity, sleepingPos) -> {
+            if (ComfyBedEffect.canApply(Optional.of(sleepingPos), entity.level)) {
+                entity.addEffect(new MobEffectInstance(ModEffects.COMFY_BED.get(), 24000, 0));
+            }
+        });
         ModBlockEntities.ANALYZER.listen(blockEntityType -> {
             EnergyStorage.SIDED.registerForBlockEntity((blockEntity, direction) -> (EnergyStorage) blockEntity.getEnergyStorage(), blockEntityType);
         });

@@ -25,6 +25,7 @@ public abstract class NaturalSpawnerMixin {
                 BlockPos pos = new BlockPos(x, y, z);
                 if (level.isEmptyBlock(pos.above()) && level.isEmptyBlock(pos) && !level.isEmptyBlock(pos.below())) {
                     cir.setReturnValue(pos);
+                    return;
                 }
             }
             //We return a pos below min height to get it cancelled

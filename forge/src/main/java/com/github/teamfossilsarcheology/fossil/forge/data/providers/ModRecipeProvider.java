@@ -325,27 +325,17 @@ public class ModRecipeProvider extends RecipeProvider {
                     .addOutput(Items.CHARCOAL, 20)
                     .addOutput(TAR_FOSSIL.get(), 45)
                     .addOutput(VOLCANIC_ROCK.get(), 15).save(consumer);
-            MultiOutputAndSlotsRecipeBuilder<AnalyzerRecipeBuilder> tarFossil = analyzed(TAR_FOSSIL.get())
+            var tarFossil = analyzed(TAR_FOSSIL.get())
                     .addOutput(Items.BONE_MEAL, 15)
                     .addOutput(VOLCANIC_ROCK.get(), 30);
             List<EntityInfo> tarFossilEntityList = new ArrayList<>(PrehistoricEntityInfo.getTimePeriodList(TimePeriod.CENOZOIC));
-            tarFossilEntityList.add(AXOLOTL);
-            tarFossilEntityList.add(BAT);
-            tarFossilEntityList.add(CAT);
-            tarFossilEntityList.add(DOLPHIN);
-            tarFossilEntityList.add(FOX);
-            tarFossilEntityList.add(OCELOT);
-            tarFossilEntityList.add(PANDA);
-            tarFossilEntityList.add(WOLF);
-            tarFossilEntityList.add(TURTLE);
-            tarFossilEntityList.add(CAMEL);
             double tarFossilDNAChance = 25 / (double) tarFossilEntityList.size();
             for (EntityInfo info : tarFossilEntityList) {
                 tarFossil.addOutput(info.dnaItem(), tarFossilDNAChance);
             }
             tarFossil.save(consumer);
 
-            MultiOutputAndSlotsRecipeBuilder<AnalyzerRecipeBuilder> failuresaurusFlesh = analyzed(FAILURESAURUS_FLESH.get())
+            var failuresaurusFlesh = analyzed(FAILURESAURUS_FLESH.get())
                     .addOutput(Items.ROTTEN_FLESH, 33);
             double failuresaurusDNAChance = 67F / (PrehistoricEntityInfo.values().length + VanillaEntityInfo.values().length - 1);
             for (PrehistoricEntityInfo info : PrehistoricEntityInfo.values()) {
@@ -378,12 +368,19 @@ public class ModRecipeProvider extends RecipeProvider {
                     .pattern("RGB")
                     .pattern("CLC")
                     .unlockedBy("has_clay", RecipeProvider.has(Items.CLAY_BALL)).save(consumer);
+            var bones = analyzed(Items.BONE)
+                    .addOutput(Items.BONE_MEAL, 10)
+                    .nothing(85);
+            double boneDNAChance = 5d / VanillaEntityInfo.values().length;
             for (VanillaEntityInfo info : values()) {
+                //have a little sniffer as a treat
+                bones.addOutput(info.dnaItem, boneDNAChance);
                 if (info == SNIFFER) {
                     continue;
                 }
                 failuresaurusFlesh.addOutput(info.dnaItem, failuresaurusDNAChance);
             }
+            bones.save(consumer);
             failuresaurusFlesh.save(consumer);
             MultiOutputAndSlotsRecipeBuilder<AnalyzerRecipeBuilder> frozenMeat = analyzed(FROZEN_MEAT.get())
                     .addOutput(Items.MUTTON, 15)
@@ -427,7 +424,7 @@ public class ModRecipeProvider extends RecipeProvider {
             analyzed(Items.SWEET_BERRIES).addOutput(FOX.dnaItem, 5).nothing(95).save(consumer);
             analyzed(Items.GLOW_BERRIES).addOutput(BAT.dnaItem, 2.5).nothing(97.5).save(consumer);
             analyzed(Blocks.CACTUS).addOutput(CAMEL.dnaItem, 2.5).nothing(97.5).save(consumer);
-            
+
             analyzed(RELIC_SCRAP.get()).addOutput(Blocks.GRAVEL, 30).addOutput(Items.FLINT, 18).addOutput(POTTERY_SHARD.get(), 4).addOutput(BROKEN_HELMET.get(), 4).addOutput(BROKEN_SWORD.get(), 4).addOutput(STONE_TABLET.get(), 30)
                     .addOutput(ANU_FIGURINE_DESTROYED.get(), 4).addOutput(ENDERMAN_FIGURINE_DESTROYED.get(), 4).addOutput(PIGLIN_FIGURINE_DESTROYED.get(), 4).addOutput(SKELETON_FIGURINE_DESTROYED.get(), 4).addOutput(STEVE_FIGURINE_DESTROYED.get(), 4).addOutput(ZOMBIE_FIGURINE_DESTROYED.get(), 4).save(consumer);
 

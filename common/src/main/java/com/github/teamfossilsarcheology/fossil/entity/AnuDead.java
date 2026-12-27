@@ -47,13 +47,12 @@ public class AnuDead extends LivingEntity {
 
             if (player.portalTime > 0) {
                 player.portalTime = 10;
-            } else if (!player.level.dimension().equals(ModDimensions.TREASURE_ROOM)) {
-                player.portalTime = 10;
-                ServerLevel treasureLevel = serverPlayer.server.getLevel(ModDimensions.TREASURE_ROOM);
-                serverPlayer.teleportTo(treasureLevel, 6.5, 72.5, 6.5, 0, 0);
             } else {
                 player.portalTime = 10;
-                serverPlayer.teleportTo(serverPlayer.server.getLevel(Level.OVERWORLD), 0, 60, 0, 0, 0);
+                ServerLevel treasureLevel = serverPlayer.server.getLevel(ModDimensions.TREASURE_ROOM);
+                if (treasureLevel != null) {
+                    serverPlayer.teleportTo(treasureLevel, 6.5, 72.5, 6.5, 0, 0);
+                }
             }
             return InteractionResult.sidedSuccess(false);
         }

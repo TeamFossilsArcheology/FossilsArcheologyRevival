@@ -45,7 +45,7 @@ public abstract class WithFuelEmiRecipe<T extends WithFuelRecipe> implements Emi
 
     @Override
     public List<EmiIngredient> getInputs() {
-        return List.of(input);
+        return List.of(input, fuel);
     }
 
     @Override

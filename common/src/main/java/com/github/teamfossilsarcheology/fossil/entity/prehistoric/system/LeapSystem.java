@@ -20,7 +20,9 @@ public class LeapSystem extends AISystem {
     public static final int JUMP_DISTANCE = 30;
     private final PrehistoricLeaping mob;
     private final SynchedEntityData entityData;
+    private static final int LOADED_TARGET_TIMEOUT = 40;
     private UUID loadedTarget;
+    private int loadedTargetTicks;
     private LivingEntity target;
     private Vec3 blockTarget;
     private boolean leaping;
@@ -38,11 +40,18 @@ public class LeapSystem extends AISystem {
     @Override
     public void serverTick() {
         long currentTick = mob.level.getGameTime();
-        if (mob.getVehicle() != null) {
-            if (mob.getVehicle().getUUID().equals(loadedTarget)) {
-                setLeapTarget((LivingEntity) mob.getVehicle());
-                loadedTarget = null;
-            } else if (target == null && isAttackRiding()) {
+        if (isAttackRiding()) {
+            Entity vehicle = mob.getVehicle();
+            if (loadedTarget != null) {
+                if (vehicle instanceof LivingEntity livingVehicle && vehicle.getUUID().equals(loadedTarget)) {
+                    setLeapTarget(livingVehicle);
+                    loadedTarget = null;
+                } else if (++loadedTargetTicks > LOADED_TARGET_TIMEOUT) {
+                    loadedTarget = null;
+                    mob.stopRiding();
+                    stopAttackRiding();
+                }
+            } else if (target == null || !target.isAlive() || target.isRemoved() || vehicle != target) {
                 mob.stopRiding();
                 stopAttackRiding();
             }
@@ -156,6 +165,7 @@ public class LeapSystem extends AISystem {
         setLeapFlying(false);
         setLeapStarted(false);
         setLanding(false);
+        setAttackRiding(false);
         setLeapTarget(null);
     }
 
@@ -266,6 +276,7 @@ public class LeapSystem extends AISystem {
             setAttackRiding(true);
             setLeaping(true);
             loadedTarget = tag.getUUID("AttackRidingVehicle");
+            loadedTargetTicks = 0;
         }
     }
 }

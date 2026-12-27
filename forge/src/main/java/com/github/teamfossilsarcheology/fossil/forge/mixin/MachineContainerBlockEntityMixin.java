@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.forge.mixin;
 
+import com.github.teamfossilsarcheology.fossil.block.entity.FeederBlockEntity;
 import com.github.teamfossilsarcheology.fossil.block.entity.MachineContainerBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,10 +19,10 @@ import org.spongepowered.asm.mixin.Unique;
 
 import javax.annotation.Nullable;
 
-@Mixin(MachineContainerBlockEntity.class)
+@Mixin({MachineContainerBlockEntity.class, FeederBlockEntity.class})
 public abstract class MachineContainerBlockEntityMixin extends BaseContainerBlockEntity {
     @Unique
-    LazyOptional<? extends IItemHandler>[] fossilsArcheologyRevival$handlers = initArray((MachineContainerBlockEntity)(Object) this);
+    LazyOptional<? extends IItemHandler>[] fossilsArcheologyRevival$handlers = initArray((WorldlyContainer) this);
 
     private static LazyOptional<? extends IItemHandler>[] initArray(WorldlyContainer container) {
         return SidedInvWrapper.create(container, Direction.UP, Direction.DOWN, Direction.NORTH);
@@ -57,6 +58,6 @@ public abstract class MachineContainerBlockEntityMixin extends BaseContainerBloc
     @Override
     public void reviveCaps() {
         super.reviveCaps();
-        fossilsArcheologyRevival$handlers = SidedInvWrapper.create((MachineContainerBlockEntity)(Object) this, Direction.UP, Direction.DOWN, Direction.NORTH);
+        fossilsArcheologyRevival$handlers = SidedInvWrapper.create((WorldlyContainer) this, Direction.UP, Direction.DOWN, Direction.NORTH);
     }
 }

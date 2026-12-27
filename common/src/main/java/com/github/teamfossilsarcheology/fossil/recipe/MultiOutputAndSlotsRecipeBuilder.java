@@ -161,7 +161,8 @@ public abstract class MultiOutputAndSlotsRecipeBuilder<T extends MultiOutputAndS
 
         @Override
         public int compareTo(@NotNull ItemHolder o) {
-            return location.getPath().compareTo(o.location.getPath());
+            int result = location.getPath().compareTo(o.location.getPath());
+            return result != 0 ? result : location.getNamespace().compareTo(o.location.getNamespace());
         }
     }
 }
