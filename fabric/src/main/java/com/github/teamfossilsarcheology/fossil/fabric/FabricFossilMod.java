@@ -5,7 +5,6 @@ import com.github.teamfossilsarcheology.fossil.advancements.ModTriggers;
 import com.github.teamfossilsarcheology.fossil.block.custom_blocks.ComposterRegistry;
 import com.github.teamfossilsarcheology.fossil.block.entity.ModBlockEntities;
 import com.github.teamfossilsarcheology.fossil.capabilities.fabric.ModCapabilitiesImpl;
-import com.github.teamfossilsarcheology.fossil.config.FossilConfig;
 import com.github.teamfossilsarcheology.fossil.config.fabric.FossilConfigImpl;
 import com.github.teamfossilsarcheology.fossil.entity.ModEntities;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFish;
@@ -70,6 +69,17 @@ public class FabricFossilMod implements ModInitializer, TerraBlenderApi, EntityC
         ModRegistries.register();
         ComposterRegistry.register();
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> FossilMod.syncData(player));
+        EntitySleepEvents.ALLOW_SLEEP_TIME.register((player, sleepingPos, vanillaResult) -> {
+            if (ComfyBedEffect.canApply(Optional.of(sleepingPos), player.level)) {
+                return InteractionResult.sidedSuccess(player.level.isClientSide);
+            }
+            return InteractionResult.PASS;
+        });
+        EntitySleepEvents.STOP_SLEEPING.register((entity, sleepingPos) -> {
+            if (ComfyBedEffect.canApply(Optional.of(sleepingPos), entity.level)) {
+                entity.addEffect(new MobEffectInstance(ModEffects.COMFY_BED.get(), 24000, 0));
+            }
+        });
         ModBlockEntities.ANALYZER.listen(blockEntityType -> {
             EnergyStorage.SIDED.registerForBlockEntity((blockEntity, direction) -> (EnergyStorage) blockEntity.getEnergyStorage(), blockEntityType);
         });
