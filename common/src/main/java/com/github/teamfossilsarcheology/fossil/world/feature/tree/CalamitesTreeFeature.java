@@ -34,32 +34,32 @@ public class CalamitesTreeFeature extends CustomTreeFeature {
         int thickHeight = (int) Math.floor(treeHeight * 0.4);
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
 
             // make base thick
             if (i < thickHeight) {
                 BlockPos eastPos = pos.offset(1, i, 0);
                 BlockState stateEast = level.getBlockState(eastPos);
                 if (stateEast.getMaterial().isReplaceable()) {
-                    level.setBlock(eastPos, log, 19);
+                    placeLog(level, eastPos, log);
                 }
 
                 BlockPos westPos = pos.offset(-1, i, 0);
                 BlockState stateWest = level.getBlockState(westPos);
                 if (stateWest.getMaterial().isReplaceable()) {
-                    level.setBlock(westPos, log, 19);
+                    placeLog(level, westPos, log);
                 }
 
                 BlockPos southPos = pos.offset(0, i, 1);
                 BlockState stateSouth = level.getBlockState(southPos);
                 if (stateSouth.getMaterial().isReplaceable()) {
-                    level.setBlock(southPos, log, 19);
+                    placeLog(level, southPos, log);
                 }
 
                 BlockPos northPos = pos.offset(0, i, -1);
                 BlockState stateNorth = level.getBlockState(northPos);
                 if (stateNorth.getMaterial().isReplaceable()) {
-                    level.setBlock(northPos, log, 19);
+                    placeLog(level, northPos, log);
                 }
             }
 
@@ -181,7 +181,7 @@ public class CalamitesTreeFeature extends CustomTreeFeature {
         }
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
         }
 
         int startY = 2 + context.random().nextInt(2); // 2 or 3 blocks above ground
@@ -310,7 +310,7 @@ public class CalamitesTreeFeature extends CustomTreeFeature {
         }
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
         }
 
         List<BlockPos> leafPositions = new ArrayList<>();

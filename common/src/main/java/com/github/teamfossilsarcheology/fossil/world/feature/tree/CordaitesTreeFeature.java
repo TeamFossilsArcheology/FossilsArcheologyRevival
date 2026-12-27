@@ -27,13 +27,13 @@ public class CordaitesTreeFeature extends CustomTreeFeature {
         BlockState leaves = ModBlocks.CORDAITES_LEAVES.get().defaultBlockState();
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            level.setBlock(pos.relative(direction), log.setValue(RotatedPillarBlock.AXIS, direction.getAxis()), 19);
+            placeLog(level, pos.relative(direction), log.setValue(RotatedPillarBlock.AXIS, direction.getAxis()));
             placeLeaf(level, pos.relative(direction).above(treeHeight), leaves);
         }
         placeLeaf(level, pos.above(treeHeight), leaves);
         placeLeaf(level, pos.above(treeHeight + 1), leaves);
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
             if (i > treeHeight * 0.6) {
                 int heightMinus = (int) (i - treeHeight * 0.6);
                 for (Direction direction : Direction.Plane.HORIZONTAL) {
@@ -53,10 +53,9 @@ public class CordaitesTreeFeature extends CustomTreeFeature {
     private void placeBranch(WorldGenLevel level, Random random, BlockPos pos, Direction direction, int length) {
         BlockState log = ModBlocks.CORDAITES_LOG.get().defaultBlockState();
         BlockState leaves = ModBlocks.CORDAITES_LEAVES.get().defaultBlockState();
-        BlockState invis = ModBlocks.INVISIBLE_LEAVES.get().defaultBlockState();
         int yOffset = 0;
         for (int i = 1; i <= length; i++) {
-            level.setBlock(pos.relative(direction, i).above(yOffset), log.setValue(RotatedPillarBlock.AXIS, direction.getAxis()), 19);
+            placeLog(level, pos.relative(direction, i).above(yOffset), log.setValue(RotatedPillarBlock.AXIS, direction.getAxis()));
             if (i == length) {
                 placeLeaf(level, pos.relative(direction, i + 1).above(yOffset), leaves);
                 placeLeaf(level, pos.relative(direction, i).above(yOffset).relative(direction.getCounterClockWise()), leaves);
@@ -64,7 +63,6 @@ public class CordaitesTreeFeature extends CustomTreeFeature {
                 placeLeaf(level, pos.relative(direction, i + 1).above(yOffset).relative(direction.getCounterClockWise()), leaves);
                 placeLeaf(level, pos.relative(direction, i + 1).above(yOffset).relative(direction.getClockWise()), leaves);
                 placeLeaf(level, pos.relative(direction, i + 2).above(yOffset + 1), leaves);
-                placeLeaf(level, pos.relative(direction, i + 1).above(yOffset + 1), invis);
             }
             if (i > 2 && random.nextBoolean()) {
                 yOffset++;
