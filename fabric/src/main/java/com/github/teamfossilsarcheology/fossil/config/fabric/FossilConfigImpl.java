@@ -128,7 +128,7 @@ public class FossilConfigImpl extends MidnightConfig {
     public static int anubiteCooldown = 72000;
     @MidnightConfig.Comment
     public static MidnightConfig.Comment machine;
-    @MidnightConfig.Entry(min = 1, max = 100)
+    @MidnightConfig.Entry(min = 0, max = 100)
     public static int cultureVatFailChance = 10;
     @MidnightConfig.Entry
     public static boolean machinesRequireEnergy = false;
