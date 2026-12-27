@@ -170,6 +170,7 @@ allprojects {
 
         processResources {
             inputs.properties(props)
+            exclude(".cache/**")
             filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta", "fabric.mod.json")) {
                 expand(props)
             }

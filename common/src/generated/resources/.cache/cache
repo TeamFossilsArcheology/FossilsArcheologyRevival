@@ -1644,6 +1644,7 @@ cd18a69e8d32bcbfdb917eb7b66b7d63d5009751 assets/fossil/models/item/whip.json
 d8ef323a369aa0b4436763593fa3762bc4d0b0d9 assets/fossil/models/item/wooden_javelin.json
 e960ab60aec116ae67038b98a85dcb101797160a assets/fossil/models/item/worktable.json
 23a123cedc1e5ddf5804c3d359d739adb31f2aa8 assets/fossil/models/item/zamites.json
+2952de70ff9b0a33fe65d3ba1643d4fda10dc677 assets/fossil/sounds.json
 3afac4697be49bc06f3c2985842f9140801397c7 data/c/tags/blocks/glass_blocks.json
 77be5cd6690184fded64bc06f9bdb181a128b977 data/c/tags/items/axes.json
 c16f59b17ab51b7b7f692e99e6a0789e1073850e data/c/tags/items/foods.json
