@@ -1,4 +1,4 @@
-// 1.19.2	2026-12-23T21:26:30.559749	Recipes
+// 1.19.2	2026-12-27T22:59:50.4415	Recipes
 cd7be6f278c3d93698201ec2616cf258c1c4598f data/fossil/advancements/recipes/fossil.fa_block_tab/amber_block.json
 d805e4d20ef9461bbf8d543a7a219d4b74b25d75 data/fossil/advancements/recipes/fossil.fa_block_tab/amber_chunk.json
 678b39195f6b730c7171f03ec91c99079964d1eb data/fossil/advancements/recipes/fossil.fa_block_tab/analyzer.json
@@ -561,6 +561,7 @@ d60df0bf3b70daa06108c4c54f4a4d82cb1f258a data/fossil/recipes/amber_chunk.json
 da60c5677483fef340beeb8c4d9a30bdab9b5fd1 data/fossil/recipes/analyzer/amber_chunk_dominican.json
 dfbb6a48f5152856bf6549d662fa07c8a2b5013e data/fossil/recipes/analyzer/bamboo.json
 f1f7783186b76a04b0363d65847ae019280341c1 data/fossil/recipes/analyzer/beef.json
+e0721a9faddf87d788bbdd2df6243a8587759534 data/fossil/recipes/analyzer/bone.json
 a6b505bde4664b9aa63ee9579f9503eeed11b0f5 data/fossil/recipes/analyzer/bone_skull_acrocanthosaurus.json
 e98b4df1b17661d789d772330db611001d06a6e5 data/fossil/recipes/analyzer/bone_skull_allosaurus.json
 49fee09c9ccf1e49e27294367a71ea1d5347eed2 data/fossil/recipes/analyzer/bone_skull_ankylosaurus.json
@@ -771,8 +772,8 @@ a86674a3b1e5ffa2befc7b24847fbaf71570d04a data/fossil/recipes/analyzer/failuresau
 e5caf155c15b0f38270643eda028f1e6ce780e47 data/fossil/recipes/analyzer/fossil_bio.json
 89365d63741871d8b83c196127569c9e92febda8 data/fossil/recipes/analyzer/fossil_plant.json
 88bd3096fda36deb5bae993f66804f02ef683543 data/fossil/recipes/analyzer/fossil_shale.json
-70c6dd40bc29acf36819e3d3ce87c25deb1d3e07 data/fossil/recipes/analyzer/fossil_tar.json
-c1e8165976e484674a23cce245cedac39f628b2b data/fossil/recipes/analyzer/frozen_meat.json
+dad5e616928524c015dd0b0719db4a4c3e4f2591 data/fossil/recipes/analyzer/fossil_tar.json
+fd4e9a4bf378228d16cf3d46951dc95854bc107d data/fossil/recipes/analyzer/frozen_meat.json
 c6831528c4a0e558be471c994b1417940ba148af data/fossil/recipes/analyzer/glow_berries.json
 ff0adba700a506350580e1a5fcbcdda938380fb2 data/fossil/recipes/analyzer/glow_ink_sac.json
 e9e03221f84a50200dc523bb90503025bdbca4be data/fossil/recipes/analyzer/goat_horn.json

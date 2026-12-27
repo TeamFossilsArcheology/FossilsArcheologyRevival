@@ -38,6 +38,7 @@ public class DataGenerators {
         generator.addProvider(true, new ModRecipeProvider(generator));
         generator.addProvider(true, new ModAdvancements(generator, event.getExistingFileHelper()));
         generator.addProvider(true, new ModFoodValueProvider(generator));
+        generator.addProvider(true, new ModSoundProvider(generator, event.getExistingFileHelper()));
     }
 
     private static void loadEntityData(ExistingFileHelper helper) {

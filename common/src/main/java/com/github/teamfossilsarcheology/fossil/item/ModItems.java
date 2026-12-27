@@ -108,7 +108,7 @@ public class ModItems {
     public static final RegistrySupplier<RecordItem> MUSIC_DISC_BONES = ITEMS.register("music_disc_bones",
             () -> CustomRecordItem.get(0, ModSounds.MUSIC_BONES, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 196));
     public static final RegistrySupplier<RecordItem> MUSIC_DISC_ANU = ITEMS.register("music_disc_anu",
-            () -> CustomRecordItem.get(1, ModSounds.MUSIC_ANU, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 221));
+            () -> CustomRecordItem.get(1, ModSounds.MUSIC_ANU_DISC, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 221));
     public static final RegistrySupplier<RecordItem> MUSIC_DISC_SCARAB = ITEMS.register("music_disc_scarab",
             () -> CustomRecordItem.get(2, ModSounds.MUSIC_SCARAB, new Item.Properties().stacksTo(1).tab(ModTabs.FA_OTHER_ITEM_TAB).rarity(Rarity.RARE), 153));
     public static final RegistrySupplier<RecordItem> MUSIC_DISC_DISCOVERY = ITEMS.register("music_disc_discovery",

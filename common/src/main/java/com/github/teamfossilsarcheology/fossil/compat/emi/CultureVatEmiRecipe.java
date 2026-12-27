@@ -34,12 +34,12 @@ public class CultureVatEmiRecipe extends WithFuelEmiRecipe<CultureVatRecipe> {
     public void addWidgets(WidgetHolder widgets) {
         super.addWidgets(widgets);
         widgets.addTexture(EMPTY_FUEL, 41, 20);
-        widgets.addAnimatedTexture(FULL_FUEL, 42, 21, fuelDuration * 50, false, true, true).tooltip((mx, my) -> {
+        widgets.addAnimatedTexture(FULL_FUEL, 42, 21, Math.max(1, fuelDuration) * 50, false, true, true).tooltip((mx, my) -> {
             return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", fuelDuration / 20f).getVisualOrderText()));
         });
 
         widgets.addTexture(EMPTY_PROGRESS, 38, 6);
-        widgets.addAnimatedTexture(FULL_PROGRESS, 38, 6, recipe.getDuration() * 50, true, false, false).tooltip((mx, my) -> {
+        widgets.addAnimatedTexture(FULL_PROGRESS, 38, 6, Math.max(1, recipe.getDuration()) * 50, true, false, false).tooltip((mx, my) -> {
             return List.of(ClientTooltipComponent.create(Component.translatable("emi.cooking.time", recipe.getDuration() / 20f).getVisualOrderText()));
         });
     }

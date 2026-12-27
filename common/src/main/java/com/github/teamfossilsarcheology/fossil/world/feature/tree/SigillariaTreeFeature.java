@@ -34,32 +34,32 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
         int thickHeight = (int) Math.floor(treeHeight * 0.35);
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
 
             // make base thick
             if (i < thickHeight) {
                 BlockPos eastPos = pos.offset(1, i, 0);
                 BlockState stateEast = level.getBlockState(eastPos);
                 if (stateEast.getMaterial().isReplaceable()) {
-                    level.setBlock(eastPos, log, 19);
+                    placeLog(level, eastPos, log);
                 }
 
                 BlockPos westPos = pos.offset(-1, i, 0);
                 BlockState stateWest = level.getBlockState(westPos);
                 if (stateWest.getMaterial().isReplaceable()) {
-                    level.setBlock(westPos, log, 19);
+                    placeLog(level, westPos, log);
                 }
 
                 BlockPos southPos = pos.offset(0, i, 1);
                 BlockState stateSouth = level.getBlockState(southPos);
                 if (stateSouth.getMaterial().isReplaceable()) {
-                    level.setBlock(southPos, log, 19);
+                    placeLog(level, southPos, log);
                 }
 
                 BlockPos northPos = pos.offset(0, i, -1);
                 BlockState stateNorth = level.getBlockState(northPos);
                 if (stateNorth.getMaterial().isReplaceable()) {
-                    level.setBlock(northPos, log, 19);
+                    placeLog(level, northPos, log);
                 }
             }
         }
@@ -69,10 +69,10 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
         BlockPos east  = pos.east().east();
         BlockPos west  = pos.west().west();
 
-        level.setBlock(north, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 19);
-        level.setBlock(south, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 19);
-        level.setBlock(east,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 19);
-        level.setBlock(west,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 19);
+        placeLog(level, north, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+        placeLog(level, south, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+        placeLog(level, east,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+        placeLog(level, west,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
 
         List<BlockPos> leafPositions;
 
@@ -108,7 +108,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(0, 0, -1 - i);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -116,7 +116,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(0, -1, -1 - i);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -125,7 +125,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(0, 0, 1 + i);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -133,7 +133,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(0, -1, 1 + i);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -145,7 +145,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(-1 - i, 0, 0);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -153,7 +153,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(-1 - i, -1, 0);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -162,7 +162,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(1 + i, 0, 0);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -170,7 +170,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
                     BlockPos forkPos = pos.above(treeHeight + i).offset(1 + i, - 1, 0);
                     BlockState stateAtFork = level.getBlockState(forkPos);
                     if (stateAtFork.getMaterial().isReplaceable()) {
-                        level.setBlock(forkPos, log, 19);
+                        placeLog(level, forkPos, log);
                     }
                 }
 
@@ -181,12 +181,12 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
             for (int i = 0; i < branchTrunkHeight; i++) {
                 BlockState stateAtFork1 = level.getBlockState(branchTop1.offset(0, -i - 1, 0));
                 if (stateAtFork1.getMaterial().isReplaceable()) {
-                    level.setBlock(branchTop1.offset(0, -i - 1, 0), log, 19);
+                    placeLog(level, branchTop1.offset(0, -i - 1, 0), log);
                 }
 
                 BlockState stateAtFork2 = level.getBlockState(branchTop2.offset(0, -i - 1, 0));
                 if (stateAtFork2.getMaterial().isReplaceable()) {
-                    level.setBlock(branchTop2.offset(0, -i - 1, 0), log, 19);
+                    placeLog(level, branchTop2.offset(0, -i - 1, 0), log);
                 }
             }
 
@@ -226,7 +226,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
         }
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
         }
 
         BlockPos north = pos.north();
@@ -234,10 +234,10 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
         BlockPos east  = pos.east();
         BlockPos west  = pos.west();
 
-        level.setBlock(north, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 19);
-        level.setBlock(south, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 19);
-        level.setBlock(east,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 19);
-        level.setBlock(west,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 19);
+        placeLog(level, north, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+        placeLog(level, south, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+        placeLog(level, east,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+        placeLog(level, west,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
 
         List<BlockPos> leafPositions;
 
@@ -276,7 +276,7 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
         }
 
         for (int i = 0; i < treeHeight; ++i) {
-            level.setBlock(pos.above(i), log, 19);
+            placeLog(level, pos.above(i), log);
         }
 
         BlockPos north = pos.north();
@@ -284,10 +284,10 @@ public class SigillariaTreeFeature extends CustomTreeFeature {
         BlockPos east  = pos.east();
         BlockPos west  = pos.west();
 
-        level.setBlock(north, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 19);
-        level.setBlock(south, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z), 19);
-        level.setBlock(east,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 19);
-        level.setBlock(west,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X), 19);
+        placeLog(level, north, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+        placeLog(level, south, log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Z));
+        placeLog(level, east,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
+        placeLog(level, west,  log.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
 
         List<BlockPos> leafPositions;
 

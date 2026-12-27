@@ -5,20 +5,8 @@
   },
   "outputs": [
     {
-      "item": "fossil:axolotl_dna",
-      "weight": 1.1363636363636365
-    },
-    {
-      "item": "fossil:bat_dna",
-      "weight": 1.1363636363636365
-    },
-    {
       "item": "minecraft:beef",
       "weight": 15.0
-    },
-    {
-      "item": "fossil:cat_dna",
-      "weight": 1.1363636363636365
     },
     {
       "item": "minecraft:chicken",
@@ -26,67 +14,51 @@
     },
     {
       "item": "fossil:dodo_dna",
-      "weight": 1.1363636363636365
-    },
-    {
-      "item": "fossil:dolphin_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:elasmotherium_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:fossil_tar",
       "weight": 20.0
     },
     {
-      "item": "fossil:fox_dna",
-      "weight": 1.1363636363636365
-    },
-    {
       "item": "fossil:gastornis_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:kelenken_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:mammoth_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:megalania_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:megaloceros_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:megalodon_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "minecraft:mutton",
       "weight": 15.0
     },
     {
-      "item": "fossil:ocelot_dna",
-      "weight": 1.1363636363636365
-    },
-    {
-      "item": "fossil:panda_dna",
-      "weight": 1.1363636363636365
-    },
-    {
       "item": "fossil:phorusrhacos_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:platybelodon_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "minecraft:porkchop",
@@ -94,7 +66,7 @@
     },
     {
       "item": "fossil:quagga_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "minecraft:rabbit",
@@ -102,19 +74,11 @@
     },
     {
       "item": "fossil:smilodon_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     },
     {
       "item": "fossil:titanis_dna",
-      "weight": 1.1363636363636365
-    },
-    {
-      "item": "fossil:turtle_dna",
-      "weight": 1.1363636363636365
-    },
-    {
-      "item": "fossil:wolf_dna",
-      "weight": 1.1363636363636365
+      "weight": 1.9230769230769231
     }
   ]
 }

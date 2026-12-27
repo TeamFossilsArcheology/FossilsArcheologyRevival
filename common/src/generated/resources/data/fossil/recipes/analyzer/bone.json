@@ -1,0 +1,137 @@
+{
+  "type": "fossil:analyzer",
+  "input": {
+    "item": "minecraft:bone"
+  },
+  "outputs": [
+    {
+      "item": "fossil:axolotl_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:bat_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:bee_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "weight": 10.0
+    },
+    {
+      "item": "fossil:cat_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:chicken_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:cod_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:cow_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:dolphin_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:donkey_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:fox_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:frog_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:glow_squid_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:goat_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:hoglin_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:horse_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:llama_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:mooshroom_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:ocelot_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:panda_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:parrot_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:pig_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:polar_bear_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:pufferfish_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:rabbit_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:salmon_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:sheep_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:squid_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:strider_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:tropical_fish_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:turtle_dna",
+      "weight": 0.16129031777381897
+    },
+    {
+      "item": "fossil:wolf_dna",
+      "weight": 0.16129031777381897
+    }
+  ],
+  "total": 99.99999985098839
+}

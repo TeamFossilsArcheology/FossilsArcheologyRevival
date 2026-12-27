@@ -55,6 +55,9 @@ public class LazyRandomSpreadPlacement extends StructurePlacement {
     public ChunkPos getPotentialFeatureChunk(long seed, int x, int z) {
         int spacing = FossilConfig.getInt(spacingEntry);
         int separation = FossilConfig.getInt(separationEntry);
+        if (spacing <= separation) {
+            spacing = separation + 1;
+        }
         int m = Math.floorDiv(x, spacing);
         int n = Math.floorDiv(z, spacing);
         WorldgenRandom worldgenRandom = new WorldgenRandom(new LegacyRandomSource(0L));
