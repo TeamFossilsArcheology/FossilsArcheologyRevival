@@ -23,7 +23,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib3.core.manager.AnimationData;
 
-import java.util.Objects;
 
 public abstract class PrehistoricLeaping extends Prehistoric {
     public static final EntityDataAccessor<Boolean> LEAPING = SynchedEntityData.defineId(PrehistoricLeaping.class, EntityDataSerializers.BOOLEAN);
@@ -64,9 +63,13 @@ public abstract class PrehistoricLeaping extends Prehistoric {
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
-        if (LEAP_RIDING.equals(key)) {
+        if (LEAP_RIDING.equals(key) && !level.isClientSide) {
+            //I could not quite replicate the crash on the client, but it should be fine to just move it to the server only
             if (entityData.get(LEAP_RIDING) && entityData.get(LEAP_TARGET_ID) >= 0) {
-                startRiding(Objects.requireNonNull(level.getEntity(entityData.get(LEAP_TARGET_ID))), true);
+                Entity leapTarget = level.getEntity(entityData.get(LEAP_TARGET_ID));
+                if (leapTarget != null) {
+                    startRiding(leapTarget, true);
+                }
             } else {
                 stopRiding();
             }
