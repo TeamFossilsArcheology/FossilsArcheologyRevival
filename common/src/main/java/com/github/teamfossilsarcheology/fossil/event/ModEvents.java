@@ -169,10 +169,13 @@ public class ModEvents {
         } catch (Exception e) {
             FossilMod.LOGGER.debug(e.getMessage());
         }
-        return !className.isEmpty() && (className.contains("Cow") || className.contains("Sheep") || (className.contains("Pig") && !className.contains("piglin")) || className.contains("Chicken")
+        if (className.isEmpty() || className.contains("Piglin") || className.contains("Hoglin")) {
+            return false;
+        }
+        return className.contains("Cow") || className.contains("Sheep") || className.contains("Pig") || className.contains("Chicken")
                 || className.contains("Rabbit") || className.contains("Peacock") || className.contains("Goat") || className.contains("Ferret")
                 || className.contains("Hedgehog") || className.contains("Peahen") || className.contains("Peafowl") || className.contains("Sow")
-                || className.contains("Hog"));
+                || className.contains("Hog");
     }
 
     public static void growEntity(EntityInfo embryo, LivingEntity parent) {
@@ -188,6 +191,9 @@ public class ModEvents {
         }
         ServerLevel level = (ServerLevel) parent.level;
         Entity newEntity = embryo.entityType().create(level);
+        if (newEntity == null) {
+            return;
+        }
         int result = random.nextInt(100);
         if (newEntity instanceof AbstractHorse newHorse) {
             if (parent instanceof AbstractHorse parentHorse && parent.getClass().equals(newEntity.getClass())) {
@@ -198,7 +204,10 @@ public class ModEvents {
                         newHorse.setTamed(true);
                     }
                 } else {
-                    newEntity = parentHorse.getBreedOffspring(level, parentHorse);
+                    AgeableMob customOffspring = parentHorse.getBreedOffspring(level, parentHorse);
+                    if (customOffspring != null) {
+                        newEntity = customOffspring;
+                    }
                 }
             } else {
                 newHorse.finalizeSpawn(level, level.getCurrentDifficultyAt(newHorse.blockPosition()), MobSpawnType.BREEDING, null, null);
@@ -211,7 +220,12 @@ public class ModEvents {
             newQuagga.applyBirthVariants();
         } else if (newEntity instanceof AgeableMob ageableMob) {
             if (parent.getClass().equals(newEntity.getClass())) {
-                newEntity = ((AgeableMob) parent).getBreedOffspring(level, (AgeableMob) parent);
+                AgeableMob customOffspring = ((AgeableMob) parent).getBreedOffspring(level, (AgeableMob) parent);
+                if (customOffspring != null) {
+                    newEntity = customOffspring;
+                } else {
+                    ageableMob.finalizeSpawn(level, level.getCurrentDifficultyAt(parent.blockPosition()), MobSpawnType.BREEDING, null, null);
+                }
             } else {
                 ageableMob.finalizeSpawn(level, level.getCurrentDifficultyAt(parent.blockPosition()), MobSpawnType.BREEDING, null, null);
             }
