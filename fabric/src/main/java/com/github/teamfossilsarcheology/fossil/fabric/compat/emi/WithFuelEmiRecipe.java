@@ -45,7 +45,7 @@ public abstract class WithFuelEmiRecipe<T extends WithFuelRecipe> implements Emi
 
     @Override
     public List<EmiIngredient> getInputs() {
-        return List.of(input);
+        return List.of(input, fuel);
     }
 
     @Override
@@ -65,7 +65,7 @@ public abstract class WithFuelEmiRecipe<T extends WithFuelRecipe> implements Emi
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
-        widgets.addSlot(input, 0, 0).output(true);
+        widgets.addSlot(input, 0, 0);
         widgets.addSlot(fuel, 39, 37);
         widgets.addSlot(output, 70, 0).output(true).recipeContext(this);
     }

@@ -35,7 +35,7 @@ public abstract class MultiOutputEmiRecipe<T extends MultiOutputAndSlotsRecipe> 
     protected MultiOutputEmiRecipe(T recipe) {
         this.id = recipe.getId();
         this.input = List.of(EmiIngredient.of(recipe.getInput()));
-        this.output = recipe.getWeightedOutputs().values().stream().map(EmiStack::of).toList();
+        this.output = recipe.getWeightedOutputs().values().stream().filter(stack -> !stack.isEmpty()).map(EmiStack::of).toList();
         NavigableMap<Double, Pair<ItemStack, TagKey<Item>>> newMap = new TreeMap<>();
         recipe.getWeightedOutputs().forEach((aDouble, itemStack) -> newMap.put(aDouble, Pair.of(itemStack, null)));
         this.slots = createOutputSlots(newMap);
