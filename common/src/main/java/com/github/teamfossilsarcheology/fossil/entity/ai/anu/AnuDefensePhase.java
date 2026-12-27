@@ -12,12 +12,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.Blaze;
@@ -69,7 +71,7 @@ public class AnuDefensePhase extends AbstractAnuPhaseInstance {
     private void moveAwayFromPlayer(Player player) {
         if (anu.getNavigation().isDone()) {
             Vec3 away = DefaultRandomPos.getPosAway(anu, 16, 7, player.position());
-            if (away == null || away.subtract(anu.getSpawnPos()).horizontalDistance() > Mth.square(AnuBoss.ARENA_RADIUS)) {
+            if (away == null || away.subtract(anu.getSpawnPos()).horizontalDistance() > AnuBoss.ARENA_RADIUS) {
                 for (int i = 0; i < 5; i++) {
                     float r = (float) (AnuBoss.ARENA_RADIUS * Math.sqrt(anu.getRandom().nextFloat()));
                     float t = anu.getRandom().nextFloat() * 2 * Mth.PI;
@@ -102,9 +104,11 @@ public class AnuDefensePhase extends AbstractAnuPhaseInstance {
                 anu.playSound(SoundEvents.STONE_HIT, 1, 1);
                 BlockPos.MutableBlockPos blockPos = anu.blockPosition().mutable();
                 BlockState blockState = level.getBlockState(blockPos);
-                while ((blockState.isAir() || blockState.is(BlockTags.LEAVES)) && blockPos.getY() > 0) {
+                while ((blockState.isAir() || blockState.is(BlockTags.LEAVES)) && blockPos.getY() > level.getMinBuildHeight()) {
                     blockPos.move(Direction.DOWN);
+                    blockState = level.getBlockState(blockPos);
                 }
+                blockPos.move(Direction.UP);
                 for (int i = 0; i < 4; ++i) {
                     blockPos.move(random.nextInt(8) - random.nextInt(8), random.nextInt(4) - random.nextInt(4), random.nextInt(8) - random.nextInt(8));
                     if (level.isEmptyBlock(blockPos) && ModBlocks.OBSIDIAN_SPIKES.get().canSurvive(level.getBlockState(blockPos.below()), level, blockPos)) {
@@ -123,6 +127,9 @@ public class AnuDefensePhase extends AbstractAnuPhaseInstance {
         if (summonPiglin) {
             SentryPiglin sentryPiglin = ModEntities.SENTRY_PIGLIN.get().create(level);
             sentryPiglin.moveTo(anu.getX() + random.nextInt(4), anu.getY(), anu.getZ() + random.nextInt(4), anu.getYRot(), anu.getXRot());
+            if (level instanceof ServerLevel serverLevel) {
+                sentryPiglin.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(sentryPiglin.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
+            }
             level.addFreshEntity(sentryPiglin);
             players.forEach(player -> player.displayClientMessage(ANU_COMBAT_BRUTES, false));
         } else if (summonWitherSkeleton) {

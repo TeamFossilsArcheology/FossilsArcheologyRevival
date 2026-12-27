@@ -137,9 +137,7 @@ public class AnuBoss extends PathfinderMob implements RangedAttackMob {
             if (!isAlive()) {
                 MusicHandler.stopMusic(ModMusic.ANU);
             }
-            if (lastHurtByPlayer != null && !lastHurtByPlayer.isAlive()) {
-                MusicHandler.stopMusic(ModMusic.ANU);
-            }
+            MusicHandler.stopMusicIfPlayerDead(ModMusic.ANU);
         }
     }
 

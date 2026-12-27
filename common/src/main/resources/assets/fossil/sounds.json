@@ -44,11 +44,20 @@
     ],
     "subtitle": "subtitle.fossil.whip"
   },
-  "music_anu": {
+  "music_anu_boss": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "fossil:music_anu_boss",
+        "stream": true
+      }
+    ]
+  },
+  "music_anu_disc": {
     "category": "record",
     "sounds": [
       {
-        "name": "fossil:music_anu",
+        "name": "fossil:music_anu_disc",
         "stream": true
       }
     ]
@@ -1287,8 +1296,7 @@
       "fossil:prehistoric/spinosaurus_ambient2",
       "fossil:prehistoric/spinosaurus_ambient3",
       "fossil:prehistoric/spinosaurus_ambient4",
-      "fossil:prehistoric/spinosaurus_ambient5",
-      "fossil:prehistoric/spinosaurus_ambient6"
+      "fossil:prehistoric/spinosaurus_ambient5"
     ],
     "subtitle": "subtitle.fossil.spinosaurus_ambient"
   },

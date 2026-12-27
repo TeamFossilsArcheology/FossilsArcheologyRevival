@@ -9,6 +9,8 @@ import net.minecraft.sounds.SoundEvent;
 public class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(FossilMod.MOD_ID, Registry.SOUND_EVENT_REGISTRY);
 
+    public static final RegistrySupplier<SoundEvent> MUSIC_ANU_DISC = SOUND_EVENTS.register("music_anu_disc",
+            () -> new SoundEvent(FossilMod.location("music_anu_disc")));
     public static final RegistrySupplier<SoundEvent> MUSIC_BONES = SOUND_EVENTS.register("music_bones",
             () -> new SoundEvent(FossilMod.location("music_bones")));
     public static final RegistrySupplier<SoundEvent> MUSIC_FIRST_DINOSAUR = SOUND_EVENTS.register("music_first_dinosaur",
@@ -27,8 +29,8 @@ public class ModSounds {
             () -> new SoundEvent(FossilMod.location("anu_death")));
     public static final RegistrySupplier<SoundEvent> ANU_LAUGH = SOUND_EVENTS.register("anu_laugh",
             () -> new SoundEvent(FossilMod.location("anu_laugh")));
-    public static final RegistrySupplier<SoundEvent> MUSIC_ANU = SOUND_EVENTS.register("music_anu",
-            () -> new SoundEvent(FossilMod.location("music_anu")));
+    public static final RegistrySupplier<SoundEvent> ANU_MUSIC = SOUND_EVENTS.register("music_anu_boss",
+            () -> new SoundEvent(FossilMod.location("music_anu_boss")));
     public static final RegistrySupplier<SoundEvent> DRUM_SINGLE = SOUND_EVENTS.register("drum_single",
             () -> new SoundEvent(FossilMod.location("drum_single")));
     public static final RegistrySupplier<SoundEvent> TAR = SOUND_EVENTS.register("tar",
