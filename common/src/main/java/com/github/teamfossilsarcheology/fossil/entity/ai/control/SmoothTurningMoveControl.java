@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai.control;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,7 +47,7 @@ public class SmoothTurningMoveControl extends MoveControl {
             }
             //Mob velocity scales with speed squared (see Util#attributeToSpeed)
             mob.setSpeed((float) (Math.sqrt(velocityMod) * speed));
-            if (mob.isInWater()) {
+            if (PrehistoricSwimming.isInSwimmableWater(mob)) {
                 mob.setSpeed(mob.getSpeed() * 2);
             }
             BlockPos blockPos = mob.blockPosition();

@@ -267,7 +267,7 @@ public class AnimationLogic<T extends Mob & PrehistoricAnimatable<T>> {
             addActiveAnimation(controller.getName(), AnimationCategory.SIT);
         } else if (event.isMoving()) {
             //TODO: AnimSpeed for amphibians in water
-            if (entity.isInWater()) {
+            if (PrehistoricSwimming.isInSwimmableWater(entity)) {
                 if (entity.isSprinting()) {
                     addActiveAnimation(controller.getName(), AnimationCategory.SWIM_FAST);
                 } else {

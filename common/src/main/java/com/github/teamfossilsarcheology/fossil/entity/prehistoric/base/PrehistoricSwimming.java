@@ -7,6 +7,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricLook
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SwimmingLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.AmphibiousPathNavigation;
+import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategory;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
@@ -37,14 +38,29 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib3.core.manager.AnimationData;
+
+import java.util.List;
 
 public abstract class PrehistoricSwimming extends Prehistoric implements SwimmingAnimal {
     public static final int MAX_TIME_IN_WATER = 1000;
     public static final int MAX_TIME_ON_LAND = 1000;
     private static final EntityDataAccessor<Boolean> GRABBING = SynchedEntityData.defineId(PrehistoricSwimming.class, EntityDataSerializers.BOOLEAN);
+    /**
+     * Synced because the client selects the animations
+     */
+    private static final EntityDataAccessor<Boolean> WADING = SynchedEntityData.defineId(PrehistoricSwimming.class, EntityDataSerializers.BOOLEAN);
+    /**
+     * A wading mob can jump over lower ledges. It has to swim up to higher ones
+     */
+    private static final double MAX_WADING_JUMP = 1.5;
+    /**
+     * Prevents a constant switch between wading and swimming at the depth limit
+     */
+    private static final double WADING_HYSTERESIS = 0.2;
     private int timeInWater = 0;
     private int timeOnLand = 0;
     /**
@@ -52,6 +68,14 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
      */
     protected boolean isLandNavigator;
     private boolean beached;
+    /**
+     * Whether the mob swims in shallow water because it wants to get onto a high ledge
+     */
+    private boolean climbingOut;
+    /**
+     * Only true during the vanilla movement code. Lets the mob walk through water as if it was on land
+     */
+    private boolean ignoreFluids;
 
     protected PrehistoricSwimming(EntityType<? extends Prehistoric> entityType, Level level, ResourceLocation animationLocation) {
         super(entityType, level, animationLocation);
@@ -116,6 +140,17 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
     protected void defineSynchedData() {
         super.defineSynchedData();
         entityData.define(GRABBING, false);
+        entityData.define(WADING, false);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (WADING.equals(key) && level.isClientSide) {
+            //The idle animations for land and water have the same category and would not replace each other
+            getAnimationLogic().getActiveAnimation(AnimationLogic.IDLE_CTRL).filter(info -> info.category() == AnimationCategory.IDLE)
+                    .ifPresent(info -> getAnimationLogic().cancelAnimation(AnimationLogic.IDLE_CTRL));
+        }
     }
 
     @Override
@@ -191,10 +226,11 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         boolean inWater = isInWater();
         beached = !isAmphibious() && !inWater && isOnGround();
         if (!level.isClientSide) {
+            updateWading();
             if (isAmphibious()) {
-                if (isLandNavigator && inWater) {
+                if (isLandNavigator && inWater && !isWading()) {
                     switchNavigator(false);
-                } else if (!isLandNavigator && !inWater && isOnGround()) {
+                } else if (!isLandNavigator && (isWading() || !inWater && isOnGround())) {
                     switchNavigator(true);
                     //Reset the swimming pitch, otherwise the mob is still pitched up when it enters the water again
                     setXRot(0);
@@ -205,7 +241,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             if (inWater) {
                 timeInWater++;
                 timeOnLand = 0;
-                setNoGravity(true);
+                setNoGravity(!isWading());
                 if (isSleeping() && level.getFluidState(blockPosition().offset(0, getBbHeight() + 1, 0)).isEmpty()) {
                     setNoGravity(false);
                 }
@@ -232,6 +268,74 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         }
     }
 
+    /**
+     * Large mobs would stick out of shallow water while swimming, so they walk on the ground instead
+     */
+    private void updateWading() {
+        double requiredDepth = getSwimDepth() * getScale() / 16;
+        if (requiredDepth <= 0 || !isAmphibious() || !isInWater() || getControllingPassenger() != null) {
+            climbingOut = false;
+            setWading(false);
+            return;
+        }
+        if (isWading()) {
+            requiredDepth += WADING_HYSTERESIS;
+        }
+        double missingDepth = requiredDepth - getFluidHeight(FluidTags.WATER);
+        double groundDistance = missingDepth <= 0 ? 0 : getGroundDistance(missingDepth);
+        boolean shallow = missingDepth - groundDistance > Mth.EPSILON;
+        climbingOut = shallow && wantsToClimbOut(getY() - groundDistance);
+        setWading(shallow && !climbingOut);
+    }
+
+    private boolean wantsToClimbOut(double groundY) {
+        Path path = getNavigation().getPath();
+        if (path == null || path.isDone()) {
+            return false;
+        }
+        Vec3 next = path.getNextEntityPos(this);
+        if (next.y - groundY <= MAX_WADING_JUMP) {
+            return false;
+        }
+        return climbingOut || horizontalCollision || next.subtract(position()).horizontalDistanceSqr() < Mth.square(getBbWidth());
+    }
+
+    /**
+     * @return the distance to the ground below the mob, but not more than the given distance
+     */
+    private double getGroundDistance(double maxDistance) {
+        return -Entity.collideBoundingBox(this, new Vec3(0, -maxDistance, 0), getBoundingBox(), level, List.of()).y;
+    }
+
+    /**
+     * @return whether the mob walks on the ground because the water is too shallow to swim
+     */
+    public boolean isWading() {
+        return entityData.get(WADING);
+    }
+
+    private void setWading(boolean wading) {
+        entityData.set(WADING, wading);
+    }
+
+    /**
+     * @return whether the entity is in water and not just walking through it
+     */
+    public static boolean isInSwimmableWater(Entity entity) {
+        return entity.isInWater() && !(entity instanceof PrehistoricSwimming swimming && swimming.isWading());
+    }
+
+    @Override
+    protected boolean isAffectedByFluids() {
+        return !ignoreFluids && super.isAffectedByFluids();
+    }
+
+    @Override
+    public double getFluidJumpThreshold() {
+        //A wading mob always jumps from the ground
+        return isWading() ? getBbHeight() : super.getFluidJumpThreshold();
+    }
+
     @Override
     protected void jumpInLiquid(TagKey<Fluid> fluidTag) {
         setDeltaMovement(getDeltaMovement().add(0.0, 0.3, 0.0));
@@ -239,7 +343,7 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     public void calculateEntityAnimation(LivingEntity livingEntity, boolean isFlying) {
-        super.calculateEntityAnimation(livingEntity, isInWater());
+        super.calculateEntityAnimation(livingEntity, isInSwimmableWater(this));
     }
 
     @Override
@@ -333,6 +437,12 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         }
         if (isAmphibious() && !isInWater()) {
             super.travel(travelVector);
+            return;
+        }
+        if (isWading()) {
+            ignoreFluids = true;
+            super.travel(travelVector);
+            ignoreFluids = false;
             return;
         }
         LivingEntity rider = (LivingEntity) getControllingPassenger();
@@ -445,7 +555,32 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     public float getProceduralBodyXRot() {
-        return isInWater() && !isBeached() ? getXRot() : 0;
+        return isInSwimmableWater(this) && !isBeached() ? getXRot() : 0;
+    }
+
+    /**
+     * The feet of a mob at the surface are in the highest water block. The body of a large mob is far above them, so it would hover over the water
+     *
+     * @return the part of the model, measured from the feet in model units, that has to be under water while swimming. In water that is not deep enough
+     * amphibious mobs walk. 0 if the model is never lowered and the mob always swims
+     */
+    protected float getSwimDepth() {
+        return 0;
+    }
+
+    @Override
+    public float getProceduralSink() {
+        float swimDepth = getSwimDepth();
+        if (swimDepth <= 0 || !isInWater()) {
+            return 0;
+        }
+        float blocksPerUnit = getScale() / 16;
+        double missingDepth = swimDepth * blocksPerUnit - getFluidHeight(FluidTags.WATER);
+        if (missingDepth <= 0) {
+            return 0;
+        }
+        //Do not push the model into the ground
+        return (float) (getGroundDistance(missingDepth) / blocksPerUnit);
     }
 
     @Override

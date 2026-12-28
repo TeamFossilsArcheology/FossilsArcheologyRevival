@@ -22,6 +22,8 @@ import java.util.regex.Pattern;
  * The hips themselves are never rotated because the legs are often not attached to them.
  * <p>
  * If the model has a {@code pitch_root} bone it gets the x rotation of the body. The tail trails behind and the front (body, neck, head) leads that pitch
+ * <p>
+ * The top level bones are lowered by {@link ProceduralTurnAnimation#getSink}. The hitboxes follow the bones
  */
 public class ProceduralBoneRotations {
     //TODO: Unify bone names across models would help here. Or maybe define the bones in data/assets
@@ -51,6 +53,12 @@ public class ProceduralBoneRotations {
         if (bones == null || bones.firstBone != modelRenderList.get(0)) {
             bones = BoneChains.create(modelRenderList);
             CACHE.put(modelRenderList, bones);
+        }
+        float sink = turnAnimation.getSink(partialTick);
+        if (sink != 0) {
+            for (IBone root : bones.roots) {
+                lower(root, sink, modelTracker, boneSnapshots);
+            }
         }
         boolean pitch = bones.pitchRoot != null;
         if (pitch) {
@@ -137,8 +145,32 @@ public class ProceduralBoneRotations {
         tracker.hasRotationChanged = true;
     }
 
-    private record BoneChains(IBone firstBone, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> front, List<IBone> backBody, List<IBone> tail,
-                              IBone pitchRoot) {
+    /**
+     * Lowers the bone on top of the animations
+     */
+    private static void lower(IBone bone, float sink, Map<String, DirtyTracker> modelTracker, Map<String, Pair<IBone, BoneSnapshot>> boneSnapshots) {
+        DirtyTracker tracker = modelTracker.get(bone.getName());
+        Pair<IBone, BoneSnapshot> snapshotPair = boneSnapshots.get(bone.getName());
+        if (tracker == null || snapshotPair == null) {
+            return;
+        }
+        if (!tracker.hasPositionChanged) {
+            //Start from the model values instead of the last frame
+            bone.setPositionX(0);
+            bone.setPositionY(0);
+            bone.setPositionZ(0);
+        }
+        bone.setPositionY(bone.getPositionY() - sink);
+        BoneSnapshot snapshot = snapshotPair.getRight();
+        snapshot.positionOffsetX = bone.getPositionX();
+        snapshot.positionOffsetY = bone.getPositionY();
+        snapshot.positionOffsetZ = bone.getPositionZ();
+        snapshot.isCurrentlyRunningPositionAnimation = true;
+        tracker.hasPositionChanged = true;
+    }
+
+    private record BoneChains(IBone firstBone, List<IBone> roots, List<IBone> frontBody, List<IBone> necks, IBone head, List<IBone> front,
+                              List<IBone> backBody, List<IBone> tail, IBone pitchRoot) {
 
         private static BoneChains create(List<IBone> bones) {
             IBone pitchRoot = bones.stream().filter(bone -> PITCH_ROOT.equalsIgnoreCase(bone.getName())).findFirst().orElse(null);
@@ -180,7 +212,8 @@ public class ProceduralBoneRotations {
             }
             //The pitch root rotates the whole body, so it must never be rotated again as part of a chain
             front.remove(pitchRoot);
-            return new BoneChains(bones.get(0), frontBody, neck, head, List.copyOf(front), backBody, tail, pitchRoot);
+            List<IBone> roots = bones.stream().filter(bone -> bone instanceof GeoBone geoBone && geoBone.getParent() == null).toList();
+            return new BoneChains(bones.get(0), roots, frontBody, neck, head, List.copyOf(front), backBody, tail, pitchRoot);
         }
 
         private static List<IBone> pathFromRoot(GeoBone bone) {
