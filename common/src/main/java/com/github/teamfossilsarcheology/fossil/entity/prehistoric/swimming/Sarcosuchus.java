@@ -5,6 +5,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.DinoOwnerHurtByTargetGo
 import com.github.teamfossilsarcheology.fossil.entity.ai.DinoOwnerHurtTargetGoal;
 import com.github.teamfossilsarcheology.fossil.entity.ai.LeaveWaterGoal;
 import com.github.teamfossilsarcheology.fossil.entity.animation.SpinePitchSettings;
+import com.github.teamfossilsarcheology.fossil.entity.animation.SurfacePitchSettings;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfo;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
@@ -20,6 +21,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class Sarcosuchus extends PrehistoricSwimming {
     private static final SpinePitchSettings SPINE_PITCH = new SpinePitchSettings(0.3f, 15, 0.6f);
+    private static final SurfacePitchSettings SURFACE_PITCH = new SurfacePitchSettings(9.4f, 37, 35, 6);
 
     public Sarcosuchus(EntityType<Sarcosuchus> entityType, Level level) {
         super(entityType, level);
@@ -71,6 +73,11 @@ public class Sarcosuchus extends PrehistoricSwimming {
     @Override
     public SpinePitchSettings getSpinePitchSettings() {
         return SPINE_PITCH;
+    }
+
+    @Override
+    protected SurfacePitchSettings getSurfacePitchSettings() {
+        return SURFACE_PITCH;
     }
 
     @Nullable

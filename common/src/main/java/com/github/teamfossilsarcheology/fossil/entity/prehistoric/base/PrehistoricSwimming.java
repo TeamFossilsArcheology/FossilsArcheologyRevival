@@ -11,9 +11,12 @@ import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationCategor
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationInfo;
 import com.github.teamfossilsarcheology.fossil.entity.animation.AnimationLogic;
 import com.github.teamfossilsarcheology.fossil.entity.animation.PausableAnimationController;
+import com.github.teamfossilsarcheology.fossil.entity.animation.SurfacePitchSettings;
 import com.github.teamfossilsarcheology.fossil.entity.damagesource.ModDamageSources;
 import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.food.Diet;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -37,10 +40,12 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.core.manager.AnimationData;
 
 import java.util.List;
@@ -547,7 +552,42 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
 
     @Override
     public float getProceduralBodyXRot() {
-        return isInSwimmableWater(this) && !isBeached() ? getXRot() : 0;
+        if (!isInSwimmableWater(this) || isBeached()) {
+            return 0;
+        }
+        SurfacePitchSettings settings = getSurfacePitchSettings();
+        if (settings == null) {
+            return getXRot();
+        }
+        float blocksPerUnit = getScale() / 16;
+        return settings.limit(getXRot(), getDepthBelowSurface(settings.maxDepth() * blocksPerUnit) / blocksPerUnit);
+    }
+
+    /**
+     * Only changes how the mob looks and not in which direction it swims
+     *
+     * @return {@code null} if the pitch is not limited close to the surface
+     */
+    @Nullable
+    protected SurfacePitchSettings getSurfacePitchSettings() {
+        return null;
+    }
+
+    /**
+     * @return the distance from the feet up to the surface. The search stops at the given distance. {@link #getFluidHeight} ends at the top of the hitbox
+     */
+    private double getDepthBelowSurface(double maxDepth) {
+        BlockPos.MutableBlockPos pos = blockPosition().mutable();
+        double depth = 0;
+        while (depth < maxDepth) {
+            FluidState fluid = level.getFluidState(pos);
+            if (!fluid.is(FluidTags.WATER)) {
+                break;
+            }
+            depth = pos.getY() + fluid.getHeight(level, pos) - getY();
+            pos.move(Direction.UP);
+        }
+        return depth;
     }
 
     /**
