@@ -4,7 +4,6 @@ import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistor
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingAnimal;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
@@ -59,22 +58,14 @@ public class AmphibiousPathNavigation<T extends Prehistoric & SwimmingAnimal> ex
     }
 
     /**
-     * Paths through water can be above the ground. A wading mob stays on the ground, otherwise it would try to jump to them
+     * A wading mob stays on the ground
      */
     @Override
     protected double getGroundY(Vec3 pos) {
         if (!(mob instanceof PrehistoricSwimming swimming) || !swimming.isWading()) {
             return super.getGroundY(pos);
         }
-        BlockPos.MutableBlockPos below = new BlockPos(pos).mutable().move(0, -1, 0);
-        double y = pos.y;
-        //Checks the whole mob, so that it still jumps onto a ledge which is next to the position
-        while (y > mob.getY() && level.getFluidState(below).is(FluidTags.WATER)
-                && level.noCollision(mob, mob.getDimensions(mob.getPose()).makeBoundingBox(pos.x, y - 1, pos.z).deflate(1.0E-3))) {
-            below.move(0, -1, 0);
-            y--;
-        }
-        return y;
+        return NavUtil.lowerToGround(mob, pos);
     }
 
     private boolean tryShortcut(Path path, Vec3 entityPos, int pathLength, Vec3 base, Vec3 max) {

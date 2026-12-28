@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SmoothTurningMoveControl extends MoveControl {
+    private static final float SHALLOW_WATER_SPEED = 0.8f;
     protected float yawVelocity;
 
     public SmoothTurningMoveControl(Prehistoric prehistoric) {
@@ -47,7 +48,9 @@ public class SmoothTurningMoveControl extends MoveControl {
             }
             //Mob velocity scales with speed squared (see Util#attributeToSpeed)
             mob.setSpeed((float) (Math.sqrt(velocityMod) * speed));
-            if (PrehistoricSwimming.isInSwimmableWater(mob)) {
+            if (((Prehistoric) mob).isWalkingInWater()) {
+                mob.setSpeed(mob.getSpeed() * SHALLOW_WATER_SPEED);
+            } else if (PrehistoricSwimming.isInSwimmableWater(mob)) {
                 mob.setSpeed(mob.getSpeed() * 2);
             }
             BlockPos blockPos = mob.blockPosition();

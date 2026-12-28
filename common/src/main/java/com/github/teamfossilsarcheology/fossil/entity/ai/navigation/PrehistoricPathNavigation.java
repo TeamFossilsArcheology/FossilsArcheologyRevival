@@ -33,6 +33,7 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
 
     @Override
     protected double getGroundY(Vec3 vec) {
+        vec = lowerInWater(vec);
         BlockPos blockPos = new BlockPos(vec);
         if (Math.abs(blockPos.getY() - mob.getBlockY()) > 4) {
             return vec.y;
@@ -46,13 +47,18 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
         return WalkNodeEvaluator.getFloorLevel(this.level, blockPos);
     }
 
+    private Vec3 lowerInWater(Vec3 pos) {
+        return ((Prehistoric) mob).canStandInWater() ? new Vec3(pos.x, NavUtil.lowerToGround(mob, pos), pos.z) : pos;
+    }
+
     @Override
     protected void followThePath() {
         Path path = Objects.requireNonNull(this.path);
-        Vec3 entityPos = getTempMobPos();
+        //In water the temp position is at the surface
+        Vec3 entityPos = ((Prehistoric) mob).canStandInWater() ? mob.position() : getTempMobPos();
         int pathLength = path.getNodeCount();
         for (int i = path.getNextNodeIndex(); i < path.getNodeCount(); i++) {
-            if (path.getNode(i).y != Math.floor(entityPos.y)) {
+            if (Math.floor(lowerInWater(path.getEntityPosAtNode(mob, i)).y) != Math.floor(entityPos.y)) {
                 pathLength = i;
                 break;
             }
@@ -60,14 +66,15 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
         final Vec3 base = entityPos.add(-mob.getBbWidth() * 0.5F, 0, -mob.getBbWidth() * 0.5F);
         final Vec3 max = base.add(mob.getBbWidth(), mob.getBbHeight(), mob.getBbWidth());
         if (!tryShortcut(path, new Vec3(mob.getX(), mob.getY(), mob.getZ()), pathLength, base, max)) {
-            if (NavUtil.isAt(mob, path, 0.5F, 1) || NavUtil.atElevationChange(mob, path) && NavUtil.isAt(mob, path, mob.getBbWidth() * 0.75F, 1)) {
+            Vec3 pathPos = lowerInWater(path.getNextEntityPos(mob));
+            if (NavUtil.isAt(mob, pathPos, 0.5F, 1) || NavUtil.atElevationChange(mob, path) && NavUtil.isAt(mob, pathPos, mob.getBbWidth() * 0.75F, 1)) {
                 path.advance();
                 if (!path.isDone()) {
                     mob.getLookControl().setLookAt(path.getNextEntityPos(mob).add(0, mob.getEyeHeight(), 0));
                 }
             }
         }
-        doStuckDetection(entityPos);
+        doStuckDetection(getTempMobPos());
     }
 
     @Override
@@ -90,7 +97,7 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
 
     private boolean tryShortcut(Path path, Vec3 entityPos, int pathLength, Vec3 base, Vec3 max) {
         for (int i = pathLength - 1; i > path.getNextNodeIndex(); i--) {
-            final Vec3 vec = path.getEntityPosAtNode(mob, i).subtract(entityPos);
+            final Vec3 vec = lowerInWater(path.getEntityPosAtNode(mob, i)).subtract(entityPos);
             if (NavUtil.isNoCollisionOnPath(vec, base, max, PathComputationType.LAND, mob, nodeEvaluator)) {
                 path.setNextNodeIndex(i);
                 return true;

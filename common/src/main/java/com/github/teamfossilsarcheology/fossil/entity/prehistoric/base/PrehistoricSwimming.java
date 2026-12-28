@@ -72,10 +72,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
      * Whether the mob swims in shallow water because it wants to get onto a high ledge
      */
     private boolean climbingOut;
-    /**
-     * Only true during the vanilla movement code. Lets the mob walk through water as if it was on land
-     */
-    private boolean ignoreFluids;
 
     protected PrehistoricSwimming(EntityType<? extends Prehistoric> entityType, Level level, ResourceLocation animationLocation) {
         super(entityType, level, animationLocation);
@@ -323,11 +319,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
      */
     public static boolean isInSwimmableWater(Entity entity) {
         return entity.isInWater() && !(entity instanceof PrehistoricSwimming swimming && swimming.isWading());
-    }
-
-    @Override
-    protected boolean isAffectedByFluids() {
-        return !ignoreFluids && super.isAffectedByFluids();
     }
 
     @Override

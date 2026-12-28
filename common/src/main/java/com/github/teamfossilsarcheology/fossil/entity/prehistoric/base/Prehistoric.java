@@ -15,6 +15,7 @@ import com.github.teamfossilsarcheology.fossil.entity.ai.*;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricBodyRotationControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.PrehistoricLookControl;
 import com.github.teamfossilsarcheology.fossil.entity.ai.control.SmoothTurningMoveControl;
+import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.NavUtil;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.PrehistoricPathNavigation;
 import com.github.teamfossilsarcheology.fossil.entity.ai.navigation.PrehistoricWallClimberNavigation;
 import com.github.teamfossilsarcheology.fossil.entity.animation.*;
@@ -102,6 +103,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -164,6 +166,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     private final EntityHitboxData<Prehistoric> hitboxData = EntityHitboxDataFactory.create(this);
     public double swimSpeed;
     private boolean useLowerFluidJumpThreshold;
+    /**
+     * Only true during the vanilla movement code. Lets the mob walk through water as if it was on land
+     */
+    protected boolean ignoreFluids;
     /** Set after loading saved dimensions. The real dimensions will be applied (with collision checks) after the first tick */
     private boolean pendingDimensionRefresh;
 
@@ -723,7 +729,11 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
         LivingEntity rider = (LivingEntity) getControllingPassenger();
         if (rider == null || !canBeControlledByRider()) {
+            if (isWalkingInWater()) {
+                ignoreFluids = true;
+            }
             super.travel(travelVector);
+            ignoreFluids = false;
             return;
         }
         if (level.isClientSide) {
@@ -808,14 +818,44 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
     }
 
+    /**
+     * @return whether the mob is in water that is shallow enough to walk. In deeper water {@link FloatGoal} makes it swim
+     */
+    public boolean canStandInWater() {
+        return isInWater() && getFluidHeight(FluidTags.WATER) <= getFluidJumpThreshold();
+    }
+
+    /**
+     * @return whether a land mob stands on the ground in shallow water. Swimming mobs have their own logic
+     */
+    public boolean isWalkingInWater() {
+        return !(this instanceof SwimmingAnimal) && isOnGround() && !isVehicle() && canStandInWater();
+    }
+
+    @Override
+    protected boolean isAffectedByFluids() {
+        return !ignoreFluids && super.isAffectedByFluids();
+    }
+
+    /**
+     * Without this check a mob that touches a wall in shallow water would swim until it leaves the water
+     */
+    private boolean wantsToClimbOutOfWater() {
+        if (isVehicle() || this instanceof SwimmingAnimal) {
+            return true;
+        }
+        Path path = getNavigation().getPath();
+        return path != null && !path.isDone() && NavUtil.lowerToGround(this, path.getNextEntityPos(this)) - getY() > maxUpStep;
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (isInWater() && horizontalCollision) {
-            //Needed because the lower threshold prevents jumping out of water
-            setUseLowerFluidJumpThreshold(true);
-        } else if (!isInWater()) {
+        if (!isInWater() || !wantsToClimbOutOfWater()) {
             setUseLowerFluidJumpThreshold(false);
+        } else if (horizontalCollision) {
+            //Needed because the higher threshold prevents jumping out of water
+            setUseLowerFluidJumpThreshold(true);
         }
     }
 
