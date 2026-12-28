@@ -58,6 +58,12 @@ public class Sarcosuchus extends PrehistoricSwimming {
     }
 
     @Override
+    protected float getSwimDepth() {
+        //About half a block for adults, so that they walk on waterlogged slabs
+        return 5;
+    }
+
+    @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
         return getBbHeight() * 0.4f;
     }

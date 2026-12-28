@@ -275,7 +275,8 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             return;
         }
         if (isWading()) {
-            requiredDepth += WADING_HYSTERESIS;
+            //Smaller for small mobs, otherwise they would walk in water that is much too deep for them
+            requiredDepth += Math.min(WADING_HYSTERESIS, requiredDepth * 0.2);
         }
         double missingDepth = requiredDepth - getFluidHeight(FluidTags.WATER);
         double groundDistance = missingDepth <= 0 ? 0 : getGroundDistance(missingDepth);
