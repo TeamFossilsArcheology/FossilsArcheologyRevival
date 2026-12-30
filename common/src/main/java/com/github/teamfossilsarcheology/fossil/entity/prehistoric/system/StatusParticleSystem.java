@@ -131,11 +131,13 @@ public class StatusParticleSystem extends AISystem {
             }
             return;
         }
-        DustParticleOptions dust = new DustParticleOptions(BREATH_COLOR, Mth.clamp(size * 0.6f, 0.4f, 1.5f));
+        float dustSize = Mth.clamp(size * 0.6f, 0.4f, 1.5f);
+        DustParticleOptions dust = new DustParticleOptions(BREATH_COLOR, dustSize);
+        float scale = Math.min(size * 0.6f / dustSize, 1);
         for (int i = 0; i < count; i++) {
             double speed = 0.025 * (0.7 + mob.getRandom().nextDouble() * 0.6);
             ClientParticleHelper.spawnWithMotion(dust, snout.x + randomOffset(size), snout.y + randomOffset(size), snout.z + randomOffset(size),
-                    0, 0, 0, forward.x * speed, 0.008, forward.z * speed);
+                    0, 0, 0, forward.x * speed, 0.008, forward.z * speed, -1, scale);
         }
     }
 
@@ -157,6 +159,7 @@ public class StatusParticleSystem extends AISystem {
         }
         radius = Mth.clamp(radius, 0.3f, 1.5f);
         double y = center.y + 0.15 + radius * 0.3;
+        float scale = getParticleScale();
         DustParticleOptions trail = new DustParticleOptions(STAR_COLOR, TRAIL_SCALE);
         float baseAngle = mob.tickCount * KNOCKOUT_ROTATION_SPEED;
         float tangentSpeed = radius * KNOCKOUT_ROTATION_SPEED;
@@ -167,8 +170,8 @@ public class StatusParticleSystem extends AISystem {
             double bob = Mth.sin(angle * 2) * radius * 0.1;
             double x = center.x + cos * radius;
             double z = center.z + sin * radius;
-            ClientParticleHelper.spawnWithMotion(trail, x, y + bob, z, 0, 0, 0, 0, 0, 0, 8);
-            ClientParticleHelper.spawnWithMotion(ParticleTypes.ELECTRIC_SPARK, x, y + bob, z, 0, 0, 0, -sin * tangentSpeed, 0, cos * tangentSpeed, 3);
+            ClientParticleHelper.spawnWithMotion(trail, x, y + bob, z, 0, 0, 0, 0, 0, 0, 8, scale);
+            ClientParticleHelper.spawnWithMotion(ParticleTypes.ELECTRIC_SPARK, x, y + bob, z, 0, 0, 0, -sin * tangentSpeed, 0, cos * tangentSpeed, 3, scale);
         }
     }
 
@@ -183,11 +186,11 @@ public class StatusParticleSystem extends AISystem {
         for (int i = 0; i < count; i++) {
             double speed = 0.08 * (0.7 + mob.getRandom().nextDouble() * 0.6);
             ClientParticleHelper.spawnWithMotion(ParticleTypes.SMOKE, snout.x + randomOffset(size), snout.y + randomOffset(size), snout.z + randomOffset(size),
-                    0, 0, 0, forward.x * speed, -0.01, forward.z * speed, SNORT_MIN_LIFETIME + mob.getRandom().nextInt(5));
+                    0, 0, 0, forward.x * speed, -0.01, forward.z * speed, SNORT_MIN_LIFETIME + mob.getRandom().nextInt(5), getParticleScale());
         }
         if (mob.getRandom().nextInt(3) == 0) {
             Vec3 top = guessHeadTop();
-            mob.level.addParticle(ParticleTypes.ANGRY_VILLAGER, top.x, top.y + 0.3, top.z, 0, 0, 0);
+            ClientParticleHelper.spawnScaled(ParticleTypes.ANGRY_VILLAGER, top.x, top.y + 0.3, top.z, 0, 0, 0, getParticleScale());
         }
     }
 
@@ -197,9 +200,9 @@ public class StatusParticleSystem extends AISystem {
     private void spawnMoodChangeParticles(boolean increased) {
         Vec3 top = guessHeadTop();
         if (increased) {
-            mob.level.addParticle(ParticleTypes.NOTE, top.x, top.y + 0.2, top.z, NOTE_GREEN, 0, 0);
+            ClientParticleHelper.spawnScaled(ParticleTypes.NOTE, top.x, top.y + 0.2, top.z, NOTE_GREEN, 0, 0, getParticleScale());
         } else {
-            ClientParticleHelper.spawnWithMotion(ParticleTypes.NOTE, top.x, top.y + 0.8, top.z, NOTE_RED, 0, 0, 0, -0.2, 0);
+            ClientParticleHelper.spawnWithMotion(ParticleTypes.NOTE, top.x, top.y + 0.8, top.z, NOTE_RED, 0, 0, 0, -0.2, 0, -1, getParticleScale());
         }
     }
 
@@ -227,7 +230,7 @@ public class StatusParticleSystem extends AISystem {
         float size = getSize();
         int count = 1 + mob.getRandom().nextInt(2);
         for (int i = 0; i < count; i++) {
-            mob.level.addParticle(ParticleTypes.HEART, top.x + randomOffset(size) * 2, top.y + 0.3, top.z + randomOffset(size) * 2, 0, 0, 0);
+            ClientParticleHelper.spawnScaled(ParticleTypes.HEART, top.x + randomOffset(size) * 2, top.y + 0.3, top.z + randomOffset(size) * 2, 0, 0, 0, getParticleScale());
         }
     }
 
@@ -243,8 +246,8 @@ public class StatusParticleSystem extends AISystem {
         int count = 4 + mob.getRandom().nextInt(3);
         for (int i = 0; i < count; i++) {
             //The x motion of notes is their color
-            mob.level.addParticle(ParticleTypes.NOTE, top.x + randomOffset(size) * 3, top.y + 0.2 + mob.getRandom().nextDouble() * 0.4,
-                    top.z + randomOffset(size) * 3, mob.getRandom().nextInt(25) / 24d, 0, 0);
+            ClientParticleHelper.spawnScaled(ParticleTypes.NOTE, top.x + randomOffset(size) * 3, top.y + 0.2 + mob.getRandom().nextDouble() * 0.4,
+                    top.z + randomOffset(size) * 3, mob.getRandom().nextInt(25) / 24d, 0, 0, getParticleScale());
         }
     }
 
@@ -259,13 +262,20 @@ public class StatusParticleSystem extends AISystem {
         float size = getSize();
         int count = Mth.clamp(Math.round(size * 3), 4, 10);
         for (int i = 0; i < count; i++) {
-            mob.level.addParticle(ParticleTypes.SMOKE, top.x + randomOffset(size) * 3, top.y + randomOffset(size), top.z + randomOffset(size) * 3,
-                    mob.getRandom().nextGaussian() * 0.02, 0.05, mob.getRandom().nextGaussian() * 0.02);
+            ClientParticleHelper.spawnScaled(ParticleTypes.SMOKE, top.x + randomOffset(size) * 3, top.y + randomOffset(size), top.z + randomOffset(size) * 3,
+                    mob.getRandom().nextGaussian() * 0.02, 0.05, mob.getRandom().nextGaussian() * 0.02, getParticleScale());
         }
     }
 
     private float getSize() {
         return Mth.clamp(mob.getBbWidth(), 0.3f, 4);
+    }
+
+    /**
+     * @return size multiplier for particles. Babies are smaller than adults because the width depends on the age
+     */
+    private float getParticleScale() {
+        return Mth.clamp(mob.getBbWidth() * 0.6f, 0.5f, 1.5f);
     }
 
     /**

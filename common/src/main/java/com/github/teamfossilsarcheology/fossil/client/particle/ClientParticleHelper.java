@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.particles.ParticleOptions;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Some internal particle logic to better handle lifetime and motion
@@ -13,8 +14,14 @@ public final class ClientParticleHelper {
     private ClientParticleHelper() {
     }
 
-    public static void spawnWithMotion(ParticleOptions options, double x, double y, double z, double xParam, double yParam, double zParam, double xd, double yd, double zd) {
-        spawnWithMotion(options, x, y, z, xParam, yParam, zParam, xd, yd, zd, -1);
+    /**
+     * @param scale multiplier for the size the provider set
+     */
+    public static void spawnScaled(ParticleOptions options, double x, double y, double z, double xParam, double yParam, double zParam, float scale) {
+        Particle particle = createParticle(options, x, y, z, xParam, yParam, zParam);
+        if (particle != null) {
+            particle.scale(scale);
+        }
     }
 
     /**
@@ -27,19 +34,25 @@ public final class ClientParticleHelper {
      * @param yd       the actual y motion
      * @param zd       the actual z motion
      * @param lifetime the lifetime in ticks or a value {@code <= 0} to keep the lifetime the provider set
+     * @param scale    multiplier for the size the provider set
      */
-    public static void spawnWithMotion(ParticleOptions options, double x, double y, double z, double xParam, double yParam, double zParam, double xd, double yd, double zd, int lifetime) {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (!shouldSpawn(minecraft, x, y, z)) {
-            return;
-        }
-        Particle particle = minecraft.particleEngine.createParticle(options, x, y, z, xParam, yParam, zParam);
+    public static void spawnWithMotion(ParticleOptions options, double x, double y, double z, double xParam, double yParam, double zParam, double xd, double yd, double zd, int lifetime, float scale) {
+        Particle particle = createParticle(options, x, y, z, xParam, yParam, zParam);
         if (particle != null) {
             particle.setParticleSpeed(xd, yd, zd);
+            particle.scale(scale);
             if (lifetime > 0) {
                 particle.setLifetime(lifetime);
             }
         }
+    }
+
+    private static @Nullable Particle createParticle(ParticleOptions options, double x, double y, double z, double xParam, double yParam, double zParam) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (!shouldSpawn(minecraft, x, y, z)) {
+            return null;
+        }
+        return minecraft.particleEngine.createParticle(options, x, y, z, xParam, yParam, zParam);
     }
 
     /**
