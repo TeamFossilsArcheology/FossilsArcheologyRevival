@@ -31,6 +31,13 @@ public class TrilobiteNodeEvaluator extends NodeEvaluator {
     private final Object2BooleanMap<AABB> collisionCache = new Object2BooleanOpenHashMap<>();
 
     @Override
+    public void done() {
+        pathTypesByPosCache.clear();
+        collisionCache.clear();
+        super.done();
+    }
+
+    @Override
     public @NotNull Node getStart() {
         BlockPos.MutableBlockPos mutableBlockPos = mob.blockPosition().mutable();
         int i = mob.getBlockY();

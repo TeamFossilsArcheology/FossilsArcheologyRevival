@@ -78,7 +78,7 @@ public class WaterPlayGoal<T extends Prehistoric & SwimmingAnimal> extends PlayG
             }
         } else if (currentTime > attackEndTick + 20 && Util.canReachPrey(dino, target)) {
             boolean tooBig = !Util.isEntitySmallerThan(target, 2 * swimming.getScale() / swimming.data().maxScale());
-            if (swimming.aiAttackType() != Attacking.GRAB || tooBig || swimming.getRandom().nextInt(5) > 0) {
+            if (swimming.aiAttackType() != Attacking.GRAB || !(target instanceof ToyBall) || tooBig || swimming.getRandom().nextInt(5) > 0) {
                 attackType = ATTACK;
                 ServerAnimationInfo animationInfo = dino.startAttack();
                 attackDamageTick = currentTime + animationInfo.actionDelay;

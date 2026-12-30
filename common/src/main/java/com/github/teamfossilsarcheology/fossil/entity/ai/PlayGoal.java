@@ -15,6 +15,8 @@ import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumSet;
+
 public class PlayGoal extends Goal {
     protected static final long COOLDOWN_BETWEEN_CAN_USE_CHECKS = 20L;
     protected long lastCanUseCheck;
@@ -29,6 +31,7 @@ public class PlayGoal extends Goal {
     public PlayGoal(Prehistoric dino, double speedModifier) {
         this.dino = dino;
         this.speedModifier = speedModifier;
+        setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
     }
 
     @Override
@@ -57,6 +60,9 @@ public class PlayGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (dino.getTarget() != null || dino.isFleeing() || (target != null && target.isRemoved())) {
+            return false;
+        }
         if (dino.level.getGameTime() < attackEndTick) {
             //Prevent the goal from ending before the animation is over
             return true;

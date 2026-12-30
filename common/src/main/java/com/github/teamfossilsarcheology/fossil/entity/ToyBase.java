@@ -73,10 +73,14 @@ public abstract class ToyBase extends Entity {
                     gameEvent(GameEvent.ENTITY_DAMAGED, prehistoric);
                 }
                 return false;
-            } else if (source == DamageSource.CRAMMING || source.isFire()) {
+            }
+        }
+        if (source == DamageSource.CRAMMING || source.isFire()) {
+            if (!level.isClientSide && !isRemoved()) {
                 Block.popResource(level, blockPosition(), getPickResult());
                 breakToy();
             }
+            return true;
         }
         return source != DamageSource.OUT_OF_WORLD;
     }
