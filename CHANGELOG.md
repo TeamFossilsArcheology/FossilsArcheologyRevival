@@ -9,6 +9,7 @@
 - Fixed Trilobite navigation cache not being cleared
 - Fixed flock leaders not alerting their flock when attacked
 - Fixed Ceratosaurus legs being detached from its body while sitting
+- Fixed the mirroring on the left arm and leg of Acrocanthosaurus and the left hand of the Desmatosuchus
 
 ## Internal/API
 
