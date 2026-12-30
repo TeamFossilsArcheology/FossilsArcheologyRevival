@@ -20,6 +20,9 @@ public class DinoHurtByTargetGoal extends HurtByTargetGoal {
     public DinoHurtByTargetGoal(Prehistoric dino) {
         super(dino);
         progressTracker = new TargetProgressTracker(dino, GIVE_UP_TICKS, PLAYER_GIVE_UP_TICKS);
+        if (dino instanceof PrehistoricFlocking) {
+            setAlertOthers();
+        }
     }
 
     @Override

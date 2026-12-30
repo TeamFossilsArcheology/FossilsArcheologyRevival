@@ -81,7 +81,10 @@ public abstract class PrehistoricFlocking extends Prehistoric {
     }
 
     public boolean isPartOfSameFlock(PrehistoricFlocking other) {
-        return groupLeader != null && (other.groupLeader == this || groupLeader == other || other.groupLeader == groupLeader);
+        if (other.groupLeader == this) {
+            return true;
+        }
+        return groupLeader != null && (groupLeader == other || other.groupLeader == groupLeader);
     }
 
     public void pathToGroupLeader(double speed) {
