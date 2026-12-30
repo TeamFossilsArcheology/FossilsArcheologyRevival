@@ -1,10 +1,6 @@
 {
   "type": "fossil:configurable_structure",
-  "biomes": [
-    "minecraft:plains",
-    "minecraft:savanna",
-    "minecraft:meadow"
-  ],
+  "biomes": "#fossil:has_structure/tar_site_small",
   "adapt_noise": true,
   "spawn_overrides": {},
   "config": {

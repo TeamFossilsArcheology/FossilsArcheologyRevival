@@ -1,12 +1,6 @@
 {
   "type": "fossil:configurable_structure",
-  "biomes": [
-    "minecraft:plains",
-    "minecraft:savanna",
-    "minecraft:taiga",
-    "minecraft:old_growth_pine_taiga",
-    "minecraft:old_growth_spruce_taiga"
-  ],
+  "biomes": "#fossil:has_structure/fossil_site_normal",
   "adapt_noise": true,
   "spawn_overrides": {},
   "config": {

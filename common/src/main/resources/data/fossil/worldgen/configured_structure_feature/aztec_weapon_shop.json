@@ -1,6 +1,6 @@
 {
   "type": "fossil:configurable_structure",
-  "biomes": "minecraft:jungle",
+  "biomes": "#fossil:has_structure/aztec_weapon_shop",
   "adapt_noise": true,
   "spawn_overrides": {},
   "config": {

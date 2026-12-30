@@ -1,10 +1,6 @@
 {
   "type": "fossil:configurable_structure",
-  "biomes": [
-    "minecraft:plains",
-    "minecraft:savanna",
-    "minecraft:swamp"
-  ],
+  "biomes": "#fossil:has_structure/tar_site_large",
   "adapt_noise": true,
   "spawn_overrides": {},
   "config": {

@@ -13,6 +13,9 @@
 ## Internal/API
 
 ## Datapack/Resourcepack
+- Added a biome tag for each overworld structure (`fossil:has_structure/<structure>`) so they can be added to modded biomes
+- Fixed the `fossil:has_structure/hell_boat` biome tag not being used
+- Removed the unused `fossil:has_structure/tar_site` biome tag in favor of one tag per tar site variant
 
 
 ## Mod Compatibility

@@ -1,8 +1,6 @@
 {
   "type": "fossil:configurable_structure",
-  "biomes": [
-    "minecraft:desert"
-  ],
+  "biomes": "#fossil:has_structure/fossil_site_desert",
   "adapt_noise": true,
   "spawn_overrides": {},
   "config": {

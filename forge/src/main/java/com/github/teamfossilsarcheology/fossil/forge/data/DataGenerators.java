@@ -37,6 +37,7 @@ public class DataGenerators {
         generator.addProvider(blockTagsProvider);
         generator.addProvider(new ModItemTagsProvider(generator, blockTagsProvider, event.getExistingFileHelper()));
         generator.addProvider(new ModEntityTypeTagsProvider(generator, event.getExistingFileHelper()));
+        generator.addProvider(new ModBiomeTagsProvider(generator, event.getExistingFileHelper()));
         generator.addProvider(new ModLootProvider(generator));
         generator.addProvider(new ModRecipeProvider(generator));
         generator.addProvider(new ModAdvancements(generator, event.getExistingFileHelper()));

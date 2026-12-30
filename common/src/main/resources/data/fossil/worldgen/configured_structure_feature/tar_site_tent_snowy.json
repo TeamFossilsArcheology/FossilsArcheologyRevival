@@ -1,9 +1,6 @@
 {
   "type": "fossil:configurable_structure",
-  "biomes": [
-    "minecraft:snowy_taiga",
-    "minecraft:snowy_plains"
-  ],
+  "biomes": "#fossil:has_structure/tar_site_tent_snowy",
   "adapt_noise": true,
   "spawn_overrides": {},
   "config": {
