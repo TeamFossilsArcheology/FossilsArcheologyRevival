@@ -22,6 +22,7 @@ public class ModBlockTags {
     public static final TagKey<Block> MOOD_BONUS = TagKey.create(key, FossilMod.location("mood_bonus"));
     public static final TagKey<Block> PLANTS = TagKey.create(key, FossilMod.location("plants"));
     public static final TagKey<Block> PLANTABLE_ON_SAND = TagKey.create(key, FossilMod.location("plantable_on_sand"));
+    public static final TagKey<Block> SILK_TOUCH_SHEARS = TagKey.create(key, FossilMod.location("silk_touch_shears"));
 
     //Fabric
     public static final TagKey<Block> C_GLASS_BLOCKS = TagKey.create(key, new ResourceLocation("c", "glass_blocks"));

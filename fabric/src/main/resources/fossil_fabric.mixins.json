@@ -8,10 +8,10 @@
     "ScreenEffectRendererMixin", "TerrainParticleMixin", "TitleScreenMixin"
   ],
   "mixins": [
-    "AbstractArrowMixin", "AbstractFishMixin", "AnimationControllerAccessor", "AnimationFileLoaderMixin", "AnvilMenuMixin", "CatMixin", "ChunkSerializerMixin",
-    "CreativeModeTabMixin", "EnchantCommandMixin", "EnchantmentHelperMixin", "ExperienceOrbMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin", "JsonKeyFrameUtilsMixin",
-    "LivingEntityMixin", "MidnightConfigMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin", "PlayerMixin",
-    "PrimaryLevelDataMixin", "RecipeManagerMixin", "ServerEntityMixin", "ServerPlayerMixin", "WalkNodeEvaluatorMixin"
+    "AbstractArrowMixin", "AbstractFishMixin", "AnimationControllerAccessor", "AnimationFileLoaderMixin", "AnvilMenuMixin", "BlockBehaviourMixin", "CatMixin",
+    "ChunkSerializerMixin", "CreativeModeTabMixin", "EnchantCommandMixin", "EnchantmentHelperMixin", "ExperienceOrbMixin", "ExplosionMixin", "GuiMixin", "JigsawPlacementMixin",
+    "JsonKeyFrameUtilsMixin", "LivingEntityMixin", "MidnightConfigMixin", "MobMixin", "NaturalSpawnerMixin", "NbtUtilsMixin", "OcelotMixin", "PlayerAdvancementsMixin",
+    "PlayerMixin", "PrimaryLevelDataMixin", "RecipeManagerMixin", "ServerEntityMixin", "ServerPlayerMixin", "WalkNodeEvaluatorMixin"
   ],
   "plugin": "com.github.teamfossilsarcheology.fossil.fabric.FabricFossilMixinPlugin",
   "injectors": {

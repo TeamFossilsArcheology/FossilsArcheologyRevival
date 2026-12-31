@@ -1,4 +1,8 @@
 ## Added
+- Added new effects for the lvl 2 of three single level enchantments (Infinity, Mending, Silk Touch)
+  - Infinity II: Adds a 66% chance to save a spectral or tipped arrow
+  - Mending II: Repairs 3 durability per xp instead of 2
+  - Silk Touch II: Budding Amethyst, Dirt Paths, Farmland, Chorus Plants drop themselves. Plants that require shears can be harvested as if using shears
 
 ## Changed
 

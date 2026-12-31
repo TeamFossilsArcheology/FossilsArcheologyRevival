@@ -47,7 +47,8 @@ public class ScarabBowItem extends BowItem {
                     boolean bl2 = creative && projectileStack.is(Items.ARROW);
                     boolean specialArrow = projectileStack.is(Items.SPECTRAL_ARROW) || projectileStack.is(Items.TIPPED_ARROW);
                     boolean canSaveArrow = infinity > 1 && specialArrow;
-                    boolean saveArrow = canSaveArrow && player.getRandom().nextFloat() < SAVE_ARROW_CHANCE;
+                    //Only the server knows the result of the roll. The client keeps the arrow until the server syncs the inventory
+                    boolean saveArrow = canSaveArrow && (level.isClientSide || player.getRandom().nextFloat() < SAVE_ARROW_CHANCE);
                     if (!level.isClientSide) {
                         ArrowItem arrowItem = (ArrowItem)(projectileStack.getItem() instanceof ArrowItem ? projectileStack.getItem() : Items.ARROW);
                         AbstractArrow abstractArrow = createArrow(arrowItem, level, projectileStack, player);

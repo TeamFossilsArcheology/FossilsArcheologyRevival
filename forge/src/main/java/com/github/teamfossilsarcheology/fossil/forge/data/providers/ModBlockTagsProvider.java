@@ -98,6 +98,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         Blocks.VINE, Blocks.GLOW_LICHEN, Blocks.SUNFLOWER, Blocks.LILAC, Blocks.ROSE_BUSH, Blocks.PEONY,
                         Blocks.TALL_GRASS, Blocks.LARGE_FERN, Blocks.HANGING_ROOTS);
         addTag(ModBlockTags.MOOD_BONUS, BlockTags.CROPS, BlockTags.LEAVES, BlockTags.SAPLINGS, BlockTags.SMALL_FLOWERS, ModBlockTags.PLANTS);
+        addTag(ModBlockTags.SILK_TOUCH_SHEARS, Blocks.DEAD_BUSH, Blocks.FERN, Blocks.GLOW_LICHEN, Blocks.GRASS, Blocks.HANGING_ROOTS,
+                Blocks.LARGE_FERN, Blocks.NETHER_SPROUTS, Blocks.SEAGRASS, Blocks.SMALL_DRIPLEAF, Blocks.TALL_GRASS, Blocks.TALL_SEAGRASS, Blocks.VINE);
 
 
         addTag(ModBlockTags.C_GLASS_BLOCKS, ANCIENT_GLASS, REINFORCED_GLASS);
