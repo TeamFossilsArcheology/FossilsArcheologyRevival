@@ -24,11 +24,20 @@ public class EnchantmentUtil {
     private static final Set<Block> SILK_TOUCH_DROPS_SELF = Set.of(Blocks.BUDDING_AMETHYST, Blocks.CHORUS_PLANT, Blocks.DIRT_PATH, Blocks.FARMLAND);
 
     private static boolean supportsExtraLevel(Enchantment enchantment) {
-        return enchantment.getMaxLevel() > 1 || enchantment == Enchantments.INFINITY_ARROWS || enchantment == Enchantments.MENDING || enchantment == Enchantments.SILK_TOUCH;
+        return enchantment.getMaxLevel() > 1 || enchantment == Enchantments.INFINITY_ARROWS || enchantment == Enchantments.MENDING || enchantment == Enchantments.SILK_TOUCH
+                || enchantment == Enchantments.FLAMING_ARROWS || enchantment == Enchantments.AQUA_AFFINITY;
     }
 
     public static boolean hasImprovedMending(ItemStack stack) {
         return EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, stack) > 1;
+    }
+
+    public static boolean hasImprovedFlame(ItemStack stack) {
+        return EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FLAMING_ARROWS, stack) > 1;
+    }
+
+    public static boolean hasImprovedAquaAffinity(LivingEntity entity) {
+        return EnchantmentHelper.getEnchantmentLevel(Enchantments.AQUA_AFFINITY, entity) > 1;
     }
 
     public static boolean hasImprovedSilkTouch(ItemStack stack) {

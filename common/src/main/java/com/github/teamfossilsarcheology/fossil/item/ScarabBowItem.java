@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.item;
 
+import com.github.teamfossilsarcheology.fossil.enchantment.EnchantmentUtil;
 import com.github.teamfossilsarcheology.fossil.entity.ScarabBowArrow;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -69,6 +70,9 @@ public class ScarabBowItem extends BowItem {
 
                         if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FLAMING_ARROWS, stack) > 0) {
                             abstractArrow.setSecondsOnFire(100);
+                            if (abstractArrow instanceof ScarabBowArrow arrow) {
+                                arrow.fossilsArcheologyRevival$setImprovedFlame(EnchantmentUtil.hasImprovedFlame(stack));
+                            }
                         }
 
                         stack.hurtAndBreak(1, player, player2 -> player2.broadcastBreakEvent(player.getUsedItemHand()));
