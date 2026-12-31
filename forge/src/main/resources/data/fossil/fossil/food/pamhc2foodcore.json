@@ -1,0 +1,357 @@
+{
+  "egg": {
+    "items": [
+      {
+        "item": "pamhc2foodcore:boiledeggitem"
+      },
+      {
+        "item": "pamhc2foodcore:friedeggitem"
+      },
+      {
+        "item": "pamhc2foodcore:scrambledeggitem"
+      }
+    ]
+  },
+  "fish": {
+    "items": [
+      {
+        "item": "pamhc2foodcore:basicfishsandwichitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookedgroundfishitem"
+      },
+      {
+        "item": "pamhc2foodcore:fishandchipsitem"
+      },
+      {
+        "item": "pamhc2foodcore:fishjerkyitem"
+      },
+      {
+        "item": "pamhc2foodcore:fishpotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:fishsticksitem"
+      },
+      {
+        "item": "pamhc2foodcore:groundfishitem"
+      }
+    ]
+  },
+  "meat": {
+    "items": [
+      {
+        "item": "pamhc2foodcore:baconandeggsitem"
+      },
+      {
+        "item": "pamhc2foodcore:baconcheeseburgeritem"
+      },
+      {
+        "item": "pamhc2foodcore:basiccheeseburgeritem"
+      },
+      {
+        "item": "pamhc2foodcore:basicchickensandwichitem"
+      },
+      {
+        "item": "pamhc2foodcore:basichamburgeritem"
+      },
+      {
+        "item": "pamhc2foodcore:beefjerkyitem"
+      },
+      {
+        "item": "pamhc2foodcore:beefpotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:chickendinneritem"
+      },
+      {
+        "item": "pamhc2foodcore:chickenjerkyitem"
+      },
+      {
+        "item": "pamhc2foodcore:chickennuggetitem"
+      },
+      {
+        "item": "pamhc2foodcore:chickenpotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:chocolatebaconitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookedgroundbeefitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookedgroundchickenitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookedgroundmuttonitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookedgroundporkitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookedgroundrabbititem"
+      },
+      {
+        "item": "pamhc2foodcore:epicbaconitem"
+      },
+      {
+        "item": "pamhc2foodcore:friedchickenitem"
+      },
+      {
+        "item": "pamhc2foodcore:groundbeefitem"
+      },
+      {
+        "item": "pamhc2foodcore:groundchickenitem"
+      },
+      {
+        "item": "pamhc2foodcore:groundmuttonitem"
+      },
+      {
+        "item": "pamhc2foodcore:groundporkitem"
+      },
+      {
+        "item": "pamhc2foodcore:groundrabbititem"
+      },
+      {
+        "item": "pamhc2foodcore:hotdogitem"
+      },
+      {
+        "item": "pamhc2foodcore:meatloafitem"
+      },
+      {
+        "item": "pamhc2foodcore:muttonjerkyitem"
+      },
+      {
+        "item": "pamhc2foodcore:muttonpotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:noodlesoupitem"
+      },
+      {
+        "item": "pamhc2foodcore:porkjerkyitem"
+      },
+      {
+        "item": "pamhc2foodcore:porkpotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:potroastitem"
+      },
+      {
+        "item": "pamhc2foodcore:rabbitjerkyitem"
+      },
+      {
+        "item": "pamhc2foodcore:rabbitpotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:stewitem"
+      },
+      {
+        "item": "pamhc2foodcore:stockitem"
+      }
+    ]
+  },
+  "plant": {
+    "items": [
+      {
+        "item": "pamhc2foodcore:appledonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:applejellytoastitem"
+      },
+      {
+        "item": "pamhc2foodcore:applemuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:applepieitem"
+      },
+      {
+        "item": "pamhc2foodcore:applepopsicleitem"
+      },
+      {
+        "item": "pamhc2foodcore:applesauceitem"
+      },
+      {
+        "item": "pamhc2foodcore:bakedvegetablemedlyitem"
+      },
+      {
+        "item": "pamhc2foodcore:butteredbakedpotatoitem"
+      },
+      {
+        "item": "pamhc2foodcore:caramelappleitem"
+      },
+      {
+        "item": "pamhc2foodcore:carameldonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:caramelmuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:caramelpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:carrotbreaditem"
+      },
+      {
+        "item": "pamhc2foodcore:carrotcakeitem"
+      },
+      {
+        "item": "pamhc2foodcore:carrotdonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:carrotmuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:carrotpieitem"
+      },
+      {
+        "item": "pamhc2foodcore:carrotsoupitem"
+      },
+      {
+        "item": "pamhc2foodcore:cheesecakeitem"
+      },
+      {
+        "item": "pamhc2foodcore:chocolatecakeitem"
+      },
+      {
+        "item": "pamhc2foodcore:chocolatedonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:chocolatemuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:chocolatepieitem"
+      },
+      {
+        "item": "pamhc2foodcore:chocolaterollitem"
+      },
+      {
+        "item": "pamhc2foodcore:chorusdonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:chorusjellytoastitem"
+      },
+      {
+        "item": "pamhc2foodcore:chorusmuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:choruspieitem"
+      },
+      {
+        "item": "pamhc2foodcore:choruspopsicleitem"
+      },
+      {
+        "item": "pamhc2foodcore:cookiesandmilkitem"
+      },
+      {
+        "item": "pamhc2foodcore:crackeritem"
+      },
+      {
+        "item": "pamhc2foodcore:friesitem"
+      },
+      {
+        "item": "pamhc2foodcore:fruitsaladitem"
+      },
+      {
+        "item": "pamhc2foodcore:glazedcarrotsitem"
+      },
+      {
+        "item": "pamhc2foodcore:glowberrydonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:glowberryjellytoastitem"
+      },
+      {
+        "item": "pamhc2foodcore:glowberrymuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:glowberrypieitem"
+      },
+      {
+        "item": "pamhc2foodcore:glowberrypopsicleitem"
+      },
+      {
+        "item": "pamhc2foodcore:honeyglazeddonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:honeypieitem"
+      },
+      {
+        "item": "pamhc2foodcore:mashedpotatoesitem"
+      },
+      {
+        "item": "pamhc2foodcore:melondonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:melonjellytoastitem"
+      },
+      {
+        "item": "pamhc2foodcore:melonmuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:melonpopsicleitem"
+      },
+      {
+        "item": "pamhc2foodcore:pickledbeetsitem"
+      },
+      {
+        "item": "pamhc2foodcore:plaindonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:potatochipsitem"
+      },
+      {
+        "item": "pamhc2foodcore:potatosoupitem"
+      },
+      {
+        "item": "pamhc2foodcore:powdereddonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:pumpkinbreaditem"
+      },
+      {
+        "item": "pamhc2foodcore:pumpkincheesecakeitem"
+      },
+      {
+        "item": "pamhc2foodcore:pumpkindonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:pumpkinmuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:pumpkinsoupitem"
+      },
+      {
+        "item": "pamhc2foodcore:roastedsunflowerseedsitem"
+      },
+      {
+        "item": "pamhc2foodcore:softpretzelitem"
+      },
+      {
+        "item": "pamhc2foodcore:sprinklesdonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:sunflowerseedsitem"
+      },
+      {
+        "item": "pamhc2foodcore:sweetberrydonutitem"
+      },
+      {
+        "item": "pamhc2foodcore:sweetberryjellytoastitem"
+      },
+      {
+        "item": "pamhc2foodcore:sweetberrymuffinitem"
+      },
+      {
+        "item": "pamhc2foodcore:sweetberrypieitem"
+      },
+      {
+        "item": "pamhc2foodcore:sweetberrypopsicleitem"
+      },
+      {
+        "item": "pamhc2foodcore:toastitem"
+      },
+      {
+        "item": "pamhc2foodcore:trailmixitem"
+      }
+    ]
+  }
+}

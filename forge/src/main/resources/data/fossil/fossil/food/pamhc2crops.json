@@ -1,0 +1,1116 @@
+{
+  "plant": {
+    "blocks": [
+      {
+        "block": "pamhc2crops:pamagavecrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamalfalfacrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamaloecrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamamaranthcrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamarrowrootcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamartichokecrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamasparaguscrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pambarleycrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pambarrelcactuscrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pambeancrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pambellpeppercrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamblackberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamblueberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pambokchoycrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pambroccolicrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pambrusselsproutcrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamcabbagecrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamcactusfruitcrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamcalabashcrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamcandleberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamcanolacrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamcantaloupecrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamcassavacrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamcattailcrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamcauliflowercrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamcelerycrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamchiacrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamchickpeacrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamchilipeppercrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamcloudberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamcoffeebeancrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamcorncrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamcranberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamcucumbercrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pameggplantcrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamelderberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamgarliccrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamgingercrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamgrapecrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamgreengrapecrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamguaranacrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamhuckleberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamjicamacrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamjuniperberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamkalecrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamkiwicrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamkohlrabicrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamleekcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamlentilcrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamlettucecrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamlotuscrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pammilletcrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pammulberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pammustardseedscrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamnettlescrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamnopalescrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamoatscrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamokracrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamonioncrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pampapyruscrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamparsnipcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pampeanutcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pampeascrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pampineapplecrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamquinoacrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamradishcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamraspberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamrhubarbcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamricecrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamrutabagacrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamryecrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamscallioncrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamsesameseedscrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamsorghumcrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamsoybeancrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamspiceleafcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamspinachcrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamstrawberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamsunchokecrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamsweetpotatocrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamtarocrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamtealeafcrop",
+        "value": 15
+      },
+      {
+        "block": "pamhc2crops:pamtomatillocrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamtomatocrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamtrufflecrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamturnipcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamwaterchestnutcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamwhitemushroomcrop",
+        "value": 25
+      },
+      {
+        "block": "pamhc2crops:pamwintersquashcrop",
+        "value": 75
+      },
+      {
+        "block": "pamhc2crops:pamwolfberrycrop",
+        "value": 50
+      },
+      {
+        "block": "pamhc2crops:pamzucchinicrop",
+        "value": 75
+      }
+    ],
+    "items": [
+      {
+        "item": "pamhc2crops:agaveitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:agaveseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:alfalfaitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:alfalfaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:aloeitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:aloeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:amaranthitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:amaranthseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:arrowrootitem"
+      },
+      {
+        "item": "pamhc2crops:arrowrootseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:artichokeitem"
+      },
+      {
+        "item": "pamhc2crops:artichokeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:asparagusitem"
+      },
+      {
+        "item": "pamhc2crops:asparagusseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:bakedarrowrootitem"
+      },
+      {
+        "item": "pamhc2crops:bakedcassavaitem"
+      },
+      {
+        "item": "pamhc2crops:bakedjicamaitem"
+      },
+      {
+        "item": "pamhc2crops:bakedparsnipitem"
+      },
+      {
+        "item": "pamhc2crops:bakedrutabagaitem"
+      },
+      {
+        "item": "pamhc2crops:bakedsunchokeitem"
+      },
+      {
+        "item": "pamhc2crops:bakedsweetpotatoitem"
+      },
+      {
+        "item": "pamhc2crops:bakedtaroitem"
+      },
+      {
+        "item": "pamhc2crops:bakedturnipitem"
+      },
+      {
+        "item": "pamhc2crops:bakedwaterchestnutitem"
+      },
+      {
+        "item": "pamhc2crops:barleyitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:barleyseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:barrelcactusitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:barrelcactusseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:beanitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:beanseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:bellpepperitem"
+      },
+      {
+        "item": "pamhc2crops:bellpepperseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:blackberryitem"
+      },
+      {
+        "item": "pamhc2crops:blackberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:blueberryitem"
+      },
+      {
+        "item": "pamhc2crops:blueberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:bokchoyitem"
+      },
+      {
+        "item": "pamhc2crops:bokchoyseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:broccoliitem"
+      },
+      {
+        "item": "pamhc2crops:broccoliseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:brusselsproutitem"
+      },
+      {
+        "item": "pamhc2crops:brusselsproutseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cabbageitem"
+      },
+      {
+        "item": "pamhc2crops:cabbageseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cactusfruititem"
+      },
+      {
+        "item": "pamhc2crops:cactusfruitseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:calabashitem"
+      },
+      {
+        "item": "pamhc2crops:calabashseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:candleberryitem"
+      },
+      {
+        "item": "pamhc2crops:candleberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:canolaitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:canolaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cantaloupeitem"
+      },
+      {
+        "item": "pamhc2crops:cantaloupeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cassavaitem"
+      },
+      {
+        "item": "pamhc2crops:cassavaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cattailitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cattailseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:caulifloweritem"
+      },
+      {
+        "item": "pamhc2crops:cauliflowerseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:celeryitem"
+      },
+      {
+        "item": "pamhc2crops:celeryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:chiaitem"
+      },
+      {
+        "item": "pamhc2crops:chiaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:chickpeaitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:chickpeaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:chilipepperitem"
+      },
+      {
+        "item": "pamhc2crops:chilipepperseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cloudberryitem"
+      },
+      {
+        "item": "pamhc2crops:cloudberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:coffeebeanitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:coffeebeanseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cornitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cornseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cottonseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cranberryitem"
+      },
+      {
+        "item": "pamhc2crops:cranberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:cucumberitem"
+      },
+      {
+        "item": "pamhc2crops:cucumberseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:eggplantitem"
+      },
+      {
+        "item": "pamhc2crops:eggplantseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:elderberryitem"
+      },
+      {
+        "item": "pamhc2crops:elderberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:flaxseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:garlicitem"
+      },
+      {
+        "item": "pamhc2crops:garlicseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:gingeritem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:gingerseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:grapeitem"
+      },
+      {
+        "item": "pamhc2crops:grapeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:greengrapeitem"
+      },
+      {
+        "item": "pamhc2crops:greengrapeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:guaranaitem"
+      },
+      {
+        "item": "pamhc2crops:guaranaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:huckleberryitem"
+      },
+      {
+        "item": "pamhc2crops:huckleberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:jicamaitem"
+      },
+      {
+        "item": "pamhc2crops:jicamaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:juniperberryitem"
+      },
+      {
+        "item": "pamhc2crops:juniperberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:juteseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:kaleitem"
+      },
+      {
+        "item": "pamhc2crops:kaleseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:kenafseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:kiwiitem"
+      },
+      {
+        "item": "pamhc2crops:kiwiseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:kohlrabiitem"
+      },
+      {
+        "item": "pamhc2crops:kohlrabiseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:leekitem"
+      },
+      {
+        "item": "pamhc2crops:leekseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:lentilitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:lentilseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:lettuceitem"
+      },
+      {
+        "item": "pamhc2crops:lettuceseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:lotusitem"
+      },
+      {
+        "item": "pamhc2crops:lotusseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:milletitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:milletseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:mulberryitem"
+      },
+      {
+        "item": "pamhc2crops:mulberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:mustardseedsitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:mustardseedsseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:nettlesitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:nettlesseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:nopalesitem"
+      },
+      {
+        "item": "pamhc2crops:nopalesseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:oatsitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:oatsseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:okraitem"
+      },
+      {
+        "item": "pamhc2crops:okraseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:onionitem"
+      },
+      {
+        "item": "pamhc2crops:onionseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:papyrusitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:papyrusseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:parsnipitem"
+      },
+      {
+        "item": "pamhc2crops:parsnipseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:peanutitem"
+      },
+      {
+        "item": "pamhc2crops:peanutseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:peasitem"
+      },
+      {
+        "item": "pamhc2crops:peasseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:pineappleitem"
+      },
+      {
+        "item": "pamhc2crops:pineappleseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:quinoaitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:quinoaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:radishitem"
+      },
+      {
+        "item": "pamhc2crops:radishseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:raspberryitem"
+      },
+      {
+        "item": "pamhc2crops:raspberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:rhubarbitem"
+      },
+      {
+        "item": "pamhc2crops:rhubarbseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:riceitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:riceseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:roastedgarlicitem"
+      },
+      {
+        "item": "pamhc2crops:roastedkohlrabiitem"
+      },
+      {
+        "item": "pamhc2crops:roastedleekitem"
+      },
+      {
+        "item": "pamhc2crops:roastedmushroomitem"
+      },
+      {
+        "item": "pamhc2crops:roastedonionitem"
+      },
+      {
+        "item": "pamhc2crops:roastedpeanutitem"
+      },
+      {
+        "item": "pamhc2crops:roastedradishitem"
+      },
+      {
+        "item": "pamhc2crops:roastedrhubarbitem"
+      },
+      {
+        "item": "pamhc2crops:roastedscallionitem"
+      },
+      {
+        "item": "pamhc2crops:rutabagaitem"
+      },
+      {
+        "item": "pamhc2crops:rutabagaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:ryeitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:ryeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:scallionitem"
+      },
+      {
+        "item": "pamhc2crops:scallionseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sesameseedsitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sesameseedsseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sisalseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sorghumitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sorghumseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:soybeanitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:soybeanseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:spiceleafitem"
+      },
+      {
+        "item": "pamhc2crops:spiceleafseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:spinachitem"
+      },
+      {
+        "item": "pamhc2crops:spinachseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:strawberryitem"
+      },
+      {
+        "item": "pamhc2crops:strawberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sunchokeitem"
+      },
+      {
+        "item": "pamhc2crops:sunchokeseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:sweetpotatoitem"
+      },
+      {
+        "item": "pamhc2crops:sweetpotatoseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:taroitem"
+      },
+      {
+        "item": "pamhc2crops:taroseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:tealeafitem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:tealeafseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:tomatilloitem"
+      },
+      {
+        "item": "pamhc2crops:tomatilloseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:tomatoitem"
+      },
+      {
+        "item": "pamhc2crops:tomatoseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:truffleitem"
+      },
+      {
+        "item": "pamhc2crops:truffleseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:turnipitem"
+      },
+      {
+        "item": "pamhc2crops:turnipseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:waterchestnutitem"
+      },
+      {
+        "item": "pamhc2crops:waterchestnutseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:whitemushroomitem"
+      },
+      {
+        "item": "pamhc2crops:whitemushroomseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:wintersquashitem"
+      },
+      {
+        "item": "pamhc2crops:wintersquashseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:wolfberryitem"
+      },
+      {
+        "item": "pamhc2crops:wolfberryseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:yuccaseeditem",
+        "value": 5
+      },
+      {
+        "item": "pamhc2crops:zucchiniitem"
+      },
+      {
+        "item": "pamhc2crops:zucchiniseeditem",
+        "value": 5
+      }
+    ]
+  }
+}
