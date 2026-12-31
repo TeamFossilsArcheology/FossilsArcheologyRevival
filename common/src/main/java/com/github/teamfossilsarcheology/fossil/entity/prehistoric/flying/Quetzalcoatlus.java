@@ -64,11 +64,6 @@ public class Quetzalcoatlus extends PrehistoricFlying {
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return super.getStandingEyeHeight(pose, dimensions) + getBoundingBoxYOffset(pose);
-    }
-
-    @Override
     public PrehistoricEntityInfo info() {
         return PrehistoricEntityInfo.QUETZALCOATLUS;
     }

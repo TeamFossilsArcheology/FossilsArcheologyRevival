@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity;
 
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import dev.architectury.extensions.network.EntitySpawnExtension;
 import dev.architectury.networking.NetworkManager;
@@ -54,7 +55,7 @@ public class StoneTablet extends HangingEntity implements EntitySpawnExtension {
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
-        variant = Variant.values()[compound.getInt("Variant")];
+        variant = Util.enumByOrdinal(Variant.values(), compound.getInt("Variant"), Variant.SOCIAL);
         direction = Direction.from2DDataValue(compound.getByte("Facing"));
         setDirection(direction);
     }

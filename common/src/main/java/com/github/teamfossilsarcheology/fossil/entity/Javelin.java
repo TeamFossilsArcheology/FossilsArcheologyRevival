@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity;
 
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.item.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -114,7 +115,7 @@ public class Javelin extends AbstractArrow {
 
     public Tier getTier() {
         if (!isAncient()) {
-            return Tiers.values()[entityData.get(TIER_ID)];
+            return Util.enumByOrdinal(Tiers.values(), entityData.get(TIER_ID), Tiers.WOOD);
         }
         return Tiers.WOOD;
     }
@@ -142,7 +143,7 @@ public class Javelin extends AbstractArrow {
         super.readAdditionalSaveData(compound);
         entityData.set(ANCIENT, compound.getBoolean("ancient"));
         if (!isAncient()) {
-            setTier(Tiers.values()[compound.getInt("Tier")]);
+            setTier(Util.enumByOrdinal(Tiers.values(), compound.getInt("Tier"), Tiers.WOOD));
         }
         itemDamage = compound.getInt("Damage");
     }

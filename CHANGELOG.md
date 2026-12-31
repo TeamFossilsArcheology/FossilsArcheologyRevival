@@ -9,6 +9,8 @@
 - Fixed Trilobite navigation cache not being cleared
 - Fixed flock leaders not alerting their flock when attacked
 - Fixed Ceratosaurus legs being detached from its body while sitting
+- Fixed Quetzalcoatlus being able to fly through blocks
+- Fixed mobs getting stuck in blocks when changing their pose in tight spaces
 - Fixed the mirroring on the left arm and leg of Acrocanthosaurus and the left hand of the Desmatosuchus
 
 ## Internal/API

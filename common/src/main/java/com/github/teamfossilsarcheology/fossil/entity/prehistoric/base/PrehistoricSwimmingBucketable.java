@@ -1,5 +1,6 @@
 package com.github.teamfossilsarcheology.fossil.entity.prehistoric.base;
 
+import com.github.teamfossilsarcheology.fossil.entity.util.Util;
 import com.github.teamfossilsarcheology.fossil.util.Gender;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -108,7 +109,7 @@ public abstract class PrehistoricSwimmingBucketable extends PrehistoricSwimming 
             setAgingDisabled(tag.getBoolean("AgingDisabled"));
         }
         if (tag.contains("Gender", Tag.TAG_BYTE)) {
-            setGender(Gender.values()[tag.getByte("Gender")]);
+            setGender(Util.enumByOrdinal(Gender.values(), tag.getByte("Gender"), getGender()));
         }
         variantHolder.load(tag);
     }

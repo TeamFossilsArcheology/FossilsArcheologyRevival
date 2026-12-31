@@ -276,4 +276,8 @@ public class Util {
     private static boolean isFreeOfBlocks(Entity entity, AABB box) {
         return entity.level.getWorldBorder().isWithinBounds(box) && !entity.level.getBlockCollisions(entity, box).iterator().hasNext();
     }
+
+    public static <E extends Enum<E>> E enumByOrdinal(E[] values, int ordinal, E fallback) {
+        return ordinal >= 0 && ordinal < values.length ? values[ordinal] : fallback;
+    }
 }
