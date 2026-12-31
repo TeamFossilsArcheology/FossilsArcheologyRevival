@@ -28,3 +28,4 @@
 
 
 ## Mod Compatibility
+- Added support for Pams Harvestraft 2 Core, Crops and Trees (though not the Extended mod)
