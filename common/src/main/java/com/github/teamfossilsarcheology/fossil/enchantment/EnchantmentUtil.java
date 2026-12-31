@@ -8,14 +8,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
 public class EnchantmentUtil {
-    public static int increaseMaxLevelForCommand(int maxLevel, Collection<? extends Entity> targets) {
-        if (maxLevel <= 1) {
+    private static boolean supportsExtraLevel(Enchantment enchantment) {
+        return enchantment.getMaxLevel() > 1 || enchantment == Enchantments.INFINITY_ARROWS || enchantment == Enchantments.MENDING || enchantment == Enchantments.SILK_TOUCH;
+    }
+
+    public static boolean hasImprovedMending(ItemStack stack) {
+        return EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, stack) > 1;
+    }
+
+    public static int increaseMaxLevelForCommand(int maxLevel, Collection<? extends Entity> targets, Enchantment enchantment) {
+        if (!supportsExtraLevel(enchantment)) {
             return maxLevel;
         }
         boolean foundItem = false;
@@ -46,7 +55,7 @@ public class EnchantmentUtil {
                 int rightLevel = rightEnchanments.getOrDefault(enchantment, 0);
                 int max = enchantment.getMaxLevel();
                 int level = Math.max(leftLevel, rightLevel);
-                if (max > 1 && leftLevel == max && rightLevel == max) {
+                if (supportsExtraLevel(enchantment) && leftLevel == max && rightLevel == max) {
                     level = max + 1;
                 }
                 if (level > entry.getValue()) {

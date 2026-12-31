@@ -16,6 +16,6 @@ public class EnchantCommandMixin {
 
     @ModifyExpressionValue(method = "enchant", require = 0, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/enchantment/Enchantment;getMaxLevel()I"))
     private static int increaseMaxLevelForTaggedItems(int maxLevel, CommandSourceStack source, Collection<? extends Entity> targets, Enchantment enchantment, int level) {
-        return EnchantmentUtil.increaseMaxLevelForCommand(maxLevel, targets);
+        return EnchantmentUtil.increaseMaxLevelForCommand(maxLevel, targets, enchantment);
     }
 }

@@ -16,6 +16,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
 public class ScarabBowItem extends BowItem {
+    private static final float SAVE_ARROW_CHANCE = 0.66f;
 
     public ScarabBowItem(Properties properties) {
         super(properties);
@@ -32,7 +33,8 @@ public class ScarabBowItem extends BowItem {
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
         if (livingEntity instanceof Player player) {
-            boolean creative = player.getAbilities().instabuild || EnchantmentHelper.getItemEnchantmentLevel(Enchantments.INFINITY_ARROWS, stack) > 0;
+            int infinity = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.INFINITY_ARROWS, stack);
+            boolean creative = player.getAbilities().instabuild || infinity > 0;
             ItemStack projectileStack = player.getProjectile(stack);
             if (!projectileStack.isEmpty() || creative) {
                 if (projectileStack.isEmpty()) {
@@ -43,6 +45,9 @@ public class ScarabBowItem extends BowItem {
                 float f = getPowerForTime(i);
                 if (f >= 0.1) {
                     boolean bl2 = creative && projectileStack.is(Items.ARROW);
+                    boolean specialArrow = projectileStack.is(Items.SPECTRAL_ARROW) || projectileStack.is(Items.TIPPED_ARROW);
+                    boolean canSaveArrow = infinity > 1 && specialArrow;
+                    boolean saveArrow = canSaveArrow && player.getRandom().nextFloat() < SAVE_ARROW_CHANCE;
                     if (!level.isClientSide) {
                         ArrowItem arrowItem = (ArrowItem)(projectileStack.getItem() instanceof ArrowItem ? projectileStack.getItem() : Items.ARROW);
                         AbstractArrow abstractArrow = createArrow(arrowItem, level, projectileStack, player);
@@ -66,7 +71,7 @@ public class ScarabBowItem extends BowItem {
                         }
 
                         stack.hurtAndBreak(1, player, player2 -> player2.broadcastBreakEvent(player.getUsedItemHand()));
-                        if (bl2 || player.getAbilities().instabuild && (projectileStack.is(Items.SPECTRAL_ARROW) || projectileStack.is(Items.TIPPED_ARROW))) {
+                        if (bl2 || saveArrow || player.getAbilities().instabuild && specialArrow) {
                             abstractArrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
                         }
 
@@ -83,7 +88,7 @@ public class ScarabBowItem extends BowItem {
                             1.0F,
                             1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F) + f * 0.5F
                     );
-                    if (!bl2 && !player.getAbilities().instabuild) {
+                    if (!bl2 && !saveArrow && !player.getAbilities().instabuild) {
                         projectileStack.shrink(1);
                         if (projectileStack.isEmpty()) {
                             player.getInventory().removeItem(projectileStack);
