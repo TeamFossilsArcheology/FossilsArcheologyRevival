@@ -11,7 +11,10 @@ import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /*
@@ -20,6 +23,15 @@ import java.util.Objects;
  * with source code at https://github.com/BobMowzie/MowziesMobs/blob/master/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathNavigateGround.java
  */
 public class PrehistoricPathNavigation extends GroundPathNavigation {
+    private static final int GROUND_CACHE_TICKS = 20;
+    /**
+     * The results of {@link NavUtil#lowerToGround} for the positions of the current path. The same positions are needed multiple times per tick
+     */
+    private final Map<Vec3, Double> groundCache = new HashMap<>();
+    @Nullable
+    private Path groundCachePath;
+    private int groundCacheMobY;
+    private long groundCacheEndTick;
 
     public PrehistoricPathNavigation(Prehistoric prehistoric, Level level) {
         super(prehistoric, level);
@@ -48,7 +60,18 @@ public class PrehistoricPathNavigation extends GroundPathNavigation {
     }
 
     private Vec3 lowerInWater(Vec3 pos) {
-        return ((Prehistoric) mob).canStandInWater() ? new Vec3(pos.x, NavUtil.lowerToGround(mob, pos), pos.z) : pos;
+        if (!((Prehistoric) mob).canStandInWater()) {
+            return pos;
+        }
+        //The positions of a path have whole y values, so the exact height of the mob inside of its block does not matter
+        if (groundCachePath != path || groundCacheMobY != mob.getBlockY() || level.getGameTime() >= groundCacheEndTick) {
+            groundCache.clear();
+            groundCachePath = path;
+            groundCacheMobY = mob.getBlockY();
+            //Blocks next to the path can change
+            groundCacheEndTick = level.getGameTime() + GROUND_CACHE_TICKS;
+        }
+        return new Vec3(pos.x, groundCache.computeIfAbsent(pos, key -> NavUtil.lowerToGround(mob, key)), pos.z);
     }
 
     @Override
