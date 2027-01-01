@@ -48,6 +48,12 @@ public class Spinosaurus extends PrehistoricSwimming {
     }
 
     @Override
+    protected float getSwimDepth() {
+        //Slightly below the top of the body
+        return 20;
+    }
+
+    @Override
     public float grabTargetSize() {
         return getBbWidth();
     }

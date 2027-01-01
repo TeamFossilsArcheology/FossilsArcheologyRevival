@@ -1,7 +1,9 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai.navigation;
 
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
@@ -167,7 +169,8 @@ public class NavUtil {
 
         BlockPathTypes in = nodeEvaluator.getBlockPathType(mob.level, x, minY, z);
         float malus = mob.getPathfindingMalus(in);
-        if (malus < 0.0F || malus >= 8.0F) {
+        boolean canWalkInWater = in == BlockPathTypes.WATER && type == PathComputationType.LAND && mob instanceof Prehistoric prehistoric && prehistoric.canStandInWater();
+        if ((malus < 0.0F || malus >= 8.0F) && !canWalkInWater) {
             return true;
         }
         if (type == PathComputationType.LAND) {
@@ -197,8 +200,28 @@ public class NavUtil {
         return Mth.floor(coord + step * EPSILON);
     }
 
+    /**
+     * Paths through water can be at the surface. A mob that walks on the ground would try to jump to them
+     *
+     * @return the y value at which the mob stands on the ground at the given position, but not lower than the mob is now
+     */
+    public static double lowerToGround(Mob mob, Vec3 pos) {
+        BlockPos.MutableBlockPos below = new BlockPos(pos).mutable().move(0, -1, 0);
+        double y = pos.y;
+        //Checks the whole mob, so that it still jumps onto a ledge which is next to the position
+        while (y > mob.getY() && mob.level.getFluidState(below).is(FluidTags.WATER)
+                && mob.level.noCollision(mob, mob.getDimensions(mob.getPose()).makeBoundingBox(pos.x, y - 1, pos.z).deflate(1.0E-3))) {
+            below.move(0, -1, 0);
+            y--;
+        }
+        return y;
+    }
+
     public static boolean isAt(Entity mob, Path path, float threshold, float verticalThreshold) {
-        final Vec3 pathPos = path.getNextEntityPos(mob);
+        return isAt(mob, path.getNextEntityPos(mob), threshold, verticalThreshold);
+    }
+
+    public static boolean isAt(Entity mob, Vec3 pathPos, float threshold, float verticalThreshold) {
         return Math.abs(mob.getX() - pathPos.x) < threshold
                 && Math.abs(mob.getZ() - pathPos.z) < threshold
                 && Math.abs(mob.getY() - pathPos.y) <= verticalThreshold;

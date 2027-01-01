@@ -44,7 +44,9 @@ public class CustomSwimMoveControl<T extends Prehistoric & SwimmingAnimal> exten
                     double horDist = Math.sqrt(x * x + z * z);
                     float k;
                     if (Math.abs(y) > 0.00001 || Math.abs(horDist) > 0.00001) {
-                        k = (float) (-Mth.atan2(y, horDist) * Mth.RAD_TO_DEG) + 90;
+                        //Swim up at ledges. The angle to a target that is far away can be too small to ever get over them
+                        double pitchDist = mob.horizontalCollision && y > 0 ? 0 : horDist;
+                        k = (float) (-Mth.atan2(y, pitchDist) * Mth.RAD_TO_DEG) + 90;
                         k = Mth.clamp(k, 30, 150);
                         float g = rotlerp(mob.getXRot() + 90, k, 5);
                         mob.setXRot(g - 90);

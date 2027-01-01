@@ -44,6 +44,16 @@ public interface PrehistoricAnimatable<T extends Mob & PrehistoricAnimatable<T>>
         return 0;
     }
 
+    /**
+     * Only used on the client.
+     *
+     * @return how far the model should be lowered in model units (1/16 block at scale 1)
+     * @see ProceduralTurnAnimation
+     */
+    default float getProceduralSink() {
+        return 0;
+    }
+
     default SpinePitchSettings getSpinePitchSettings() {
         return SpinePitchSettings.DEFAULT;
     }

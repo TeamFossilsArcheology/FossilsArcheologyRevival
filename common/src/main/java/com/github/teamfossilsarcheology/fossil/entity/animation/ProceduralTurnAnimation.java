@@ -15,6 +15,8 @@ import net.minecraft.world.entity.player.Player;
  * Tail is simulated as a chain of segments that gets sort of mapped to a curve. The actual bones will later take a slice from that curve.
  * This is done separately for the yaw (turning left/right) and the pitch (swimming up/down). For the pitch the body itself follows
  * {@link PrehistoricAnimatable#getProceduralBodyXRot()} and the neck/head lead by a mirrored version of the tail curve.
+ * <p>
+ * The whole model can also be lowered, see {@link PrehistoricAnimatable#getProceduralSink()}
  *
  * @see ProceduralBoneRotations
  */
@@ -25,6 +27,8 @@ public class ProceduralTurnAnimation {
     private static final float MAX_TAIL_SEGMENT_ANGLE = 15;
     private static final float TAIL_LAG_FACTOR = 0.4f;
     private static final float MAX_BODY_PITCH_SPEED = 8;
+    /** In model units per tick */
+    private static final float MAX_SINK_SPEED = 1;
 
     private final Mob mob;
     private final LaggingChain tailYRot = new LaggingChain(TAIL_SEGMENTS, TAIL_LAG_FACTOR, MAX_TAIL_SEGMENT_ANGLE);
@@ -32,6 +36,8 @@ public class ProceduralTurnAnimation {
     private SpinePitchSettings pitchSettings = SpinePitchSettings.DEFAULT;
     private float bodyXRot;
     private float bodyXRotO;
+    private float sink;
+    private float sinkO;
     private boolean initialized;
     //Debug Settings
     private boolean frozen;
@@ -53,8 +59,11 @@ public class ProceduralTurnAnimation {
         }
         float yBodyRot = mob.yBodyRot;
         float targetXRot = mob instanceof PrehistoricAnimatable<?> animatable ? animatable.getProceduralBodyXRot() : 0;
+        float targetSink = mob instanceof PrehistoricAnimatable<?> animatable ? animatable.getProceduralSink() : 0;
         if (!initialized) {
             initialized = true;
+            sink = targetSink;
+            sinkO = targetSink;
             if (mob instanceof PrehistoricAnimatable<?> animatable) {
                 pitchSettings = animatable.getSpinePitchSettings();
             }
@@ -69,6 +78,8 @@ public class ProceduralTurnAnimation {
         bodyXRotO = bodyXRot;
         bodyXRot = Mth.approach(bodyXRot, targetXRot, MAX_BODY_PITCH_SPEED);
         tailXRot.tick(bodyXRot);
+        sinkO = sink;
+        sink = Mth.approach(sink, targetSink, MAX_SINK_SPEED);
     }
 
     /**
@@ -94,7 +105,7 @@ public class ProceduralTurnAnimation {
         if (!(mob instanceof Prehistoric prehistoric)) {
             return 0;
         }
-        if (mob instanceof PrehistoricSwimming && mob.isInWater() || mob instanceof PrehistoricFlying flying && (flying.isFlying() || flying.isFallFlying())) {
+        if (mob instanceof PrehistoricSwimming && PrehistoricSwimming.isInSwimmableWater(mob) || mob instanceof PrehistoricFlying flying && (flying.isFlying() || flying.isFallFlying())) {
             //These mobs use x rot to rotate the body
             return 0;
         }
@@ -118,6 +129,13 @@ public class ProceduralTurnAnimation {
      */
     public float getBodyXRot(float partialTick) {
         return Mth.lerp(partialTick, bodyXRotO, bodyXRot);
+    }
+
+    /**
+     * @return how far the whole model is lowered in model units
+     */
+    public float getSink(float partialTick) {
+        return Mth.lerp(partialTick, sinkO, sink);
     }
 
     /**
@@ -172,6 +190,7 @@ public class ProceduralTurnAnimation {
             frozenFlyingPitch = getFlyingPitch(1);
             frozenFlyingRoll = getFlyingRoll(1);
             bodyXRotO = bodyXRot;
+            sinkO = sink;
             tailYRot.freeze();
             tailXRot.freeze();
         } else {

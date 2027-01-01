@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity.animation;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import net.minecraft.world.entity.Mob;
 import org.jetbrains.annotations.Nullable;
 
@@ -56,7 +57,7 @@ public class AnimationHolder {
     public @Nullable AnimationInfo getRandomAnimation(Mob entity) {
         if (!babyAnimations.isEmpty() && entity.isBaby()) {
             return getRandomAnimation(babyAnimations, entity.getRandom());
-        } else if (!waterAnimations.isEmpty() && entity.isInWater()) {
+        } else if (!waterAnimations.isEmpty() && PrehistoricSwimming.isInSwimmableWater(entity)) {
             return getRandomAnimation(waterAnimations, entity.getRandom());
         } else if (entity instanceof PrehistoricFlying flying && !airAnimations.isEmpty() && (flying.isFlying() || entity.isFallFlying())) {
             return getRandomAnimation(airAnimations, entity.getRandom());

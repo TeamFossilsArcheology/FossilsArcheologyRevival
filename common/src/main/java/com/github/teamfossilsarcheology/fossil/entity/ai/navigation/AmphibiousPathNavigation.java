@@ -1,6 +1,7 @@
 package com.github.teamfossilsarcheology.fossil.entity.ai.navigation;
 
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.SwimmingAnimal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
@@ -54,6 +55,17 @@ public class AmphibiousPathNavigation<T extends Prehistoric & SwimmingAnimal> ex
             }
         }
         doStuckDetection(entityPos);
+    }
+
+    /**
+     * A wading mob stays on the ground
+     */
+    @Override
+    protected double getGroundY(Vec3 pos) {
+        if (!(mob instanceof PrehistoricSwimming swimming) || !swimming.isWading()) {
+            return super.getGroundY(pos);
+        }
+        return NavUtil.lowerToGround(mob, pos);
     }
 
     private boolean tryShortcut(Path path, Vec3 entityPos, int pathLength, Vec3 base, Vec3 max) {
