@@ -3,9 +3,11 @@ package com.github.teamfossilsarcheology.fossil.entity.prehistoric.system.riding
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.Prehistoric;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricEntityInfoAI;
 import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricFlying;
+import com.github.teamfossilsarcheology.fossil.entity.prehistoric.base.PrehistoricSwimming;
 import com.github.teamfossilsarcheology.fossil.network.C2SRidingActionMessage;
 import com.github.teamfossilsarcheology.fossil.network.MessageHandler;
 import net.minecraft.client.Minecraft;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -66,7 +68,8 @@ public class ClientRidingSystem {
 
     private void tickTravel(LivingEntity rider) {
         boolean air = false;
-        if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC && dino.isInWater())) {
+        boolean wading = dino instanceof PrehistoricSwimming swimming && swimming.isWading();
+        if (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC || (dino.aiMovingType() == PrehistoricEntityInfoAI.Moving.SEMI_AQUATIC && dino.isInWater() && !wading)) {
             AquaticWaterTravel.tick(dino, rider, this);
         } else if (dino instanceof PrehistoricFlying flying && isLandingInWater(flying)) {
             NonAquaticWaterTravel.tick(dino, rider, this);
@@ -76,7 +79,7 @@ public class ClientRidingSystem {
         } else if (dino instanceof PrehistoricFlying flying && flying.isFallFlying()) {
             GlideTravel.tick(flying, rider, this);
             air = true;
-        } else if (dino.hasToSwim()) {
+        } else if (!wading && dino.hasToSwim() || canClimbOutOfWater(rider)) {
             NonAquaticWaterTravel.tick(dino, rider, this);
         } else {
             LandTravel.tick(dino, rider, this);
@@ -85,6 +88,20 @@ public class ClientRidingSystem {
             setBraking(false);
             setDiving(false);
         }
+    }
+
+    /**
+     * A mob that walks in water can only step onto ledges of one block, so it swims up to higher ones. It does not do that next to cliffs,
+     * otherwise it would move up and down all the time
+     *
+     * @return whether the mob touches a shore that is as high as the water
+     */
+    boolean canClimbOutOfWater(LivingEntity rider) {
+        if (!dino.horizontalCollision || !dino.isInWater() || rider.zza <= 0) {
+            return false;
+        }
+        Vec3 offset = Vec3.directionFromRotation(0, dino.getYRot()).scale(0.3).add(0, dino.getFluidHeight(FluidTags.WATER) + 0.25, 0);
+        return dino.level.noCollision(dino, dino.getBoundingBox().move(offset));
     }
 
     /**

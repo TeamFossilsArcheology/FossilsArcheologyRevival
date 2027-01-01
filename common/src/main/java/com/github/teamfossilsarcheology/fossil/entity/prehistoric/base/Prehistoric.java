@@ -165,6 +165,10 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     private Vec3 eatPos;
     private final EntityHitboxData<Prehistoric> hitboxData = EntityHitboxDataFactory.create(this);
     public double swimSpeed;
+    /**
+     * How fast mobs walk compared to land in the deepest water that they can walk in
+     */
+    private static final float MIN_WATER_WALKING_SPEED = 0.64f;
     private boolean useLowerFluidJumpThreshold;
     /**
      * Only true during the vanilla movement code. Lets the mob walk through water as if it was on land
@@ -766,6 +770,9 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         }
     }
 
+    /**
+     * @return whether a ridden mob is in water that is too deep to walk. The limit is the same as without a rider
+     */
     public boolean hasToSwim() {
         if (aiMovingType() == PrehistoricEntityInfoAI.Moving.AQUATIC) {
             //Shouldn't be called by purely aquatic mobs but just to be sure
@@ -774,26 +781,16 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
         if (!isInWater()) {
             return false;
         }
-        int maxWaterHeightToStand = Math.max(0, Mth.floor(getEyeHeight() - 0.12));
-        if (isEyeInFluid(FluidTags.WATER) || maxWaterHeightToStand == 0) {
-            return true;
-        } else {
-            BlockPos groundPos = null;
-            //Find ground
-            BlockPos.MutableBlockPos below = blockPosition().mutable();
-            for (int i = 0; i < maxWaterHeightToStand; i++) {
-                below.move(0, -1, 0);
-                if (!level.getBlockState(below).getCollisionShape(level, below).isEmpty()) {
-                    groundPos = below;
-                    break;
-                }
-            }
-            //If water column above ground too high
-            if (groundPos == null || !level.getFluidState(groundPos.above(maxWaterHeightToStand)).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
+        //A mob that swims is above the ground, so the depth below its feet counts as well
+        double remainingDepth = getFluidJumpThreshold() - getFluidHeight(FluidTags.WATER);
+        return remainingDepth < 0 || getGroundDistance(remainingDepth + 0.01) > remainingDepth;
+    }
+
+    /**
+     * @return the distance to the ground below the mob, but not more than the given distance
+     */
+    protected double getGroundDistance(double maxDistance) {
+        return -Entity.collideBoundingBox(this, new Vec3(0, -maxDistance, 0), getBoundingBox(), level, List.of()).y;
     }
 
     @Override
@@ -826,6 +823,21 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     }
 
     /**
+     * @return how fast the mob walks in water compared to land, with and without a rider. It gets slower the deeper the water is
+     */
+    public float getWaterWalkingSpeed() {
+        double depth = getFluidHeight(FluidTags.WATER) / getMaxWalkingDepth();
+        return (float) Mth.clampedLerp(1, MIN_WATER_WALKING_SPEED, depth);
+    }
+
+    /**
+     * @return the depth of the deepest water that the mob can walk in
+     */
+    protected double getMaxWalkingDepth() {
+        return getFluidJumpThreshold();
+    }
+
+    /**
      * @return whether a land mob stands on the ground in shallow water. Swimming mobs have their own logic
      */
     public boolean isWalkingInWater() {
@@ -851,7 +863,8 @@ public abstract class Prehistoric extends TamableAnimal implements GeckoLibMulti
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (!isInWater() || !wantsToClimbOutOfWater()) {
+        if (!isInWater() || getControllingPassenger() != null || !wantsToClimbOutOfWater()) {
+            //The rider has its own way out of the water, see ClientRidingSystem
             setUseLowerFluidJumpThreshold(false);
         } else if (horizontalCollision) {
             //Needed because the higher threshold prevents jumping out of water

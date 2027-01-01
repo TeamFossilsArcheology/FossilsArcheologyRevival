@@ -54,6 +54,9 @@ public class LandTravel {
         //Faster acceleration while sprinting (but also higher max speed)
         boolean sprintMove = ridingSystem.isSprinting() && !dino.horizontalCollision;
         double speed = dino.getAttributeValue(Attributes.MOVEMENT_SPEED) * (sprintMove ? dino.attributes().sprintMod() * 1.5 : 1);
+        if (dino.isInWater()) {
+            speed *= dino.getWaterWalkingSpeed();
+        }
         float accelerationTicks = ridingSystem.isSprinting() ? dino.getBbWidth() * 20 : dino.getBbWidth() * 7;
         double acceleration = direction * speed / accelerationTicks;
         //Slow down mob while turning. Similar to SmoothTurningMoveControl

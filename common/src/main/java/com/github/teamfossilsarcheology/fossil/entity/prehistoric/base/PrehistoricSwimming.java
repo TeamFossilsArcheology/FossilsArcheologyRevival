@@ -48,8 +48,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib3.core.manager.AnimationData;
 
-import java.util.List;
-
 public abstract class PrehistoricSwimming extends Prehistoric implements SwimmingAnimal {
     public static final int MAX_TIME_IN_WATER = 1000;
     public static final int MAX_TIME_ON_LAND = 1000;
@@ -273,8 +271,8 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
      * Large mobs would stick out of shallow water while swimming, so they walk on the ground instead
      */
     private void updateWading() {
-        double requiredDepth = getSwimDepth() * getScale() / 16;
-        if (requiredDepth <= 0 || !isAmphibious() || !isInWater() || getControllingPassenger() != null) {
+        double requiredDepth = getMaxWalkingDepth();
+        if (requiredDepth <= 0 || !isAmphibious() || !isInWater()) {
             climbingOut = false;
             setWading(false);
             return;
@@ -290,9 +288,14 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
         setWading(shallow && !climbingOut);
     }
 
+    @Override
+    protected double getMaxWalkingDepth() {
+        return getSwimDepth() * getScale() / 16;
+    }
+
     private boolean wantsToClimbOut(double groundY) {
         Path path = getNavigation().getPath();
-        if (path == null || path.isDone()) {
+        if (path == null || path.isDone() || getControllingPassenger() != null) {
             return false;
         }
         Vec3 next = path.getNextEntityPos(this);
@@ -300,13 +303,6 @@ public abstract class PrehistoricSwimming extends Prehistoric implements Swimmin
             return false;
         }
         return climbingOut || horizontalCollision || next.subtract(position()).horizontalDistanceSqr() < Mth.square(getBbWidth());
-    }
-
-    /**
-     * @return the distance to the ground below the mob, but not more than the given distance
-     */
-    private double getGroundDistance(double maxDistance) {
-        return -Entity.collideBoundingBox(this, new Vec3(0, -maxDistance, 0), getBoundingBox(), level, List.of()).y;
     }
 
     /**
